@@ -75,7 +75,7 @@ export async function POST() {
     return NextResponse.json({
       ok: true,
       createdCount: inserted.length,
-      message: `Đã sinh thành công ${inserted.length} câu hỏi mới từ kho Di sản & Ví Giặm bằng Gemini 2.5 Flash.`,
+      message: `Đã sinh thành công ${inserted.length} câu hỏi mới từ kho Di sản & Ví Giặm bằng Gemini 3.5 Flash-Lite.`,
     });
   } catch (error) {
     const message =

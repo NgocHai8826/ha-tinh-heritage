@@ -8,7 +8,7 @@ export default function TroLyAiPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 max-w-3xl">
-        <HeritageBadgeSeal label="Serverless RAG • Gemini 2.5 Flash Streaming" />
+        <HeritageBadgeSeal label="Serverless RAG • Gemini 3.5 Flash-Lite Streaming" />
         <h1 className="mt-3 font-serif text-3xl font-bold text-[#6E2215] sm:text-4xl">
           Trợ lý Ảo AI — Hướng dẫn viên Di sản Hà Tĩnh
         </h1>

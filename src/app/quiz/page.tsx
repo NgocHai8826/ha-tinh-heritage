@@ -8,7 +8,7 @@ export default function QuizPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 max-w-3xl">
-        <HeritageBadgeSeal label="Gemini 2.5 Flash • Fisher-Yates Unique Shuffle" />
+        <HeritageBadgeSeal label="Gemini 3.5 Flash-Lite • Fisher-Yates Unique Shuffle" />
         <h1 className="mt-3 font-serif text-3xl font-bold text-[#6E2215] sm:text-4xl">
           Trắc nghiệm Thông minh &amp; Vinh danh Sứ giả Di sản
         </h1>

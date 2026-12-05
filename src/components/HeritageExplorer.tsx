@@ -120,7 +120,7 @@ export function HeritageExplorer({
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#5A4A42]">
             Dữ liệu được chuẩn hóa từ Wikipedia, Wikimedia Commons và làm giàu
-            song ngữ bằng Google Gemini 2.5 Flash.
+            song ngữ bằng Google Gemini 3.5 Flash-Lite.
           </p>
         </div>
 

@@ -133,7 +133,7 @@ export function RagChatStudio() {
             Hệ thống RAG tự động trích xuất thông tin khớp từ MongoDB (
             <code className="rounded bg-[#F4ECE0] px-1">HeritageItem</code> &amp;{" "}
             <code className="rounded bg-[#F4ECE0] px-1">ViGiamSong</code>) làm
-            ngữ cảnh để Gemini 2.5 Flash trả lời chính xác, không bịa đặt.
+            ngữ cảnh để Gemini 3.5 Flash-Lite trả lời chính xác, không bịa đặt.
           </p>
 
           <div className="mt-4 space-y-2.5">

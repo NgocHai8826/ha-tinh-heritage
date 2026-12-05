@@ -1,6 +1,6 @@
 # Hành Trình Di Sản Hà Tĩnh
 
-Ứng dụng web khám phá di sản văn hóa, danh lam thắng cảnh, danh nhân lịch sử, Dân ca Ví, Giặm Nghệ Tĩnh, Bản đồ số GPS (Leaflet + OpenStreetMap + OSRM), Trắc nghiệm AI (Fisher-Yates + Gemini 2.5 Flash) và Trợ lý ảo RAG Chatbot.
+Ứng dụng web khám phá di sản văn hóa, danh lam thắng cảnh, danh nhân lịch sử, Dân ca Ví, Giặm Nghệ Tĩnh, Bản đồ số GPS (Leaflet + OpenStreetMap + OSRM), Trắc nghiệm AI (Fisher-Yates + Gemini 3.5 Flash-Lite) và Trợ lý ảo RAG Chatbot.
 
 ## 1. Cấu hình môi trường trên VS Code (`D:\Project\ha-tinh-heritage`)
 
@@ -14,7 +14,7 @@
    - `JWT_SECRET`: Chuỗi bí mật >= 32 ký tự để ký phiên đăng nhập `HttpOnly` Cookie.
    - `CRON_SECRET`: Khóa bí mật bảo vệ API `/api/cron/sync`.
    - `GMAIL_USER` & `GMAIL_APP_PASSWORD`: Email Gmail và App Password 16 ký tự (tạo trong Google Account > Security > 2-Step Verification > App passwords).
-   - `GEMINI_API_KEY`: API Key từ Google AI Studio (`@google/genai` với `gemini-2.5-flash`).
+   - `GEMINI_API_KEY`: API Key từ Google AI Studio (`@google/genai` với `gemini-3.5-flash-lite`).
    - `NEXT_PUBLIC_APP_URL`: `http://localhost:3000` khi chạy local, hoặc URL Vercel khi deploy.
 
 > **Lưu ý bảo mật:** File `.env.local` đã được đưa vào `.gitignore`. Tuyệt đối không commit `.env.local` lên GitHub.
@@ -48,4 +48,4 @@ npm run build
    - URL: `https://ten-mien-cua-ban.vercel.app/api/cron/sync`
    - Method: `GET` hoặc `POST`
    - Header: `Authorization: Bearer <CRON_SECRET>`
-   - Mỗi lần chạy chỉ đồng bộ theo lô 1–2 địa danh từ Wikipedia / Wikimedia Commons + Gemini 2.5 Flash để hoàn thành dưới 8 giây, tránh timeout trên Vercel Free Tier.
+   - Mỗi lần chạy chỉ đồng bộ theo lô 1–2 địa danh từ Wikipedia / Wikimedia Commons + Gemini 3.5 Flash-Lite để hoàn thành dưới 8 giây, tránh timeout trên Vercel Free Tier.

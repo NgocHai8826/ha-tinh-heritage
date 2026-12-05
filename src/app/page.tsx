@@ -206,7 +206,7 @@ export default async function HomePage() {
                 Hướng dẫn viên AI
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
-                Trả lời trực tiếp theo ngữ cảnh MongoDB với Gemini 2.5 Flash
+                Trả lời trực tiếp theo ngữ cảnh MongoDB với Gemini 3.5 Flash-Lite
                 streaming.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
