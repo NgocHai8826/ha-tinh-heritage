@@ -19,6 +19,9 @@ export interface HeritageGalleryImage {
   url: string;
   caption: string;
   attribution: string;
+  alt?: string;
+  license?: string;
+  source?: string;
 }
 
 export type HeritageCategory = "landmark" | "celebrity" | "relic" | "festival";
@@ -66,6 +69,9 @@ const GalleryImageSchema = new Schema<HeritageGalleryImage>(
     url: { type: String, required: true, trim: true },
     caption: { type: String, default: "", trim: true },
     attribution: { type: String, default: "Wikimedia Commons", trim: true },
+    alt: { type: String, default: "", trim: true },
+    license: { type: String, default: "", trim: true },
+    source: { type: String, default: "", trim: true },
   },
   { _id: false }
 );

@@ -14,7 +14,14 @@ export interface SeedHeritageItem {
   era: string;
   imageUrl: string;
   imageAttribution: string;
-  gallery: Array<{ url: string; caption: string; attribution: string }>;
+  gallery: Array<{
+    url: string;
+    caption: string;
+    attribution: string;
+    alt?: string;
+    license?: string;
+    source?: string;
+  }>;
   wikiSourceUrl: string;
   coordinates: [number, number]; // [lng, lat]
 }
@@ -317,8 +324,27 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     gallery: [
       {
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/H%C3%A0_T%C4%A9nh_Province_scenery.jpg/960px-H%C3%A0_T%C4%A9nh_Province_scenery.jpg",
-        caption: "Cảnh quan thiên nhiên vùng duyên hải Hà Tĩnh",
+        caption: "Cảnh quan thiên nhiên và đường bờ biển vùng duyên hải Hà Tĩnh",
+        alt: "Khu du lịch Biển Thiên Cầm và cảnh quan duyên hải Hà Tĩnh",
         attribution: "Wikimedia Commons (CC BY-SA)",
+        license: "CC BY-SA",
+        source: "Wikimedia Commons",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Ho%C3%A0ng_h%C3%B4n_nh%C3%ACn_n%C3%BAi_Tr%C3%A0m_M%C3%A2y_3.jpg/960px-Ho%C3%A0ng_h%C3%B4n_nh%C3%ACn_n%C3%BAi_Tr%C3%A0m_M%C3%A2y_3.jpg",
+        caption: "Hoàng hôn buông trên dải núi và vùng biển Hà Tĩnh",
+        alt: "Hoàng hôn vùng biển núi Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+        license: "CC BY-SA",
+        source: "Wikimedia Commons",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/D%C3%A3y_n%C3%BAi_Ho%C3%A0nh_S%C6%A1n%2C_nh%C3%ACn_t%E1%BB%AB_H%C3%A0_T%C4%A9nh.JPG/960px-D%C3%A3y_n%C3%BAi_Ho%C3%A0nh_S%C6%A1n%2C_nh%C3%ACn_t%E1%BB%AB_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Khung cảnh dãy núi ven biển phía Nam Hà Tĩnh nhìn ra Biển Đông",
+        alt: "Dãy núi ven biển nam Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+        license: "CC BY-SA",
+        source: "Wikimedia Commons",
       },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Bi%E1%BB%83n_Thi%C3%AAn_C%E1%BA%A7m",
@@ -366,9 +392,28 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     gallery: [
       {
-        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg",
-        caption: "Cảnh quan hồ thủy lợi vùng núi Hà Tĩnh",
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-H%E1%BB%93_T%C4%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Cảnh quan hồ thủy lợi vùng núi Hà Tĩnh tương đồng hệ sinh thái Kẻ Gỗ",
+        alt: "Hồ thủy lợi giữa rừng núi Hà Tĩnh",
         attribution: "Wikimedia Commons (CC BY-SA)",
+        license: "CC BY-SA",
+        source: "Wikimedia Commons",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Sông suối vùng rừng núi Trường Sơn tiếp giáp dải bảo tồn thiên nhiên Kẻ Gỗ",
+        alt: "Hệ sinh thái sông rừng núi Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+        license: "CC BY-SA",
+        source: "Wikimedia Commons",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/D%C3%A3y_n%C3%BAi_Ho%C3%A0nh_S%C6%A1n%2C_nh%C3%ACn_t%E1%BB%AB_H%C3%A0_T%C4%A9nh.JPG/960px-D%C3%A3y_n%C3%BAi_Ho%C3%A0nh_S%C6%A1n%2C_nh%C3%ACn_t%E1%BB%AB_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Dải núi rừng nguyên sinh xanh thẳm phía Nam tỉnh Hà Tĩnh",
+        alt: "Núi rừng tự nhiên Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+        license: "CC BY-SA",
+        source: "Wikimedia Commons",
       },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",

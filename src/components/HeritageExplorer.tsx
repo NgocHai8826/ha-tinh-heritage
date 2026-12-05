@@ -22,6 +22,9 @@ export interface HeritageGalleryPhoto {
   url: string;
   caption: string;
   attribution: string;
+  alt?: string;
+  license?: string;
+  source?: string;
 }
 
 export interface HeritageCardItem {
@@ -309,6 +312,7 @@ export function HeritageExplorer({
                   selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl
                 }
                 alt={
+                  selectedPhotos[activePhotoIdx]?.alt ||
                   selectedPhotos[activePhotoIdx]?.caption ||
                   selected.title[lang]
                 }
@@ -387,7 +391,7 @@ export function HeritageExplorer({
                   >
                     <Image
                       src={photo.url}
-                      alt={photo.caption || selected.title[lang]}
+                      alt={photo.alt || photo.caption || selected.title[lang]}
                       fill
                       unoptimized
                       referrerPolicy="no-referrer"

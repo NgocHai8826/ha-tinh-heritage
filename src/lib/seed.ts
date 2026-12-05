@@ -9,6 +9,7 @@ import {
   SEED_VIGIAM_SONGS,
   SEED_QUIZ_QUESTIONS,
 } from "@/data/seedData";
+import { purgeHeritageItemsWithReferences } from "@/lib/wikiScraper";
 
 let seedPromise: Promise<void> | null = null;
 let alreadyChecked = false;
@@ -90,8 +91,9 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Dọn triệt để các bài lạc chủ đề (xã, huyện, thành phố, trường học, báo chí, giáo phận, bóng đá, tỉnh khác...) từng bị quét ở phiên bản cũ
-  await HeritageItem.deleteMany({
+  // Dọn triệt để các bài lạc chủ đề (xã, huyện, thành phố, trường học, báo chí, giáo phận, bóng đá, tỉnh khác...)
+  // kèm toàn bộ QuizQuestion tham chiếu liên quan để tránh dữ liệu mồ côi
+  await purgeHeritageItemsWithReferences({
     isSeeded: false,
     $or: [
       {
@@ -119,6 +121,12 @@ async function runSeed(): Promise<void> {
       },
     ],
   }).catch(() => undefined);
+
+  // Chuẩn hóa các bản ghi "festival" cũ thành "relic" để khớp đúng 3 nhóm cốt lõi
+  await HeritageItem.updateMany(
+    { category: "festival" },
+    { $set: { category: "relic" } }
+  ).catch(() => undefined);
 
   // Đồng bộ chính xác gallery và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
   await HeritageItem.bulkWrite(

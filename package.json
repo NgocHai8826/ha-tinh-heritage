@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "audit:dry": "node scripts/audit-heritage.mjs --dry-run",
+    "audit:apply": "node scripts/audit-heritage.mjs --apply"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
