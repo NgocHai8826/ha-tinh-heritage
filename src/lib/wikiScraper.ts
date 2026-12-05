@@ -503,6 +503,80 @@ export interface SyncBatchReport {
   mode: "discovery" | "refresh";
 }
 
+/**
+ * Tự động bổ sung ảnh cho các bài hiện có trên DB đang bị trống ảnh (0 ảnh)
+ * ngay khi hệ thống khởi động lại sau khi deploy.
+ */
+export async function backfillEmptyHeritageImages(
+  maxItems = 5
+): Promise<number> {
+  const emptyItems = await HeritageItem.find({
+    $or: [
+      { imageUrl: "" },
+      { imageUrl: { $exists: false } },
+      { gallery: { $size: 0 } },
+    ],
+  })
+    .sort({ lastSyncedAt: 1 })
+    .limit(maxItems);
+
+  if (emptyItems.length === 0) return 0;
+
+  let fixed = 0;
+  const tasks = Promise.all(
+    emptyItems.map(async (item) => {
+      try {
+        const wikiSearchVi = extractWikiTitleFromUrl(
+          item.wikiSourceUrl,
+          item.title.vi
+        );
+        const viWiki = await fetchWikipediaExtract("vi", wikiSearchVi);
+        const enTitleToUse = viWiki?.enTitle || item.title.en;
+        const enWiki = enTitleToUse
+          ? await fetchWikipediaExtract("en", enTitleToUse)
+          : null;
+
+        const gallery = await resolveContextualHeritageGallery({
+          slug: item.slug,
+          titleVi: item.title.vi,
+          titleEn: enWiki?.title ?? enTitleToUse,
+          wikiTitleVi: viWiki?.title ?? wikiSearchVi,
+          category: item.category,
+          district: item.district,
+          summaryVi: item.summary?.vi ?? "",
+          descriptionVi: item.description?.vi ?? "",
+          historyVi: item.history?.vi ?? "",
+          highlightsVi: item.highlights?.vi ?? [],
+          viThumb: viWiki?.thumbnail,
+          enThumb: enWiki?.thumbnail,
+          wikibaseItem: viWiki?.wikibaseItem,
+          existingGallery: item.gallery ?? [],
+          verifyHttp: true,
+        });
+
+        if (gallery.length > 0) {
+          item.gallery = gallery;
+          item.imageUrl = gallery[0].url;
+          item.imageAttribution = gallery[0].attribution;
+          item.lastSyncedAt = new Date();
+          await item.save();
+          fixed++;
+        }
+      } catch {
+        // ignore transient fetch failure per item
+      }
+    })
+  );
+
+  // Giới hạn tối đa 7.5s để không làm chậm lần tải trang đầu tiên sau deploy
+  await Promise.race([
+    tasks,
+    new Promise((resolve) => setTimeout(resolve, 7500)),
+  ]);
+
+  return fixed;
+}
+
 export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
   const startedAt = Date.now();
   await connectDB();
@@ -547,16 +621,30 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       .filter(Boolean)
   );
 
-  const rawCandidates = await discoverLiveWikiCandidates(
-    existingSlugs,
-    existingTitlesLower,
-    limit * 3
-  );
+  // Ưu tiên hàng đầu: sửa các bài đang có 0 ảnh trước để không bị bỏ sót bởi luồng quét bài mới
+  const zeroImageItems = await HeritageItem.find({
+    $or: [
+      { imageUrl: "" },
+      { imageUrl: { $exists: false } },
+      { gallery: { $size: 0 } },
+    ],
+  })
+    .sort({ lastSyncedAt: 1 })
+    .limit(limit);
+
+  const rawCandidates =
+    zeroImageItems.length > 0
+      ? []
+      : await discoverLiveWikiCandidates(
+          existingSlugs,
+          existingTitlesLower,
+          limit * 3
+        );
 
   let savedNewCount = 0;
 
   for (const candidate of rawCandidates) {
-    if (savedNewCount >= limit || Date.now() - startedAt > 7200) break;
+    if (savedNewCount >= limit || Date.now() - startedAt > 20000) break;
 
     const viWiki = await fetchWikipediaExtract("vi", candidate.wikiTitleVi);
     if (!viWiki?.extract) continue;
@@ -729,12 +817,19 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
 
   if (savedNewCount === 0) {
     mode = "refresh";
-    // Ưu tiên cập nhật lại ảnh cho các bài chưa đủ tối thiểu 4 ảnh
-    const underFilled = await HeritageItem.find({
-      $or: [{ gallery: { $exists: false } }, { "gallery.3": { $exists: false } }],
-    })
-      .sort({ lastSyncedAt: 1 })
-      .limit(limit);
+    // Ưu tiên tuyệt đối bài 0 ảnh trước, sau đó mới tới bài thiếu ảnh (< 4 ảnh) và bài cũ nhất
+    const underFilled =
+      zeroImageItems.length > 0
+        ? zeroImageItems
+        : await HeritageItem.find({
+            $or: [
+              { imageUrl: "" },
+              { gallery: { $exists: false } },
+              { "gallery.3": { $exists: false } },
+            ],
+          })
+            .sort({ lastSyncedAt: 1 })
+            .limit(limit);
 
     const oldestItems =
       underFilled.length > 0
@@ -742,7 +837,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         : await HeritageItem.find({}).sort({ lastSyncedAt: 1 }).limit(limit);
 
     for (const item of oldestItems) {
-      if (Date.now() - startedAt > 7200) break;
+      if (Date.now() - startedAt > 22000) break;
 
       if (
         !item.isSeeded &&
@@ -801,7 +896,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       }
 
       if (
-        Date.now() - startedAt < 5200 &&
+        Date.now() - startedAt < 16000 &&
         process.env.GEMINI_API_KEY &&
         viWiki?.extract
       ) {

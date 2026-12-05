@@ -9,7 +9,10 @@ import {
   SEED_VIGIAM_SONGS,
   SEED_QUIZ_QUESTIONS,
 } from "@/data/seedData";
-import { purgeHeritageItemsWithReferences } from "@/lib/wikiScraper";
+import {
+  backfillEmptyHeritageImages,
+  purgeHeritageItemsWithReferences,
+} from "@/lib/wikiScraper";
 import { deduplicateExistingHeritageItems } from "@/lib/heritageAuditor";
 
 let seedPromise: Promise<void> | null = null;
@@ -153,6 +156,9 @@ async function runSeed(): Promise<void> {
     })),
     { ordered: false }
   ).catch(() => undefined);
+
+  // Bổ sung ảnh ngay trên cold start cho các bài hiện có trong DB đang bị trống (0 ảnh) như Vũ Quang, Chùa Chân Tiên, Kẻ Gỗ
+  await backfillEmptyHeritageImages(5).catch(() => undefined);
 
   // Tự động gộp & xóa mọi cặp bài trùng lặp (vd: "Khu du lịch Thiên Cầm" vs "Biển Thiên Cầm")
   await deduplicateExistingHeritageItems().catch(() => undefined);
