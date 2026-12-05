@@ -4,6 +4,9 @@ import ViGiamSong from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
 import { enrichHeritageWithGemini, generateQuizFromContent } from "@/lib/gemini";
 import {
+  buildSubjectMatchPhrases,
+  canonicalImageKey,
+  isCleanPhotoCandidate,
   normalizeImageSearchText,
   resolveContextualHeritageGallery,
   stripImageHtml,
@@ -105,8 +108,12 @@ export function isExcludedTopicTitleOrText(title: string, text: string): boolean
     titleLower === "hà tĩnh" ||
     titleLower === "hà nội" ||
     titleLower === "nghệ an" ||
+    titleLower === "đức quang" ||
     titleLower === "chùa hương" ||
-    titleLower.startsWith("chùa hà")
+    titleLower.startsWith("chùa hà") ||
+    /^(du lịch việt nam|khu du lịch quốc gia|thành cổ núi thành)\b/i.test(
+      titleLower
+    )
   ) {
     return true;
   }
@@ -183,6 +190,9 @@ export function extractCanonicalHeritageKey(rawTitle: string): string {
     /^khu tuong niem\s+/,
     /^khu bao ton thien nhien\s+/,
     /^vuon quoc gia\s+/,
+    /^day nui\s+/,
+    /^nui\s+/,
+    /^ho\s+(?=ke go\b)/,
     /^bai tam\s+/,
     /^bai bien\s+/,
     /^bien\s+/,
@@ -503,6 +513,164 @@ export interface SyncBatchReport {
   mode: "discovery" | "refresh";
 }
 
+export async function getUsedImageKeys(
+  excludeSlug?: string
+): Promise<Set<string>> {
+  const filter = excludeSlug ? { slug: { $ne: excludeSlug } } : {};
+  const docs = await HeritageItem.find(filter, {
+    imageUrl: 1,
+    "gallery.url": 1,
+  }).lean();
+  const used = new Set<string>();
+  for (const doc of docs) {
+    if (doc.imageUrl) {
+      const k = canonicalImageKey(doc.imageUrl);
+      if (k) used.add(k);
+    }
+    for (const g of doc.gallery ?? []) {
+      if (g?.url) {
+        const k = canonicalImageKey(g.url);
+        if (k) used.add(k);
+      }
+    }
+  }
+  return used;
+}
+
+/**
+ * Dọn nhanh các ảnh lặp lại chéo giữa nhiều bài viết hoặc ảnh lạc chủ thể
+ * đang nằm sẵn trong MongoDB mà không cần gọi mạng ngoài.
+ */
+export async function sanitizeStoredHeritageGalleries(): Promise<number> {
+  const allDocs = await HeritageItem.find(
+    {},
+    {
+      _id: 1,
+      slug: 1,
+      title: 1,
+      wikiSourceUrl: 1,
+      imageUrl: 1,
+      imageAttribution: 1,
+      gallery: 1,
+      isSeeded: 1,
+      createdAt: 1,
+    }
+  )
+    .sort({ isSeeded: -1, createdAt: 1 })
+    .lean();
+
+  const globalUsedKeys = new Set<string>();
+  const bulkOps: Array<{
+    updateOne: {
+      filter: { _id: unknown };
+      update: {
+        $set: {
+          gallery: Array<{
+            url: string;
+            caption: string;
+            alt?: string;
+            attribution: string;
+            license?: string;
+            source?: string;
+          }>;
+          imageUrl: string;
+          imageAttribution: string;
+        };
+      };
+    };
+  }> = [];
+
+  for (const doc of allDocs) {
+    if (doc.isSeeded) {
+      if (doc.imageUrl) {
+        const k = canonicalImageKey(doc.imageUrl);
+        if (k) globalUsedKeys.add(k);
+      }
+      for (const g of doc.gallery ?? []) {
+        if (g?.url) {
+          const k = canonicalImageKey(g.url);
+          if (k) globalUsedKeys.add(k);
+        }
+      }
+      continue;
+    }
+
+    const titleVi = doc.title?.vi ?? doc.slug;
+    const wikiTitle = extractWikiTitleFromUrl(doc.wikiSourceUrl, titleVi);
+    const subjectPhrases = buildSubjectMatchPhrases([
+      titleVi,
+      doc.title?.en ?? "",
+      wikiTitle,
+    ]);
+
+    const currentGallery = doc.gallery ?? [];
+    const seenLocal = new Set<string>();
+    const cleanGallery = [];
+
+    for (const img of currentGallery) {
+      if (!img?.url) continue;
+      if (!isCleanPhotoCandidate(img.caption || titleVi, img.url)) continue;
+
+      const key = canonicalImageKey(img.url);
+      if (!key || seenLocal.has(key) || globalUsedKeys.has(key)) continue;
+
+      const metaNorm = normalizeImageSearchText(
+        `${img.caption ?? ""} ${img.alt ?? ""} ${key}`
+      );
+      const isRelated =
+        subjectPhrases.length === 0 ||
+        subjectPhrases.some((p) => metaNorm.includes(p));
+      if (!isRelated) continue;
+
+      seenLocal.add(key);
+      cleanGallery.push({
+        url: img.url.split("?")[0],
+        caption: img.caption || titleVi,
+        alt: img.alt,
+        attribution: img.attribution || "Wikimedia Commons",
+        license: img.license,
+        source: img.source,
+      });
+    }
+
+    for (const k of seenLocal) {
+      globalUsedKeys.add(k);
+    }
+
+    const nextCover = cleanGallery[0]?.url ?? "";
+    const nextAttr = cleanGallery[0]?.attribution ?? "";
+    const galleryChanged =
+      cleanGallery.length !== currentGallery.length ||
+      cleanGallery.some(
+        (g, idx) =>
+          canonicalImageKey(g.url) !==
+          canonicalImageKey(currentGallery[idx]?.url ?? "")
+      );
+    const coverChanged =
+      canonicalImageKey(nextCover) !== canonicalImageKey(doc.imageUrl ?? "");
+
+    if (galleryChanged || coverChanged) {
+      bulkOps.push({
+        updateOne: {
+          filter: { _id: doc._id },
+          update: {
+            $set: {
+              gallery: cleanGallery,
+              imageUrl: nextCover,
+              imageAttribution: nextAttr,
+            },
+          },
+        },
+      });
+    }
+  }
+
+  if (bulkOps.length > 0) {
+    await HeritageItem.bulkWrite(bulkOps, { ordered: false });
+  }
+  return bulkOps.length;
+}
+
 /**
  * Tự động bổ sung ảnh cho các bài hiện có trên DB đang bị trống ảnh (0 ảnh)
  * ngay khi hệ thống khởi động lại sau khi deploy.
@@ -522,10 +690,17 @@ export async function backfillEmptyHeritageImages(
 
   if (emptyItems.length === 0) return 0;
 
+  const usedKeys = await getUsedImageKeys();
   let fixed = 0;
+
   const tasks = Promise.all(
     emptyItems.map(async (item) => {
       try {
+        const excludeForThisItem = new Set(usedKeys);
+        for (const g of item.gallery ?? []) {
+          if (g?.url) excludeForThisItem.delete(canonicalImageKey(g.url));
+        }
+
         const wikiSearchVi = extractWikiTitleFromUrl(
           item.wikiSourceUrl,
           item.title.vi
@@ -551,13 +726,21 @@ export async function backfillEmptyHeritageImages(
           enThumb: enWiki?.thumbnail,
           wikibaseItem: viWiki?.wikibaseItem,
           existingGallery: item.gallery ?? [],
+          excludeUrls: excludeForThisItem,
           verifyHttp: true,
         });
 
-        if (gallery.length > 0) {
-          item.gallery = gallery;
-          item.imageUrl = gallery[0].url;
-          item.imageAttribution = gallery[0].attribution;
+        const freshGallery = gallery.filter((g) => {
+          const k = canonicalImageKey(g.url);
+          if (!k || usedKeys.has(k)) return false;
+          usedKeys.add(k);
+          return true;
+        });
+
+        if (freshGallery.length > 0) {
+          item.gallery = freshGallery;
+          item.imageUrl = freshGallery[0].url;
+          item.imageAttribution = freshGallery[0].attribution;
           item.lastSyncedAt = new Date();
           await item.save();
           fixed++;
@@ -568,10 +751,10 @@ export async function backfillEmptyHeritageImages(
     })
   );
 
-  // Giới hạn tối đa 7.5s để không làm chậm lần tải trang đầu tiên sau deploy
+  // Giới hạn tối đa 5s để không làm chậm lần tải trang đầu tiên sau deploy
   await Promise.race([
     tasks,
-    new Promise((resolve) => setTimeout(resolve, 7500)),
+    new Promise((resolve) => setTimeout(resolve, 5000)),
   ]);
 
   return fixed;
@@ -742,6 +925,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       ],
     };
 
+    const usedKeys = await getUsedImageKeys(candidate.slug);
     const gallery = await resolveContextualHeritageGallery({
       slug: candidate.slug,
       titleVi: title.vi,
@@ -756,6 +940,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       viThumb: viWiki.thumbnail,
       enThumb: enWiki?.thumbnail,
       wikibaseItem: viWiki.wikibaseItem,
+      excludeUrls: usedKeys,
       verifyHttp: true,
     });
     const coverImage = gallery[0];
@@ -864,6 +1049,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         ? await fetchWikipediaExtract("en", enTitleToUse)
         : null;
 
+      const usedKeys = await getUsedImageKeys(item.slug);
       const gallery = await resolveContextualHeritageGallery({
         slug: item.slug,
         titleVi: item.title.vi,
@@ -879,6 +1065,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         enThumb: enWiki?.thumbnail,
         wikibaseItem: viWiki?.wikibaseItem,
         existingGallery: item.gallery ?? [],
+        excludeUrls: usedKeys,
         verifyHttp: true,
       });
 

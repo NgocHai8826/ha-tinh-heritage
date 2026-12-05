@@ -31,7 +31,22 @@ export interface ArticleImageContext {
   enThumb?: string;
   wikibaseItem?: string;
   existingGallery?: HeritageGalleryImage[];
+  excludeUrls?: Iterable<string>;
   verifyHttp?: boolean;
+}
+
+export function canonicalImageKey(url: string): string {
+  const clean = (url || "").split("?")[0].trim();
+  if (!clean) return "";
+  const filePart = clean.split("/").pop() || clean;
+  try {
+    return decodeURIComponent(filePart)
+      .replace(/^\d+px-/i, "")
+      .replace(/\s+/g, "_")
+      .toLowerCase();
+  } catch {
+    return filePart.replace(/^\d+px-/i, "").toLowerCase();
+  }
 }
 
 const PARAGRAPH_SCENE_ANCHORS = [
@@ -152,6 +167,17 @@ const STOP_WORDS = new Set([
   "the",
   "of",
   "and",
+  "lanh",
+  "dao",
+  "phong",
+  "trao",
+  "tiem",
+  "nang",
+  "phat",
+  "trien",
+  "van",
+  "nghien",
+  "cuu",
   "site",
   "memorial",
   "relic",
@@ -161,8 +187,9 @@ export function buildSubjectMatchPhrases(rawTitles: string[]): string[] {
   const phrases = new Set<string>();
   for (const rawTitle of rawTitles) {
     if (!rawTitle) continue;
+    const primaryTitle = rawTitle.split(/\s+[-–:]\s+/)[0] || rawTitle;
     const clean = normalizeImageSearchText(
-      rawTitle.replace(/^Category:/i, "").replace(/\([^)]*\)/g, " ")
+      primaryTitle.replace(/^Category:/i, "").replace(/\([^)]*\)/g, " ")
     );
     if (clean.length >= 4) phrases.add(clean);
 
@@ -349,6 +376,71 @@ const BLOCKED_PHOTO_PATTERNS = [
   "hepa_350",
   "city_bus",
   "city bus",
+  "sailing_tower",
+  "sailing tower",
+  "nhà_văn_hóa",
+  "nha_van_hoa",
+  "thành_phố_hà_tĩnh",
+  "thanh_pho_ha_tinh",
+  "ha_tinh_city",
+  "ha_tinh_view",
+  "cang_vung_ang",
+  "vung_ang",
+  "survdrill",
+  "12a_nr",
+  "asian_highway",
+  "quốc_lộ",
+  "quoc_lo",
+  "nghĩa_trang_liệt_sĩ",
+  "nghia_trang_liet_si",
+  "maritime_bank",
+  "công_viên_lý_tự_trọng",
+  "cong_vien_ly_tu_trong",
+  "đồng_khởi",
+  "dong_khoi",
+  "pasteur",
+  "saigon",
+  "sài_gòn",
+  "sai_gon",
+  "phan_thiết",
+  "phan_thiet",
+  "bình_thuận",
+  "binh_thuan",
+  "hải_dương",
+  "hai_duong",
+  "kim_sơn",
+  "kim_son",
+  "ninh_bình",
+  "ninh_binh",
+  "resident_representative",
+  "credentials",
+  "quảng_ngãi",
+  "quang_ngai",
+  "mộ_đức",
+  "mo_duc",
+  "bầu_súng",
+  "bau_sung",
+  "bến_thóc",
+  "ben_thoc",
+  "hát_bài_chòi",
+  "hat_bai_choi",
+  "phongnhatourism",
+  "trangan",
+  "thiên_đường",
+  "ha_long",
+  "bai_but",
+  "cho_noi",
+  "cu_lao",
+  "dien_thai_hoa",
+  "mũi_nai",
+  "mui_nai",
+  "khuê_văn_các",
+  "khue_van_cac",
+  "pagode_de_la_litterature",
+  "đường_",
+  "duong_",
+  "phố_",
+  "street_",
 ];
 
 export function isCleanPhotoCandidate(
@@ -438,16 +530,18 @@ function parseMediaWikiPages(
       .replace(/_/g, " ")
       .trim();
 
-    // Các ảnh sinh vật/sinh cảnh nghiên cứu tại Hà Tĩnh chỉ dùng cho Vườn quốc gia / Hồ bảo tồn
+    // Các ảnh sinh vật/sinh cảnh nghiên cứu tại Hà Tĩnh chỉ dùng đúng cho Vườn quốc gia Vũ Quang (hoặc Kẻ Gỗ nếu ghi rõ tên)
     const isNatureResearchPhoto =
       /(pelodiscus|amolops|kurixalus|leptobrachium|quasipaa|xenophrys|pseudoryx|saola)/i.test(
-        cleanName
+        `${cleanName} ${desc}`
       );
-    const isNatureSubject =
-      /(vũ quang|kẻ gỗ|vườn quốc gia|khu bảo tồn|hồ )/i.test(
-        `${ctx.titleVi} ${ctx.summaryVi ?? ""}`
-      );
-    if (isNatureResearchPhoto && !isNatureSubject) {
+    const isVuQuangSubject = /vũ quang/i.test(
+      `${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`
+    );
+    const matchesKeGoExplicitly =
+      /kẻ gỗ/i.test(`${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`) &&
+      /(kẻ gỗ|ke go)/i.test(`${cleanName} ${desc}`);
+    if (isNatureResearchPhoto && !isVuQuangSubject && !matchesKeGoExplicitly) {
       continue;
     }
 
@@ -455,16 +549,11 @@ function parseMediaWikiPages(
     const phraseHits = subjectPhrases.filter((p) => haystack.includes(p)).length;
     const isDirectMatch = trustDirectCategory || phraseHits > 0;
 
-    // Kiểm tra ngữ cảnh Hà Tĩnh nếu không phải file trực tiếp của Category:P373
-    const haTinhContextMatch =
-      haystack.includes("ha tinh") ||
-      haystack.includes(normalizeImageSearchText(ctx.district));
-
-    if (!isDirectMatch && !haTinhContextMatch) {
+    if (!isDirectMatch) {
       continue;
     }
 
-    const baseScore = isDirectMatch ? 100 + phraseHits * 15 : 40;
+    const baseScore = 100 + phraseHits * 15;
     const resBonus = typeof width === "number" && width >= 800 ? 15 : 0;
 
     const displayCaption = desc
@@ -927,90 +1016,43 @@ async function checkSingleImageUrl(url: string): Promise<boolean> {
   }
 }
 
-function mapDistrictCommonsCategory(district: string): string | undefined {
-  const lower = district.toLowerCase();
-  if (lower.includes("can lộc")) return "Category:Can Loc District";
-  if (lower.includes("nghi xuân")) return "Category:Nghi Xuan District";
-  if (lower.includes("đức thọ")) return "Category:Duc Tho District";
-  if (lower.includes("hương sơn")) return "Category:Huong Son District";
-  if (lower.includes("vũ quang")) return "Category:Vu Quang District";
-  if (lower.includes("cẩm xuyên")) return "Category:Cam Xuyen District";
-  if (lower.includes("kỳ anh")) return "Category:Ky Anh District";
-  if (lower.includes("lộc hà")) return "Category:Can Loc District";
-  if (lower.includes("thạch hà")) return "Category:Thach Ha District";
-  if (lower.includes("hà tĩnh")) return "Category:Ha Tinh City";
-  return undefined;
-}
-
 /**
- * Truy vấn bổ sung ảnh phong cảnh/sinh thái/di tích cùng vùng Hà Tĩnh trên Wikimedia Commons
- * khi một bài (chẳng hạn bài mới chỉ có 0–1 ảnh, Chùa Chân Tiên hoặc VQG Vũ Quang)
- * chưa đủ tối thiểu 4 ảnh xác thực.
+ * Chỉ bổ sung sinh vật/cảnh quan đặc hữu đã xác thực cho chính Vườn quốc gia Vũ Quang,
+ * tuyệt đối không chèn lặp lại ảnh phong cảnh chung (Hồng Lĩnh, Hoành Sơn, Sông La, Sông Lam...)
+ * sang các bài viết không liên quan.
  */
 async function fetchThematicHaTinhScenery(
   ctx: ArticleImageContext,
   subjectPhrases: string[]
 ): Promise<RawImageCandidate[]> {
-  const lower = `${ctx.titleVi} ${ctx.wikiTitleVi ?? ""} ${ctx.district}`.toLowerCase();
+  const lower = `${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`.toLowerCase();
 
-  if (lower.includes("vũ quang") || lower.includes("kẻ gỗ")) {
-    const [saolaImgs, natureHaTinhImgs, songRacImgs, vuQuangRiver, hoanhSon] =
-      await Promise.all([
-        fetchCommonsCategory("Category:Pseudoryx_nghetinhensis", subjectPhrases, ctx, 6, true),
-        fetchCommonsCategory("Category:Nature_of_Ha_Tinh", subjectPhrases, ctx, 6, true),
-        fetchCommonsFile(
-          "File:Habitat of Pelodiscus variegatus (10.3897-zookeys.824.31376) Figure 5.jpg",
-          subjectPhrases,
-          ctx
-        ),
-        fetchCommonsFile(
-          "File:Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh.JPG",
-          subjectPhrases,
-          ctx
-        ),
-        fetchCommonsFile(
-          "File:Dãy núi Hoành Sơn, nhìn từ Hà Tĩnh.JPG",
-          subjectPhrases,
-          ctx
-        ),
-      ]);
-    return [
-      ...vuQuangRiver,
-      ...songRacImgs,
-      ...saolaImgs,
-      ...natureHaTinhImgs,
-      ...hoanhSon,
-    ];
+  if (lower.includes("vũ quang")) {
+    const [saolaImgs, natureHaTinhImgs, vuQuangRiver] = await Promise.all([
+      fetchCommonsCategory(
+        "Category:Pseudoryx_nghetinhensis",
+        subjectPhrases,
+        ctx,
+        6,
+        true
+      ),
+      fetchCommonsCategory(
+        "Category:Nature_of_Ha_Tinh",
+        subjectPhrases,
+        ctx,
+        6,
+        true
+      ),
+      fetchCommonsFile(
+        "File:Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh.JPG",
+        subjectPhrases,
+        ctx
+      ),
+    ]);
+    return [...vuQuangRiver, ...saolaImgs, ...natureHaTinhImgs];
   }
 
-  // Các điểm di tích tâm linh / danh thắng vùng Hồng Lĩnh - Lộc Hà - Hà Tĩnh hoặc bài đơn lẻ thiếu ảnh
-  const candidateFiles =
-    /(chùa|đền|chân tiên|lộc hà|hồng lĩnh)/i.test(lower)
-      ? [
-          "File:Nui Hong Linh 2.jpg",
-          "File:Nui Hong Linh 3.jpg",
-          "File:Nui Hong Linh 4.jpg",
-          "File:Núi Hồng Lĩnh, nhìn từ xã Vượng Lộc, huyện Can Lộc, tỉnh Hà Tĩnh.jpg",
-          "File:Hà Tĩnh Province scenery.jpg",
-        ]
-      : [
-          "File:Hà Tĩnh Province scenery.jpg",
-          "File:Hoàng hôn nhìn núi Tràm Mây 3.jpg",
-          "File:Dãy núi Hoành Sơn, nhìn từ Hà Tĩnh.JPG",
-          "File:Sông La, đoạn qua Đức Thọ, Hà Tĩnh.JPG",
-          "File:Sông Lam, đoạn qua Nghi Xuân, Hà Tĩnh.JPG",
-        ];
-
-  const batches = await Promise.all(
-    candidateFiles.map((f) => fetchCommonsFile(f, subjectPhrases, ctx))
-  );
-  return batches.flat().map((item) => ({
-    ...item,
-    caption: `${item.caption} (Cảnh quan ${ctx.district}, Hà Tĩnh liên quan tới ${ctx.titleVi})`.slice(0, 140),
-    alt: `${ctx.titleVi} — cảnh quan ${ctx.district}, Hà Tĩnh`,
-    score: 55,
-    directMatch: false,
-  }));
+  return [];
 }
 
 /**
@@ -1029,7 +1071,11 @@ export async function resolveContextualHeritageGallery(
   ].filter(Boolean);
   const subjectPhrases = buildSubjectMatchPhrases(subjectTitles);
   const paragraphAnchors = extractParagraphAnchors(ctx);
-  const districtCat = mapDistrictCommonsCategory(ctx.district);
+  const excludeKeySet = new Set(
+    Array.from(ctx.excludeUrls ?? [])
+      .map((u) => canonicalImageKey(u))
+      .filter(Boolean)
+  );
 
   const wikiTitleVariants = new Set<string>([
     ctx.wikiTitleVi || ctx.titleVi,
@@ -1046,7 +1092,6 @@ export async function resolveContextualHeritageGallery(
     commonsViImgs,
     commonsEnImgs,
     openverseImgs,
-    districtSceneryImgs,
   ] = await Promise.all([
     Promise.all(
       Array.from(wikiTitleVariants).map((t) =>
@@ -1061,7 +1106,6 @@ export async function resolveContextualHeritageGallery(
       ? fetchCommonsSearch(ctx.titleEn, subjectPhrases, ctx, 12)
       : Promise.resolve([]),
     fetchOpenverseImages(subjectPhrases, ctx),
-    fetchCommonsCategory(districtCat, subjectPhrases, ctx, 16, false),
   ]);
   const viArticleImgs = viArticleBatches.flat();
 
@@ -1101,6 +1145,9 @@ export async function resolveContextualHeritageGallery(
       `${existing.caption} ${existing.alt ?? ""} ${existing.url}`
     );
     const hits = subjectPhrases.filter((p) => haystack.includes(p)).length;
+    if (hits === 0) {
+      continue;
+    }
     candidates.push({
       url: existing.url.split("?")[0],
       caption: existing.caption || ctx.titleVi,
@@ -1108,8 +1155,8 @@ export async function resolveContextualHeritageGallery(
       attribution: existing.attribution || "Wikimedia Commons (CC BY-SA)",
       license: existing.license || "CC BY-SA",
       source: existing.source || "Wikimedia Commons",
-      score: hits > 0 ? 105 : 75,
-      directMatch: hits > 0,
+      score: 105 + hits * 10,
+      directMatch: true,
     });
   }
 
@@ -1123,15 +1170,19 @@ export async function resolveContextualHeritageGallery(
     ...openverseImgs
   );
 
-  // Chỉ bổ sung ảnh cảnh quan/sinh thái cùng vùng Hà Tĩnh khi số ảnh trực tiếp chưa đạt ngưỡng tối thiểu 4 ảnh
-  const uniqueDirectUrls = new Set(
-    candidates.filter((c) => c.directMatch).map((c) => c.url)
+  // Chỉ bổ sung ảnh chuyên biệt đã kiểm chứng cho chính Vườn quốc gia Vũ Quang nếu còn thiếu ảnh
+  const uniqueDirectKeys = new Set(
+    candidates
+      .filter((c) => c.directMatch && !excludeKeySet.has(canonicalImageKey(c.url)))
+      .map((c) => canonicalImageKey(c.url))
   );
-  if (uniqueDirectUrls.size < MIN_TARGET_GALLERY_IMAGES + 1) {
+  if (uniqueDirectKeys.size < MIN_TARGET_GALLERY_IMAGES) {
     const thematicImgs = await fetchThematicHaTinhScenery(ctx, subjectPhrases);
-    candidates.push(...thematicImgs, ...districtSceneryImgs);
-    const stockScenery = await fetchOptionalStockSceneryImages(ctx);
-    candidates.push(...stockScenery);
+    candidates.push(...thematicImgs);
+    if (uniqueDirectKeys.size === 0 && thematicImgs.length === 0) {
+      const stockScenery = await fetchOptionalStockSceneryImages(ctx);
+      candidates.push(...stockScenery);
+    }
   }
 
   // Cộng điểm thưởng cho ảnh khớp với từng đoạn/ý cụ thể trong nội dung bài (tượng đài, nhà thờ, sông núi xung quanh...)
@@ -1147,12 +1198,15 @@ export async function resolveContextualHeritageGallery(
     }
   }
 
-  // Deduplicate & sort by relevance score desc
+  // Khử trùng theo khóa tên file chuẩn (chống lặp giữa các bài & các kích thước thumb khác nhau)
   const deduped = new Map<string, RawImageCandidate>();
   for (const c of candidates) {
-    const prev = deduped.get(c.url);
+    if (!c.directMatch) continue;
+    const key = canonicalImageKey(c.url);
+    if (!key || excludeKeySet.has(key)) continue;
+    const prev = deduped.get(key);
     if (!prev || c.score > prev.score) {
-      deduped.set(c.url, c);
+      deduped.set(key, c);
     }
   }
 

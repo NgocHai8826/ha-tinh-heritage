@@ -269,86 +269,6 @@ function isOffTopicForArticle(photo, article) {
 }
 
 /**
- * Kho dự phòng mở các ảnh cảnh quan / di tích / sông núi Hà Tĩnh đã xác thực trên Wikimedia Commons
- * (lọc sạch cơ quan hành chính/trường/bệnh viện) để đảm bảo các bài hiếm tư liệu vẫn đạt tối thiểu 3 ảnh
- * mà KHÔNG bao giờ trùng ảnh chéo giữa các bài khác chủ thể.
- */
-async function fetchExtendedDistinctHaTinhCommonsPool(article) {
-  const queries = [
-    { type: "cat", value: "Category:Ha Tinh" },
-    { type: "cat", value: "Category:Can Loc District" },
-    { type: "cat", value: "Category:Duc Tho District" },
-    { type: "cat", value: "Category:Nghi Xuan District" },
-    { type: "search", value: "Hà Tĩnh" },
-  ];
-  const pool = [];
-  for (const q of queries) {
-    if (pool.length >= 25) break;
-    const params = new URLSearchParams(
-      q.type === "cat"
-        ? {
-            action: "query",
-            format: "json",
-            generator: "categorymembers",
-            gcmtitle: q.value,
-            gcmtype: "file",
-            gcmlimit: "40",
-            prop: "imageinfo",
-            iiprop: "url|size|mime|extmetadata",
-            iiurlwidth: "960",
-          }
-        : {
-            action: "query",
-            format: "json",
-            generator: "search",
-            gsrnamespace: "6",
-            gsrsearch: q.value,
-            gsrlimit: "30",
-            prop: "imageinfo",
-            iiprop: "url|size|mime|extmetadata",
-            iiurlwidth: "960",
-          }
-    );
-    try {
-      const res = await fetch(
-        `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
-        {
-          headers: { "User-Agent": "HaTinhHeritageImageTool/1.0" },
-          signal: AbortSignal.timeout(3500),
-        }
-      );
-      if (!res.ok) continue;
-      const data = await res.json();
-      for (const page of Object.values(data.query?.pages || {})) {
-        const info = page.imageinfo?.[0];
-        const url = (info?.thumburl || info?.url || "").split("?")[0];
-        const title = page.title || "";
-        const desc = (info?.extmetadata?.ImageDescription?.value || "")
-          .replace(/<[^>]+>/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-        if (!isCleanPhotoCandidate(`${title} ${desc}`, url, info?.width)) continue;
-        // Chặn ảnh hàng hóa/xe/tàu/cảng/nhà dân không liên quan di sản
-        if (/(xe_|tau_|se8|keocudo|keo_cu_do|nha_anh_chuong|my_house|bưu_điện|buu_dien|cave_phong_na|cau_treo|cautreo|rail|road_1a|water_dripping)/i.test(title)) {
-          continue;
-        }
-        pool.push({
-          url,
-          caption: `${desc || title.replace(/^File:/, "").replace(/\.[a-z0-9]+$/i, "")} (tư liệu ${article.district || "Hà Tĩnh"})`.slice(0, 130),
-          alt: `${article.title?.vi || ""} — tư liệu Hà Tĩnh`,
-          attribution: `${info?.extmetadata?.Artist?.value?.replace(/<[^>]+>/g, "") || "Wikimedia Contributor"} (${info?.extmetadata?.LicenseShortName?.value || "CC BY-SA"}) — Wikimedia Commons`,
-          license: info?.extmetadata?.LicenseShortName?.value || "CC BY-SA",
-          source: "Wikimedia Commons",
-        });
-      }
-    } catch {
-      // ignore timeout
-    }
-  }
-  return pool;
-}
-
-/**
  * Tìm thêm ảnh miễn phí từ Pixabay API (nếu có PIXABAY_API_KEY) làm nguồn phụ trợ hợp lệ.
  */
 async function fetchPixabayFallbackImages(article, subjectKey) {
@@ -599,6 +519,13 @@ async function main() {
       const enTitle = viWiki?.enTitle || article.title?.en;
       const enWiki = enTitle ? await fetchWikipediaExtract("en", enTitle) : null;
 
+      const excludeUrlsForArticle = [];
+      for (const [key, owner] of globalUsedImages.entries()) {
+        if (owner.subjectKey !== subjectKey) {
+          excludeUrlsForArticle.push(key.replace(/^wikimedia:/, ""));
+        }
+      }
+
       const resolved = await resolveContextualHeritageGallery({
         slug: article.slug,
         titleVi,
@@ -614,6 +541,7 @@ async function main() {
         enThumb: enWiki?.thumbnail,
         wikibaseItem: viWiki?.wikibaseItem,
         existingGallery: validExisting,
+        excludeUrls: excludeUrlsForArticle,
         verifyHttp: true,
       });
 
@@ -621,7 +549,6 @@ async function main() {
         resolved.length < MIN_TARGET_GALLERY_IMAGES
           ? await fetchPixabayFallbackImages(article, subjectKey)
           : [];
-      const extendedPool = await fetchExtendedDistinctHaTinhCommonsPool(article);
 
       const merged = [];
       const localIds = new Set();
@@ -631,7 +558,6 @@ async function main() {
         ...validExisting,
         ...resolved,
         ...pixabayImgs,
-        ...extendedPool,
       ]) {
         if (merged.length >= MAX_GALLERY_IMAGES) break;
         const imgId = canonicalImageIdentity(candidate.url);

@@ -6,6 +6,7 @@ import HeritageItem, {
 import QuizQuestion from "@/models/QuizQuestion";
 import { enrichHeritageWithGemini } from "@/lib/gemini";
 import {
+  canonicalImageKey,
   isCleanPhotoCandidate,
   MIN_TARGET_GALLERY_IMAGES,
   resolveContextualHeritageGallery,
@@ -319,6 +320,16 @@ export async function runFullHeritageAudit(
   let missingImagesFixedCount = 0;
   let alreadyValidImagesCount = 0;
 
+  const usedImageKeys = new Set<string>();
+  for (const item of uniqueKeptItems) {
+    for (const g of item.gallery ?? []) {
+      if (g?.url) {
+        const k = canonicalImageKey(g.url);
+        if (k) usedImageKeys.add(k);
+      }
+    }
+  }
+
   for (const item of uniqueKeptItems) {
     const titleVi = item.title?.vi ?? item.slug;
     const summaryVi = item.summary?.vi ?? "";
@@ -369,6 +380,11 @@ export async function runFullHeritageAudit(
       ? await fetchWikipediaExtract("en", enTitleToUse)
       : null;
 
+    const excludeForItem = new Set(usedImageKeys);
+    for (const g of item.gallery ?? []) {
+      if (g?.url) excludeForItem.delete(canonicalImageKey(g.url));
+    }
+
     const newGallery = await resolveContextualHeritageGallery({
       slug: item.slug,
       titleVi,
@@ -384,8 +400,13 @@ export async function runFullHeritageAudit(
       enThumb: enWiki?.thumbnail,
       wikibaseItem: viWiki?.wikibaseItem,
       existingGallery: item.gallery ?? [],
+      excludeUrls: excludeForItem,
       verifyHttp,
     });
+    for (const g of newGallery) {
+      const k = canonicalImageKey(g.url);
+      if (k) usedImageKeys.add(k);
+    }
 
     updatedImageCount++;
     if (hadNoImages) missingImagesFixedCount++;

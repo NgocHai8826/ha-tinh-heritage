@@ -12,6 +12,7 @@ import {
 import {
   backfillEmptyHeritageImages,
   purgeHeritageItemsWithReferences,
+  sanitizeStoredHeritageGalleries,
 } from "@/lib/wikiScraper";
 import { deduplicateExistingHeritageItems } from "@/lib/heritageAuditor";
 
@@ -114,13 +115,17 @@ async function runSeed(): Promise<void> {
             "khu-du-lich-thien-cam",
             "bai-bien-thien-cam",
             "khu-du-lich-bien-thien-cam",
+            "duc-quang",
+            "du-lich-viet-nam",
+            "khu-du-lich-quoc-gia",
+            "thanh-co-nui-thanh",
           ],
         },
       },
       { slug: /ha-noi|bong-da|kinh-dich|song-lam-nghe-an|giao-phan|bao-ha-tinh|truong-/i },
       {
         "title.vi":
-          /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|trường|báo|tạp chí|đài|giáo phận|giáo xứ|nhà thờ chính tòa|bệnh viện|công an|ubnd)\b|(giáo phận|giáo xứ|trường thpt|trường thcs|tạp chí|câu lạc bộ bóng đá|kình địch bóng đá|thủ đô nước cộng hòa|chùa hà)/i,
+          /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|trường|báo|tạp chí|đài|giáo phận|giáo xứ|nhà thờ chính tòa|bệnh viện|công an|ubnd|du lịch việt nam|khu du lịch quốc gia|thành cổ núi thành)\b|(giáo phận|giáo xứ|trường thpt|trường thcs|tạp chí|câu lạc bộ bóng đá|kình địch bóng đá|thủ đô nước cộng hòa|chùa hà)|^đức quang$/i,
       },
       {
         "summary.vi":
@@ -157,11 +162,14 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Bổ sung ảnh ngay trên cold start cho các bài hiện có trong DB đang bị trống (0 ảnh) như Vũ Quang, Chùa Chân Tiên, Kẻ Gỗ
-  await backfillEmptyHeritageImages(5).catch(() => undefined);
-
-  // Tự động gộp & xóa mọi cặp bài trùng lặp (vd: "Khu du lịch Thiên Cầm" vs "Biển Thiên Cầm")
+  // Tự động gộp & xóa mọi cặp bài trùng lặp (vd: "Khu du lịch Thiên Cầm", "Dãy núi Hồng Lĩnh", "Khu bảo tồn Kẻ Gỗ")
   await deduplicateExistingHeritageItems().catch(() => undefined);
+
+  // Dọn nhanh các ảnh bị lặp lại giữa các bài hoặc ảnh lạc chủ đề đang lưu sẵn trong DB
+  await sanitizeStoredHeritageGalleries().catch(() => undefined);
+
+  // Bổ sung ảnh trực tiếp khớp chủ thể (không lặp) cho các bài hiện chưa có ảnh
+  await backfillEmptyHeritageImages(5).catch(() => undefined);
 
   // 2. Idempotent upsert cho ViGiamSong + tự tương thích các trường schema mới
   await ViGiamSong.bulkWrite(
