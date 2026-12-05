@@ -46,7 +46,7 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     slug: "nui-hong-linh",
     wikiTitleVi: "Núi Hồng Lĩnh",
     wikiTitleEn: "Hồng Lĩnh mountain",
-    commonsQuery: "Hong Linh mountain Ha Tinh",
+    commonsQuery: "Hong Linh Ha Tinh",
     category: "landmark",
     district: "Thị xã Hồng Lĩnh",
     era: "Danh thắng Non Hồng",
@@ -85,11 +85,139 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     commonsQuery: "Vu Quang National Park",
     category: "landmark",
     district: "Vũ Quang",
-    era: "Di sản thiên nhiên ASEAN",
+    era: "Vườn Di sản ASEAN",
     addressVi: "Thị trấn Vũ Quang, huyện Vũ Quang, tỉnh Hà Tĩnh",
     addressEn: "Vu Quang Town, Vu Quang District, Ha Tinh Province",
     coordinates: [105.415, 18.308],
   },
+  {
+    slug: "lang-co-truong-luu-moc-ban",
+    wikiTitleVi: "Mộc bản trường học Phúc Giang",
+    wikiTitleEn: "Truong Luu Village",
+    commonsQuery: "Truong Luu Ha Tinh",
+    category: "relic",
+    district: "Can Lộc",
+    era: "Thế kỷ XVIII (Di sản UNESCO)",
+    addressVi: "Xã Kim Song Trường, huyện Can Lộc, tỉnh Hà Tĩnh",
+    addressEn: "Kim Song Truong Commune, Can Loc District, Ha Tinh Province",
+    coordinates: [105.7108, 18.4724],
+  },
+  {
+    slug: "den-cho-cui-nghi-xuan",
+    wikiTitleVi: "Đền Chợ Củi",
+    wikiTitleEn: "Cho Cui Temple",
+    commonsQuery: "Den Cho Cui Ha Tinh",
+    category: "relic",
+    district: "Nghi Xuân",
+    era: "Thế kỷ XV – XIX",
+    addressVi: "Xã Xuân Hồng, huyện Nghi Xuân, tỉnh Hà Tĩnh",
+    addressEn: "Xuan Hong Commune, Nghi Xuan District, Ha Tinh Province",
+    coordinates: [105.7176, 18.5839],
+  },
+  {
+    slug: "bien-xuan-thanh-nghi-xuan",
+    wikiTitleVi: "Xuân Thành, Nghi Xuân",
+    wikiTitleEn: "Xuan Thanh Beach Ha Tinh",
+    commonsQuery: "Xuan Thanh Nghi Xuan Ha Tinh",
+    category: "landmark",
+    district: "Nghi Xuân",
+    era: "Khu du lịch biển",
+    addressVi: "Xã Xuân Thành, huyện Nghi Xuân, tỉnh Hà Tĩnh",
+    addressEn: "Xuan Thanh Commune, Nghi Xuan District, Ha Tinh Province",
+    coordinates: [105.8147, 18.6184],
+  },
+  {
+    slug: "chua-chan-tien-loc-ha",
+    wikiTitleVi: "Chùa Chân Tiên",
+    wikiTitleEn: "Chan Tien Pagoda Ha Tinh",
+    commonsQuery: "Chua Chan Tien Ha Tinh",
+    category: "landmark",
+    district: "Lộc Hà",
+    era: "Thế kỷ XIII (Thời Trần)",
+    addressVi: "Xã Thịnh Lộc, huyện Lộc Hà, tỉnh Hà Tĩnh",
+    addressEn: "Thinh Loc Commune, Loc Ha District, Ha Tinh Province",
+    coordinates: [105.8758, 18.4819],
+  },
+  {
+    slug: "nguyen-thiep-la-son-phu-tu",
+    wikiTitleVi: "Nguyễn Thiếp",
+    wikiTitleEn: "Nguyễn Thiếp",
+    commonsQuery: "Nguyen Thiep Ha Tinh",
+    category: "celebrity",
+    district: "Đức Thọ",
+    era: "1723 – 1804",
+    addressVi: "Xã Kim Song Trường & huyện Đức Thọ, tỉnh Hà Tĩnh",
+    addressEn: "Duc Tho District, Ha Tinh Province",
+    coordinates: [105.6291, 18.5082],
+  },
+  {
+    slug: "den-tho-nguyen-bieu",
+    wikiTitleVi: "Nguyễn Biểu",
+    wikiTitleEn: "Nguyen Bieu",
+    commonsQuery: "Nguyen Bieu Duc Tho",
+    category: "celebrity",
+    district: "Đức Thọ",
+    era: "Thế kỷ XV (Thời Hậu Trần)",
+    addressVi: "Xã Yên Hồ, huyện Đức Thọ, tỉnh Hà Tĩnh",
+    addressEn: "Yen Ho Commune, Duc Tho District, Ha Tinh Province",
+    coordinates: [105.6431, 18.5512],
+  },
+  {
+    slug: "den-le-khoi-cua-sot",
+    wikiTitleVi: "Lê Khôi",
+    wikiTitleEn: "Le Khoi Temple Ha Tinh",
+    commonsQuery: "Den Le Khoi Ha Tinh",
+    category: "relic",
+    district: "Lộc Hà",
+    era: "Thế kỷ XV (Thời Lê sơ)",
+    addressVi: "Cửa Sót, xã Thạch Kim, huyện Lộc Hà, tỉnh Hà Tĩnh",
+    addressEn: "Cua Sot, Loc Ha District, Ha Tinh Province",
+    coordinates: [105.9154, 18.4581],
+  },
+  {
+    slug: "thanh-son-phong-ham-nghi",
+    wikiTitleVi: "Phong trào Cần Vương",
+    wikiTitleEn: "Can Vuong movement",
+    commonsQuery: "Ham Nghi Huong Khe Ha Tinh",
+    category: "relic",
+    district: "Hương Khê",
+    era: "1885 – 1888",
+    addressVi: "Xã Phú Gia, huyện Hương Khê, tỉnh Hà Tĩnh",
+    addressEn: "Phu Gia Commune, Huong Khe District, Ha Tinh Province",
+    coordinates: [105.6264, 18.1337],
+  },
+  {
+    slug: "khu-du-lich-son-kim-huong-son",
+    wikiTitleVi: "Sơn Kim 1",
+    wikiTitleEn: "Son Kim Hot Spring Ha Tinh",
+    commonsQuery: "Son Kim Huong Son Ha Tinh",
+    category: "landmark",
+    district: "Hương Sơn",
+    era: "Du lịch sinh thái nước khoáng nóng",
+    addressVi: "Xã Sơn Kim 1, huyện Hương Sơn, tỉnh Hà Tĩnh",
+    addressEn: "Son Kim 1 Commune, Huong Son District, Ha Tinh Province",
+    coordinates: [105.2194, 18.4316],
+  },
+  {
+    slug: "bien-thach-hai-quynh-vien",
+    wikiTitleVi: "Thạch Hải",
+    wikiTitleEn: "Thach Hai Beach Ha Tinh",
+    commonsQuery: "Thach Hai Thach Ha Ha Tinh",
+    category: "landmark",
+    district: "Thạch Hà",
+    era: "Danh thắng biển Quỳnh Viên",
+    addressVi: "Xã Thạch Hải, huyện Thạch Hà, tỉnh Hà Tĩnh",
+    addressEn: "Thach Hai Commune, Thach Ha District, Ha Tinh Province",
+    coordinates: [105.9482, 18.4256],
+  },
+];
+
+const WIKI_DISCOVERY_KEYWORDS = [
+  "di tích lịch sử Hà Tĩnh",
+  "danh lam thắng cảnh Hà Tĩnh",
+  "khu du lịch Hà Tĩnh",
+  "đền chùa Hà Tĩnh",
+  "danh nhân Hà Tĩnh",
 ];
 
 export function stripHtml(raw: string): string {
@@ -101,6 +229,18 @@ export function stripHtml(raw: string): string {
     .replace(/&#39;/g, "'")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function toSlug(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 72);
 }
 
 function extractWikiTitleFromUrl(url: string | undefined, fallback: string): string {
@@ -122,6 +262,7 @@ interface WikiApiPage {
   extract?: string;
   fullurl?: string;
   thumbnail?: { source?: string };
+  coordinates?: Array<{ lat?: number; lon?: number }>;
 }
 
 async function fetchWikipediaExtract(
@@ -132,12 +273,13 @@ async function fetchWikipediaExtract(
   extract: string;
   url: string;
   thumbnail: string;
+  coordinates?: [number, number];
 } | null> {
   const endpoint = `https://${lang}.wikipedia.org/w/api.php`;
   const params = new URLSearchParams({
     action: "query",
     format: "json",
-    prop: "extracts|pageimages|info",
+    prop: "extracts|pageimages|info|coordinates",
     titles: title,
     exintro: "0",
     explaintext: "1",
@@ -172,6 +314,11 @@ async function fetchWikipediaExtract(
 
     const thumb = page.thumbnail?.source ?? "";
     const validThumb = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(thumb) ? thumb : "";
+    const coord = page.coordinates?.[0];
+    const coordinates: [number, number] | undefined =
+      typeof coord?.lon === "number" && typeof coord?.lat === "number"
+        ? [coord.lon, coord.lat]
+        : undefined;
 
     return {
       title: page.title ?? title,
@@ -180,6 +327,7 @@ async function fetchWikipediaExtract(
         page.fullurl ??
         `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,
       thumbnail: validThumb,
+      coordinates,
     };
   } catch {
     return null;
@@ -237,7 +385,6 @@ async function fetchWikimediaCommonsImage(
 
     for (const key of Object.keys(pages)) {
       const pageTitle = pages[key]?.title ?? "";
-      // Bỏ qua file vector/icon/flag/map SVG không phải ảnh chụp thực tế
       if (/\.(svg|pdf|ogg|ogv|webm)$/i.test(pageTitle)) continue;
 
       const info = pages[key]?.imageinfo?.[0];
@@ -258,6 +405,87 @@ async function fetchWikimediaCommonsImage(
     return null;
   } catch {
     return null;
+  }
+}
+
+async function discoverDynamicWikiTargets(
+  existingSlugs: Set<string>,
+  existingTitlesLower: Set<string>,
+  limit: number
+): Promise<WikiTarget[]> {
+  const keyword =
+    WIKI_DISCOVERY_KEYWORDS[
+      Math.floor(Date.now() / (1000 * 60)) % WIKI_DISCOVERY_KEYWORDS.length
+    ];
+
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    list: "search",
+    srsearch: keyword,
+    srlimit: "10",
+  });
+
+  try {
+    const res = await fetch(
+      `https://vi.wikipedia.org/w/api.php?${params.toString()}`,
+      {
+        headers: {
+          "User-Agent":
+            "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+        },
+        signal: AbortSignal.timeout(2800),
+        cache: "no-store",
+      }
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      query?: { search?: Array<{ title: string; snippet: string }> };
+    };
+    const candidates = data.query?.search ?? [];
+    const found: WikiTarget[] = [];
+
+    for (const c of candidates) {
+      if (found.length >= limit) break;
+      const titleLower = c.title.toLowerCase();
+      const slug = toSlug(c.title);
+      if (
+        !slug ||
+        existingSlugs.has(slug) ||
+        existingTitlesLower.has(titleLower)
+      ) {
+        continue;
+      }
+      // Bỏ qua các bài chung chung cấp tỉnh/danh sách
+      if (
+        titleLower === "hà tĩnh" ||
+        titleLower.startsWith("danh sách") ||
+        titleLower.startsWith("bản mẫu")
+      ) {
+        continue;
+      }
+
+      found.push({
+        slug,
+        wikiTitleVi: c.title,
+        wikiTitleEn: c.title,
+        commonsQuery: `${c.title} Ha Tinh`,
+        category: /đền|di tích|thành|căn cứ/i.test(c.title)
+          ? "relic"
+          : /nguyễn|phan|trần|hà huy|lê/i.test(c.title)
+          ? "celebrity"
+          : "landmark",
+        district: "Hà Tĩnh",
+        era: "Di sản Hà Tĩnh",
+        addressVi: "Tỉnh Hà Tĩnh, Việt Nam",
+        addressEn: "Ha Tinh Province, Vietnam",
+        coordinates: [105.9014, 18.3428],
+      });
+    }
+
+    return found;
+  } catch {
+    return [];
   }
 }
 
@@ -306,13 +534,26 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
   let newQuestionsCreated = 0;
   let mode: "discovery" | "refresh" = "discovery";
 
-  const existingSlugs = new Set(
-    (await HeritageItem.find({}, { slug: 1 }).lean()).map((d) => d.slug)
+  const existingDocs = await HeritageItem.find(
+    {},
+    { slug: 1, "title.vi": 1 }
+  ).lean();
+  const existingSlugs = new Set(existingDocs.map((d) => d.slug));
+  const existingTitlesLower = new Set(
+    existingDocs.map((d) => d.title.vi.toLowerCase())
   );
 
-  const pendingTargets = DISCOVERY_TARGETS.filter(
+  let pendingTargets = DISCOVERY_TARGETS.filter(
     (t) => !existingSlugs.has(t.slug)
   ).slice(0, limit);
+
+  if (pendingTargets.length === 0) {
+    pendingTargets = await discoverDynamicWikiTargets(
+      existingSlugs,
+      existingTitlesLower,
+      limit
+    );
+  }
 
   if (pendingTargets.length > 0) {
     for (const target of pendingTargets) {
@@ -373,6 +614,9 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         commonsImg,
       });
 
+      const resolvedCoords =
+        viWiki?.coordinates ?? enWiki?.coordinates ?? target.coordinates;
+
       const savedDoc = await HeritageItem.findOneAndUpdate(
         { slug: target.slug },
         {
@@ -397,7 +641,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
               )}`,
             location: {
               type: "Point",
-              coordinates: target.coordinates,
+              coordinates: resolvedCoords,
             },
             lastSyncedAt: new Date(),
             isSeeded: false,
@@ -441,7 +685,6 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       );
       const commonsQuery = `${wikiSearchVi} Ha Tinh`;
 
-      // Quét đồng thời Wikipedia (VI/EN) + Wikimedia Commons để luôn cập nhật thông tin & hình ảnh mới nhất
       const [viWiki, enWiki, commonsImg] = await Promise.all([
         fetchWikipediaExtract("vi", wikiSearchVi),
         fetchWikipediaExtract("en", item.title.en),
@@ -464,7 +707,6 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         item.wikiSourceUrl = viWiki.url;
       }
 
-      // Nếu còn quỹ thời gian và có GEMINI_API_KEY + dữ liệu Wiki mới, chuẩn hóa lại mô tả song ngữ
       if (
         Date.now() - startedAt < 5200 &&
         process.env.GEMINI_API_KEY &&
