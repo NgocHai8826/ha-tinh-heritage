@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureDatabaseSeeded } from "@/lib/seed";
 import { runSyncBatch } from "@/lib/wikiScraper";
+import { markSyncCompleted } from "@/lib/autoSyncGuard";
 
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
@@ -39,12 +40,13 @@ async function handleSync(req: NextRequest) {
   try {
     await ensureDatabaseSeeded();
 
-    const limitParam = Number(req.nextUrl.searchParams.get("limit") ?? "1");
+    const limitParam = Number(req.nextUrl.searchParams.get("limit") ?? "2");
     const batchLimit = Number.isFinite(limitParam)
       ? Math.min(Math.max(limitParam, 1), 2)
-      : 1;
+      : 2;
 
     const report = await runSyncBatch(batchLimit);
+    await markSyncCompleted();
 
     return NextResponse.json({
       ok: true,

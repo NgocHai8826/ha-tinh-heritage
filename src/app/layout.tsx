@@ -5,6 +5,7 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingGuideWidget } from "@/components/FloatingGuideWidget";
+import { AutoSyncManager } from "@/components/AutoSyncManager";
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -33,6 +34,7 @@ export default function RootLayout({
     <html lang="vi" className={`${beVietnam.variable} ${playfair.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <AuthProvider>
+          <AutoSyncManager />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

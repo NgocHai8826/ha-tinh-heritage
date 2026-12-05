@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -89,13 +89,40 @@ export function HeritageExplorer({
 }: {
   initialItems: HeritageCardItem[];
 }) {
+  const [items, setItems] = useState<HeritageCardItem[]>(initialItems);
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<HeritageCardItem | null>(null);
   const [lang, setLang] = useState<"vi" | "en">("vi");
 
+  useEffect(() => {
+    let active = true;
+
+    async function handleHeritageUpdated() {
+      try {
+        const res = await fetch("/api/heritage", { cache: "no-store" });
+        if (!res.ok || !active) return;
+        const data = (await res.json()) as {
+          ok?: boolean;
+          items?: HeritageCardItem[];
+        };
+        if (active && data.ok && Array.isArray(data.items)) {
+          setItems(data.items);
+        }
+      } catch {
+        // ignore transient refresh failure
+      }
+    }
+
+    window.addEventListener("heritage:updated", handleHeritageUpdated);
+    return () => {
+      active = false;
+      window.removeEventListener("heritage:updated", handleHeritageUpdated);
+    };
+  }, []);
+
   const filteredItems = useMemo(() => {
-    return initialItems.filter((item) => {
+    return items.filter((item) => {
       if (category !== "all" && item.category !== category) return false;
       if (!query.trim()) return true;
       const q = query.trim().toLowerCase();
@@ -106,7 +133,7 @@ export function HeritageExplorer({
         item.summary.vi.toLowerCase().includes(q)
       );
     });
-  }, [initialItems, category, query]);
+  }, [items, category, query]);
 
   return (
     <section id="kham-pha" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -119,8 +146,10 @@ export function HeritageExplorer({
             Danh thắng, Di tích &amp; Danh nhân Hà Tĩnh
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#5A4A42]">
-            Dữ liệu được chuẩn hóa từ Wikipedia, Wikimedia Commons và làm giàu
-            song ngữ bằng Google Gemini 3.5 Flash-Lite.
+            Dữ liệu được chuẩn hóa từ Wikipedia, Wikimedia Commons và tự động
+            quét bổ sung mỗi 5 phút (hiện có{" "}
+            <strong className="text-[#8B2E1E]">{items.length}</strong> di sản)
+            với Google Gemini 3.5 Flash-Lite.
           </p>
         </div>
 
