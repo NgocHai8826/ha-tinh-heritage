@@ -1,0 +1,52 @@
+import React from "react";
+import { ensureDatabaseSeeded } from "@/lib/seed";
+import ViGiamSong from "@/models/ViGiamSong";
+import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
+import {
+  ViGiamShowcase,
+  type ViGiamSongItem,
+} from "@/components/ViGiamShowcase";
+
+export const dynamic = "force-dynamic";
+
+async function loadSongs(): Promise<ViGiamSongItem[]> {
+  try {
+    await ensureDatabaseSeeded();
+    const docs = await ViGiamSong.find({}).sort({ createdAt: 1 }).lean();
+    return docs.map((d) => ({
+      _id: String(d._id),
+      slug: d.slug,
+      title: d.title,
+      genre: d.genre,
+      origin: d.origin,
+      artisticMeaning: d.artisticMeaning,
+      lyrics: d.lyrics,
+      region: d.region,
+      copyrightSource: d.copyrightSource,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export default async function ViGiamPage() {
+  const songs = await loadSongs();
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-8 max-w-3xl">
+        <HeritageBadgeSeal label="Di sản Văn hóa Phi vật thể UNESCO 2014" />
+        <h1 className="mt-3 font-serif text-3xl font-bold text-[#6E2215] sm:text-4xl">
+          Không gian Dân ca Ví, Giặm Nghệ Tĩnh
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-[#5A4A42]">
+          Khám phá các làn điệu Ví phường vải, Ví đò đưa sông La, Giặm vè, Giặm
+          kể đặc sắc của quê hương Hà Tĩnh với bản dịch song ngữ Việt - Anh và
+          nguồn tư liệu bảo tồn chính thống.
+        </p>
+      </div>
+
+      <ViGiamShowcase initialSongs={songs} />
+    </div>
+  );
+}

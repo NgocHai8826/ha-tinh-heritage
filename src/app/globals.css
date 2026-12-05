@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FAF6EE;
+  --color-paper-card: #FFFDF8;
+  --color-paper-warm: #F4ECE0;
+  --color-paper-border: #E2D3B8;
+
+  --color-terracotta: #8B2E1E;
+  --color-terracotta-dark: #6E2215;
+  --color-terracotta-light: #A83B24;
+
+  --color-bronze: #C59B27;
+  --color-bronze-bright: #D4AF37;
+  --color-bronze-soft: #F3DC99;
+  --color-bronze-dark: #8C6A12;
+
+  --color-river: #2B5B5E;
+  --color-ink: #231A16;
+  --color-ink-muted: #5A4A42;
+
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6EE;
+    color: #231A16;
+  }
+
+  body {
+    background-color: #FAF6EE;
+    color: #231A16;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(197, 155, 39, 0.07) 0%, transparent 40%),
+      radial-gradient(circle at 88% 82%, rgba(139, 46, 30, 0.06) 0%, transparent 45%);
+    min-height: 100vh;
+  }
+}
+
+/* Custom subtle dó-paper texture overlay */
+.giay-do-surface {
+  background-color: #FFFDF8;
+  background-image: linear-gradient(
+    to bottom right,
+    rgba(255, 253, 248, 0.96),
+    rgba(244, 236, 224, 0.55)
+  );
+  border: 1px solid #E2D3B8;
+  box-shadow: 0 8px 28px -10px rgba(110, 34, 21, 0.12);
+}
+
+/* Leaflet map container customization */
+.leaflet-container {
+  font-family: var(--font-be-vietnam), sans-serif;
+  z-index: 10;
+}
+
+.custom-heritage-pin {
+  background: transparent;
+  border: none;
+}

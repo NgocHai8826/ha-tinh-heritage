@@ -1,0 +1,1022 @@
+import type { HeritageCategory } from "@/models/HeritageItem";
+import type { ViGiamGenre } from "@/models/ViGiamSong";
+
+export interface SeedHeritageItem {
+  slug: string;
+  title: { vi: string; en: string };
+  category: HeritageCategory;
+  summary: { vi: string; en: string };
+  description: { vi: string; en: string };
+  history: { vi: string; en: string };
+  highlights: { vi: string[]; en: string[] };
+  address: { vi: string; en: string };
+  district: string;
+  era: string;
+  imageUrl: string;
+  imageAttribution: string;
+  wikiSourceUrl: string;
+  coordinates: [number, number]; // [lng, lat]
+}
+
+export interface SeedViGiamSong {
+  slug: string;
+  title: { vi: string; en: string };
+  genre: ViGiamGenre;
+  origin: { vi: string; en: string };
+  artisticMeaning: { vi: string; en: string };
+  lyrics: { vi: string; en: string };
+  region: string;
+  copyrightSource: string;
+}
+
+export interface SeedQuizQuestion {
+  question: { vi: string; en: string };
+  options: { vi: string[]; en: string[] };
+  correctIndex: number;
+  explanation: { vi: string; en: string };
+  difficulty: "easy" | "medium" | "hard";
+  relatedType: "heritage" | "vigiam";
+  relatedTitle: string;
+}
+
+export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
+  {
+    slug: "chua-huong-tich-ha-tinh",
+    title: {
+      vi: "Chùa Hương Tích (Hoan Châu Đệ Nhất Danh Lam)",
+      en: "Huong Tich Pagoda (Foremost Scenic Pagoda of Hoan Chau)",
+    },
+    category: "landmark",
+    summary: {
+      vi: "Ngôi cổ tự linh thiêng tọa lạc trên đỉnh núi Hương Tích thuộc dãy Hồng Lĩnh ở độ cao hơn 650m, được mệnh danh là Hoan Châu đệ nhất danh lam.",
+      en: "A sacred ancient pagoda perched over 650 meters high atop Huong Tich Peak in the Hong Linh range, celebrated as the foremost scenic pagoda of ancient Hoan Chau.",
+    },
+    description: {
+      vi: "Chùa Hương Tích nằm giữa rừng thông và mây núi Ngàn Hống hùng vĩ, nổi bật với kiến trúc cổ kính gồm Thượng điện, Đền Thiên Vương, Am Thánh Mẫu và Động Tiên Nữ. Du khách có thể leo hơn 1.000 bậc đá hoặc đi thuyền trên đập Nhà Đường kết hợp cáp treo để chiêm bái.",
+      en: "Nestled amid pine forests and misty peaks of the Hong Linh mountains, Huong Tich Pagoda features historic sanctuaries including the Upper Shrine, Thien Vuong Temple, and Fairy Cave. Visitors ascend via scenic stone steps or combine a boat ride across Nha Duong Lake with a cable car.",
+    },
+    history: {
+      vi: "Tương truyền chùa được xây dựng từ thời nhà Trần (thế kỷ XIII), gắn liền với truyền thuyết Công chúa Diệu Thiện tu hành đắc đạo hóa thành Phật Bà Quan Âm. Bia ký và chuông cổ tại chùa lưu dấu qua nhiều triều đại Lê, Nguyễn.",
+      en: "Legend dates the pagoda to the Tran Dynasty (13th century), linked to Princess Dieu Thien who attained enlightenment as Bodhisattva Avalokiteshvara. Ancient steles and bronze bells preserve inscriptions from the Le and Nguyen dynasties.",
+    },
+    highlights: {
+      vi: [
+        "Độ cao 650m trên đỉnh Ngàn Hống, tầm nhìn bao quát đồng bằng Can Lộc",
+        "Động Tiên Nữ, Miếu Cô và suối Giải Oan quanh năm mát lành",
+        "Lễ hội Chùa Hương Tích khai hội từ ngày 18 tháng Giêng âm lịch",
+      ],
+      en: [
+        "650m elevation atop Hong Linh Mountain overlooking Can Loc valley",
+        "Fairy Cave, Shrine of the Maiden, and Giai Oan spring",
+        "Annual Huong Tich Pagoda Festival opening on the 18th day of the first lunar month",
+      ],
+    },
+    address: {
+      vi: "Xã Thiên Lộc, huyện Can Lộc, tỉnh Hà Tĩnh",
+      en: "Thien Loc Commune, Can Loc District, Ha Tinh Province",
+    },
+    district: "Can Lộc",
+    era: "Thế kỷ XIII (Thời Trần)",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Chua_Huong_Tich_Ha_Tinh.jpg/960px-Chua_Huong_Tich_Ha_Tinh.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_(H%C3%A0_T%C4%A9nh)",
+    coordinates: [105.7885, 18.5142],
+  },
+  {
+    slug: "nga-ba-dong-loc",
+    title: {
+      vi: "Khu di tích Quốc gia đặc biệt Ngã ba Đồng Lộc",
+      en: "Dong Loc Junction Special National Relic",
+    },
+    category: "relic",
+    summary: {
+      vi: "Địa danh lịch sử thiêng liêng trên tuyến đường Trường Sơn huyền thoại, nơi 10 nữ thanh niên xung phong Tiểu đội 4 đã anh dũng hy sinh năm 1968.",
+      en: "A sacred historical landmark on the legendary Truong Son Trail where ten young female volunteers of Squad 4 sacrificed their lives in 1968.",
+    },
+    description: {
+      vi: "Nằm trên giao điểm chiến lược của Tỉnh lộ 15 và Quốc lộ 15A, Ngã ba Đồng Lộc ngày nay là khu tưởng niệm trang nghiêm gồm Tượng đài Chiến thắng, Nhà bia tưởng niệm Thanh niên xung phong toàn quốc, Khu mộ 10 nữ anh hùng và Bảo tàng Đồng Lộc.",
+      en: "Situated at the strategic junction of Route 15, Dong Loc Junction is now a solemn memorial complex featuring the Victory Monument, National Youth Volunteer Memorial Stele, the graves of the ten heroines, and the Dong Loc Museum.",
+    },
+    history: {
+      vi: "Trong năm 1968, Ngã ba Đồng Lộc hứng chịu hàng chục nghìn tấn bom đạn nhằm cắt đứt mạch máu giao thông chi viện miền Nam. Ngày 24/7/1968, Tiểu đội 4 gồm 10 cô gái trẻ tuổi từ 17 đến 24 đã ngã xuống khi đang san lấp hố bom thông đường cho đoàn xe qua.",
+      en: "Throughout 1968, Dong Loc Junction endured relentless bombing aimed at severing the supply line to the South. On July 24, 1968, ten young women aged 17 to 24 in Squad 4 perished while repairing bomb craters to keep the convoy road open.",
+    },
+    highlights: {
+      vi: [
+        "Khu mộ 10 nữ anh hùng liệt sĩ Thanh niên xung phong Tiểu đội 4",
+        "Tháp chuông Đồng Lộc và Nhà truyền thống lưu giữ bức thư chị Võ Thị Tần",
+        "Tượng đài Chiến thắng vươn cao giữa vùng đồi Can Lộc",
+      ],
+      en: [
+        "Memorial tombs of the 10 Youth Volunteer Heroines of Squad 4",
+        "Dong Loc Bell Tower and Museum preserving Vo Thi Tan's historic letters",
+        "Soaring Victory Monument overlooking the Can Loc hills",
+      ],
+    },
+    address: {
+      vi: "Thị trấn Đồng Lộc, huyện Can Lộc, tỉnh Hà Tĩnh",
+      en: "Dong Loc Town, Can Loc District, Ha Tinh Province",
+    },
+    district: "Can Lộc",
+    era: "1968 (Kháng chiến chống Mỹ)",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Nga_ba_Dong_Loc_2.jpg/960px-Nga_ba_Dong_Loc_2.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c",
+    coordinates: [105.7294, 18.4317],
+  },
+  {
+    slug: "khu-luu-niem-nguyen-du",
+    title: {
+      vi: "Khu lưu niệm Đại thi hào Nguyễn Du (Tiên Điền)",
+      en: "Nguyen Du Memorial Site (Tien Dien)",
+    },
+    category: "celebrity",
+    summary: {
+      vi: "Di tích Quốc gia đặc biệt tại quê hương Danh nhân văn hóa thế giới Nguyễn Du - tác giả kiệt tác Truyện Kiều bất hủ.",
+      en: "Special National Relic in the hometown of World Cultural Celebrity Nguyen Du, author of the immortal literary masterpiece The Tale of Kieu.",
+    },
+    description: {
+      vi: "Quần thể di tích rộng lớn bên dòng sông Lam gồm Nhà thờ dòng họ Nguyễn Tiên Điền, Nhà tư văn, Đàn tế, Bảo tàng trưng bày hàng nghìn hiện vật quý về cuộc đời Nguyễn Du và các ấn bản Truyện Kiều bằng hơn 20 ngôn ngữ trên thế giới.",
+      en: "Set near the Lam River, the complex encompasses the Nguyen Tien Dien Ancestral Temple, Literary Hall, Memorial Altar, and a museum showcasing priceless artifacts and translations of The Tale of Kieu in over 20 languages.",
+    },
+    history: {
+      vi: "Nguyễn Du (1765–1820), tự Tố Như, hiệu Thanh Hiên, xuất thân trong dòng họ danh giá ở làng Tiên Điền. Năm 2013, UNESCO đã vinh danh ông là Danh nhân văn hóa thế giới nhân dịp kỷ niệm 250 năm ngày sinh.",
+      en: "Nguyen Du (1765–1820), pen name To Nhu and Thanh Hien, hailed from the scholarly Nguyen lineage of Tien Dien village. In 2013, UNESCO honored him as a World Cultural Celebrity on the 250th anniversary of his birth.",
+    },
+    highlights: {
+      vi: [
+        "Bộ sưu tập Truyện Kiều cổ bản Nôm và bản dịch đa ngôn ngữ",
+        "Khu mộ Đại thi hào Nguyễn Du tại cánh đồng Cùng, Tiên Điền",
+        "Không gian diễn xướng Trò Kiều và ngâm vịnh Truyện Kiều",
+      ],
+      en: [
+        "Collection of antique Nom-script and multilingual editions of The Tale of Kieu",
+        "Resting place of Nguyen Du in Tien Dien",
+        "Traditional Tro Kieu folk performances and poetry recitals",
+      ],
+    },
+    address: {
+      vi: "Thị trấn Tiên Điền, huyện Nghi Xuân, tỉnh Hà Tĩnh",
+      en: "Tien Dien Town, Nghi Xuan District, Ha Tinh Province",
+    },
+    district: "Nghi Xuân",
+    era: "1765 – 1820",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Nguyen_Du_statue_Ha_Tinh.jpg/800px-Nguyen_Du_statue_Ha_Tinh.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Du",
+    coordinates: [105.7642, 18.6756],
+  },
+  {
+    slug: "bien-thien-cam",
+    title: {
+      vi: "Khu du lịch Biển Thiên Cầm",
+      en: "Thien Cam Beach",
+    },
+    category: "landmark",
+    summary: {
+      vi: "Bãi biển hình cánh cung dài gần 3km với tên gọi mang nghĩa 'Cung đàn trời', nổi tiếng bởi nước biển trong xanh và bãi cát mịn êm.",
+      en: "A crescent-shaped 3km coastline whose name means 'Heavenly Lute', renowned for crystal-clear waters and gentle golden sands.",
+    },
+    description: {
+      vi: "Thiên Cầm được ôm ấp bởi núi Thiên Cầm ở phía Nam và núi Đầu Voi ở phía Bắc, đối diện là đảo Hòn Én và Hòn Bớc. Âm thanh sóng vỗ vào hang đá tạo nên tiếng ngân vang như tiếng đàn trời giữa biển khơi.",
+      en: "Framed by Thien Cam Mountain to the south and Dau Voi Mountain to the north, facing En and Boc islets, waves resonating through coastal caves produce a natural melody like a heavenly lute.",
+    },
+    history: {
+      vi: "Tương truyền xưa kia Vua Hùng và sau này là Hồ Quý Ly khi đi qua vùng biển này nghe tiếng gió, tiếng sóng hòa cùng thông reo êm ái tựa cung đàn trời nên đặt tên là Thiên Cầm (Đàn Trời). Trên núi còn có chùa Yên Lạc cổ kính.",
+      en: "Legend recounts that ancient kings and Ho Quy Ly, enchanted by the harmony of ocean waves, wind, and whispering pines sounding like a celestial instrument, named the bay Thien Cam (Heavenly Lute).",
+    },
+    highlights: {
+      vi: [
+        "Bãi tắm thoai thoải an toàn với làn nước xanh ngọc đặc trưng miền Trung",
+        "Đảo Hòn Bớc, Hòn Én và chùa Yên Lạc trên sườn núi Thiên Cầm",
+        "Đặc sản hải sản tươi ngon: mực nhảy Vũng Áng, cua đá, ghẹ Thiên Cầm",
+      ],
+      en: [
+        "Gentle sloping beach with clear emerald-blue waters",
+        "Boc Islet, En Islet, and ancient Yen Lac Pagoda on Thien Cam slope",
+        "Fresh coastal cuisine including jumping squid and local sea crabs",
+      ],
+    },
+    address: {
+      vi: "Thị trấn Thiên Cầm, huyện Cẩm Xuyên, tỉnh Hà Tĩnh",
+      en: "Thien Cam Town, Cam Xuyen District, Ha Tinh Province",
+    },
+    district: "Cẩm Xuyên",
+    era: "Danh thắng thiên nhiên",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Thien_Cam_beach.jpg/960px-Thien_Cam_beach.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Bi%E1%BB%83n_Thi%C3%AAn_C%E1%BA%A7m",
+    coordinates: [106.1061, 18.2583],
+  },
+  {
+    slug: "ho-ke-go",
+    title: {
+      vi: "Hồ Kẻ Gỗ & Khu Bảo tồn Thiên nhiên Kẻ Gỗ",
+      en: "Ke Go Lake & Nature Reserve",
+    },
+    category: "landmark",
+    summary: {
+      vi: "Công trình đại thủy nông nổi tiếng gắn liền với ca khúc bất hủ 'Người đi xây hồ Kẻ Gỗ', bao quanh bởi rừng nguyên sinh xanh thẳm.",
+      en: "An iconic reservoir immortalized in the beloved song 'Builders of Ke Go Lake', surrounded by lush primeval forest.",
+    },
+    description: {
+      vi: "Hồ Kẻ Gỗ trải dài gần 30km với dung tích hơn 345 triệu m³ nước, cung cấp tưới tiêu cho hàng chục nghìn hecta đất nông nghiệp Hà Tĩnh. Mặt hồ phẳng lặng soi bóng núi rừng tạo nên bức tranh sơn thủy hữu tình.",
+      en: "Stretching nearly 30km with a capacity exceeding 345 million cubic meters, Ke Go Lake irrigates tens of thousands of hectares across Ha Tinh while offering serene lakeside vistas framed by protected forest.",
+    },
+    history: {
+      vi: "Được khởi công xây dựng từ năm 1976 đến 1979 với sức lao động phi thường của hàng vạn thanh niên, công nhân và nhân dân Hà Tĩnh ngay sau ngày thống nhất đất nước. Nhạc sĩ Nguyễn Văn Tý đã sáng tác ca khúc 'Người đi xây hồ Kẻ Gỗ' ca ngợi công trình lịch sử này.",
+      en: "Constructed between 1976 and 1979 through the collective dedication of tens of thousands of young workers and residents right after national reunification, inspiring composer Nguyen Van Ty's famous anthem.",
+    },
+    highlights: {
+      vi: [
+        "Đập chính và cầu tràn Kẻ Gỗ dài kỳ vĩ giữa đại ngàn",
+        "Đền thờ Cố Tổng Bí thư Lê Duẩn trên đảo giữa lòng hồ",
+        "Hệ sinh thái đa dạng của Khu Bảo tồn Thiên nhiên Kẻ Gỗ",
+      ],
+      en: [
+        "Monumental main dam and spillway set against forested hills",
+        "Memorial Temple dedicated to Party General Secretary Le Duan on a lake island",
+        "Rich biodiversity inside Ke Go Nature Reserve",
+      ],
+    },
+    address: {
+      vi: "Xã Cẩm Mỹ, huyện Cẩm Xuyên, tỉnh Hà Tĩnh",
+      en: "Cam My Commune, Cam Xuyen District, Ha Tinh Province",
+    },
+    district: "Cẩm Xuyên",
+    era: "1976 – 1979",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ho_Ke_Go.jpg/960px-Ho_Ke_Go.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",
+    coordinates: [105.9469, 18.1489],
+  },
+  {
+    slug: "hai-thuong-lan-ong-le-huu-trac",
+    title: {
+      vi: "Khu di tích Hải Thượng Lãn Ông Lê Hữu Trác",
+      en: "Hai Thuong Lan Ong Le Huu Trac Relic Site",
+    },
+    category: "celebrity",
+    summary: {
+      vi: "Quần thể mộ và nhà thờ Đại danh y Lê Hữu Trác tại Hương Sơn — bậc y tổ Việt Nam được UNESCO vinh danh năm 2023.",
+      en: "Tomb and memorial complex of Great Physician Le Huu Trac in Huong Son — Vietnam's patron master of traditional medicine honored by UNESCO in 2023.",
+    },
+    description: {
+      vi: "Khu di tích gồm Nhà thờ Hải Thượng Lãn Ông tại xã Quang Diệm (quê ngoại nơi ông ẩn cư, bốc thuốc và viết sách) và Khu mộ cùng Tượng đài uy nghi trên núi Minh Tự, xã Sơn Trung bên bờ sông Ngàn Phố.",
+      en: "The site comprises the Ancestral Shrine in Quang Diem where he practiced medicine and wrote treatises, alongside his hillside tomb and monument on Minh Tu Mountain overlooking the Ngan Pho River.",
+    },
+    history: {
+      vi: "Lê Hữu Trác (1724–1791) dành hơn 30 năm sống tại Bàu Thượng, Hương Sơn để chữa bệnh cứu người và biên soạn bộ 'Hải Thượng Y Tông Tâm Lĩnh' gồm 28 tập, 66 quyển. Tháng 11/2023, UNESCO thông qua nghị quyết vinh danh kỷ niệm 300 năm ngày sinh của ông.",
+      en: "Le Huu Trac (1724–1791) spent over 30 years in Bau Thuong, Huong Son healing villagers and compiling the 66-volume 'Hai Thuong Y Tong Tam Linh'. In November 2023, UNESCO officially honored his 300th birth anniversary.",
+    },
+    highlights: {
+      vi: [
+        "Bộ sách y học kinh điển Hải Thượng Y Tông Tâm Lĩnh và Thượng Kinh Ký Sự",
+        "Quần thể mộ đá và tượng đài trên núi Minh Tự nhìn ra sông Ngàn Phố",
+        "Lễ hội Hải Thượng Lãn Ông diễn ra vào dịp Rằm tháng Giêng hằng năm",
+      ],
+      en: [
+        "Monumental medical encyclopedia Hai Thuong Y Tong Tam Linh",
+        "Stone tomb complex and statue on Minh Tu Mountain by the Ngan Pho River",
+        "Annual Hai Thuong Lan Ong Festival on the 15th day of the first lunar month",
+      ],
+    },
+    address: {
+      vi: "Xã Sơn Trung & xã Quang Diệm, huyện Hương Sơn, tỉnh Hà Tĩnh",
+      en: "Son Trung & Quang Diem Communes, Huong Son District, Ha Tinh Province",
+    },
+    district: "Hương Sơn",
+    era: "1724 – 1791",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Le_Huu_Trac_monument.jpg/800px-Le_Huu_Trac_monument.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/L%C3%AA_H%E1%BB%AFu_Tr%C3%A1c",
+    coordinates: [105.4517, 18.4986],
+  },
+  {
+    slug: "khu-di-tich-tran-phu",
+    title: {
+      vi: "Khu di tích Cố Tổng Bí thư Trần Phú",
+      en: "General Secretary Tran Phu Memorial Site",
+    },
+    category: "celebrity",
+    summary: {
+      vi: "Khu mộ và nhà tưởng niệm đồng chí Trần Phú — Tổng Bí thư đầu tiên của Đảng Cộng sản Việt Nam trên đồi Quần Hội bên sông La.",
+      en: "Memorial and resting place of Tran Phu — the first General Secretary of the Communist Party of Vietnam, on Quan Hoi Hill beside the La River.",
+    },
+    description: {
+      vi: "Tọa lạc trên đỉnh núi Quần Hội xanh mát thuộc xã Tùng Ảnh, vùng đất địa linh nhân kiệt Đức Thọ, khu di tích hướng mặt ra dòng sông La hiền hòa, lưu giữ nhiều hiện vật quý về cuộc đời hoạt động cách mạng của Trần Phú.",
+      en: "Set atop verdant Quan Hoi Hill in Tung Anh, Duc Tho, the memorial faces the tranquil La River and houses historical artifacts chronicling Tran Phu's revolutionary life.",
+    },
+    history: {
+      vi: "Trần Phú (1904–1931) là người soạn thảo Luận cương Chính trị năm 1930 và giữ cương vị Tổng Bí thư đầu tiên của Đảng khi mới 26 tuổi. Câu nói bất hủ của ông trước lúc hy sinh: 'Hãy giữ vững chí khí chiến đấu!' mãi khắc sâu trong lòng dân tộc.",
+      en: "Tran Phu (1904–1931) drafted the 1930 Political Theses and became the Party's first General Secretary at age 26, leaving the enduring motto: 'Keep firm the fighting spirit!'",
+    },
+    highlights: {
+      vi: [
+        "Khu mộ uy nghiêm trên đồi Quần Hội nhìn xuống bến Tam Soa - sông La",
+        "Nhà trưng bày tư liệu về Luận cương Chính trị tháng 10/1930",
+        "Làng cổ Tùng Ảnh với truyền thống khoa bảng lâu đời",
+      ],
+      en: [
+        "Dignified hilltop tomb overlooking the Tam Soa confluence on the La River",
+        "Exhibition hall featuring the October 1930 Political Theses",
+        "Historic Tung Anh scholarly village",
+      ],
+    },
+    address: {
+      vi: "Xã Tùng Ảnh, huyện Đức Thọ, tỉnh Hà Tĩnh",
+      en: "Tung Anh Commune, Duc Tho District, Ha Tinh Province",
+    },
+    district: "Đức Thọ",
+    era: "1904 – 1931",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tran_Phu_memorial.jpg/960px-Tran_Phu_memorial.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_Ph%C3%BA",
+    coordinates: [105.6133, 18.5269],
+  },
+  {
+    slug: "van-mieu-ha-tinh",
+    title: {
+      vi: "Văn Miếu Hà Tĩnh & Công viên Thành Sen",
+      en: "Ha Tinh Temple of Literature & Thanh Sen Park",
+    },
+    category: "relic",
+    summary: {
+      vi: "Biểu tượng truyền thống hiếu học và khoa bảng của vùng đất Thành Sen giữa trung tâm thành phố Hà Tĩnh.",
+      en: "A symbol of Ha Tinh's centuries-old scholarly tradition located in the heart of Ha Tinh City.",
+    },
+    description: {
+      vi: "Văn Miếu Hà Tĩnh được phục dựng trang nghiêm theo kiến trúc truyền thống Bắc Trung Bộ với Nghi môn, Điện Đại Thành và Nhà bia tôn vinh các bậc đại khoa, trạng nguyên, bảng nhãn của quê hương Hà Tĩnh qua các triều đại phong kiến.",
+      en: "Restored in classic North-Central Vietnamese architectural style, Ha Tinh Temple of Literature features ceremonial gates, Dai Thanh Hall, and steles honoring provincial doctoral laureates across feudal dynasties.",
+    },
+    history: {
+      vi: "Xưa kia khu vực này gắn liền với Thành cổ Hà Tĩnh (Thành Sen) xây dựng từ thời nhà Nguyễn năm Minh Mạng thứ 12 (1831). Văn Miếu là nơi dâng hương Khổng Tử, Chu Văn An và các danh nhân khoa bảng đất Hồng Lam.",
+      en: "Rooted in the historic Thanh Sen Citadel built in 1831 under Emperor Minh Mang, the Temple of Literature honors Confucius, Chu Van An, and distinguished scholars of Hong Lam.",
+    },
+    highlights: {
+      vi: [
+        "Bia đá khắc danh sách các vị tiến sĩ quê hương Hà Tĩnh",
+        "Kiến trúc gỗ chạm khắc tinh xảo mang đậm bản sắc miền Trung",
+        "Không gian tổ chức lễ tuyên dương học sinh giỏi và lễ hội đầu xuân",
+      ],
+      en: [
+        "Stone steles inscribing imperial doctoral laureates from Ha Tinh",
+        "Intricately carved timber architecture of Central Vietnam",
+        "Center for annual scholarly honors and spring cultural ceremonies",
+      ],
+    },
+    address: {
+      vi: "Phường Thạch Linh, TP. Hà Tĩnh, tỉnh Hà Tĩnh",
+      en: "Thach Linh Ward, Ha Tinh City, Ha Tinh Province",
+    },
+    district: "TP. Hà Tĩnh",
+    era: "Thế kỷ XIX (Thời Nguyễn)",
+    imageUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Ha_Tinh_city_center.jpg/960px-Ha_Tinh_city_center.jpg",
+    imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_H%C3%A0_T%C4%A9nh",
+    coordinates: [105.9014, 18.3428],
+  },
+];
+
+export const SEED_VIGIAM_SONGS: SeedViGiamSong[] = [
+  {
+    slug: "vi-phuong-vai-truong-luu",
+    title: {
+      vi: "Ví phường vải Trường Lưu (Giao duyên đêm trăng)",
+      en: "Truong Luu Cotton-Spinning Vi Folk Song (Moonlit Courtship)",
+    },
+    genre: "Ví phường vải",
+    origin: {
+      vi: "Ra đời từ sinh hoạt kéo sợi, dệt vải ban đêm của các cô gái làng Trường Lưu (huyện Can Lộc, Hà Tĩnh) cùng những chàng trai nho sĩ, nông dân tới hát đối đáp giao duyên từ thế kỷ XVIII. Đây là cái nôi tiêu biểu gắn với danh nhân Nguyễn Huy Tự, Nguyễn Du.",
+      en: "Originated in the 18th century from nighttime cotton-spinning gatherings in Truong Luu village (Can Loc, Ha Tinh), where young women and visiting scholars exchanged lyrical call-and-response verses. Closely associated with literary masters Nguyen Huy Tu and Nguyen Du.",
+    },
+    artisticMeaning: {
+      vi: "Thể hiện sự thông minh, tinh tế, ứng khẩu tài hoa trong ngôn từ và tình cảm thủy chung, thanh cao của người dân xứ Nghệ - Hà Tĩnh. Nhịp điệu khoan thai, luyến láy sâu lắng theo âm hưởng giọng Nghệ.",
+      en: "Showcases wit, poetic improvisation, and sincere devotion among the people of Nghe Tinh. Its unhurried cadence and expressive vocal ornamentations mirror the distinctive local dialect.",
+    },
+    lyrics: {
+      vi: `Nữ hát mời:
+Đêm khuya trăng đã xế tà,
+Ai qua bến vắng ghé nhà phường em.
+Quay tơ dệt sợi thâu đêm,
+Nghe câu ví đợi, ấm êm tấc lòng.
+
+Nam đối đáp:
+Đường xa chẳng ngại gió sương,
+Nghe tiếng phường vải tìm đường ghé thăm.
+Tơ hồng xe mối trăm năm,
+Trăng soi bóng nước, tình thâm nghĩa dày.`,
+      en: `Woman's invitation:
+Deep in the night as the moon dips low,
+Whoever passes the quiet landing, step into our spinning guild.
+Spinning silk and cotton thread through the night,
+Hear our waiting Vi melody, warming every heart.
+
+Man's response:
+No distant road nor frost and wind can hold me back,
+Hearing the spinning guild's song, I found my way to visit.
+May crimson silk bind our bond for a hundred years,
+Moonlight rests on the water, our affection deep and true.`,
+    },
+    region: "Trường Lưu, Can Lộc, Hà Tĩnh",
+    copyrightSource:
+      "Viện Âm nhạc Việt Nam & Sở Văn hóa, Thể thao và Du lịch Hà Tĩnh (Hồ sơ Di sản UNESCO Dân ca Ví, Giặm Nghệ Tĩnh)",
+  },
+  {
+    slug: "vi-do-dua-song-la",
+    title: {
+      vi: "Ví đò đưa Sông La (Gửi tình theo mái chèo)",
+      en: "La River Ferryman's Vi Song (Drifting with the Oar)",
+    },
+    genre: "Ví đò đưa",
+    origin: {
+      vi: "Hình thành trên những chuyến đò dọc, đò ngang qua dòng sông La hiền hòa (Đức Thọ, Hà Tĩnh) nối bến Tam Soa xuống sông Lam. Người lái đò và khách sang sông cất tiếng hát để xua tan nhọc nhằn sông nước.",
+      en: "Born aboard ferries crossing the serene La River (Duc Tho, Ha Tinh) from Tam Soa confluence down to the Lam River, sung by boatmen and travelers to ease the toil of river journeys.",
+    },
+    artisticMeaning: {
+      vi: "Âm hưởng phóng khoáng, dập dềnh theo nhịp chèo khua nước, ca ngợi vẻ đẹp xanh trong của dòng sông La, tình nghĩa quê hương sâu nặng và khát vọng vươn lên trong cuộc sống.",
+      en: "Carries an airy, swaying rhythm echoing the dip of oars, praising the emerald La River, enduring hometown bonds, and resilient optimism.",
+    },
+    lyrics: {
+      vi: `Đò em xuôi ngược sông La,
+Nước xanh như ngọc, trăng ngà soi gương.
+Ai về Đức Thọ thân thương,
+Nghe câu đò đưa, vấn vương suốt đời.
+
+Mái chèo khua sóng chơi vơi,
+Gửi câu ân nghĩa cho người phương xa.
+Dẫu đi muôn dặm sơn hà,
+Nhớ dòng sông biếc, nhớ nhà Hà Tĩnh ơi!`,
+      en: `My ferry glides up and down the La River,
+Waters jade-green beneath an ivory moon.
+Whoever returns to beloved Duc Tho,
+Hears the ferry song and cherishes it for life.
+
+Oars stir gentle ripples across the stream,
+Sending heartfelt gratitude to travelers afar.
+Though one journeys across ten thousand miles,
+Remember this emerald river, remember home in Ha Tinh!`,
+    },
+    region: "Sông La, Đức Thọ, Hà Tĩnh",
+    copyrightSource:
+      "Sưu tầm Dân ca Ví, Giặm Hà Tĩnh — Hội Văn nghệ Dân gian Việt Nam",
+  },
+  {
+    slug: "giam-ve-khuyen-hoc",
+    title: {
+      vi: "Giặm vè Khuyên học đất Hồng Lam",
+      en: "Giam Ve Chant: Encouraging Scholarship in Hong Lam",
+    },
+    genre: "Giặm vè",
+    origin: {
+      vi: "Lưu truyền rộng rãi trong dân gian Hà Tĩnh — vùng đất nổi tiếng hiếu học, nhiều dòng họ khoa bảng ở Nghi Xuân, Đức Thọ, Can Lộc. Các bậc phụ huynh và thầy đồ thường hát giặm để răn dạy con cháu chăm chỉ đèn sách.",
+      en: "Widely preserved across Ha Tinh—a land celebrated for scholarly lineages in Nghi Xuan, Duc Tho, and Can Loc—used by parents and village teachers to inspire diligence in learning.",
+    },
+    artisticMeaning: {
+      vi: "Thể Giặm có nhịp phách dồn dập, rõ chữ, giàu tính tự sự và giáo huấn, giúp người nghe dễ nhớ, dễ thuộc những đạo lý làm người và truyền thống tôn sư trọng đạo.",
+      en: "The Giam form features brisk, rhythmic recitation and clear diction ideal for storytelling and moral counsel, instilling respect for teachers and lifelong learning.",
+    },
+    lyrics: {
+      vi: `Nghe vẻ nghe ve, nghe vè khuyến học:
+Đất Hồng Lam ta truyền thống lâu đời,
+Chữ nghĩa làm đầu, rạng rỡ quê hương.
+Dẫu ăn cơm độn khoai lang,
+Cũng lo đèn sách cho sáng đường tương lai.
+
+Núi Hồng sừng sững hôm mai,
+Sông Lam uốn khúc nhắc ai chuyên cần.
+Kính thầy, trọng bạn, giữ thân,
+Mai sau giúp nước, góp phần dựng xây.`,
+      en: `Listen closely to the ballad of learning:
+Our Hong Lam homeland holds an ancient heritage,
+Knowledge comes first, bringing honor to our native soil.
+Even when meals are humble with sweet potatoes,
+Keep the study lamp burning bright for tomorrow's path.
+
+Hong Mountain stands tall morning and night,
+The winding Lam River reminds us to persevere.
+Respect your teachers, value your friends, keep integrity,
+So one day you may serve and build our nation.`,
+    },
+    region: "Hồng Lĩnh - Đức Thọ, Hà Tĩnh",
+    copyrightSource:
+      "Trung tâm Bảo tồn và Phát huy Di sản Dân ca Ví, Giặm Nghệ Tĩnh",
+  },
+  {
+    slug: "giam-ke-que-huong-ha-tinh",
+    title: {
+      vi: "Giặm kể: Đất và Người Hà Tĩnh",
+      en: "Giam Ke Narrative: Land and People of Ha Tinh",
+    },
+    genre: "Giặm kể",
+    origin: {
+      vi: "Làn điệu Giặm kể truyền thống thường được biểu diễn trong các dịp lễ hội làng, sinh hoạt cộng đồng tại Hà Tĩnh để kể lại lịch sử địa danh, danh nhân và vẻ đẹp thiên nhiên quê hương.",
+      en: "A traditional narrative Giam style performed during village festivals and community gatherings in Ha Tinh to recount local landmarks, heroes, and natural beauty.",
+    },
+    artisticMeaning: {
+      vi: "Kết hợp lối kể chuyện mộc mạc theo thể thơ ngũ ngôn với nhạc đệm nhị, sáo, tạo nên bức tranh toàn cảnh đầy tự hào về con người Hà Tĩnh cần cù, kiên trung mà giàu tình nghĩa.",
+      en: "Blends five-syllable poetic narration with traditional two-string fiddle and bamboo flute, painting a proud portrait of Ha Tinh's resilient yet compassionate people.",
+    },
+    lyrics: {
+      vi: `Kể từ núi Hồng Lĩnh,
+Chín mươi chín ngọn xanh,
+Xuống biển lớn Thiên Cầm,
+Sóng ngân vang cung đàn.
+
+Ghé sang vùng Tiên Điền,
+Nhớ Nguyễn Du thi hào,
+Lên miền sơn Hương Sơn,
+Nhớ Lãn Ông danh y.
+
+Qua Ngã ba Đồng Lộc,
+Thắp nén hương thành kính,
+Đất Hà Tĩnh anh linh,
+Nghĩa tình sâu như biển!`,
+      en: `Starting from Hong Linh Mountain,
+With ninety-nine verdant peaks,
+Down to the sea of Thien Cam,
+Where waves echo like a heavenly lute.
+
+Stopping in Tien Dien,
+We honor great poet Nguyen Du,
+Ascending highland Huong Son,
+We remember master physician Lan Ong.
+
+Passing Dong Loc Junction,
+We light incense in deep reverence,
+Sacred land of Ha Tinh,
+Whose warmth runs deeper than the sea!`,
+    },
+    region: "Toàn tỉnh Hà Tĩnh",
+    copyrightSource:
+      "Tuyển tập Văn nghệ Dân gian Hà Tĩnh — Bảo tàng Tỉnh Hà Tĩnh",
+  },
+  {
+    slug: "vi-giam-doi-dap-mua-lua",
+    title: {
+      vi: "Ví giặm đối đáp: Nhịp cầu quê hương",
+      en: "Responsive Vi Giam: Bridge of Homeland",
+    },
+    genre: "Ví giặm đối đáp",
+    origin: {
+      vi: "Làn điệu hát giao lưu giữa hai nhóm nam nữ trong mùa gặt hái và hội làng ven sông Ngàn Sâu, Ngàn Phố. Năm 2014, Dân ca Ví, Giặm Nghệ Tĩnh được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại.",
+      en: "An antiphonal folk duet sung by young men and women during harvest seasons and village festivals along the Ngan Sau and Ngan Pho rivers. In 2014, UNESCO inscribed Vi and Giam Folk Songs as Intangible Cultural Heritage of Humanity.",
+    },
+    artisticMeaning: {
+      vi: "Thể hiện tinh thần gắn kết cộng đồng, sự hòa quyện giữa lối hát Ví tự do bay bổng và lối hát Giặm chặt chẽ, dứt khoát — nét độc đáo hiếm có trong kho tàng dân ca Việt Nam.",
+      en: "Celebrates community harmony by uniting the free-flowing lyricism of Vi with the structured rhythmic drive of Giam—a rare synthesis in Vietnamese folk music.",
+    },
+    lyrics: {
+      vi: `Ví (Nữ):
+Ai về Hà Tĩnh quê ta,
+Nghe câu ví giặm đậm đà tình quê.
+Nắng mưa dãi dầu bờ đê,
+Tiếng ca vẫn ngọt, câu thề vẫn son.
+
+Giặm (Nam đáp):
+Quê mình tuy lắm gió Lào,
+Mà tình người ấm, ngọt ngào kẹo cu đơ.
+Chung tay giữ lấy hồn thơ,
+Di sản nhân loại muôn đời tỏa hương!`,
+      en: `Vi (Woman):
+Whoever returns to our homeland Ha Tinh,
+Hears Vi and Giam rich with native affection.
+Through sun and rain along the river dikes,
+Our song stays sweet, our promises remain true.
+
+Giam (Man replies):
+Though our land faces fierce Lao winds,
+Human kindness stays warm and sweet as cu do candy.
+Hand in hand we guard this poetic soul,
+A heritage of humanity shining forevermore!`,
+    },
+    region: "Nghệ An - Hà Tĩnh (UNESCO 2014)",
+    copyrightSource:
+      "Hồ sơ Di sản Văn hóa Phi vật thể UNESCO 2014 — Bộ Văn hóa, Thể thao và Du lịch",
+  },
+];
+
+export const SEED_QUIZ_QUESTIONS: SeedQuizQuestion[] = [
+  {
+    question: {
+      vi: "Chùa Hương Tích ở huyện Can Lộc (Hà Tĩnh) được mệnh danh là gì?",
+      en: "What honorary title is given to Huong Tich Pagoda in Can Loc, Ha Tinh?",
+    },
+    options: {
+      vi: [
+        "Hoan Châu đệ nhất danh lam",
+        "Nam Thiên đệ nhất động",
+        "Kinh Bắc cổ tự",
+        "Tây Thiên thiền viện",
+      ],
+      en: [
+        "Foremost Scenic Pagoda of Hoan Chau",
+        "Foremost Cave Under Southern Heaven",
+        "Ancient Pagoda of Kinh Bac",
+        "Tay Thien Zen Monastery",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Chùa Hương Tích tọa lạc trên đỉnh núi thuộc dãy Hồng Lĩnh (Can Lộc, Hà Tĩnh) ở độ cao hơn 650m và được mệnh danh là 'Hoan Châu đệ nhất danh lam'.",
+      en: "Perched over 650m high in the Hong Linh range (Can Loc, Ha Tinh), Huong Tich Pagoda is celebrated as the 'Foremost Scenic Pagoda of Hoan Chau'.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Chùa Hương Tích",
+  },
+  {
+    question: {
+      vi: "Sự kiện 10 nữ thanh niên xung phong Tiểu đội 4 anh dũng hy sinh tại Ngã ba Đồng Lộc diễn ra vào ngày nào?",
+      en: "On what date did the 10 young female volunteers of Squad 4 sacrifice their lives at Dong Loc Junction?",
+    },
+    options: {
+      vi: ["24/7/1968", "30/4/1975", "19/5/1969", "02/9/1965"],
+      en: ["July 24, 1968", "April 30, 1975", "May 19, 1969", "September 2, 1965"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Chiều ngày 24/7/1968, 10 cô gái Tiểu đội 4 Thanh niên xung phong đã anh dũng hy sinh tại Ngã ba Đồng Lộc trong khi làm nhiệm vụ san lấp hố bom thông đường.",
+      en: "On the afternoon of July 24, 1968, the ten young women of Youth Volunteer Squad 4 perished at Dong Loc Junction while repairing bomb craters to keep supply routes open.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Ngã ba Đồng Lộc",
+  },
+  {
+    question: {
+      vi: "Quê hương của Đại thi hào Nguyễn Du (tác giả Truyện Kiều) nằm ở đâu tại Hà Tĩnh?",
+      en: "Where in Ha Tinh is the hometown of Great Poet Nguyen Du, author of The Tale of Kieu?",
+    },
+    options: {
+      vi: [
+        "Làng Tiên Điền, huyện Nghi Xuân",
+        "Xã Tùng Ảnh, huyện Đức Thọ",
+        "Xã Quang Diệm, huyện Hương Sơn",
+        "Thị trấn Thiên Cầm, huyện Cẩm Xuyên",
+      ],
+      en: [
+        "Tien Dien Village, Nghi Xuan District",
+        "Tung Anh Commune, Duc Tho District",
+        "Quang Diem Commune, Huong Son District",
+        "Thien Cam Town, Cam Xuyen District",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Nguyễn Du xuất thân từ dòng họ Nguyễn ở làng Tiên Điền, huyện Nghi Xuân, tỉnh Hà Tĩnh, nơi hiện có Khu lưu niệm Quốc gia đặc biệt mang tên ông.",
+      en: "Nguyen Du belonged to the scholarly Nguyen clan of Tien Dien Village, Nghi Xuan District, Ha Tinh, home to the Special National Memorial Site dedicated to him.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Khu lưu niệm Nguyễn Du",
+  },
+  {
+    question: {
+      vi: "Tên gọi 'Thiên Cầm' của bãi biển nổi tiếng tại huyện Cẩm Xuyên, Hà Tĩnh mang ý nghĩa gì?",
+      en: "What does the name 'Thien Cam' of the famous beach in Cam Xuyen, Ha Tinh mean?",
+    },
+    options: {
+      vi: ["Cung đàn trời", "Cánh buồm bạc", "Biển ngọc xanh", "Gió ngàn phương"],
+      en: ["Heavenly Lute", "Silver Sail", "Emerald Sea", "Thousand Winds"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Thiên Cầm có nghĩa là 'Cung đàn trời', bắt nguồn từ âm thanh sóng biển vỗ vào hang đá kết hợp tiếng thông reo trên núi tạo nên bản nhạc tự nhiên du dương.",
+      en: "'Thien Cam' literally translates to 'Heavenly Lute', inspired by ocean waves resonating inside coastal caves alongside whispering mountain pines.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Biển Thiên Cầm",
+  },
+  {
+    question: {
+      vi: "Dân ca Ví, Giặm Nghệ Tĩnh được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại vào năm nào?",
+      en: "In what year did UNESCO inscribe Nghe Tinh Vi and Giam Folk Songs as Intangible Cultural Heritage of Humanity?",
+    },
+    options: {
+      vi: ["Năm 2014", "Năm 2009", "Năm 2011", "Năm 2018"],
+      en: ["2014", "2009", "2011", "2018"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Ngày 27/11/2014, tại Paris, UNESCO chính thức ghi danh Dân ca Ví, Giặm Nghệ Tĩnh (của hai tỉnh Nghệ An và Hà Tĩnh) là Di sản văn hóa phi vật thể đại diện của nhân loại.",
+      en: "On November 27, 2014, UNESCO officially inscribed Nghe Tinh Vi and Giam Folk Songs (shared by Nghe An and Ha Tinh) as Intangible Cultural Heritage of Humanity.",
+    },
+    difficulty: "easy",
+    relatedType: "vigiam",
+    relatedTitle: "Ví giặm đối đáp",
+  },
+  {
+    question: {
+      vi: "Bộ y thư đồ sộ gồm 28 tập, 66 quyển do Hải Thượng Lãn Ông Lê Hữu Trác biên soạn tại Hương Sơn tên là gì?",
+      en: "What is the title of the monumental 66-volume medical treatise compiled by Hai Thuong Lan Ong Le Huu Trac in Huong Son?",
+    },
+    options: {
+      vi: [
+        "Hải Thượng Y Tông Tâm Lĩnh",
+        "Nam Dược Thần Hiệu",
+        "Hồng Đức Quốc Âm Thi Tập",
+        "Vân Đài Loại Ngữ",
+      ],
+      en: [
+        "Hai Thuong Y Tong Tam Linh",
+        "Nam Duoc Than Hieu",
+        "Hong Duc Quoc Am Thi Tap",
+        "Van Dai Loai Ngu",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Hải Thượng Lãn Ông đã dành hơn 30 năm ở Hương Sơn (Hà Tĩnh) để nghiên cứu y học và hoàn thành bộ 'Hải Thượng Y Tông Tâm Lĩnh' gồm 28 tập, 66 quyển.",
+      en: "Le Huu Trac spent over 30 years in Huong Son, Ha Tinh compiling 'Hai Thuong Y Tong Tam Linh', comprising 28 volumes and 66 books.",
+    },
+    difficulty: "medium",
+    relatedType: "heritage",
+    relatedTitle: "Hải Thượng Lãn Ông Lê Hữu Trác",
+  },
+  {
+    question: {
+      vi: "Làn điệu 'Ví phường vải' nổi tiếng ở Trường Lưu (Can Lộc, Hà Tĩnh) gắn liền với sinh hoạt lao động nào của người dân xưa?",
+      en: "The famous 'Vi Phuong Vai' folk song in Truong Luu (Can Loc, Ha Tinh) originated from which traditional nighttime activity?",
+    },
+    options: {
+      vi: [
+        "Kéo sợi, dệt vải ban đêm",
+        "Đánh cá ngoài khơi",
+        "Đúc đồng truyền thống",
+        "Chèo thuyền vượt thác",
+      ],
+      en: [
+        "Nighttime cotton spinning and weaving",
+        "Deep-sea fishing",
+        "Traditional bronze casting",
+        "Rowing boats across rapids",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Ví phường vải ra đời trong các buổi quay tơ, kéo sợi, dệt vải thâu đêm ở làng Trường Lưu, nơi các cô gái và nho sĩ hát đối đáp giao duyên đầy trí tuệ.",
+      en: "Vi Phuong Vai evolved from late-night cotton-spinning gatherings in Truong Luu where village women and scholars exchanged improvised poetic verses.",
+    },
+    difficulty: "easy",
+    relatedType: "vigiam",
+    relatedTitle: "Ví phường vải Trường Lưu",
+  },
+  {
+    question: {
+      vi: "Nhạc sĩ nào đã sáng tác ca khúc nổi tiếng 'Người đi xây hồ Kẻ Gỗ' ca ngợi công trình đại thủy nông tại Cẩm Xuyên?",
+      en: "Which Vietnamese composer wrote the famous song 'Builders of Ke Go Lake' honoring the landmark reservoir in Cam Xuyen?",
+    },
+    options: {
+      vi: ["Nguyễn Văn Tý", "Phạm Tuyên", "Hoàng Hiệp", "Trịnh Công Sơn"],
+      en: ["Nguyen Van Ty", "Pham Tuyen", "Hoang Hiep", "Trinh Cong Son"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Nhạc sĩ Nguyễn Văn Tý sáng tác ca khúc 'Người đi xây hồ Kẻ Gỗ' năm 1976, trở thành bài ca đi cùng năm tháng gắn với mảnh đất Hà Tĩnh.",
+      en: "Composer Nguyen Van Ty wrote 'Builders of Ke Go Lake' in 1976, creating an enduring musical tribute to Ha Tinh's people.",
+    },
+    difficulty: "medium",
+    relatedType: "heritage",
+    relatedTitle: "Hồ Kẻ Gỗ",
+  },
+  {
+    question: {
+      vi: "Cố Tổng Bí thư đầu tiên của Đảng Cộng sản Việt Nam Trần Phú an nghỉ tại ngọn đồi nào bên dòng sông La?",
+      en: "On which hill beside the La River is the memorial tomb of the first Party General Secretary Tran Phu located?",
+    },
+    options: {
+      vi: ["Đồi Quần Hội", "Đồi Thiên Ấn", "Núi Quyết", "Núi Thành"],
+      en: ["Quan Hoi Hill", "Thien An Hill", "Quyet Mountain", "Thanh Mountain"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Khu mộ và tượng đài Cố Tổng Bí thư Trần Phú nằm uy nghiêm trên đồi Quần Hội, xã Tùng Ảnh, huyện Đức Thọ, nhìn xuống bến Tam Soa - sông La.",
+      en: "The tomb and monument of Tran Phu stand on Quan Hoi Hill in Tung Anh Commune, Duc Tho District, overlooking the Tam Soa confluence on the La River.",
+    },
+    difficulty: "medium",
+    relatedType: "heritage",
+    relatedTitle: "Khu di tích Trần Phú",
+  },
+  {
+    question: {
+      vi: "Dãy núi nổi tiếng ở phía Bắc tỉnh Hà Tĩnh với truyền thuyết 99 ngọn núi và chim phượng hoàng là dãy núi nào?",
+      en: "Which famous mountain range in northern Ha Tinh is known for the legend of 99 peaks and phoenixes?",
+    },
+    options: {
+      vi: ["Dãy Hồng Lĩnh", "Dãy Bạch Mã", "Dãy Hoàng Liên Sơn", "Dãy Tam Điệp"],
+      en: ["Hong Linh Range", "Bach Ma Range", "Hoang Lien Son Range", "Tam Diep Range"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Núi Hồng Lĩnh (còn gọi là Ngàn Hống) có 99 ngọn núi hùng vĩ, cùng với sông Lam tạo thành biểu tượng 'Non Hồng - Sông Lam' của xứ Nghệ - Hà Tĩnh.",
+      en: "Hong Linh Mountain (Ngan Hong), famed for its 99 peaks, forms the timeless 'Hong Mountain - Lam River' emblem of Nghe Tinh.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Chùa Hương Tích",
+  },
+  {
+    question: {
+      vi: "Điểm khác biệt đặc trưng nhất về nhịp điệu giữa lối hát 'Ví' và lối hát 'Giặm' là gì?",
+      en: "What is the primary rhythmic distinction between 'Vi' singing and 'Giam' singing?",
+    },
+    options: {
+      vi: [
+        "Ví có nhịp điệu tự do, ngân nga; Giặm có nhịp phách dồn dập, rõ chữ",
+        "Ví chỉ hát vào ban ngày; Giặm chỉ hát trên thuyền",
+        "Ví dùng tiếng Anh; Giặm dùng chữ Hán",
+        "Ví chỉ dành cho nam; Giặm chỉ dành cho trẻ em",
+      ],
+      en: [
+        "Vi features free-flowing lyrical melodies; Giam features brisk, rhythmic beats and clear diction",
+        "Vi is sung only at noon; Giam only on boats",
+        "Vi uses foreign rhymes; Giam has no lyrics",
+        "Vi is only for men; Giam only for children",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Hát Ví thường không bị gò bó bởi nhịp phách cố định, giai điệu bay bổng; còn hát Giặm giữ nhịp phách chặt chẽ, dứt khoát theo thể thơ 5 chữ để kể chuyện hoặc răn dạy.",
+      en: "Vi flows freely without strict metered beats, whereas Giam maintains a tight, brisk five-syllable rhythmic pulse well suited for storytelling.",
+    },
+    difficulty: "medium",
+    relatedType: "vigiam",
+    relatedTitle: "Ví giặm đối đáp",
+  },
+  {
+    question: {
+      vi: "Bến Tam Soa ở Đức Thọ (Hà Tĩnh) là nơi hợp lưu của hai con sông nào để tạo thành sông La?",
+      en: "At Tam Soa confluence in Duc Tho (Ha Tinh), which two rivers merge to form the La River?",
+    },
+    options: {
+      vi: [
+        "Sông Ngàn Sâu và sông Ngàn Phố",
+        "Sông Mã và sông Chu",
+        "Sông Gianh và sông Nhật Lệ",
+        "Sông Hương và sông Bồ",
+      ],
+      en: [
+        "Ngan Sau River and Ngan Pho River",
+        "Ma River and Chu River",
+        "Gianh River and Nhat Le River",
+        "Perfume River and Bo River",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Tại ngã ba Tam Soa (Đức Thọ), sông Ngàn Sâu (từ Hương Khê) và sông Ngàn Phố (từ Hương Sơn) hợp lưu tạo thành dòng sông La xanh biếc trước khi đổ vào sông Lam.",
+      en: "At Tam Soa in Duc Tho, the Ngan Sau and Ngan Pho rivers converge to form the emerald La River before joining the Lam River.",
+    },
+    difficulty: "hard",
+    relatedType: "vigiam",
+    relatedTitle: "Ví đò đưa Sông La",
+  },
+  {
+    question: {
+      vi: "Năm 2023, UNESCO đã thông qua nghị quyết vinh danh danh nhân nào của Hà Tĩnh nhân dịp kỷ niệm 300 năm ngày sinh?",
+      en: "Which Ha Tinh historical figure did UNESCO honor in 2023 on the 300th anniversary of his birth?",
+    },
+    options: {
+      vi: [
+        "Hải Thượng Lãn Ông Lê Hữu Trác",
+        "Nguyễn Công Trứ",
+        "Phan Đình Phùng",
+        "Nguyễn Thiếp",
+      ],
+      en: [
+        "Hai Thuong Lan Ong Le Huu Trac",
+        "Nguyen Cong Tru",
+        "Phan Dinh Phung",
+        "Nguyen Thiep",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Tháng 11/2023, Đại hội đồng UNESCO lần thứ 42 đã vinh danh Đại danh y Hải Thượng Lãn Ông Lê Hữu Trác (1724–2024) là Danh nhân văn hóa thế giới.",
+      en: "In November 2023, UNESCO's 42nd General Conference honored Great Physician Le Huu Trac for his 300th birth anniversary.",
+    },
+    difficulty: "medium",
+    relatedType: "heritage",
+    relatedTitle: "Hải Thượng Lãn Ông Lê Hữu Trác",
+  },
+  {
+    question: {
+      vi: "Thành cổ Hà Tĩnh (Thành Sen) được xây dựng lần đầu vào triều đại nào?",
+      en: "Under which dynasty was the ancient Ha Tinh Citadel (Thanh Sen) originally constructed?",
+    },
+    options: {
+      vi: [
+        "Triều Nguyễn (năm Minh Mạng thứ 12 - 1831)",
+        "Triều Lý (thế kỷ XI)",
+        "Triều Trần (thế kỷ XIII)",
+        "Triều Hồ (đầu thế kỷ XV)",
+      ],
+      en: [
+        "Nguyen Dynasty (1831, 12th year of Minh Mang)",
+        "Ly Dynasty (11th century)",
+        "Tran Dynasty (13th century)",
+        "Ho Dynasty (early 15th century)",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Năm 1831 (Minh Mạng thứ 12), triều Nguyễn lập tỉnh Hà Tĩnh và xây dựng Thành cổ Hà Tĩnh bao quanh bởi hào sen, từ đó có tên gọi thân thương là Thành Sen.",
+      en: "In 1831 under Emperor Minh Mang, Ha Tinh Province was established and its citadel surrounded by lotus moats—earning the affectionate name Thanh Sen (Lotus Citadel).",
+    },
+    difficulty: "hard",
+    relatedType: "heritage",
+    relatedTitle: "Văn Miếu Hà Tĩnh",
+  },
+  {
+    question: {
+      vi: "Câu nói nổi tiếng của Tổng Bí thư Trần Phú trước lúc hy sinh năm 1931 là gì?",
+      en: "What were the famous final words of General Secretary Tran Phu before his death in 1931?",
+    },
+    options: {
+      vi: [
+        "Hãy giữ vững chí khí chiến đấu!",
+        "Không có gì quý hơn độc lập, tự do!",
+        "Nhằm thẳng quân thù mà bắn!",
+        "Chết vinh còn hơn sống nhục!",
+      ],
+      en: [
+        "Keep firm the fighting spirit!",
+        "Nothing is more precious than independence and freedom!",
+        "Aim straight at the enemy and fire!",
+        "Better to die with honor than live in shame!",
+      ],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Trước lúc hy sinh ngày 6/9/1931 tại Bệnh viện Chợ Quán, đồng chí Trần Phú đã nhắn nhủ đồng chí của mình: 'Hãy giữ vững chí khí chiến đấu!'.",
+      en: "Before passing away on September 6, 1931, Tran Phu left his comrades the immortal words: 'Keep firm the fighting spirit!'.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Khu di tích Trần Phú",
+  },
+  {
+    question: {
+      vi: "Ngoài Chùa Hương Tích, huyện Can Lộc còn nổi tiếng với di tích cách mạng cấp Quốc gia đặc biệt nào?",
+      en: "Besides Huong Tich Pagoda, which Special National Revolutionary Relic is located in Can Loc District?",
+    },
+    options: {
+      vi: ["Ngã ba Đồng Lộc", "Thành cổ Quảng Trị", "Hang Pác Bó", "Địa đạo Củ Chi"],
+      en: ["Dong Loc Junction", "Quang Tri Citadel", "Pac Bo Cave", "Cu Chi Tunnels"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Cả Chùa Hương Tích (xã Thiên Lộc) và Khu di tích Ngã ba Đồng Lộc (thị trấn Đồng Lộc) đều nằm trên địa bàn huyện Can Lộc, tỉnh Hà Tĩnh.",
+      en: "Both Huong Tich Pagoda and Dong Loc Junction Special National Relic are situated in Can Loc District, Ha Tinh Province.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Ngã ba Đồng Lộc",
+  },
+  {
+    question: {
+      vi: "Trong bài 'Giặm kể: Đất và Người Hà Tĩnh', đặc sản dân dã nào thường được nhắc tới cùng tình người xứ Nghệ - Hà Tĩnh?",
+      en: "In Ha Tinh folk verses, which rustic local sweet is famously paired with the warmth of Ha Tinh people?",
+    },
+    options: {
+      vi: ["Kẹo cu đơ", "Bánh đậu xanh", "Mè xửng Huế", "Cốm làng Vòng"],
+      en: ["Cu Do peanut brittle", "Mung bean cake", "Hue sesame candy", "Vong village green rice"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Kẹo cu đơ (làm từ mật mía, lạc rang, gừng tươi và bánh tráng vừng) là đặc sản trứ danh gắn với lòng hiếu khách nồng hậu của người Hà Tĩnh.",
+      en: "Cu Do candy—made from sugarcane molasses, roasted peanuts, ginger, and sesame rice paper—is Ha Tinh's signature treat symbolizing warm hospitality.",
+    },
+    difficulty: "easy",
+    relatedType: "vigiam",
+    relatedTitle: "Ví giặm đối đáp",
+  },
+  {
+    question: {
+      vi: "Hồ Kẻ Gỗ nằm chủ yếu trên địa bàn huyện nào của tỉnh Hà Tĩnh?",
+      en: "In which district of Ha Tinh Province is Ke Go Lake primarily located?",
+    },
+    options: {
+      vi: ["Huyện Cẩm Xuyên", "Huyện Kỳ Anh", "Huyện Vũ Quang", "Huyện Lộc Hà"],
+      en: ["Cam Xuyen District", "Ky Anh District", "Vu Quang District", "Loc Ha District"],
+    },
+    correctIndex: 0,
+    explanation: {
+      vi: "Hồ Kẻ Gỗ nằm tại xã Cẩm Mỹ, huyện Cẩm Xuyên, tỉnh Hà Tĩnh, cách không xa Khu du lịch biển Thiên Cầm.",
+      en: "Ke Go Lake sits in Cam My Commune, Cam Xuyen District, Ha Tinh Province, not far from Thien Cam Beach.",
+    },
+    difficulty: "easy",
+    relatedType: "heritage",
+    relatedTitle: "Hồ Kẻ Gỗ",
+  },
+];

@@ -1,0 +1,96 @@
+import mongoose, { Schema, type Document, type Model } from "mongoose";
+import type { BilingualText } from "./HeritageItem";
+
+export type ViGiamGenre =
+  | "Ví phường vải"
+  | "Ví đò đưa"
+  | "Giặm vè"
+  | "Giặm kể"
+  | "Ví giặm đối đáp"
+  | "Khác";
+
+export interface IViGiamSong extends Document {
+  slug: string;
+  title: BilingualText;
+  genre: ViGiamGenre;
+  origin: BilingualText;
+  artisticMeaning: BilingualText;
+  lyrics: BilingualText;
+  region: string;
+  copyrightSource: string;
+  lastSyncedAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const BilingualTextSchema = new Schema<BilingualText>(
+  {
+    vi: { type: String, required: true, trim: true },
+    en: { type: String, required: true, trim: true },
+  },
+  { _id: false }
+);
+
+const ViGiamSongSchema = new Schema<IViGiamSong>(
+  {
+    slug: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      index: true,
+    },
+    title: {
+      type: BilingualTextSchema,
+      required: true,
+    },
+    genre: {
+      type: String,
+      enum: [
+        "Ví phường vải",
+        "Ví đò đưa",
+        "Giặm vè",
+        "Giặm kể",
+        "Ví giặm đối đáp",
+        "Khác",
+      ],
+      default: "Ví phường vải",
+      index: true,
+    },
+    origin: {
+      type: BilingualTextSchema,
+      required: true,
+    },
+    artisticMeaning: {
+      type: BilingualTextSchema,
+      required: true,
+    },
+    lyrics: {
+      type: BilingualTextSchema,
+      required: true,
+    },
+    region: {
+      type: String,
+      default: "Hà Tĩnh - Nghệ Tĩnh",
+    },
+    copyrightSource: {
+      type: String,
+      required: true,
+      default: "Sở Văn hóa, Thể thao và Du lịch Hà Tĩnh & Tư liệu Di sản UNESCO",
+    },
+    lastSyncedAt: {
+      type: Date,
+      default: Date.now,
+      index: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const ViGiamSong: Model<IViGiamSong> =
+  mongoose.models.ViGiamSong ||
+  mongoose.model<IViGiamSong>("ViGiamSong", ViGiamSongSchema);
+
+export default ViGiamSong;
