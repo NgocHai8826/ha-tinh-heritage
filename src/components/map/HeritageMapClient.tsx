@@ -44,7 +44,7 @@ export interface MapRouteInfo {
   targetName: string;
 }
 
-type TileLayerMode = "voyager" | "esri-street" | "esri-satellite";
+type TileLayerMode = "osm-de" | "esri-street" | "esri-topo" | "esri-satellite";
 
 const TILE_CONFIGS: Record<
   TileLayerMode,
@@ -52,20 +52,23 @@ const TILE_CONFIGS: Record<
     label: string;
     url: string;
     attribution: string;
-    subdomains?: string;
   }
 > = {
-  voyager: {
+  "osm-de": {
     label: "Đường phố (OSM)",
-    url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    url: "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-    subdomains: "abcd",
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   },
   "esri-street": {
     label: "Bản đồ Chi tiết",
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
     attribution: "Tiles &copy; Esri &mdash; OpenStreetMap contributors",
+  },
+  "esri-topo": {
+    label: "Địa hình (Topo)",
+    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+    attribution: "Tiles &copy; Esri &mdash; World Topo Map",
   },
   "esri-satellite": {
     label: "Ảnh Vệ tinh",
@@ -162,7 +165,7 @@ export default function HeritageMapClient({
   onDrawRoute: (item: MapHeritageNode) => void;
   onPickLocation?: (lat: number, lng: number) => void;
 }) {
-  const [tileMode, setTileMode] = useState<TileLayerMode>("voyager");
+  const [tileMode, setTileMode] = useState<TileLayerMode>("osm-de");
 
   const center: [number, number] = useMemo(() => {
     const selected = items.find((i) => i._id === selectedId);
@@ -209,12 +212,9 @@ export default function HeritageMapClient({
           key={tileMode}
           attribution={tileConfig.attribution}
           url={tileConfig.url}
-          {...(tileConfig.subdomains
-            ? { subdomains: tileConfig.subdomains }
-            : {})}
           eventHandlers={{
             tileerror: () => {
-              if (tileMode === "voyager") {
+              if (tileMode === "osm-de") {
                 setTileMode("esri-street");
               }
             },

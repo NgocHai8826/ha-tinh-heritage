@@ -456,11 +456,14 @@ async function discoverDynamicWikiTargets(
       ) {
         continue;
       }
-      // Bỏ qua các bài chung chung cấp tỉnh/danh sách
+      // Bỏ qua các bài chung chung cấp tỉnh/danh sách hoặc không liên quan trực tiếp tới Hà Tĩnh
+      const snippetText = stripHtml(c.snippet ?? "").toLowerCase();
       if (
         titleLower === "hà tĩnh" ||
         titleLower.startsWith("danh sách") ||
-        titleLower.startsWith("bản mẫu")
+        titleLower.startsWith("bản mẫu") ||
+        (!titleLower.includes("hà tĩnh") && !snippetText.includes("hà tĩnh")) ||
+        titleLower.includes("hà nội")
       ) {
         continue;
       }
