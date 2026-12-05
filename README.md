@@ -9,8 +9,8 @@
    ```powershell
    Copy-Item .env.local.example .env.local
    ```
-3. Điền đầy đủ các biến môi trường trong `.env.local`:
-   - `MONGODB_URI`: Chuỗi kết nối MongoDB Atlas.
+3. Kiểm tra `MONGODB_URI` mặc định trong `.env.local` và điền các khóa bảo mật còn lại:
+   - `MONGODB_URI=mongodb+srv://NgocHai:NgocHai@hatinhheritagedb.e1upj8o.mongodb.net/ha_tinh_heritage?retryWrites=true&w=majority`
    - `JWT_SECRET`: Chuỗi bí mật >= 32 ký tự để ký phiên đăng nhập `HttpOnly` Cookie.
    - `CRON_SECRET`: Khóa bí mật bảo vệ API `/api/cron/sync`.
    - `GMAIL_USER` & `GMAIL_APP_PASSWORD`: Email Gmail và App Password 16 ký tự (tạo trong Google Account > Security > 2-Step Verification > App passwords).
@@ -27,7 +27,10 @@ npm install
 npm run dev
 ```
 
-Mở trình duyệt tại [http://localhost:3000](http://localhost:3000). Trong lần truy cập đầu tiên, hệ thống tự động kiểm tra và nạp dữ liệu khởi tạo (Auto-Seed) gồm 8 di sản Hà Tĩnh, 5 làn điệu Dân ca Ví, Giặm và 18 câu hỏi trắc nghiệm song ngữ vào MongoDB Atlas.
+Mở trình duyệt tại [http://localhost:3000](http://localhost:3000) (hoặc kiểm tra `GET /api/health`).
+Trong lần truy cập đầu tiên sau khi chạy local hoặc deploy mới lên Vercel, hàm `ensureDatabaseSeeded()` tự động:
+- Đồng bộ toàn bộ index (`2dsphere`, `unique slug`) an toàn.
+- Upsert idempotent dữ liệu khởi tạo (8 di sản Hà Tĩnh, 6 mục Dân ca Ví, Giặm gồm cả dân gian truyền miệng & trích đoạn có bản quyền, cùng 18 câu hỏi trắc nghiệm song ngữ) và backfill an toàn các trường schema mới cho bản ghi cũ trên MongoDB Atlas.
 
 Kiểm tra lỗi TypeScript, ESLint và Build trước khi đẩy Git:
 
@@ -41,7 +44,8 @@ npm run build
 
 1. Đẩy mã nguồn lên GitHub (`git add .`, `git commit`, `git push`).
 2. Import repository vào Vercel và khai báo toàn bộ biến môi trường từ `.env.local` trong **Settings > Environment Variables**.
-3. Tạo tác vụ định kỳ trên **cron-job.org** (mỗi 5 phút/lần):
+3. Sau khi Vercel deploy xong, kiểm tra `https://ten-mien-cua-ban.vercel.app/api/health` để xác nhận MongoDB Atlas đã đồng bộ sẵn sàng.
+4. Tạo tác vụ định kỳ trên **cron-job.org** (mỗi 5 phút/lần):
    - URL: `https://ten-mien-cua-ban.vercel.app/api/cron/sync`
    - Method: `GET` hoặc `POST`
    - Header: `Authorization: Bearer <CRON_SECRET>`

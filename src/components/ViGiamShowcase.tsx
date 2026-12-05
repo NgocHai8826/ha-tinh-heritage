@@ -9,6 +9,8 @@ import {
   Sparkles,
   Quote,
   MapPin,
+  ExternalLink,
+  ShieldCheck,
 } from "lucide-react";
 
 export interface ViGiamSongItem {
@@ -20,6 +22,9 @@ export interface ViGiamSongItem {
   artisticMeaning: { vi: string; en: string };
   lyrics: { vi: string; en: string };
   region: string;
+  isCopyrighted: boolean;
+  youtubeVideoId: string;
+  originalSourceUrl: string;
   copyrightSource: string;
 }
 
@@ -30,6 +35,7 @@ const GENRE_FILTERS = [
   "Giặm vè",
   "Giặm kể",
   "Ví giặm đối đáp",
+  "Khác",
 ];
 
 function ViGiamSongCard({
@@ -53,6 +59,18 @@ function ViGiamSongCard({
             <span className="inline-flex items-center gap-1 rounded-full bg-[#F4ECE0] px-3 py-1 text-xs font-medium text-[#6E2215]">
               <MapPin className="h-3 w-3 text-[#C59B27]" />
               {song.region}
+            </span>
+            <span
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
+                song.isCopyrighted
+                  ? "border border-[#C59B27] bg-amber-50 text-[#8C6A12]"
+                  : "bg-[#2B5B5E]/10 text-[#2B5B5E]"
+              }`}
+            >
+              <ShieldCheck className="h-3 w-3" />
+              {song.isCopyrighted
+                ? "Tác phẩm có bản quyền (Trích đoạn)"
+                : "Dân gian truyền miệng"}
             </span>
           </div>
 
@@ -99,9 +117,13 @@ function ViGiamSongCard({
 
         {/* Lời bài hát song ngữ */}
         <div className="mt-5 rounded-2xl border border-[#D4AF37]/60 bg-gradient-to-br from-[#F4ECE0] to-[#FFFDF8] p-5">
-          <div className="flex items-center justify-between border-b border-[#E2D3B8] pb-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D3B8] pb-2.5">
             <span className="text-xs font-bold tracking-widest text-[#6E2215] uppercase">
-              {lang === "vi"
+              {song.isCopyrighted
+                ? lang === "vi"
+                  ? "Đoạn trích nghiên cứu (Tiếng Việt)"
+                  : "Research Excerpt (English)"
+                : lang === "vi"
                 ? "Lời bài hát (Tiếng Việt)"
                 : "Lyrics (English Translation)"}
             </span>
@@ -112,6 +134,36 @@ function ViGiamSongCard({
           <pre className="mt-3 font-serif text-base leading-relaxed whitespace-pre-wrap text-[#231A16]">
             {song.lyrics[lang]}
           </pre>
+
+          {song.youtubeVideoId && (
+            <div className="mt-4 overflow-hidden rounded-xl border border-[#E2D3B8] bg-black">
+              <div className="aspect-video w-full">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${song.youtubeVideoId}`}
+                  title={song.title.vi}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+          )}
+
+          {song.originalSourceUrl && (
+            <div className="mt-4 flex justify-end">
+              <a
+                href={song.originalSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C59B27] bg-white px-3.5 py-2 text-xs font-semibold text-[#6E2215] transition hover:bg-[#FAF6EE]"
+              >
+                {song.isCopyrighted
+                  ? "Nghe bản đầy đủ tại nguồn chính thống"
+                  : "Xem hồ sơ tư liệu nguồn mở"}
+                <ExternalLink className="h-3.5 w-3.5 text-[#8B2E1E]" />
+              </a>
+            </div>
+          )}
         </div>
       </div>
 

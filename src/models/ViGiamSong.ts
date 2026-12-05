@@ -17,6 +17,9 @@ export interface IViGiamSong extends Document {
   artisticMeaning: BilingualText;
   lyrics: BilingualText;
   region: string;
+  isCopyrighted: boolean;
+  youtubeVideoId: string;
+  originalSourceUrl: string;
   copyrightSource: string;
   lastSyncedAt: Date;
   createdAt: Date;
@@ -72,6 +75,21 @@ const ViGiamSongSchema = new Schema<IViGiamSong>(
     region: {
       type: String,
       default: "Hà Tĩnh - Nghệ Tĩnh",
+    },
+    isCopyrighted: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+    youtubeVideoId: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    originalSourceUrl: {
+      type: String,
+      default: "",
+      trim: true,
     },
     copyrightSource: {
       type: String,

@@ -2,6 +2,8 @@ import connectDB from "@/lib/mongodb";
 import HeritageItem from "@/models/HeritageItem";
 import ViGiamSong from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
+import QuizHistory from "@/models/QuizHistory";
+import User from "@/models/User";
 import {
   SEED_HERITAGE_ITEMS,
   SEED_VIGIAM_SONGS,
@@ -14,50 +16,89 @@ let alreadyChecked = false;
 async function runSeed(): Promise<void> {
   await connectDB();
 
-  // Đảm bảo index 2dsphere được tạo cho truy vấn $near / $geoNear
-  await HeritageItem.syncIndexes();
-
-  const [heritageCount, songCount, quizCount] = await Promise.all([
-    HeritageItem.countDocuments(),
-    ViGiamSong.countDocuments(),
-    QuizQuestion.countDocuments(),
+  // Đồng bộ index an toàn qua các lần deploy (đặc biệt là 2dsphere & unique slug)
+  await Promise.all([
+    HeritageItem.syncIndexes().catch(() => undefined),
+    ViGiamSong.syncIndexes().catch(() => undefined),
+    User.syncIndexes().catch(() => undefined),
+    QuizHistory.syncIndexes().catch(() => undefined),
   ]);
 
-  if (heritageCount === 0) {
-    const docs = SEED_HERITAGE_ITEMS.map((item) => ({
-      slug: item.slug,
-      title: item.title,
-      category: item.category,
-      summary: item.summary,
-      description: item.description,
-      history: item.history,
-      highlights: item.highlights,
-      address: item.address,
-      district: item.district,
-      era: item.era,
-      imageUrl: item.imageUrl,
-      imageAttribution: item.imageAttribution,
-      wikiSourceUrl: item.wikiSourceUrl,
-      location: {
-        type: "Point" as const,
-        coordinates: item.coordinates,
+  // 1. Idempotent upsert cho HeritageItem (không ghi đè dữ liệu đã chỉnh sửa, tự bổ sung bản ghi mới)
+  await HeritageItem.bulkWrite(
+    SEED_HERITAGE_ITEMS.map((item) => ({
+      updateOne: {
+        filter: { slug: item.slug },
+        update: {
+          $setOnInsert: {
+            slug: item.slug,
+            title: item.title,
+            category: item.category,
+            summary: item.summary,
+            description: item.description,
+            history: item.history,
+            highlights: item.highlights,
+            address: item.address,
+            district: item.district,
+            era: item.era,
+            imageUrl: item.imageUrl,
+            imageAttribution: item.imageAttribution,
+            wikiSourceUrl: item.wikiSourceUrl,
+            location: {
+              type: "Point" as const,
+              coordinates: item.coordinates,
+            },
+            lastSyncedAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
+            isSeeded: true,
+          },
+        },
+        upsert: true,
       },
-      lastSyncedAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
-      isSeeded: true,
-    }));
-    await HeritageItem.insertMany(docs, { ordered: false }).catch(() => undefined);
-  }
+    })),
+    { ordered: false }
+  ).catch(() => undefined);
 
-  if (songCount === 0) {
-    const songDocs = SEED_VIGIAM_SONGS.map((song) => ({
-      ...song,
-      lastSyncedAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
-    }));
-    await ViGiamSong.insertMany(songDocs, { ordered: false }).catch(
-      () => undefined
-    );
-  }
+  // 2. Idempotent upsert cho ViGiamSong + tự tương thích các trường schema mới
+  await ViGiamSong.bulkWrite(
+    SEED_VIGIAM_SONGS.map((song) => ({
+      updateOne: {
+        filter: { slug: song.slug },
+        update: {
+          $setOnInsert: {
+            slug: song.slug,
+            title: song.title,
+            genre: song.genre,
+            origin: song.origin,
+            artisticMeaning: song.artisticMeaning,
+            lyrics: song.lyrics,
+            region: song.region,
+            isCopyrighted: song.isCopyrighted,
+            youtubeVideoId: song.youtubeVideoId,
+            originalSourceUrl: song.originalSourceUrl,
+            copyrightSource: song.copyrightSource,
+            lastSyncedAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
+          },
+        },
+        upsert: true,
+      },
+    })),
+    { ordered: false }
+  ).catch(() => undefined);
 
+  // Backfill an toàn cho các bản ghi ViGiamSong cũ nếu thiếu trường bản quyền mới sau khi deploy
+  await ViGiamSong.updateMany(
+    { isCopyrighted: { $exists: false } },
+    {
+      $set: {
+        isCopyrighted: false,
+        youtubeVideoId: "",
+        originalSourceUrl: "",
+      },
+    }
+  ).catch(() => undefined);
+
+  // 3. Khởi tạo ngân hàng câu hỏi Quiz nếu đang trống
+  const quizCount = await QuizQuestion.countDocuments();
   if (quizCount === 0) {
     await QuizQuestion.insertMany(SEED_QUIZ_QUESTIONS, {
       ordered: false,

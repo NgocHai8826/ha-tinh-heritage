@@ -26,6 +26,9 @@ export interface SeedViGiamSong {
   artisticMeaning: { vi: string; en: string };
   lyrics: { vi: string; en: string };
   region: string;
+  isCopyrighted: boolean;
+  youtubeVideoId: string;
+  originalSourceUrl: string;
   copyrightSource: string;
 }
 
@@ -427,6 +430,10 @@ May crimson silk bind our bond for a hundred years,
 Moonlight rests on the water, our affection deep and true.`,
     },
     region: "Trường Lưu, Can Lộc, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
     copyrightSource:
       "Viện Âm nhạc Việt Nam & Sở Văn hóa, Thể thao và Du lịch Hà Tĩnh (Hồ sơ Di sản UNESCO Dân ca Ví, Giặm Nghệ Tĩnh)",
   },
@@ -466,6 +473,10 @@ Though one journeys across ten thousand miles,
 Remember this emerald river, remember home in Ha Tinh!`,
     },
     region: "Sông La, Đức Thọ, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://vi.wikipedia.org/wiki/D%C3%A2n_ca_v%C3%AD,_gi%E1%BA%B7m_Ngh%E1%BB%87_T%C4%A9nh",
     copyrightSource:
       "Sưu tầm Dân ca Ví, Giặm Hà Tĩnh — Hội Văn nghệ Dân gian Việt Nam",
   },
@@ -507,6 +518,10 @@ Respect your teachers, value your friends, keep integrity,
 So one day you may serve and build our nation.`,
     },
     region: "Hồng Lĩnh - Đức Thọ, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
     copyrightSource:
       "Trung tâm Bảo tồn và Phát huy Di sản Dân ca Ví, Giặm Nghệ Tĩnh",
   },
@@ -556,6 +571,10 @@ Sacred land of Ha Tinh,
 Whose warmth runs deeper than the sea!`,
     },
     region: "Toàn tỉnh Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://vi.wikipedia.org/wiki/H%C3%A0_T%C4%A9nh",
     copyrightSource:
       "Tuyển tập Văn nghệ Dân gian Hà Tĩnh — Bảo tàng Tỉnh Hà Tĩnh",
   },
@@ -599,8 +618,45 @@ Hand in hand we guard this poetic soul,
 A heritage of humanity shining forevermore!`,
     },
     region: "Nghệ An - Hà Tĩnh (UNESCO 2014)",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
     copyrightSource:
       "Hồ sơ Di sản Văn hóa Phi vật thể UNESCO 2014 — Bộ Văn hóa, Thể thao và Du lịch",
+  },
+  {
+    slug: "khuc-hat-song-que-nguoi-di-xay-ho-ke-go",
+    title: {
+      vi: "Tư liệu nghiên cứu: Âm hưởng dân ca trong ca khúc về Hồ Kẻ Gỗ",
+      en: "Research Excerpt: Folk Modalities in Ke Go Lake Musical Heritage",
+    },
+    genre: "Khác",
+    origin: {
+      vi: "Tác phẩm âm nhạc hiện đại lấy cảm hứng trực tiếp từ âm hưởng dân ca Ví, Giặm Nghệ Tĩnh và công cuộc kiến thiết Hồ Kẻ Gỗ (Cẩm Xuyên, Hà Tĩnh) giai đoạn 1976–1979. Bản ghi thuộc diện bảo hộ quyền tác giả nên hệ thống chỉ hiển thị đoạn trích ngắn phục vụ nghiên cứu.",
+      en: "A modern musical composition deeply inspired by Nghe Tinh Vi-Giam folk motifs and the construction of Ke Go Lake (Cam Xuyen, Ha Tinh) in 1976–1979. Because this work is copyrighted, only a brief research excerpt and official source link are shown.",
+    },
+    artisticMeaning: {
+      vi: "Minh họa sự kế thừa mượt mà chất liệu Ví, Giặm truyền thống vào thanh nhạc hiện đại, khắc họa khí thế lao động lạc quan và tình yêu quê hương Hà Tĩnh.",
+      en: "Illustrates how traditional Vi-Giam melodic inflections seamlessly enrich modern vocal music, capturing optimistic civic spirit and love for Ha Tinh.",
+    },
+    lyrics: {
+      vi: `[Trích đoạn ngắn phục vụ nghiên cứu phi thương mại]
+"Bởi chúng mình thương bao nhiêu mảnh đất cằn,
+Mà đời nay đã nên mùa lúa chín..."
+(Quý độc giả vui lòng thưởng thức trọn vẹn tác phẩm qua liên kết nguồn chính thống bên dưới.)`,
+      en: `[Short excerpt for non-commercial cultural research]
+"Because we cherish every parched hillside field,
+Today they bloom into golden rice harvests..."
+(Please listen to the complete licensed recording via the official source link below.)`,
+    },
+    region: "Cẩm Xuyên, Hà Tĩnh",
+    isCopyrighted: true,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_%C4%91i_x%C3%A2y_h%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",
+    copyrightSource:
+      "Nhạc sĩ Nguyễn Văn Tý — Tư liệu nghiên cứu âm nhạc dân gian & hiện đại Hà Tĩnh",
   },
 ];
 
