@@ -1,38 +1,16 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import ReCAPTCHA from "react-google-recaptcha";
-import { MailCheck, Loader2, ShieldAlert } from "lucide-react";
+import { MailCheck, Loader2 } from "lucide-react";
 import { OtpVerifyPanel } from "@/components/auth/OtpVerifyPanel";
 import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
 
 export default function QuenMatKhauPage() {
   const router = useRouter();
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
-  const [siteKey, setSiteKey] = useState(
-    () => process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim() ?? ""
-  );
-
-  useEffect(() => {
-    if (siteKey) return;
-    let active = true;
-    fetch("/api/auth/recaptcha-config", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { siteKey?: string } | null) => {
-        if (active && data?.siteKey) {
-          setSiteKey(data.siteKey);
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      active = false;
-    };
-  }, [siteKey]);
 
   const [email, setEmail] = useState("");
-  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [step, setStep] = useState<"request" | "reset">("request");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,25 +18,18 @@ export default function QuenMatKhauPage() {
   async function handleRequestOtp(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-
-    if (!recaptchaToken) {
-      setError("Vui lòng xác nhận Google reCAPTCHA v2 trước khi gửi yêu cầu.");
-      return;
-    }
-
     setLoading(true);
+
     try {
       const res = await fetch("/api/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, recaptchaToken }),
+        body: JSON.stringify({ email }),
       });
 
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
         setError(data.error ?? "Không thể gửi mã OTP đặt lại mật khẩu.");
-        recaptchaRef.current?.reset();
-        setRecaptchaToken(null);
         return;
       }
 
@@ -79,7 +50,7 @@ export default function QuenMatKhauPage() {
         </h1>
         <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
           {step === "request"
-            ? "Nhập email tài khoản đã kích hoạt và xác nhận reCAPTCHA để nhận mã OTP 6 chữ số."
+            ? "Nhập email tài khoản đã kích hoạt để nhận mã OTP 6 chữ số qua Gmail."
             : "Nhập mã OTP từ Gmail cùng mật khẩu mới của bạn."}
         </p>
 
@@ -106,33 +77,9 @@ export default function QuenMatKhauPage() {
                 />
               </div>
 
-              <div>
-                {siteKey ? (
-                  <div className="overflow-x-auto">
-                    <ReCAPTCHA
-                      ref={recaptchaRef}
-                      sitekey={siteKey}
-                      onChange={(token) => setRecaptchaToken(token)}
-                      onExpired={() => setRecaptchaToken(null)}
-                    />
-                  </div>
-                ) : (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-                    <span>
-                      Chưa cấu hình{" "}
-                      <code className="rounded bg-white px-1">
-                        NEXT_PUBLIC_RECAPTCHA_SITE_KEY
-                      </code>{" "}
-                      trong <code className="rounded bg-white px-1">.env.local</code>.
-                    </span>
-                  </div>
-                )}
-              </div>
-
               <button
                 type="submit"
-                disabled={loading || !siteKey}
+                disabled={loading}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] py-3 text-sm font-bold text-[#FAF6EE] shadow-md transition hover:brightness-110 disabled:opacity-50"
               >
                 {loading ? (

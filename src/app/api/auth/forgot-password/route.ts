@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import User from "@/models/User";
 import { generateNumericOtp, hashOtp } from "@/lib/auth";
-import { verifyRecaptchaToken } from "@/lib/recaptcha";
 import { sendOtpEmail } from "@/lib/mailer";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +10,6 @@ const COOLDOWN_MS = 60 * 1000;
 
 interface ForgotBody {
   email?: string;
-  recaptchaToken?: string;
 }
 
 export async function POST(req: NextRequest) {
@@ -22,14 +20,6 @@ export async function POST(req: NextRequest) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { error: "Vui lòng nhập địa chỉ email hợp lệ." },
-        { status: 400 }
-      );
-    }
-
-    const captchaCheck = await verifyRecaptchaToken(body.recaptchaToken);
-    if (!captchaCheck.ok) {
-      return NextResponse.json(
-        { error: captchaCheck.error ?? "Xác thực reCAPTCHA thất bại." },
         { status: 400 }
       );
     }

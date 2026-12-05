@@ -14,7 +14,6 @@
    - `JWT_SECRET`: Chuỗi bí mật >= 32 ký tự để ký phiên đăng nhập `HttpOnly` Cookie.
    - `CRON_SECRET`: Khóa bí mật bảo vệ API `/api/cron/sync`.
    - `GMAIL_USER` & `GMAIL_APP_PASSWORD`: Email Gmail và App Password 16 ký tự (tạo trong Google Account > Security > 2-Step Verification > App passwords).
-   - `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` & `RECAPTCHA_SECRET_KEY`: Khóa Google reCAPTCHA v2 (Checkbox).
    - `GEMINI_API_KEY`: API Key từ Google AI Studio (`@google/genai` với `gemini-2.5-flash`).
    - `NEXT_PUBLIC_APP_URL`: `http://localhost:3000` khi chạy local, hoặc URL Vercel khi deploy.
 

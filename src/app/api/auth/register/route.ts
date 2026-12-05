@@ -6,7 +6,6 @@ import {
   hashOtp,
   hashPassword,
 } from "@/lib/auth";
-import { verifyRecaptchaToken } from "@/lib/recaptcha";
 import { sendOtpEmail } from "@/lib/mailer";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +14,6 @@ interface RegisterBody {
   name?: string;
   email?: string;
   password?: string;
-  recaptchaToken?: string;
 }
 
 export async function POST(req: NextRequest) {
@@ -42,14 +40,6 @@ export async function POST(req: NextRequest) {
     if (password.length < 6) {
       return NextResponse.json(
         { error: "Mật khẩu phải có ít nhất 6 ký tự." },
-        { status: 400 }
-      );
-    }
-
-    const captchaCheck = await verifyRecaptchaToken(body.recaptchaToken);
-    if (!captchaCheck.ok) {
-      return NextResponse.json(
-        { error: captchaCheck.error ?? "Xác thực reCAPTCHA thất bại." },
         { status: 400 }
       );
     }
