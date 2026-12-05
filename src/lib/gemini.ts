@@ -14,7 +14,7 @@ function getGeminiClient(): GoogleGenAI {
 
 export interface EnrichedHeritageResult {
   isRelevantHeritage: boolean;
-  resolvedCategory: "landmark" | "relic" | "celebrity" | "excluded";
+  resolvedCategory: "landmark" | "relic" | "celebrity" | "tourism" | "excluded";
   resolvedDistrict: string;
   resolvedEra: string;
   resolvedAddress: { vi: string; en: string };
@@ -56,16 +56,17 @@ ${input.rawTextVi.slice(0, 3400)}
 ${input.rawTextEn.slice(0, 1800)}
 
 QUY TẮC KIỂM DUYỆT BẮT BUỘC (CỰC KỲ NGHIÊM NGẶT):
-1. CHỈ chấp nhận ("isRelevantHeritage": true) nếu chủ thể thực sự là MỘT TRONG BA LOẠI gắn với tỉnh Hà Tĩnh:
-   - "landmark": Danh lam thắng cảnh, núi sông, hồ, bãi biển, vườn quốc gia, điểm du lịch nổi tiếng tại Hà Tĩnh.
-   - "relic": Di tích lịch sử - văn hóa, di sản, đền, chùa cổ, miếu, thành cổ, khu tưởng niệm tại Hà Tĩnh.
+1. CHỈ chấp nhận ("isRelevantHeritage": true) nếu chủ thể thực sự là MỘT TRONG BỐN LOẠI gắn với tỉnh Hà Tĩnh:
+   - "landmark": Danh thắng tự nhiên (núi, sông, hồ, suối, thác, hang động, vườn quốc gia, cảnh quan thiên nhiên Hà Tĩnh).
+   - "relic": Địa điểm lịch sử - di tích văn hóa (đền, chùa cổ, miếu, thành cổ, căn cứ cách mạng, khu tưởng niệm lịch sử tại Hà Tĩnh).
    - "celebrity": Danh nhân lịch sử, danh nhân văn hóa, thi hào, danh y, anh hùng, nhà cách mạng, học giả nổi tiếng quê hoặc gắn bó với Hà Tĩnh.
+   - "tourism": Địa điểm du lịch nổi tiếng tại Hà Tĩnh (bãi biển du lịch, khu du lịch sinh thái, khu nghỉ dưỡng suối khoáng nóng, làng nghề/làng du lịch văn hóa Hà Tĩnh).
 2. BẮT BUỘC LOẠI BỎ ("isRelevantHeritage": false, "resolvedCategory": "excluded") nếu bài viết nói về:
    - Đơn vị hành chính (xã, phường, thị trấn, huyện, thị xã, thành phố, tỉnh, làng/thôn thuần hành chính).
    - Trường học (THPT, THCS, tiểu học, đại học, học viện), bệnh viện, trạm y tế, UBND, cơ quan nhà nước.
-   - Báo chí, tạp chí, đài phát thanh/truyền hình, nhà xuất bản.
+   - Báo chí, tạp chí, đài phát thanh/truyền hình, nhà xuất bản, tin tức thời sự ngắn hạn, quảng cáo.
    - Giáo phận, giáo xứ, giáo hạt, nhà thờ công giáo, tổ chức tôn giáo hành chính.
-   - Doanh nghiệp, nhà máy, khu công nghiệp, cầu đường, quốc lộ, cảng, câu lạc bộ bóng đá, hoặc địa danh/nhân vật ở tỉnh khác (ví dụ Hà Nội, Nghệ An thuần túy...).
+   - Doanh nghiệp, nhà máy, khu công nghiệp, cầu đường, quốc lộ, cảng công nghiệp, câu lạc bộ bóng đá, hoặc địa danh/nhân vật ở tỉnh khác (ví dụ Hà Nội, Nghệ An thuần túy...).
 3. Nếu chủ thể là "celebrity" (Danh nhân):
    - Phần "description" (3-4 câu) BẮT BUỘC nêu rõ: (a) Vị trí tọa lạc cụ thể của khu lưu niệm/nhà thờ/khu mộ tại Hà Tĩnh và (b) Khung cảnh thiên nhiên, kiến trúc xung quanh khu di tích (sông, núi, khuôn viên cây xanh...).
    - Phần "highlights" có ít nhất 1 ý nói về vị trí và khung cảnh quanh khu tưởng niệm danh nhân.

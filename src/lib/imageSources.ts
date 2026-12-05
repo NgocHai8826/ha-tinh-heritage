@@ -24,11 +24,60 @@ export interface ArticleImageContext {
   category: HeritageCategory;
   district: string;
   summaryVi?: string;
+  descriptionVi?: string;
+  historyVi?: string;
+  highlightsVi?: string[];
   viThumb?: string;
   enThumb?: string;
   wikibaseItem?: string;
   existingGallery?: HeritageGalleryImage[];
   verifyHttp?: boolean;
+}
+
+const PARAGRAPH_SCENE_ANCHORS = [
+  "tuong dai",
+  "nha tho",
+  "tu duong",
+  "khu mo",
+  "lang mo",
+  "chinh dien",
+  "am phat",
+  "bac da",
+  "cua tien",
+  "cua hau",
+  "hao thanh",
+  "ban ve",
+  "song la",
+  "ngan pho",
+  "ngan sau",
+  "song lam",
+  "song nghen",
+  "hong linh",
+  "hoanh son",
+  "deo ngang",
+  "thien cam",
+  "ke go",
+  "dong loc",
+  "tien dien",
+  "thanh sen",
+  "bai bien",
+  "ho thuy loi",
+  "rung thong",
+  "hoang hon",
+  "chuong",
+  "bia da",
+];
+
+function extractParagraphAnchors(ctx: ArticleImageContext): string[] {
+  const fullBody = normalizeImageSearchText(
+    [
+      ctx.summaryVi ?? "",
+      ctx.descriptionVi ?? "",
+      ctx.historyVi ?? "",
+      ...(ctx.highlightsVi ?? []),
+    ].join(" ")
+  );
+  return PARAGRAPH_SCENE_ANCHORS.filter((anchor) => fullBody.includes(anchor));
 }
 
 export function stripImageHtml(raw: string): string {
@@ -869,6 +918,7 @@ export async function resolveContextualHeritageGallery(
     wikidata.commonsCategory ?? "",
   ].filter(Boolean);
   const subjectPhrases = buildSubjectMatchPhrases(subjectTitles);
+  const paragraphAnchors = extractParagraphAnchors(ctx);
   const districtCat = mapDistrictCommonsCategory(ctx.district);
 
   const [
@@ -959,6 +1009,19 @@ export async function resolveContextualHeritageGallery(
     candidates.push(...districtSceneryImgs);
     const stockScenery = await fetchOptionalStockSceneryImages(ctx);
     candidates.push(...stockScenery);
+  }
+
+  // Cộng điểm thưởng cho ảnh khớp với từng đoạn/ý cụ thể trong nội dung bài (tượng đài, nhà thờ, sông núi xung quanh...)
+  if (paragraphAnchors.length > 0) {
+    for (const c of candidates) {
+      const metaNorm = normalizeImageSearchText(`${c.caption} ${c.alt} ${c.url}`);
+      const matchedAnchors = paragraphAnchors.filter((a) =>
+        metaNorm.includes(a)
+      ).length;
+      if (matchedAnchors > 0) {
+        c.score += Math.min(matchedAnchors * 18, 54);
+      }
+    }
   }
 
   // Deduplicate & sort by relevance score desc

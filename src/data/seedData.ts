@@ -284,10 +284,10 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
   {
     slug: "bien-thien-cam",
     title: {
-      vi: "Khu du lịch Biển Thiên Cầm",
+      vi: "Biển Thiên Cầm",
       en: "Thien Cam Beach",
     },
-    category: "landmark",
+    category: "tourism",
     summary: {
       vi: "Bãi biển hình cánh cung dài gần 3km với tên gọi mang nghĩa 'Cung đàn trời', nổi tiếng bởi nước biển trong xanh và bãi cát mịn êm.",
       en: "A crescent-shaped 3km coastline whose name means 'Heavenly Lute', renowned for crystal-clear waters and gentle golden sands.",

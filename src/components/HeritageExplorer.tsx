@@ -31,7 +31,7 @@ export interface HeritageCardItem {
   _id: string;
   slug: string;
   title: { vi: string; en: string };
-  category: "landmark" | "celebrity" | "relic" | "festival";
+  category: "landmark" | "celebrity" | "relic" | "tourism" | "festival";
   summary: { vi: string; en: string };
   description: { vi: string; en: string };
   history: { vi: string; en: string };
@@ -52,14 +52,16 @@ export interface HeritageCardItem {
 const CATEGORY_TABS = [
   { id: "all", label: "Tất cả" },
   { id: "landmark", label: "Danh thắng" },
-  { id: "relic", label: "Di tích lịch sử" },
+  { id: "relic", label: "Địa điểm lịch sử" },
   { id: "celebrity", label: "Danh nhân" },
+  { id: "tourism", label: "Địa điểm du lịch" },
 ];
 
 const CATEGORY_LABELS: Record<string, string> = {
   landmark: "Danh thắng",
-  relic: "Di tích lịch sử",
+  relic: "Địa điểm lịch sử",
   celebrity: "Danh nhân",
+  tourism: "Địa điểm du lịch",
   festival: "Lễ hội",
 };
 
@@ -179,7 +181,7 @@ export function HeritageExplorer({
             Kho tàng dữ liệu song ngữ Việt - Anh
           </span>
           <h2 className="mt-1 font-serif text-3xl font-bold text-[#6E2215] sm:text-4xl">
-            Danh thắng, Di tích &amp; Danh nhân Hà Tĩnh
+            Danh thắng, Địa điểm lịch sử, Du lịch &amp; Danh nhân Hà Tĩnh
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#5A4A42]">
             Dữ liệu được chuẩn hóa từ Wikipedia, Wikimedia Commons và tự động

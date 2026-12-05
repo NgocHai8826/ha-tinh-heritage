@@ -24,7 +24,12 @@ export interface HeritageGalleryImage {
   source?: string;
 }
 
-export type HeritageCategory = "landmark" | "celebrity" | "relic" | "festival";
+export type HeritageCategory =
+  | "landmark"
+  | "celebrity"
+  | "relic"
+  | "tourism"
+  | "festival";
 
 export interface IHeritageItem extends Document {
   slug: string;
@@ -91,7 +96,7 @@ const HeritageItemSchema = new Schema<IHeritageItem>(
     },
     category: {
       type: String,
-      enum: ["landmark", "celebrity", "relic", "festival"],
+      enum: ["landmark", "celebrity", "relic", "tourism", "festival"],
       default: "landmark",
       index: true,
     },

@@ -4,13 +4,14 @@ import ViGiamSong from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
 import { enrichHeritageWithGemini, generateQuizFromContent } from "@/lib/gemini";
 import {
+  normalizeImageSearchText,
   resolveContextualHeritageGallery,
   stripImageHtml,
 } from "@/lib/imageSources";
 
 /**
  * Các chuyên mục & truy vấn gốc trên Wikipedia Tiếng Việt dùng để
- * hệ thống tự động quét động Danh lam thắng cảnh, Di tích lịch sử và Danh nhân Hà Tĩnh.
+ * hệ thống tự động quét động Danh thắng, Danh nhân, Địa điểm lịch sử & Địa điểm du lịch Hà Tĩnh.
  */
 const WIKI_DISCOVERY_CATEGORIES = [
   "Thể loại:Di tích tại Hà Tĩnh",
@@ -22,11 +23,12 @@ const WIKI_DISCOVERY_CATEGORIES = [
 const WIKI_DISCOVERY_SEARCHES = [
   "di tích lịch sử Hà Tĩnh",
   "danh lam thắng cảnh Hà Tĩnh",
+  "địa điểm du lịch nổi tiếng Hà Tĩnh",
+  "khu du lịch sinh thái biển Hà Tĩnh",
   "khu lưu niệm danh nhân Hà Tĩnh",
   "đền chùa cổ Hà Tĩnh",
   "núi sông hồ thác Hà Tĩnh",
   "anh hùng liệt sĩ quê Hà Tĩnh",
-  "khu du lịch sinh thái Hà Tĩnh",
 ];
 
 const HA_TINH_DISTRICT_COORDS: Array<{
@@ -147,9 +149,70 @@ export function isStrictHaTinhHeritageArticle(
   }
 
   const positiveDomainSignals =
-    /(danh lam thắng cảnh|thắng cảnh|di tích lịch sử|di tích quốc gia|di tích văn hóa|di sản|chùa |đền |miếu |lăng |mộ |từ đường|khu lưu niệm|khu tưởng niệm|thành cổ|căn cứ|tượng đài|mộc bản|núi |đỉnh |bãi biển|biển |vườn quốc gia|khu bảo tồn|hồ |thác |suối |đèo |cửa biển|danh nhân|đại thi hào|đại danh y|nhà thơ|nhà văn|nhà cách mạng|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|sĩ phu|chí sĩ|nhà khoa học|tiến sĩ|trạng nguyên|tướng lĩnh)/i;
+    /(danh lam thắng cảnh|thắng cảnh|địa điểm du lịch|khu du lịch|điểm du lịch|du lịch sinh thái|suối nước nóng|khu nghỉ dưỡng|làng du lịch|di tích lịch sử|di tích quốc gia|di tích văn hóa|di sản|chùa |đền |miếu |lăng |mộ |từ đường|khu lưu niệm|khu tưởng niệm|thành cổ|căn cứ|tượng đài|mộc bản|núi |đỉnh |bãi biển|bãi tắm|biển |vườn quốc gia|khu bảo tồn|hồ |thác |suối |đèo |cửa biển|danh nhân|đại thi hào|đại danh y|nhà thơ|nhà văn|nhà cách mạng|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|sĩ phu|chí sĩ|nhà khoa học|tiến sĩ|trạng nguyên|tướng lĩnh)/i;
 
   return positiveDomainSignals.test(combined);
+}
+
+/**
+ * Chuẩn hóa tên chủ thể gốc để phát hiện & khử trùng lặp bài viết
+ * (ví dụ: "Biển Thiên Cầm", "Bãi biển Thiên Cầm", "Khu du lịch Thiên Cầm" -> "thien cam").
+ */
+export function extractCanonicalHeritageKey(rawTitle: string): string {
+  let norm = normalizeImageSearchText(
+    rawTitle
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/&[^,;]+/g, " ")
+  );
+
+  const prefixPatterns = [
+    /^khu du lich sinh thai\s+/,
+    /^khu du lich nghi duong\s+/,
+    /^khu du lich van hoa\s+/,
+    /^khu du lich bien\s+/,
+    /^khu du lich\s+/,
+    /^diem du lich\s+/,
+    /^dia diem du lich\s+/,
+    /^khu di tich quoc gia dac biet\s+/,
+    /^khu di tich lich su\s+/,
+    /^khu di tich\s+/,
+    /^di tich quoc gia dac biet\s+/,
+    /^di tich lich su\s+/,
+    /^di tich\s+/,
+    /^khu luu niem\s+/,
+    /^khu tuong niem\s+/,
+    /^khu bao ton thien nhien\s+/,
+    /^vuon quoc gia\s+/,
+    /^bai tam\s+/,
+    /^bai bien\s+/,
+    /^bien\s+/,
+    /^co tong bi thu\s+/,
+    /^dai thi hao\s+/,
+    /^dai danh y\s+/,
+    /^la son phu tu\s+/,
+    /^van mieu ha tinh\s*/,
+  ];
+
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const pat of prefixPatterns) {
+      if (pat.test(norm)) {
+        norm = norm.replace(pat, "").trim();
+        changed = true;
+      }
+    }
+  }
+
+  const trimmedLoc = norm
+    .replace(/\b(tinh ha tinh|ha tinh|can loc|nghi xuan|cam xuyen|duc tho|huong son|loc ha|thach ha|ky anh)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (trimmedLoc.length >= 5) {
+    return trimmedLoc;
+  }
+  return norm.trim();
 }
 
 export function inferCategoryFromText(
@@ -163,6 +226,13 @@ export function inferCategoryFromText(
     )
   ) {
     return "celebrity";
+  }
+  if (
+    /(khu du lịch|địa điểm du lịch|điểm du lịch|du lịch sinh thái|bãi biển|bãi tắm|suối nước nóng|khu nghỉ dưỡng|nghỉ mát|resort)/i.test(
+      combined
+    )
+  ) {
+    return "tourism";
   }
   if (
     /(di tích|đền |chùa |miếu |lăng |mộ |từ đường|thành cổ|tượng đài|khu lưu niệm|khu tưởng niệm|căn cứ|mộc bản|hoành sơn quan)/i.test(
@@ -460,11 +530,21 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
 
   const existingDocs = await HeritageItem.find(
     {},
-    { slug: 1, "title.vi": 1 }
+    { slug: 1, "title.vi": 1, wikiSourceUrl: 1 }
   ).lean();
   const existingSlugs = new Set(existingDocs.map((d) => d.slug));
   const existingTitlesLower = new Set(
     existingDocs.map((d) => d.title.vi.toLowerCase())
+  );
+  const existingCanonicalKeys = new Set(
+    existingDocs
+      .map((d) => extractCanonicalHeritageKey(d.title.vi))
+      .filter((k) => k.length >= 5)
+  );
+  const existingWikiUrls = new Set(
+    existingDocs
+      .map((d) => d.wikiSourceUrl?.trim().toLowerCase())
+      .filter(Boolean)
   );
 
   const rawCandidates = await discoverLiveWikiCandidates(
@@ -526,6 +606,17 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       continue;
     }
 
+    const canonicalKey = extractCanonicalHeritageKey(title.vi);
+    const wikiCanonicalKey = extractCanonicalHeritageKey(viWiki.title);
+    if (
+      existingTitlesLower.has(title.vi.toLowerCase()) ||
+      (canonicalKey.length >= 5 && existingCanonicalKeys.has(canonicalKey)) ||
+      (wikiCanonicalKey.length >= 5 && existingCanonicalKeys.has(wikiCanonicalKey)) ||
+      existingWikiUrls.has(viWiki.url.toLowerCase())
+    ) {
+      continue;
+    }
+
     const summary = enriched?.summary ?? {
       vi: viWiki.extract.slice(0, 260),
       en: (enWiki?.extract ?? viWiki.extract).slice(0, 260),
@@ -547,13 +638,15 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     const highlights = enriched?.highlights ?? {
       vi: [
         `Gắn liền với vùng đất ${finalDistrict}, tỉnh Hà Tĩnh`,
-        `Di sản tiêu biểu thuộc nhóm ${
+        `Thuộc nhóm ${
           finalCategory === "celebrity"
             ? "Danh nhân"
             : finalCategory === "relic"
-            ? "Di tích lịch sử"
-            : "Danh lam thắng cảnh"
-        }`,
+            ? "Địa điểm lịch sử"
+            : finalCategory === "tourism"
+            ? "Địa điểm du lịch"
+            : "Danh thắng"
+        } tiêu biểu của Hà Tĩnh`,
       ],
       en: [
         `Associated with ${finalDistrict}, Ha Tinh Province`,
@@ -569,6 +662,9 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       category: finalCategory,
       district: finalDistrict,
       summaryVi: summary.vi,
+      descriptionVi: description.vi,
+      historyVi: history.vi,
+      highlightsVi: highlights.vi,
       viThumb: viWiki.thumbnail,
       enThumb: enWiki?.thumbnail,
       wikibaseItem: viWiki.wikibaseItem,
@@ -681,6 +777,9 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         category: item.category,
         district: item.district,
         summaryVi: item.summary.vi,
+        descriptionVi: item.description.vi,
+        historyVi: item.history.vi,
+        highlightsVi: item.highlights?.vi ?? [],
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
         wikibaseItem: viWiki?.wikibaseItem,

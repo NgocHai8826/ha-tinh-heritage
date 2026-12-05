@@ -98,26 +98,38 @@ runFullHeritageAudit({
   useAiVerification: useAi,
 })
   .then((report) => {
-    console.log(`Tổng bài đã quét trong DB : ${report.totalScanned}`);
-    console.log(`Số bài giữ lại (hợp lệ)  : ${report.keptCount}`);
-    console.log(`Số bài bị loại bỏ        : ${report.removedCount}`);
-    console.log(`Số bài cập nhật ảnh mới  : ${report.updatedImageCount}`);
+    console.log(`Tổng bài đã quét trong DB   : ${report.totalScanned}`);
+    console.log(`Số bài giữ lại (hợp lệ)    : ${report.keptCount}`);
+    console.log(`Số bài bị xóa (sai chủ đề) : ${report.removedCount}`);
+    console.log(`Số bài bị xóa do trùng lặp : ${report.mergedDuplicateCount}`);
+    console.log(`Bài đã có ảnh đạt chuẩn    : ${report.alreadyValidImagesCount}`);
+    console.log(`Bài thiếu ảnh đã bổ sung   : ${report.missingImagesFixedCount}`);
+    console.log(`Tổng bài cập nhật ảnh mới  : ${report.updatedImageCount}`);
     console.log(
-      `Quiz mồ côi ${dryRun ? "sẽ dọn" : "đã dọn"}     : ${report.orphanedQuizzesCount}`
+      `Quiz mồ côi ${dryRun ? "sẽ dọn" : "đã dọn"}       : ${report.orphanedQuizzesCount}`
     );
 
     if (report.removedItems.length > 0) {
-      console.log("\n--- DANH SÁCH BÀI BỊ LOẠI BỎ ---");
+      console.log("\n--- DANH SÁCH BÀI BỊ XÓA (SAI CHỦ ĐỀ / RÁC) ---");
       for (const r of report.removedItems) {
-        console.log(`  [LOẠI] ${r.slug} | ${r.title} -> ${r.reason}`);
+        console.log(`  [XÓA] ${r.slug} | ${r.title} -> ${r.reason}`);
       }
     }
 
-    console.log("\n--- CHI TIẾT TỪNG BÀI (SỐ ẢNH TRƯỚC / SAU) ---");
+    if (report.duplicateMerges.length > 0) {
+      console.log("\n--- DANH SÁCH BÀI TRÙNG LẶP ĐÃ GỘP & XÓA ---");
+      for (const m of report.duplicateMerges) {
+        console.log(
+          `  [GỘP-XÓA] "${m.removedTitle}" (${m.removedSlug}) -> giữ "${m.keptTitle}" (${m.keptSlug}) | ${m.reason}`
+        );
+      }
+    }
+
+    console.log("\n--- TRẠNG THÁI TỪNG BÀI (DANH MỤC & ẢNH TRƯỚC / SAU) ---");
     for (const row of report.articleReports) {
       console.log(
-        `  [${row.action.toUpperCase()}] ${row.slug} (${row.category}) | Ảnh: ${row.imagesBefore} -> ${row.imagesAfter}${
-          row.reason ? ` | ${row.reason}` : ""
+        `  [${row.action.toUpperCase()}] ${row.slug} (${row.category}) | Ảnh: ${row.imagesBefore} -> ${row.imagesAfter} | ${row.imageStatus}${
+          row.reason ? ` (${row.reason})` : ""
         }`
       );
     }

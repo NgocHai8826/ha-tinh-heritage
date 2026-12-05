@@ -10,6 +10,7 @@ import {
   SEED_QUIZ_QUESTIONS,
 } from "@/data/seedData";
 import { purgeHeritageItemsWithReferences } from "@/lib/wikiScraper";
+import { deduplicateExistingHeritageItems } from "@/lib/heritageAuditor";
 
 let seedPromise: Promise<void> | null = null;
 let alreadyChecked = false;
@@ -107,6 +108,9 @@ async function runSeed(): Promise<void> {
             "bien-thach-hai-quynh-vien",
             "thanh-pho-ha-tinh",
             "nha-tho-chinh-toa-van-hanh",
+            "khu-du-lich-thien-cam",
+            "bai-bien-thien-cam",
+            "khu-du-lich-bien-thien-cam",
           ],
         },
       },
@@ -122,19 +126,21 @@ async function runSeed(): Promise<void> {
     ],
   }).catch(() => undefined);
 
-  // Chuẩn hóa các bản ghi "festival" cũ thành "relic" để khớp đúng 3 nhóm cốt lõi
+  // Chuẩn hóa các bản ghi "festival" cũ thành "relic" để khớp đúng 4 nhóm cốt lõi
   await HeritageItem.updateMany(
     { category: "festival" },
     { $set: { category: "relic" } }
   ).catch(() => undefined);
 
-  // Đồng bộ chính xác gallery và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
+  // Đồng bộ tiêu đề, danh mục, gallery và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
   await HeritageItem.bulkWrite(
     SEED_HERITAGE_ITEMS.map((item) => ({
       updateOne: {
         filter: { slug: item.slug },
         update: {
           $set: {
+            title: item.title,
+            category: item.category,
             description: item.description,
             history: item.history,
             highlights: item.highlights,
@@ -147,6 +153,9 @@ async function runSeed(): Promise<void> {
     })),
     { ordered: false }
   ).catch(() => undefined);
+
+  // Tự động gộp & xóa mọi cặp bài trùng lặp (vd: "Khu du lịch Thiên Cầm" vs "Biển Thiên Cầm")
+  await deduplicateExistingHeritageItems().catch(() => undefined);
 
   // 2. Idempotent upsert cho ViGiamSong + tự tương thích các trường schema mới
   await ViGiamSong.bulkWrite(
