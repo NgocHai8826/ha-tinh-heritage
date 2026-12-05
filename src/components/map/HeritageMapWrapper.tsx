@@ -114,6 +114,18 @@ export function HeritageMapWrapper() {
     setGpsStatus("Đã chuyển về vị trí giả lập tại TP. Hà Tĩnh (18.3428, 105.9014).");
   }
 
+  function handlePickLocationOnMap(lat: number, lng: number) {
+    setUserLocation({
+      lat,
+      lng,
+      label: "Vị trí bạn đã chọn trên bản đồ",
+    });
+    setRouteInfo(null);
+    setGpsStatus(
+      `Đã đặt vị trí xuất phát tại (${lat.toFixed(4)}, ${lng.toFixed(4)}) và tính lại khoảng cách.`
+    );
+  }
+
   async function handleDrawOsrmRoute(target: MapHeritageNode) {
     setSelectedId(target._id);
     setRoutingLoading(true);
@@ -234,6 +246,7 @@ export function HeritageMapWrapper() {
             routeInfo={routeInfo}
             onSelectSite={(site) => setSelectedId(site._id)}
             onDrawRoute={(site) => void handleDrawOsrmRoute(site)}
+            onPickLocation={handlePickLocationOnMap}
           />
         </div>
 

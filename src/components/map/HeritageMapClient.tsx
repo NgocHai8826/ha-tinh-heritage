@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
@@ -10,6 +10,7 @@ import {
   Popup,
   Polyline,
   useMap,
+  useMapEvents,
 } from "react-leaflet";
 
 // Khắc phục lỗi mất icon mặc định của Leaflet khi build trên Next.js / Webpack
@@ -42,6 +43,36 @@ export interface MapRouteInfo {
   durationMinutes: number;
   targetName: string;
 }
+
+type TileLayerMode = "voyager" | "esri-street" | "esri-satellite";
+
+const TILE_CONFIGS: Record<
+  TileLayerMode,
+  {
+    label: string;
+    url: string;
+    attribution: string;
+    subdomains?: string;
+  }
+> = {
+  voyager: {
+    label: "Đường phố (OSM)",
+    url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+    subdomains: "abcd",
+  },
+  "esri-street": {
+    label: "Bản đồ Chi tiết",
+    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    attribution: "Tiles &copy; Esri &mdash; OpenStreetMap contributors",
+  },
+  "esri-satellite": {
+    label: "Ảnh Vệ tinh",
+    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
+  },
+};
 
 function createHeritagePin(isSelected: boolean): L.DivIcon {
   const bg = isSelected ? "#C59B27" : "#8B2E1E";
@@ -81,14 +112,36 @@ function MapViewportController({
   const map = useMap();
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [map]);
+
+  useEffect(() => {
     if (routeCoords.length > 1) {
       const bounds = L.latLngBounds(routeCoords);
       map.fitBounds(bounds, { padding: [50, 50] });
     } else {
-      map.setView(center, 11, { animate: true });
+      map.setView(center, 10, { animate: true });
     }
   }, [center, routeCoords, map]);
 
+  return null;
+}
+
+function MapClickPicker({
+  onPickLocation,
+}: {
+  onPickLocation?: (lat: number, lng: number) => void;
+}) {
+  useMapEvents({
+    click(e) {
+      if (onPickLocation) {
+        onPickLocation(e.latlng.lat, e.latlng.lng);
+      }
+    },
+  });
   return null;
 }
 
@@ -99,6 +152,7 @@ export default function HeritageMapClient({
   routeInfo,
   onSelectSite,
   onDrawRoute,
+  onPickLocation,
 }: {
   items: MapHeritageNode[];
   userLocation: { lat: number; lng: number; label: string };
@@ -106,7 +160,10 @@ export default function HeritageMapClient({
   routeInfo: MapRouteInfo | null;
   onSelectSite: (item: MapHeritageNode) => void;
   onDrawRoute: (item: MapHeritageNode) => void;
+  onPickLocation?: (lat: number, lng: number) => void;
 }) {
+  const [tileMode, setTileMode] = useState<TileLayerMode>("voyager");
+
   const center: [number, number] = useMemo(() => {
     const selected = items.find((i) => i._id === selectedId);
     if (selected) {
@@ -116,99 +173,137 @@ export default function HeritageMapClient({
   }, [items, selectedId, userLocation]);
 
   const userIcon = useMemo(() => createUserPin(), []);
+  const tileConfig = TILE_CONFIGS[tileMode];
 
   return (
-    <MapContainer
-      center={[userLocation.lat, userLocation.lng]}
-      zoom={10}
-      className="h-[520px] w-full rounded-2xl border border-[#E2D3B8] shadow-inner lg:h-[620px]"
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
+    <div className="relative overflow-hidden rounded-2xl border border-[#E2D3B8] shadow-inner">
+      {/* Thanh chuyển kiểu bản đồ */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D3B8] bg-[#FAF6EE] px-3 py-2 text-xs">
+        <span className="font-medium text-[#5A4A42]">
+          Chạm vào bản đồ để đặt vị trí xuất phát tùy chọn
+        </span>
+        <div className="flex flex-wrap gap-1.5">
+          {(Object.keys(TILE_CONFIGS) as TileLayerMode[]).map((modeKey) => (
+            <button
+              key={modeKey}
+              type="button"
+              onClick={() => setTileMode(modeKey)}
+              className={`rounded-lg px-2.5 py-1 font-semibold transition ${
+                tileMode === modeKey
+                  ? "bg-[#8B2E1E] text-[#FAF6EE]"
+                  : "border border-[#E2D3B8] bg-white text-[#4A3B32] hover:bg-[#F4ECE0]"
+              }`}
+            >
+              {TILE_CONFIGS[modeKey].label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-      <MapViewportController
-        center={center}
-        routeCoords={routeInfo?.coordinates ?? []}
-      />
-
-      {/* Vị trí hiện tại của người dùng */}
-      <Marker
-        position={[userLocation.lat, userLocation.lng]}
-        icon={userIcon}
+      <MapContainer
+        center={[userLocation.lat, userLocation.lng]}
+        zoom={10}
+        className="h-[520px] w-full lg:h-[600px]"
       >
-        <Popup>
-          <div className="text-xs">
-            <p className="font-bold text-[#2B5B5E]">{userLocation.label}</p>
-            <p className="mt-0.5 text-[#5A4A42]">
-              {userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)}
-            </p>
-          </div>
-        </Popup>
-      </Marker>
-
-      {/* Các điểm di sản Hà Tĩnh */}
-      {items.map((item) => {
-        const [lng, lat] = item.location.coordinates;
-        const isSelected = item._id === selectedId;
-        return (
-          <Marker
-            key={item._id}
-            position={[lat, lng]}
-            icon={createHeritagePin(isSelected)}
-            eventHandlers={{
-              click: () => onSelectSite(item),
-            }}
-          >
-            <Popup>
-              <div className="min-w-[210px] space-y-2 text-xs">
-                <span className="inline-block rounded bg-[#F4ECE0] px-2 py-0.5 font-semibold text-[#8B2E1E]">
-                  {item.district}
-                </span>
-                <h4 className="font-serif text-sm font-bold text-[#6E2215]">
-                  {item.title.vi}
-                </h4>
-                <p className="text-[#4A3B32]">{item.address.vi}</p>
-                {typeof item.distanceKm === "number" && (
-                  <p className="font-semibold text-[#2B5B5E]">
-                    Cách bạn: {item.distanceKm} km (đường chim bay)
-                  </p>
-                )}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => onDrawRoute(item)}
-                    className="rounded-lg bg-[#8B2E1E] px-2.5 py-1.5 font-semibold text-white hover:bg-[#6E2215]"
-                  >
-                    Vẽ đường đi
-                  </button>
-                  <a
-                    href={`https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${lat},${lng}&travelmode=driving`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg border border-[#C59B27] bg-[#FAF6EE] px-2.5 py-1.5 font-semibold text-[#6E2215]"
-                  >
-                    Google Maps
-                  </a>
-                </div>
-              </div>
-            </Popup>
-          </Marker>
-        );
-      })}
-
-      {/* Đường đi OSRM */}
-      {routeInfo && routeInfo.coordinates.length > 1 && (
-        <Polyline
-          positions={routeInfo.coordinates}
-          pathOptions={{
-            color: "#8B2E1E",
-            weight: 5,
-            opacity: 0.85,
+        <TileLayer
+          key={tileMode}
+          attribution={tileConfig.attribution}
+          url={tileConfig.url}
+          {...(tileConfig.subdomains
+            ? { subdomains: tileConfig.subdomains }
+            : {})}
+          eventHandlers={{
+            tileerror: () => {
+              if (tileMode === "voyager") {
+                setTileMode("esri-street");
+              }
+            },
           }}
         />
-      )}
-    </MapContainer>
+
+        <MapViewportController
+          center={center}
+          routeCoords={routeInfo?.coordinates ?? []}
+        />
+        <MapClickPicker onPickLocation={onPickLocation} />
+
+        {/* Vị trí hiện tại của người dùng */}
+        <Marker
+          position={[userLocation.lat, userLocation.lng]}
+          icon={userIcon}
+        >
+          <Popup>
+            <div className="text-xs">
+              <p className="font-bold text-[#2B5B5E]">{userLocation.label}</p>
+              <p className="mt-0.5 text-[#5A4A42]">
+                {userLocation.lat.toFixed(4)}, {userLocation.lng.toFixed(4)}
+              </p>
+            </div>
+          </Popup>
+        </Marker>
+
+        {/* Các điểm di sản Hà Tĩnh */}
+        {items.map((item) => {
+          const [lng, lat] = item.location.coordinates;
+          const isSelected = item._id === selectedId;
+          return (
+            <Marker
+              key={item._id}
+              position={[lat, lng]}
+              icon={createHeritagePin(isSelected)}
+              eventHandlers={{
+                click: () => onSelectSite(item),
+              }}
+            >
+              <Popup>
+                <div className="min-w-[210px] space-y-2 text-xs">
+                  <span className="inline-block rounded bg-[#F4ECE0] px-2 py-0.5 font-semibold text-[#8B2E1E]">
+                    {item.district}
+                  </span>
+                  <h4 className="font-serif text-sm font-bold text-[#6E2215]">
+                    {item.title.vi}
+                  </h4>
+                  <p className="text-[#4A3B32]">{item.address.vi}</p>
+                  {typeof item.distanceKm === "number" && (
+                    <p className="font-semibold text-[#2B5B5E]">
+                      Cách bạn: {item.distanceKm} km (đường chim bay)
+                    </p>
+                  )}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => onDrawRoute(item)}
+                      className="rounded-lg bg-[#8B2E1E] px-2.5 py-1.5 font-semibold text-white hover:bg-[#6E2215]"
+                    >
+                      Vẽ đường đi
+                    </button>
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${lat},${lng}&travelmode=driving`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border border-[#C59B27] bg-[#FAF6EE] px-2.5 py-1.5 font-semibold text-[#6E2215]"
+                    >
+                      Google Maps
+                    </a>
+                  </div>
+                </div>
+              </Popup>
+            </Marker>
+          );
+        })}
+
+        {/* Đường đi OSRM */}
+        {routeInfo && routeInfo.coordinates.length > 1 && (
+          <Polyline
+            positions={routeInfo.coordinates}
+            pathOptions={{
+              color: "#8B2E1E",
+              weight: 5,
+              opacity: 0.85,
+            }}
+          />
+        )}
+      </MapContainer>
+    </div>
   );
 }

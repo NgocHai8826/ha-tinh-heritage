@@ -56,6 +56,13 @@
 .leaflet-container {
   font-family: var(--font-be-vietnam), sans-serif;
   z-index: 10;
+  background-color: #EFE5D5;
+}
+
+.leaflet-container img.leaflet-tile,
+.leaflet-container .leaflet-tile {
+  max-width: none !important;
+  max-height: none !important;
 }
 
 .custom-heritage-pin {
