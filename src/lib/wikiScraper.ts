@@ -103,6 +103,20 @@ export function stripHtml(raw: string): string {
     .trim();
 }
 
+function extractWikiTitleFromUrl(url: string | undefined, fallback: string): string {
+  if (!url) return fallback;
+  try {
+    const parsed = new URL(url);
+    const parts = parsed.pathname.split("/wiki/");
+    if (parts[1]) {
+      return decodeURIComponent(parts[1]).replace(/_/g, " ");
+    }
+  } catch {
+    // ignore malformed URL
+  }
+  return fallback;
+}
+
 interface WikiApiPage {
   title?: string;
   extract?: string;
@@ -155,11 +169,16 @@ async function fetchWikipediaExtract(
     const cleanExtract = stripHtml(page.extract ?? "");
     if (!cleanExtract) return null;
 
+    const thumb = page.thumbnail?.source ?? "";
+    const validThumb = /\.(jpg|jpeg|png|webp)/i.test(thumb) ? thumb : "";
+
     return {
       title: page.title ?? title,
       extract: cleanExtract,
-      url: page.fullurl ?? `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,
-      thumbnail: page.thumbnail?.source ?? "",
+      url:
+        page.fullurl ??
+        `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,
+      thumbnail: validThumb,
     };
   } catch {
     return null;
@@ -175,7 +194,7 @@ async function fetchWikimediaCommonsImage(
     generator: "search",
     gsrnamespace: "6",
     gsrsearch: query,
-    gsrlimit: "3",
+    gsrlimit: "5",
     prop: "imageinfo",
     iiprop: "url|extmetadata",
     iiurlwidth: "960",
@@ -198,6 +217,7 @@ async function fetchWikimediaCommonsImage(
         pages?: Record<
           string,
           {
+            title?: string;
             imageinfo?: Array<{
               thumburl?: string;
               url?: string;
@@ -214,9 +234,13 @@ async function fetchWikimediaCommonsImage(
     if (!pages) return null;
 
     for (const key of Object.keys(pages)) {
+      const pageTitle = pages[key]?.title ?? "";
+      // Bỏ qua file vector/icon/flag/map SVG không phải ảnh chụp thực tế
+      if (/\.(svg|pdf|ogg|ogv|webm)$/i.test(pageTitle)) continue;
+
       const info = pages[key]?.imageinfo?.[0];
       const imageUrl = info?.thumburl || info?.url;
-      if (imageUrl && /\.(jpg|jpeg|png|webp)$/i.test(imageUrl)) {
+      if (imageUrl && /\.(jpg|jpeg|png|webp)(\?|$)/i.test(imageUrl)) {
         const artist = stripHtml(
           info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
         );
@@ -235,8 +259,36 @@ async function fetchWikimediaCommonsImage(
   }
 }
 
+function pickBestLiveImage(params: {
+  viThumb?: string;
+  enThumb?: string;
+  commonsImg?: { url: string; attribution: string } | null;
+}): { url: string; attribution: string } | null {
+  if (params.viThumb) {
+    return {
+      url: params.viThumb,
+      attribution:
+        params.commonsImg?.attribution ??
+        "Wikipedia Tiếng Việt / Wikimedia Commons (CC BY-SA)",
+    };
+  }
+  if (params.enThumb) {
+    return {
+      url: params.enThumb,
+      attribution:
+        params.commonsImg?.attribution ??
+        "Wikipedia / Wikimedia Commons (CC BY-SA)",
+    };
+  }
+  if (params.commonsImg?.url) {
+    return params.commonsImg;
+  }
+  return null;
+}
+
 export interface SyncBatchReport {
   processedItems: string[];
+  updatedImages: Array<{ slug: string; imageUrl: string }>;
   newQuestionsCreated: number;
   elapsedMs: number;
   mode: "discovery" | "refresh";
@@ -248,6 +300,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
 
   const limit = Math.min(Math.max(maxItems, 1), 2);
   const processedItems: string[] = [];
+  const updatedImages: Array<{ slug: string; imageUrl: string }> = [];
   let newQuestionsCreated = 0;
   let mode: "discovery" | "refresh" = "discovery";
 
@@ -312,6 +365,12 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         ],
       };
 
+      const bestImage = pickBestLiveImage({
+        viThumb: viWiki?.thumbnail,
+        enThumb: enWiki?.thumbnail,
+        commonsImg,
+      });
+
       const savedDoc = await HeritageItem.findOneAndUpdate(
         { slug: target.slug },
         {
@@ -326,9 +385,9 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
             address: { vi: target.addressVi, en: target.addressEn },
             district: target.district,
             era: target.era,
-            imageUrl: commonsImg?.url || viWiki?.thumbnail || "",
+            imageUrl: bestImage?.url ?? "",
             imageAttribution:
-              commonsImg?.attribution || "Wikimedia Commons / Wikipedia",
+              bestImage?.attribution ?? "Wikimedia Commons / Wikipedia",
             wikiSourceUrl:
               viWiki?.url ??
               `https://vi.wikipedia.org/wiki/${encodeURIComponent(
@@ -346,6 +405,9 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       );
 
       processedItems.push(title.vi);
+      if (bestImage?.url) {
+        updatedImages.push({ slug: target.slug, imageUrl: bestImage.url });
+      }
 
       if (enriched?.quizQuestions?.length) {
         const docs = enriched.quizQuestions.slice(0, 5).map((q) => ({
@@ -371,17 +433,57 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     for (const item of oldestItems) {
       if (Date.now() - startedAt > 7200) break;
 
-      const viWiki = await fetchWikipediaExtract("vi", item.title.vi);
-      const commonsImg =
-        !item.imageUrl ? await fetchWikimediaCommonsImage(item.title.vi) : null;
+      const wikiSearchVi = extractWikiTitleFromUrl(
+        item.wikiSourceUrl,
+        item.title.vi
+      );
+      const commonsQuery = `${wikiSearchVi} Ha Tinh`;
 
-      if (commonsImg?.url && !item.imageUrl) {
-        item.imageUrl = commonsImg.url;
-        item.imageAttribution = commonsImg.attribution;
+      // Quét đồng thời Wikipedia (VI/EN) + Wikimedia Commons để luôn cập nhật thông tin & hình ảnh mới nhất
+      const [viWiki, enWiki, commonsImg] = await Promise.all([
+        fetchWikipediaExtract("vi", wikiSearchVi),
+        fetchWikipediaExtract("en", item.title.en),
+        fetchWikimediaCommonsImage(commonsQuery),
+      ]);
+
+      const bestImage = pickBestLiveImage({
+        viThumb: viWiki?.thumbnail,
+        enThumb: enWiki?.thumbnail,
+        commonsImg,
+      });
+
+      if (bestImage?.url) {
+        item.imageUrl = bestImage.url;
+        item.imageAttribution = bestImage.attribution;
+        updatedImages.push({ slug: item.slug, imageUrl: bestImage.url });
       }
-      if (viWiki?.url && !item.wikiSourceUrl) {
+
+      if (viWiki?.url) {
         item.wikiSourceUrl = viWiki.url;
       }
+
+      // Nếu còn quỹ thời gian và có GEMINI_API_KEY + dữ liệu Wiki mới, chuẩn hóa lại mô tả song ngữ
+      if (
+        Date.now() - startedAt < 5200 &&
+        process.env.GEMINI_API_KEY &&
+        viWiki?.extract
+      ) {
+        const enriched = await enrichHeritageWithGemini({
+          nameVi: item.title.vi,
+          nameEn: item.title.en,
+          rawTextVi: viWiki.extract,
+          rawTextEn: enWiki?.extract ?? item.description.en,
+          district: item.district,
+          category: item.category,
+        });
+        if (enriched) {
+          item.summary = enriched.summary;
+          item.description = enriched.description;
+          item.history = enriched.history;
+          item.highlights = enriched.highlights;
+        }
+      }
+
       item.lastSyncedAt = new Date();
       await item.save();
       processedItems.push(item.title.vi);
@@ -422,6 +524,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
 
   return {
     processedItems,
+    updatedImages,
     newQuestionsCreated,
     elapsedMs: Date.now() - startedAt,
     mode,
