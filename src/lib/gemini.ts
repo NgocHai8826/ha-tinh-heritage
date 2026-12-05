@@ -41,6 +41,14 @@ export async function enrichHeritageWithGemini(input: {
 
   const ai = getGeminiClient();
 
+  const celebrityRequirement =
+    input.category === "celebrity"
+      ? `\nYÊU CẦU RIÊNG CHO BÀI DANH NHÂN:
+- Phần "description" (3-4 câu) BẮT BUỘC phải nêu rõ: (1) Vị trí tọa lạc cụ thể của khu lưu niệm, nhà thờ họ hoặc khu mộ tưởng niệm danh nhân tại Hà Tĩnh (${input.district}), và (2) Khung cảnh thiên nhiên, không gian kiến trúc xung quanh khu di tích (ví dụ cây cối, sông núi, khuôn viên sân vườn, nhà trưng bày) giúp người đọc dễ hình dung.
+- Phần "highlights" cần có ít nhất 1 mục mô tả vị trí và cảnh quan quanh khu di tích danh nhân.`
+      : `\nYÊU CẦU NỘI DUNG DI SẢN / DANH THẮNG:
+- Tập trung khắc họa giá trị danh lam thắng cảnh, điểm du lịch nổi tiếng hoặc di tích lịch sử - văn hóa; KHÔNG viết theo lối thống kê hành chính xã/huyện.`;
+
   const prompt = `Bạn là chuyên gia biên tập Di sản Văn hóa Hà Tĩnh và dịch giả Việt - Anh.
 Dựa trên dữ liệu Wikipedia thô sau đây về "${input.nameVi}" (${input.district}, Hà Tĩnh, loại: ${input.category}):
 
@@ -49,8 +57,9 @@ ${input.rawTextVi.slice(0, 3200)}
 
 --- NGUỒN TIẾNG ANH ---
 ${input.rawTextEn.slice(0, 2000)}
+${celebrityRequirement}
 
-Hãy chuẩn hóa văn phong trang trọng, chính xác lịch sử, KHÔNG bịa đặt thông tin ngoài nguồn cung cấp, và trả về đúng JSON hợp lệ (không bọc markdown) theo cấu trúc sau:
+Hãy chuẩn hóa văn phong trang trọng, giàu hình ảnh thực tế, chính xác lịch sử, KHÔNG bịa đặt thông tin ngoài nguồn cung cấp, và trả về đúng JSON hợp lệ (không bọc markdown) theo cấu trúc sau:
 {
   "title": { "vi": "Tên chuẩn tiếng Việt", "en": "Standard English Title" },
   "summary": { "vi": "Tóm tắt súc tích 1-2 câu tiếng Việt", "en": "Concise 1-2 sentence English summary" },

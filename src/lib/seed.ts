@@ -90,26 +90,45 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Dọn các bài lạc chủ đề (bóng đá, Hà Nội, Chùa Hương Hà Nội...) nếu từng bị quét nhầm ở phiên bản cũ
+  // Dọn các bài lạc chủ đề (bóng đá, Hà Nội, Chùa Hương Hà Nội...) và bài đơn vị hành chính (xã, huyện, thị trấn, phường, thành phố...) nếu từng bị quét nhầm ở phiên bản cũ
   await HeritageItem.deleteMany({
     isSeeded: false,
     $or: [
-      { slug: { $in: ["chua-huong", "chua-ha", "chua-ha-ha-tinh"] } },
+      {
+        slug: {
+          $in: [
+            "chua-huong",
+            "chua-ha",
+            "chua-ha-ha-tinh",
+            "bien-xuan-thanh-nghi-xuan",
+            "khu-du-lich-son-kim-huong-son",
+            "bien-thach-hai-quynh-vien",
+            "thanh-pho-ha-tinh",
+          ],
+        },
+      },
       { slug: /ha-noi|bong-da|kinh-dich|song-lam-nghe-an/i },
       {
         "title.vi":
-          /câu lạc bộ bóng đá|kình địch bóng đá|thủ đô nước cộng hòa|chùa hà/i,
+          /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh)\b|câu lạc bộ bóng đá|kình địch bóng đá|thủ đô nước cộng hòa|chùa hà/i,
+      },
+      {
+        "summary.vi":
+          /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|đơn vị hành chính|xã thuộc huyện)\b/i,
       },
     ],
   }).catch(() => undefined);
 
-  // Đồng bộ chính xác gallery theo đúng chủ đề của từng bản ghi seed (loại bỏ mọi ảnh lạc chủ đề từ bản cũ nếu có)
+  // Đồng bộ chính xác gallery và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
   await HeritageItem.bulkWrite(
     SEED_HERITAGE_ITEMS.map((item) => ({
       updateOne: {
         filter: { slug: item.slug },
         update: {
           $set: {
+            description: item.description,
+            history: item.history,
+            highlights: item.highlights,
             imageUrl: item.imageUrl,
             imageAttribution: item.imageAttribution,
             gallery: item.gallery,

@@ -115,6 +115,11 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         caption: "Toàn cảnh dãy Hồng Lĩnh nhìn từ phía Can Lộc",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/N%C3%BAi_H%E1%BB%93ng_L%C4%A9nh%2C_nh%C3%ACn_t%E1%BB%AB_x%C3%A3_V%C6%B0%E1%BB%A3ng_L%E1%BB%99c%2C_huy%E1%BB%87n_Can_L%E1%BB%99c%2C_t%E1%BB%89nh_H%C3%A0_T%C4%A9nh.jpg/960px-N%C3%BAi_H%E1%BB%93ng_L%C4%A9nh%2C_nh%C3%ACn_t%E1%BB%AB_x%C3%A3_V%C6%B0%E1%BB%A3ng_L%E1%BB%99c%2C_huy%E1%BB%87n_Can_L%E1%BB%99c%2C_t%E1%BB%89nh_H%C3%A0_T%C4%A9nh.jpg",
+        caption: "Dãy Hồng Lĩnh hùng vĩ quanh vùng Can Lộc - Chùa Hương Tích",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_(H%C3%A0_T%C4%A9nh)",
     coordinates: [105.7885, 18.5142],
@@ -171,9 +176,19 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
       {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/T%C6%B0%E1%BB%A3ng_%C4%91%C3%A0i.jpg/960px-T%C6%B0%E1%BB%A3ng_%C4%91%C3%A0i.jpg",
+        caption: "Tượng đài 10 nữ anh hùng liệt sĩ tại Khu di tích Ngã ba Đồng Lộc",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
         url: "https://thumb.wikimedia.org/wikipedia/vi/thumb/0/04/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c.jpg/960px-Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c.jpg",
         caption: "Khu tượng đài và khuôn viên Ngã ba Đồng Lộc",
         attribution: "Wikipedia Tiếng Việt",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/S%C3%B4ng_Ngh%C3%A8n%2C_%C4%91o%E1%BA%A1n_qua_Can_L%E1%BB%99c.JPG/960px-S%C3%B4ng_Ngh%C3%A8n%2C_%C4%91o%E1%BA%A1n_qua_Can_L%E1%BB%99c.JPG",
+        caption: "Cảnh quan sông Nghèn vùng Can Lộc gần Khu di tích Ngã ba Đồng Lộc",
+        attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c",
@@ -191,12 +206,12 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
       en: "Special National Relic in the hometown of World Cultural Celebrity Nguyen Du, author of the immortal literary masterpiece The Tale of Kieu.",
     },
     description: {
-      vi: "Quần thể di tích rộng lớn bên dòng sông Lam gồm Nhà thờ dòng họ Nguyễn Tiên Điền, Nhà tư văn, Đàn tế, Bảo tàng trưng bày hàng nghìn hiện vật quý về cuộc đời Nguyễn Du và các ấn bản Truyện Kiều bằng hơn 20 ngôn ngữ trên thế giới.",
-      en: "Set near the Lam River, the complex encompasses the Nguyen Tien Dien Ancestral Temple, Literary Hall, Memorial Altar, and a museum showcasing priceless artifacts and translations of The Tale of Kieu in over 20 languages.",
+      vi: "Khu lưu niệm tọa lạc tại làng cổ Tiên Điền (thị trấn Tiên Điền, huyện Nghi Xuân, Hà Tĩnh), nằm bên hạ lưu dòng sông Lam yên bình. Bao quanh quần thể là vườn cây cổ thụ rợp bóng mát, hồ sen thanh tịnh, Nhà thờ dòng họ Nguyễn Tiên Điền, Nhà tư văn, Đàn tế, khu mộ cụ Nguyễn Du giữa cánh đồng Cùng và Bảo tàng trưng bày hàng nghìn hiện vật quý cùng các ấn bản Truyện Kiều bằng hơn 20 ngôn ngữ.",
+      en: "Located in historic Tien Dien Village (Nghi Xuan District, Ha Tinh) beside the tranquil lower Lam River, the memorial complex is framed by shaded heritage gardens, lotus ponds, the Nguyen Ancestral Temple, Literary Hall, and exhibition museum housing rare artifacts and over 20 language editions of The Tale of Kieu.",
     },
     history: {
-      vi: "Nguyễn Du (1765–1820), tự Tố Như, hiệu Thanh Hiên, xuất thân trong dòng họ danh giá ở làng Tiên Điền. Năm 2013, UNESCO đã vinh danh ông là Danh nhân văn hóa thế giới nhân dịp kỷ niệm 250 năm ngày sinh.",
-      en: "Nguyen Du (1765–1820), pen name To Nhu and Thanh Hien, hailed from the scholarly Nguyen lineage of Tien Dien village. In 2013, UNESCO honored him as a World Cultural Celebrity on the 250th anniversary of his birth.",
+      vi: "Nguyễn Du (1765–1820), tự Tố Như, hiệu Thanh Hiên, xuất thân trong dòng họ khoa bảng danh giá tại Tiên Điền — nơi cảnh sắc sông Lam, núi Hồng nuôi dưỡng hồn thơ nhân đạo sâu sắc của ông. Năm 2013, UNESCO đã vinh danh ông là Danh nhân văn hóa thế giới nhân dịp kỷ niệm 250 năm ngày sinh.",
+      en: "Nguyen Du (1765–1820), pen name To Nhu and Thanh Hien, was born into the renowned scholarly lineage of Tien Dien, surrounded by the serene Lam River and Hong Linh mountains. In 2013, UNESCO honored him as a World Cultural Celebrity on the 250th anniversary of his birth.",
     },
     highlights: {
       vi: [
@@ -222,23 +237,38 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     gallery: [
       {
         url: "https://upload.wikimedia.org/wikipedia/commons/e/e3/T%C6%B0%E1%BB%A3ng_%C4%91%C3%A0i_c%E1%BB%A5_Nguy%E1%BB%85n_Du.jpg",
-        caption: "Tượng đài Đại thi hào Nguyễn Du",
+        caption: "Tượng đài Đại thi hào Nguyễn Du tại Khu lưu niệm Tiên Điền",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Nh%C3%A0_th%E1%BB%9D_c%E1%BB%A5_Nguy%E1%BB%85n_Du.jpg/960px-Nh%C3%A0_th%E1%BB%9D_c%E1%BB%A5_Nguy%E1%BB%85n_Du.jpg",
+        caption: "Nhà thờ Đại thi hào Nguyễn Du tại xã Tiên Điền, Nghi Xuân",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/b/b5/T%E1%BB%AB_%C4%91%C6%B0%E1%BB%9Dng_c%E1%BB%A5_Nguy%E1%BB%85n_Du.jpg",
+        caption: "Không gian cổ kính Từ đường cụ Nguyễn Du",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/3/37/T%C6%B0%E1%BB%A3ng_%C4%90%E1%BA%A1i_thi_h%C3%A0o_Nguy%E1%BB%85n_Du.jpg",
+        caption: "Tượng Đại thi hào Nguyễn Du trong khuôn viên di tích",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
       {
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Tomb_of_Nguy%E1%BB%85n_Du_and_students_from_Vinh_Middle_School.jpg/960px-Tomb_of_Nguy%E1%BB%85n_Du_and_students_from_Vinh_Middle_School.jpg",
-        caption: "Khu mộ Đại thi hào Nguyễn Du tại Tiên Điền, Nghi Xuân",
+        caption: "Khu mộ Đại thi hào Nguyễn Du tại cánh đồng Cùng, Tiên Điền",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
       {
         url: "https://upload.wikimedia.org/wikipedia/commons/3/31/Ti%C3%AAn_%C4%90i%E1%BB%81n.jpg",
-        caption: "Không gian Khu lưu niệm Nguyễn Du tại làng Tiên Điền",
+        caption: "Khung cảnh vùng quê Tiên Điền, huyện Nghi Xuân",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
       {
-        url: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Seal_of_Nguy%E1%BB%85n_Du_%28%E9%98%AE%E6%94%B8%29_from_a_book_cover_-_Nh%C3%A2n_D%C3%A2n.png",
-        caption: "Ấn triện Nguyễn Du lưu dấu di sản văn học",
-        attribution: "Wikimedia Commons (Public Domain)",
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/S%C3%B4ng_Lam%2C_%C4%91o%E1%BA%A1n_qua_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Lam%2C_%C4%91o%E1%BA%A1n_qua_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Sông Lam đoạn qua Nghi Xuân — khung cảnh thiên nhiên quanh quê hương Nguyễn Du",
+        attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Du",
@@ -356,8 +386,8 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
       en: "Tomb and memorial complex of Great Physician Le Huu Trac in Huong Son — Vietnam's patron master of traditional medicine honored by UNESCO in 2023.",
     },
     description: {
-      vi: "Khu di tích gồm Nhà thờ Hải Thượng Lãn Ông tại xã Quang Diệm (quê ngoại nơi ông ẩn cư, bốc thuốc và viết sách) và Khu mộ cùng Tượng đài uy nghi trên núi Minh Tự, xã Sơn Trung bên bờ sông Ngàn Phố.",
-      en: "The site comprises the Ancestral Shrine in Quang Diem where he practiced medicine and wrote treatises, alongside his hillside tomb and monument on Minh Tu Mountain overlooking the Ngan Pho River.",
+      vi: "Khu di tích gồm hai cụm không gian đặc sắc tại Hương Sơn: Nhà thờ Đại danh y tại thôn Bảo Thượng (xã Quang Diệm) ẩn mình giữa vườn thuốc nam xanh mát, và Quần thể mộ - Tượng đài uy nghi tọa lạc trên sườn núi Minh Tự (xã Sơn Trung). Đứng từ khu mộ nhìn xuống là khung cảnh núi non trập trùng bao bọc dòng sông Ngàn Phố thơ mộng uốn lượn bên thung lũng Hương Sơn.",
+      en: "The complex spans two scenic locations in Huong Son: the Ancestral Shrine nestled amid medicinal gardens in Bao Thuong Village (Quang Diem Commune) and the hillside tomb and monument on Minh Tu Mountain (Son Trung Commune), surrounded by lush pine hills overlooking the poetic Ngan Pho River valley.",
     },
     history: {
       vi: "Lê Hữu Trác (1724–1791) dành hơn 30 năm sống tại Bàu Thượng, Hương Sơn để chữa bệnh cứu người và biên soạn bộ 'Hải Thượng Y Tông Tâm Lĩnh' gồm 28 tập, 66 quyển. Tháng 11/2023, UNESCO thông qua nghị quyết vinh danh kỷ niệm 300 năm ngày sinh của ông.",
@@ -400,6 +430,11 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         caption: "Trang sách cổ bộ y thư Hải Thượng Y Tông Tâm Lĩnh",
         attribution: "Wikimedia Commons (Public Domain)",
       },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ngan_Pho_River.JPG/960px-Ngan_Pho_River.JPG",
+        caption: "Dòng sông Ngàn Phố trước núi Minh Tự — khung cảnh thiên nhiên quanh khu mộ Hải Thượng Lãn Ông",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/L%C3%AA_H%E1%BB%AFu_Tr%C3%A1c",
     coordinates: [105.4517, 18.4986],
@@ -416,8 +451,8 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
       en: "Memorial and resting place of Tran Phu — the first General Secretary of the Communist Party of Vietnam, on Quan Hoi Hill beside the La River.",
     },
     description: {
-      vi: "Tọa lạc trên đỉnh núi Quần Hội xanh mát thuộc xã Tùng Ảnh, vùng đất địa linh nhân kiệt Đức Thọ, khu di tích hướng mặt ra dòng sông La hiền hòa, lưu giữ nhiều hiện vật quý về cuộc đời hoạt động cách mạng của Trần Phú.",
-      en: "Set atop verdant Quan Hoi Hill in Tung Anh, Duc Tho, the memorial faces the tranquil La River and houses historical artifacts chronicling Tran Phu's revolutionary life.",
+      vi: "Khu di tích tọa lạc tại thôn Châu Phong, xã Tùng Ảnh, huyện Đức Thọ — khu lăng mộ nằm trang nghiêm trên đỉnh đồi Quần Hội xanh rì rặng thông, lưng tựa núi non và mặt hướng thẳng xuống dòng sông La hiền hòa nơi hợp lưu bến Tam Soa. Trong khuôn viên yên tĩnh rợp bóng cây cổ thụ còn có Nhà tưởng niệm và khu trưng bày nhiều tư liệu quý về cuộc đời hoạt động cách mạng của đồng chí Trần Phú.",
+      en: "Located in Chau Phong Village, Tung Anh Commune, Duc Tho District, the memorial sits atop pine-shaded Quan Hoi Hill facing the tranquil La River at the Tam Soa confluence, surrounded by serene rural greenery and housing an exhibition hall chronicling Tran Phu's revolutionary life.",
     },
     history: {
       vi: "Trần Phú (1904–1931) là người soạn thảo Luận cương Chính trị năm 1930 và giữ cương vị Tổng Bí thư đầu tiên của Đảng khi mới 26 tuổi. Câu nói bất hủ của ông trước lúc hy sinh: 'Hãy giữ vững chí khí chiến đấu!' mãi khắc sâu trong lòng dân tộc.",
@@ -470,6 +505,11 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         caption: "Di tích 90 Thợ Nhuộm — nơi đồng chí Trần Phú viết Luận cương Chính trị 1930",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/S%C3%B4ng_La%2C_%C4%91o%E1%BA%A1n_qua_%C4%90%E1%BB%A9c_Th%E1%BB%8D%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_La%2C_%C4%91o%E1%BA%A1n_qua_%C4%90%E1%BB%A9c_Th%E1%BB%8D%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Sông La đoạn qua Đức Thọ — khung cảnh thiên nhiên ngay dưới chân đồi Quần Hội",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_Ph%C3%BA",
     coordinates: [105.6133, 18.5269],
@@ -512,9 +552,34 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "TP. Hà Tĩnh",
     era: "Thế kỷ XIX (Thời Nguyễn)",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/3/3f/Toancanhthixa.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/C%E1%BB%A7a_H%E1%BA%ADu_%28C%E1%BB%95ng_ph%C3%ADa_b%E1%BA%AFcTh%C3%A0nh_Sen%29_v%C3%A0_c%E1%BA%A7u_%C4%90%E1%BB%93ng_Vinh.jpg/960px-C%E1%BB%A7a_H%E1%BA%ADu_%28C%E1%BB%95ng_ph%C3%ADa_b%E1%BA%AFcTh%C3%A0nh_Sen%29_v%C3%A0_c%E1%BA%A7u_%C4%90%E1%BB%93ng_Vinh.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     gallery: [
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/C%E1%BB%A7a_H%E1%BA%ADu_%28C%E1%BB%95ng_ph%C3%ADa_b%E1%BA%AFcTh%C3%A0nh_Sen%29_v%C3%A0_c%E1%BA%A7u_%C4%90%E1%BB%93ng_Vinh.jpg/960px-C%E1%BB%A7a_H%E1%BA%ADu_%28C%E1%BB%95ng_ph%C3%ADa_b%E1%BA%AFcTh%C3%A0nh_Sen%29_v%C3%A0_c%E1%BA%A7u_%C4%90%E1%BB%93ng_Vinh.jpg",
+        caption: "Cửa Hậu (Cổng phía Bắc Thành Sen) và cầu Đồng Vinh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/H%C3%A0o_Th%C3%A0nh_Sen.jpg/960px-H%C3%A0o_Th%C3%A0nh_Sen.jpg",
+        caption: "Hệ thống hào nước bao quanh di tích Thành Sen cổ",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/C%E1%BB%ADa_Ti%E1%BB%81n_Th%C3%A0nh_Sen.png/960px-C%E1%BB%ADa_Ti%E1%BB%81n_Th%C3%A0nh_Sen.png",
+        caption: "Di tích Cửa Tiền Thành cổ Hà Tĩnh (Thành Sen)",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Kh%C3%B4ng_%E1%BA%A3nh_Th%C3%A0nh_Sen.png/960px-Kh%C3%B4ng_%E1%BA%A3nh_Th%C3%A0nh_Sen.png",
+        caption: "Không ảnh tư liệu toàn cảnh Thành Sen lịch sử",
+        attribution: "Wikimedia Commons (Public Domain)",
+      },
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/1/1b/S%C6%A1_%C4%91%E1%BB%93_Th%C3%A0nh_sen_%28theo_kh%C3%B4ng_%E1%BA%A3nh_1924-1928%29.png",
+        caption: "Sơ đồ cấu trúc Thành Sen theo không ảnh 1924–1928",
+        attribution: "Wikimedia Commons (Public Domain)",
+      },
       {
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/B%E1%BA%A3n_v%E1%BA%BD_th%C3%A0nh_H%C3%A0_T%C4%A9nh_01.jpg/960px-B%E1%BA%A3n_v%E1%BA%BD_th%C3%A0nh_H%C3%A0_T%C4%A9nh_01.jpg",
         caption: "Bản vẽ cổ Thành cổ Hà Tĩnh (tư liệu 01)",
@@ -529,21 +594,6 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/B%E1%BA%A3n_v%E1%BA%BD_th%C3%A0nh_H%C3%A0_Thanh%2C_H%C3%A0_T%C4%A9nh.jpg/960px-B%E1%BA%A3n_v%E1%BA%BD_th%C3%A0nh_H%C3%A0_Thanh%2C_H%C3%A0_T%C4%A9nh.jpg",
         caption: "Bản vẽ lịch sử thành Hà Thanh, Hà Tĩnh",
         attribution: "Wikimedia Commons (Public Domain)",
-      },
-      {
-        url: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Toancanhthixa.jpg",
-        caption: "Toàn cảnh thành phố Hà Tĩnh nhìn từ trên cao",
-        attribution: "Wikimedia Commons (CC BY-SA)",
-      },
-      {
-        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/H%C3%A0_T%C4%A9nh_view_from_Sailing_Tower.jpg/960px-H%C3%A0_T%C4%A9nh_view_from_Sailing_Tower.jpg",
-        caption: "Đô thị trung tâm TP. Hà Tĩnh",
-        attribution: "Wikimedia Commons (CC BY-SA)",
-      },
-      {
-        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/V%C3%B2ng_xoay_H%C3%A0_T%C4%A9nh.jpg/960px-V%C3%B2ng_xoay_H%C3%A0_T%C4%A9nh.jpg",
-        caption: "Khu vực trung tâm Thành Sen, TP. Hà Tĩnh",
-        attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_H%C3%A0_T%C4%A9nh",

@@ -9,6 +9,8 @@ interface WikiTarget {
   wikiTitleVi: string;
   wikiTitleEn: string;
   commonsQuery: string;
+  commonsCategory?: string;
+  imageKeywords?: string[];
   category: HeritageCategory;
   district: string;
   era: string;
@@ -23,11 +25,12 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Phan Đình Phùng",
     wikiTitleEn: "Phan Đình Phùng",
     commonsQuery: "Phan Dinh Phung",
+    imageKeywords: ["phan dinh phung", "dongthai", "tung anh", "song la", "duc tho"],
     category: "celebrity",
     district: "Đức Thọ",
     era: "1847 – 1896",
-    addressVi: "Xã Tùng Ảnh, huyện Đức Thọ, tỉnh Hà Tĩnh",
-    addressEn: "Tung Anh Commune, Duc Tho District, Ha Tinh Province",
+    addressVi: "Làng Đông Thái, xã Tùng Ảnh, huyện Đức Thọ, tỉnh Hà Tĩnh",
+    addressEn: "Dong Thai Village, Tung Anh Commune, Duc Tho District, Ha Tinh Province",
     coordinates: [105.6225, 18.5321],
   },
   {
@@ -35,11 +38,13 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Hà Huy Tập",
     wikiTitleEn: "Hà Huy Tập",
     commonsQuery: "Ha Huy Tap",
+    commonsCategory: "Category:Hà Huy Tập",
+    imageKeywords: ["ha huy tap", "cam hung"],
     category: "celebrity",
     district: "Cẩm Xuyên",
     era: "1906 – 1941",
-    addressVi: "Xã Cẩm Hưng, huyện Cẩm Xuyên, tỉnh Hà Tĩnh",
-    addressEn: "Cam Hung Commune, Cam Xuyen District, Ha Tinh Province",
+    addressVi: "Thôn Kim Nặc, xã Cẩm Hưng, huyện Cẩm Xuyên, tỉnh Hà Tĩnh",
+    addressEn: "Kim Nac Village, Cam Hung Commune, Cam Xuyen District, Ha Tinh Province",
     coordinates: [105.9834, 18.2689],
   },
   {
@@ -47,6 +52,7 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Núi Hồng Lĩnh",
     wikiTitleEn: "Hồng Lĩnh mountain",
     commonsQuery: "Hong Linh Ha Tinh",
+    imageKeywords: ["nui hong linh", "hong linh", "ngan hong"],
     category: "landmark",
     district: "Thị xã Hồng Lĩnh",
     era: "Danh thắng Non Hồng",
@@ -56,14 +62,15 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
   },
   {
     slug: "hoanh-son-quan-deo-ngang",
-    wikiTitleVi: "Đèo Ngang",
+    wikiTitleVi: "Hoành Sơn quan",
     wikiTitleEn: "Ngang Pass",
-    commonsQuery: "Deo Ngang Hoanh Son Quan",
+    commonsQuery: "Hoanh Son Quan",
+    imageKeywords: ["hoanh son quan", "hoanh son", "deo ngang", "ham deo ngang"],
     category: "relic",
     district: "Thị xã Kỳ Anh",
     era: "1833 (Thời Minh Mạng)",
-    addressVi: "Xã Kỳ Nam, thị xã Kỳ Anh, tỉnh Hà Tĩnh",
-    addressEn: "Ky Nam Commune, Ky Anh Town, Ha Tinh Province",
+    addressVi: "Đỉnh đèo Ngang, xã Kỳ Nam, thị xã Kỳ Anh, tỉnh Hà Tĩnh",
+    addressEn: "Ngang Pass Summit, Ky Nam Commune, Ky Anh Town, Ha Tinh Province",
     coordinates: [106.4052, 17.9536],
   },
   {
@@ -71,11 +78,13 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Nguyễn Công Trứ",
     wikiTitleEn: "Nguyễn Công Trứ",
     commonsQuery: "Nguyen Cong Tru",
+    commonsCategory: "Category:Nguyễn Công Trứ",
+    imageKeywords: ["nguyen cong tru", "song lam", "nghi xuan"],
     category: "celebrity",
     district: "Nghi Xuân",
     era: "1778 – 1858",
-    addressVi: "Xã Xuân Giang, huyện Nghi Xuân, tỉnh Hà Tĩnh",
-    addressEn: "Xuan Giang Commune, Nghi Xuan District, Ha Tinh Province",
+    addressVi: "Thôn Lam Thủy, xã Xuân Giang, huyện Nghi Xuân, tỉnh Hà Tĩnh",
+    addressEn: "Lam Thuy Village, Xuan Giang Commune, Nghi Xuan District, Ha Tinh Province",
     coordinates: [105.7812, 18.6624],
   },
   {
@@ -83,11 +92,12 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Vườn quốc gia Vũ Quang",
     wikiTitleEn: "Vũ Quang National Park",
     commonsQuery: "Vu Quang National Park",
+    imageKeywords: ["vu quang", "song ngan sau", "ngan sau"],
     category: "landmark",
     district: "Vũ Quang",
     era: "Vườn Di sản ASEAN",
-    addressVi: "Thị trấn Vũ Quang, huyện Vũ Quang, tỉnh Hà Tĩnh",
-    addressEn: "Vu Quang Town, Vu Quang District, Ha Tinh Province",
+    addressVi: "Vùng núi Trường Sơn, huyện Vũ Quang, tỉnh Hà Tĩnh",
+    addressEn: "Truong Son Range, Vu Quang District, Ha Tinh Province",
     coordinates: [105.415, 18.308],
   },
   {
@@ -95,11 +105,12 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Mộc bản trường học Phúc Giang",
     wikiTitleEn: "Truong Luu Village",
     commonsQuery: "Truong Luu Ha Tinh",
+    imageKeywords: ["truong luu", "phuc giang", "moc ban", "quang thuan"],
     category: "relic",
     district: "Can Lộc",
     era: "Thế kỷ XVIII (Di sản UNESCO)",
-    addressVi: "Xã Kim Song Trường, huyện Can Lộc, tỉnh Hà Tĩnh",
-    addressEn: "Kim Song Truong Commune, Can Loc District, Ha Tinh Province",
+    addressVi: "Làng Trường Lưu, xã Kim Song Trường, huyện Can Lộc, tỉnh Hà Tĩnh",
+    addressEn: "Truong Luu Village, Kim Song Truong Commune, Can Loc District, Ha Tinh Province",
     coordinates: [105.7108, 18.4724],
   },
   {
@@ -107,35 +118,38 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Đền Chợ Củi",
     wikiTitleEn: "Cho Cui Temple",
     commonsQuery: "Den Cho Cui Ha Tinh",
+    imageKeywords: ["cho cui", "hoang muoi", "nghi xuan"],
     category: "relic",
     district: "Nghi Xuân",
     era: "Thế kỷ XV – XIX",
-    addressVi: "Xã Xuân Hồng, huyện Nghi Xuân, tỉnh Hà Tĩnh",
-    addressEn: "Xuan Hong Commune, Nghi Xuan District, Ha Tinh Province",
+    addressVi: "Chân núi Ngũ Mã, xã Xuân Hồng, huyện Nghi Xuân, tỉnh Hà Tĩnh",
+    addressEn: "Foot of Ngu Ma Mountain, Xuan Hong Commune, Nghi Xuan District, Ha Tinh Province",
     coordinates: [105.7176, 18.5839],
   },
   {
-    slug: "bien-xuan-thanh-nghi-xuan",
-    wikiTitleVi: "Xuân Thành, Nghi Xuân",
-    wikiTitleEn: "Xuan Thanh Beach Ha Tinh",
-    commonsQuery: "Xuan Thanh Nghi Xuan Ha Tinh",
-    category: "landmark",
-    district: "Nghi Xuân",
-    era: "Khu du lịch biển",
-    addressVi: "Xã Xuân Thành, huyện Nghi Xuân, tỉnh Hà Tĩnh",
-    addressEn: "Xuan Thanh Commune, Nghi Xuan District, Ha Tinh Province",
-    coordinates: [105.8147, 18.6184],
+    slug: "khu-tuong-niem-ly-tu-trong",
+    wikiTitleVi: "Lý Tự Trọng",
+    wikiTitleEn: "Lý Tự Trọng",
+    commonsQuery: "Ly Tu Trong",
+    imageKeywords: ["ly tu trong", "cong vien ly tu trong", "thach ha"],
+    category: "celebrity",
+    district: "Thạch Hà",
+    era: "1914 – 1931",
+    addressVi: "Khu tưởng niệm xã Việt Tiến, huyện Thạch Hà, tỉnh Hà Tĩnh",
+    addressEn: "Viet Tien Commune Memorial Site, Thach Ha District, Ha Tinh Province",
+    coordinates: [105.8472, 18.4112],
   },
   {
     slug: "chua-chan-tien-loc-ha",
     wikiTitleVi: "Chùa Chân Tiên",
     wikiTitleEn: "Chan Tien Pagoda Ha Tinh",
     commonsQuery: "Chua Chan Tien Ha Tinh",
+    imageKeywords: ["chan tien", "thinh loc", "loc ha"],
     category: "landmark",
     district: "Lộc Hà",
     era: "Thế kỷ XIII (Thời Trần)",
-    addressVi: "Xã Thịnh Lộc, huyện Lộc Hà, tỉnh Hà Tĩnh",
-    addressEn: "Thinh Loc Commune, Loc Ha District, Ha Tinh Province",
+    addressVi: "Núi Tiên Am, xã Thịnh Lộc, huyện Lộc Hà, tỉnh Hà Tĩnh",
+    addressEn: "Tien Am Mountain, Thinh Loc Commune, Loc Ha District, Ha Tinh Province",
     coordinates: [105.8758, 18.4819],
   },
   {
@@ -143,11 +157,12 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Nguyễn Thiếp",
     wikiTitleEn: "Nguyễn Thiếp",
     commonsQuery: "Nguyen Thiep Ha Tinh",
+    imageKeywords: ["nguyen thiep", "la son phu tu", "song la", "duc tho"],
     category: "celebrity",
     district: "Đức Thọ",
     era: "1723 – 1804",
-    addressVi: "Xã Kim Song Trường & huyện Đức Thọ, tỉnh Hà Tĩnh",
-    addressEn: "Duc Tho District, Ha Tinh Province",
+    addressVi: "Núi Thiên Nhẫn & xã Kim Song Trường, huyện Đức Thọ - Can Lộc, Hà Tĩnh",
+    addressEn: "Thien Nhan Mountain & Duc Tho District, Ha Tinh Province",
     coordinates: [105.6291, 18.5082],
   },
   {
@@ -155,11 +170,12 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Nguyễn Biểu",
     wikiTitleEn: "Nguyen Bieu",
     commonsQuery: "Nguyen Bieu Duc Tho",
+    imageKeywords: ["nguyen bieu", "yen ho", "duc tho", "song la"],
     category: "celebrity",
     district: "Đức Thọ",
     era: "Thế kỷ XV (Thời Hậu Trần)",
-    addressVi: "Xã Yên Hồ, huyện Đức Thọ, tỉnh Hà Tĩnh",
-    addressEn: "Yen Ho Commune, Duc Tho District, Ha Tinh Province",
+    addressVi: "Đền thờ Nghĩa vương Nguyễn Biểu, xã Yên Hồ, huyện Đức Thọ, Hà Tĩnh",
+    addressEn: "Nguyen Bieu Temple, Yen Ho Commune, Duc Tho District, Ha Tinh Province",
     coordinates: [105.6431, 18.5512],
   },
   {
@@ -167,57 +183,107 @@ const DISCOVERY_TARGETS: WikiTarget[] = [
     wikiTitleVi: "Lê Khôi",
     wikiTitleEn: "Le Khoi Temple Ha Tinh",
     commonsQuery: "Den Le Khoi Ha Tinh",
-    category: "relic",
+    imageKeywords: ["le khoi", "chieu trung", "cua sot"],
+    category: "celebrity",
     district: "Lộc Hà",
     era: "Thế kỷ XV (Thời Lê sơ)",
-    addressVi: "Cửa Sót, xã Thạch Kim, huyện Lộc Hà, tỉnh Hà Tĩnh",
-    addressEn: "Cua Sot, Loc Ha District, Ha Tinh Province",
+    addressVi: "Đền Chiêu Trưng chân núi Long Ngâm, cửa biển Cửa Sót, Lộc Hà, Hà Tĩnh",
+    addressEn: "Chieu Trung Temple at Cua Sot Estuary, Loc Ha District, Ha Tinh Province",
     coordinates: [105.9154, 18.4581],
+  },
+  {
+    slug: "hoang-xuan-han-duc-tho",
+    wikiTitleVi: "Hoàng Xuân Hãn",
+    wikiTitleEn: "Hoàng Xuân Hãn",
+    commonsQuery: "Hoang Xuan Han",
+    commonsCategory: "Category:Hoàng Xuân Hãn",
+    imageKeywords: ["hoang xuan han", "yen ho", "duc tho"],
+    category: "celebrity",
+    district: "Đức Thọ",
+    era: "1908 – 1996",
+    addressVi: "Làng Yên Hồ, huyện Đức Thọ, tỉnh Hà Tĩnh",
+    addressEn: "Yen Ho Village, Duc Tho District, Ha Tinh Province",
+    coordinates: [105.6361, 18.5458],
+  },
+  {
+    slug: "nguyen-dong-chi-can-loc",
+    wikiTitleVi: "Nguyễn Đổng Chi",
+    wikiTitleEn: "Nguyễn Đổng Chi",
+    commonsQuery: "Nguyen Dong Chi",
+    commonsCategory: "Category:Nguyễn Đổng Chi",
+    imageKeywords: ["nguyen dong chi", "ich hau", "loc ha"],
+    category: "celebrity",
+    district: "Lộc Hà",
+    era: "1915 – 1984",
+    addressVi: "Làng Ích Hậu, huyện Lộc Hà, tỉnh Hà Tĩnh",
+    addressEn: "Ich Hau Village, Loc Ha District, Ha Tinh Province",
+    coordinates: [105.8264, 18.4648],
+  },
+  {
+    slug: "nha-tho-chinh-toa-van-hanh",
+    wikiTitleVi: "Nhà thờ chính tòa Văn Hạnh",
+    wikiTitleEn: "Văn Hạnh Cathedral",
+    commonsQuery: "Van Hanh Cathedral",
+    commonsCategory: "Category:Văn Hạnh Cathedral",
+    imageKeywords: ["van hanh", "giao phan ha tinh"],
+    category: "landmark",
+    district: "TP. Hà Tĩnh",
+    era: "Công trình kiến trúc tôn giáo",
+    addressVi: "Xã Thạch Trung, TP. Hà Tĩnh, tỉnh Hà Tĩnh",
+    addressEn: "Thach Trung Commune, Ha Tinh City, Ha Tinh Province",
+    coordinates: [105.8935, 18.3742],
+  },
+  {
+    slug: "phong-trao-xo-viet-nghe-tinh",
+    wikiTitleVi: "Xô Viết Nghệ Tĩnh",
+    wikiTitleEn: "Nghệ-Tĩnh Soviets",
+    commonsQuery: "Xo Viet Nghe Tinh",
+    commonsCategory: "Category:Nghệ Tĩnh Soviet",
+    imageKeywords: ["xo viet nghe tinh", "nghe tinh soviet", "thanh nghe tinh"],
+    category: "relic",
+    district: "Can Lộc - Thạch Hà",
+    era: "1930 – 1931",
+    addressVi: "Ngã ba Nghèn (Can Lộc) & Khu lưu niệm Xô Viết Nghệ Tĩnh, Hà Tĩnh",
+    addressEn: "Nghen Crossroads & Xo Viet Nghe Tinh Relic Sites, Ha Tinh Province",
+    coordinates: [105.7641, 18.4485],
+  },
+  {
+    slug: "ho-dac-di-duc-tho",
+    wikiTitleVi: "Hồ Đắc Di",
+    wikiTitleEn: "Hồ Đắc Di",
+    commonsQuery: "Ho Dac Di",
+    commonsCategory: "Category:Hồ Đắc Di",
+    imageKeywords: ["ho dac di"],
+    category: "celebrity",
+    district: "Hà Tĩnh",
+    era: "1900 – 1984",
+    addressVi: "Danh nhân y khoa gắn với vùng đất Hà Tĩnh - Nghệ Tĩnh",
+    addressEn: "Renowned Medical Pioneer honored in Ha Tinh",
+    coordinates: [105.8965, 18.3422],
   },
   {
     slug: "thanh-son-phong-ham-nghi",
     wikiTitleVi: "Phong trào Cần Vương",
     wikiTitleEn: "Can Vuong movement",
-    commonsQuery: "Ham Nghi Huong Khe Ha Tinh",
+    commonsQuery: "Ham Nghi Can Vuong",
+    imageKeywords: ["ham nghi", "can vuong", "son phong"],
     category: "relic",
     district: "Hương Khê",
     era: "1885 – 1888",
-    addressVi: "Xã Phú Gia, huyện Hương Khê, tỉnh Hà Tĩnh",
-    addressEn: "Phu Gia Commune, Huong Khe District, Ha Tinh Province",
+    addressVi: "Thành Sơn Phòng, xã Phú Gia, huyện Hương Khê, tỉnh Hà Tĩnh",
+    addressEn: "Son Phong Citadel, Phu Gia Commune, Huong Khe District, Ha Tinh Province",
     coordinates: [105.6264, 18.1337],
-  },
-  {
-    slug: "khu-du-lich-son-kim-huong-son",
-    wikiTitleVi: "Sơn Kim 1",
-    wikiTitleEn: "Son Kim Hot Spring Ha Tinh",
-    commonsQuery: "Son Kim Huong Son Ha Tinh",
-    category: "landmark",
-    district: "Hương Sơn",
-    era: "Du lịch sinh thái nước khoáng nóng",
-    addressVi: "Xã Sơn Kim 1, huyện Hương Sơn, tỉnh Hà Tĩnh",
-    addressEn: "Son Kim 1 Commune, Huong Son District, Ha Tinh Province",
-    coordinates: [105.2194, 18.4316],
-  },
-  {
-    slug: "bien-thach-hai-quynh-vien",
-    wikiTitleVi: "Thạch Hải",
-    wikiTitleEn: "Thach Hai Beach Ha Tinh",
-    commonsQuery: "Thach Hai Thach Ha Ha Tinh",
-    category: "landmark",
-    district: "Thạch Hà",
-    era: "Danh thắng biển Quỳnh Viên",
-    addressVi: "Xã Thạch Hải, huyện Thạch Hà, tỉnh Hà Tĩnh",
-    addressEn: "Thach Hai Commune, Thach Ha District, Ha Tinh Province",
-    coordinates: [105.9482, 18.4256],
   },
 ];
 
 const WIKI_DISCOVERY_KEYWORDS = [
-  "di tích lịch sử Hà Tĩnh",
   "danh lam thắng cảnh Hà Tĩnh",
-  "khu du lịch Hà Tĩnh",
-  "đền chùa Hà Tĩnh",
-  "danh nhân Hà Tĩnh",
+  "khu du lịch sinh thái Hà Tĩnh",
+  "di tích quốc gia đặc biệt Hà Tĩnh",
+  "đền chùa nổi tiếng Hà Tĩnh",
+  "danh nhân lịch sử Hà Tĩnh",
+  "anh hùng liệt sĩ quê Hà Tĩnh",
+  "núi sông hồ thác Hà Tĩnh",
 ];
 
 export function stripHtml(raw: string): string {
@@ -491,6 +557,58 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     "lyra",
     "cygnus",
     "messier",
+    "ubnd",
+    "công_an",
+    "cong_an",
+    "bệnh_viện",
+    "benh_vien",
+    "trạm_y_tế",
+    "tram_y_te",
+    "trường_mầm_non",
+    "truong_mam_non",
+    "trường_tiểu_học",
+    "truong_tieu_hoc",
+    "trường_thpt",
+    "truong_thpt",
+    "agribank",
+    "cây_xăng",
+    "cay_xang",
+    "formosa",
+    "bến_xe",
+    "ben_xe",
+    "siêu_thị",
+    "sieu_thi",
+    "sân_vận_động",
+    "san_van_dong",
+    "vincom",
+    "vinhomes",
+    "us_navy",
+    "pacific_unity",
+    "cave_phong_na",
+    "phongnhakebang",
+    "phong_nha",
+    "an_sinh",
+    "ngoc_son",
+    "thien_mu",
+    "tinh_tam",
+    "pelodiscus",
+    "amolops",
+    "kurixalus",
+    "leptobrachium",
+    "quasipaa",
+    "xenophrys",
+    "cuscuta",
+    "mieu_nhi_phu",
+    "nhi_phu",
+    "vietnamese_girl",
+    "22gialong",
+    "cathedral_saigon",
+    "bac_ninh",
+    "ninh_hoa",
+    "phu_khanh",
+    "hậu_lộc",
+    "hau_loc",
+    "rio_san_juan",
   ];
   return !blockedPatterns.some((pat) => lower.includes(pat));
 }
@@ -498,18 +616,27 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
 function isImageStrictlyRelevantToSubject(
   fileTitle: string,
   descriptionText: string,
-  subjectTitle: string
+  subjectTitle: string,
+  extraKeywords: string[] = []
 ): boolean {
   const haystack = normalizeSearchText(`${fileTitle} ${descriptionText}`);
-  const phrases = buildSubjectMatchPhrases(subjectTitle);
-  if (phrases.length === 0) return false;
-  return phrases.some((phrase) => haystack.includes(phrase));
+  const phrases = new Set(buildSubjectMatchPhrases(subjectTitle));
+  for (const kw of extraKeywords) {
+    const cleanKw = normalizeSearchText(kw);
+    if (cleanKw.length >= 4) phrases.add(cleanKw);
+  }
+  if (phrases.size === 0) return false;
+  for (const phrase of phrases) {
+    if (haystack.includes(phrase)) return true;
+  }
+  return false;
 }
 
 async function fetchWikipediaArticleImages(
   lang: "vi" | "en",
   title: string,
-  subjectTitle: string
+  subjectTitle: string,
+  extraKeywords: string[] = []
 ): Promise<GalleryEntry[]> {
   const params = new URLSearchParams({
     action: "query",
@@ -566,7 +693,14 @@ async function fetchWikipediaArticleImages(
       if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
 
       const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
-      if (!isImageStrictlyRelevantToSubject(pageTitle, desc, subjectTitle)) {
+      if (
+        !isImageStrictlyRelevantToSubject(
+          pageTitle,
+          desc,
+          subjectTitle,
+          extraKeywords
+        )
+      ) {
         continue;
       }
 
@@ -582,8 +716,8 @@ async function fetchWikipediaArticleImages(
         .replace(/_/g, " ");
 
       results.push({
-        url: imageUrl,
-        caption: cleanName.slice(0, 120),
+        url: imageUrl.split("?")[0],
+        caption: desc ? desc.slice(0, 120) : cleanName.slice(0, 120),
         attribution: `${artist} (${license}) — Wikipedia / Wikimedia Commons`,
       });
     }
@@ -596,7 +730,8 @@ async function fetchWikipediaArticleImages(
 async function fetchWikimediaCommonsImages(
   query: string,
   subjectTitle: string,
-  limit = 12
+  limit = 16,
+  extraKeywords: string[] = []
 ): Promise<GalleryEntry[]> {
   const params = new URLSearchParams({
     action: "query",
@@ -653,7 +788,110 @@ async function fetchWikimediaCommonsImages(
       if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
 
       const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
-      if (!isImageStrictlyRelevantToSubject(pageTitle, desc, subjectTitle)) {
+      if (
+        !isImageStrictlyRelevantToSubject(
+          pageTitle,
+          desc,
+          subjectTitle,
+          extraKeywords
+        )
+      ) {
+        continue;
+      }
+
+      const artist = stripHtml(
+        info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
+      );
+      const license = stripHtml(
+        info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
+      );
+      const cleanName = pageTitle
+        .replace(/^(File|Tập tin):/i, "")
+        .replace(/\.[a-z0-9]+$/i, "")
+        .replace(/_/g, " ");
+
+      results.push({
+        url: imageUrl.split("?")[0],
+        caption: desc ? desc.slice(0, 120) : cleanName.slice(0, 120),
+        attribution: `${artist} (${license}) — Wikimedia Commons`,
+      });
+    }
+    return results;
+  } catch {
+    return [];
+  }
+}
+
+async function fetchWikimediaCategoryImages(
+  categoryTitle: string | undefined,
+  subjectTitle: string,
+  extraKeywords: string[] = [],
+  limit = 20
+): Promise<GalleryEntry[]> {
+  if (!categoryTitle) return [];
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    generator: "categorymembers",
+    gcmtitle: categoryTitle,
+    gcmlimit: String(limit),
+    gcmtype: "file",
+    prop: "imageinfo",
+    iiprop: "url|extmetadata",
+    iiurlwidth: "960",
+  });
+
+  try {
+    const res = await fetch(
+      `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
+      {
+        headers: {
+          "User-Agent":
+            "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+        },
+        signal: AbortSignal.timeout(2800),
+        cache: "no-store",
+      }
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      query?: {
+        pages?: Record<
+          string,
+          {
+            title?: string;
+            imageinfo?: Array<{
+              thumburl?: string;
+              url?: string;
+              extmetadata?: {
+                Artist?: { value?: string };
+                LicenseShortName?: { value?: string };
+                ImageDescription?: { value?: string };
+              };
+            }>;
+          }
+        >;
+      };
+    };
+    const pages = data.query?.pages;
+    if (!pages) return [];
+
+    const results: GalleryEntry[] = [];
+    for (const key of Object.keys(pages)) {
+      const pageTitle = pages[key]?.title ?? "";
+      const info = pages[key]?.imageinfo?.[0];
+      const imageUrl = (info?.thumburl || info?.url || "").split("?")[0];
+      if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
+
+      const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
+      if (
+        !isImageStrictlyRelevantToSubject(
+          pageTitle,
+          desc,
+          subjectTitle,
+          extraKeywords
+        )
+      ) {
         continue;
       }
 
@@ -670,7 +908,7 @@ async function fetchWikimediaCommonsImages(
 
       results.push({
         url: imageUrl,
-        caption: cleanName.slice(0, 120),
+        caption: desc ? desc.slice(0, 120) : cleanName.slice(0, 120),
         attribution: `${artist} (${license}) — Wikimedia Commons`,
       });
     }
@@ -728,17 +966,22 @@ async function discoverDynamicWikiTargets(
       ) {
         continue;
       }
-      // Bỏ qua các bài chung chung cấp tỉnh, bóng đá, Hà Nội hoặc không phải di sản Hà Tĩnh
+      // Bỏ qua tuyệt đối đơn vị hành chính (huyện, xã, thị trấn, phường, tỉnh...), bóng đá, Hà Nội hoặc bài không phải danh thắng/di tích/danh nhân Hà Tĩnh
       const snippetText = stripHtml(c.snippet ?? "").toLowerCase();
+      const combined = `${titleLower} ${snippetText}`;
+      const isAdministrativeUnit =
+        /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh)\b/i.test(titleLower) ||
+        /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|đơn vị hành chính|xã thuộc huyện|phường thuộc|thị trấn thuộc|huyện thuộc tỉnh|tỉnh lộ|quốc lộ|ủy ban nhân dân|ubnd|công an|bệnh viện|trường thpt|trường thcs|trường tiểu học)\b/i.test(
+          combined
+        );
       if (
+        isAdministrativeUnit ||
         titleLower === "hà tĩnh" ||
         titleLower === "chùa hương" ||
         titleLower.startsWith("chùa hà") ||
         titleLower.startsWith("danh sách") ||
         titleLower.startsWith("bản mẫu") ||
-        /bóng đá|câu lạc bộ|kình địch|v\.league|hà nội|mỹ đức/i.test(
-          `${titleLower} ${snippetText}`
-        ) ||
+        /bóng đá|câu lạc bộ|kình địch|v\.league|hà nội|mỹ đức/i.test(combined) ||
         (!titleLower.includes("hà tĩnh") && !snippetText.includes("hà tĩnh"))
       ) {
         continue;
@@ -856,20 +1099,27 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     for (const target of pendingTargets) {
       if (Date.now() - startedAt > 7200) break;
 
-      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
-        fetchWikipediaExtract("vi", target.wikiTitleVi),
-        fetchWikipediaExtract("en", target.wikiTitleEn),
-        fetchWikipediaArticleImages(
-          "vi",
-          target.wikiTitleVi,
-          target.wikiTitleVi
-        ),
-        fetchWikimediaCommonsImages(
-          target.wikiTitleVi.replace(/\([^)]*\)/g, "").trim(),
-          target.wikiTitleVi,
-          12
-        ),
-      ]);
+      const kw = target.imageKeywords ?? [];
+      const [viWiki, enWiki, viArticleImgs, enArticleImgs, commonsImgs, categoryImgs] =
+        await Promise.all([
+          fetchWikipediaExtract("vi", target.wikiTitleVi),
+          fetchWikipediaExtract("en", target.wikiTitleEn),
+          fetchWikipediaArticleImages("vi", target.wikiTitleVi, target.wikiTitleVi, kw),
+          fetchWikipediaArticleImages("en", target.wikiTitleEn, target.wikiTitleVi, kw),
+          fetchWikimediaCommonsImages(
+            target.commonsQuery ||
+              target.wikiTitleVi.replace(/\([^)]*\)/g, "").trim(),
+            target.wikiTitleVi,
+            16,
+            kw
+          ),
+          fetchWikimediaCategoryImages(
+            target.commonsCategory,
+            target.wikiTitleVi,
+            kw,
+            20
+          ),
+        ]);
 
       const rawVi =
         viWiki?.extract ??
@@ -918,8 +1168,8 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         titleVi: title.vi,
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
-        articleImages: viArticleImgs,
-        commonsImages: commonsImgs,
+        articleImages: [...viArticleImgs, ...enArticleImgs],
+        commonsImages: [...categoryImgs, ...commonsImgs],
       });
       const coverImage = gallery[0];
 
@@ -997,17 +1247,36 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     for (const item of oldestItems) {
       if (Date.now() - startedAt > 7200) break;
 
+      const matchedTarget = DISCOVERY_TARGETS.find((t) => t.slug === item.slug);
+      const kw = matchedTarget?.imageKeywords ?? [];
+
       const wikiSearchVi = extractWikiTitleFromUrl(
         item.wikiSourceUrl,
         item.title.vi
       );
-      const cleanSubjectQuery = wikiSearchVi.replace(/\([^)]*\)/g, "").trim();
+      const cleanSubjectQuery =
+        matchedTarget?.commonsQuery ||
+        wikiSearchVi.replace(/\([^)]*\)/g, "").trim();
 
-      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
+      const [
+        viWiki,
+        enWiki,
+        viArticleImgs,
+        enArticleImgs,
+        commonsImgs,
+        categoryImgs,
+      ] = await Promise.all([
         fetchWikipediaExtract("vi", wikiSearchVi),
         fetchWikipediaExtract("en", item.title.en),
-        fetchWikipediaArticleImages("vi", wikiSearchVi, item.title.vi),
-        fetchWikimediaCommonsImages(cleanSubjectQuery, item.title.vi, 12),
+        fetchWikipediaArticleImages("vi", wikiSearchVi, item.title.vi, kw),
+        fetchWikipediaArticleImages("en", item.title.en, item.title.vi, kw),
+        fetchWikimediaCommonsImages(cleanSubjectQuery, item.title.vi, 16, kw),
+        fetchWikimediaCategoryImages(
+          matchedTarget?.commonsCategory,
+          item.title.vi,
+          kw,
+          20
+        ),
       ]);
 
       // Lọc lại cả gallery cũ nếu từng dính ảnh không đúng chủ đề
@@ -1017,7 +1286,8 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         return isImageStrictlyRelevantToSubject(
           g.caption || "",
           g.url,
-          item.title.vi
+          item.title.vi,
+          kw
         );
       });
 
@@ -1025,8 +1295,8 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         titleVi: item.title.vi,
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
-        articleImages: viArticleImgs,
-        commonsImages: commonsImgs,
+        articleImages: [...viArticleImgs, ...enArticleImgs],
+        commonsImages: [...categoryImgs, ...commonsImgs],
         existingGallery: cleanedExisting,
       });
 
