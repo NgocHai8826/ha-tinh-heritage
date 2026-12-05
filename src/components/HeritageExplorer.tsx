@@ -13,7 +13,16 @@ import {
   X,
   Languages,
   Compass,
+  Images,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
+
+export interface HeritageGalleryPhoto {
+  url: string;
+  caption: string;
+  attribution: string;
+}
 
 export interface HeritageCardItem {
   _id: string;
@@ -29,6 +38,7 @@ export interface HeritageCardItem {
   era: string;
   imageUrl: string;
   imageAttribution: string;
+  gallery?: HeritageGalleryPhoto[];
   wikiSourceUrl: string;
   location: {
     type: "Point";
@@ -93,7 +103,30 @@ export function HeritageExplorer({
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<HeritageCardItem | null>(null);
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [lang, setLang] = useState<"vi" | "en">("vi");
+
+  function handleOpenDetail(item: HeritageCardItem) {
+    setSelected(item);
+    setActivePhotoIdx(0);
+  }
+
+  const selectedPhotos = useMemo<HeritageGalleryPhoto[]>(() => {
+    if (!selected) return [];
+    const list =
+      selected.gallery && selected.gallery.length > 0
+        ? selected.gallery
+        : selected.imageUrl
+        ? [
+            {
+              url: selected.imageUrl,
+              caption: selected.title[lang],
+              attribution: selected.imageAttribution,
+            },
+          ]
+        : [];
+    return list;
+  }, [selected, lang]);
 
   useEffect(() => {
     let active = true;
@@ -217,6 +250,12 @@ export function HeritageExplorer({
                     {CATEGORY_LABELS[item.category] ?? item.category}
                   </span>
                 </div>
+                {item.gallery && item.gallery.length > 1 && (
+                  <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                    <Images className="h-3 w-3 text-[#F3DC99]" />
+                    {item.gallery.length} ảnh
+                  </div>
+                )}
                 <div className="absolute right-3 bottom-3 rounded-lg bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
                   {item.district}
                 </div>
@@ -237,7 +276,7 @@ export function HeritageExplorer({
                 <div className="mt-5 flex items-center justify-between border-t border-[#E2D3B8] pt-4">
                   <button
                     type="button"
-                    onClick={() => setSelected(item)}
+                    onClick={() => handleOpenDetail(item)}
                     className="text-sm font-semibold text-[#8B2E1E] transition hover:text-[#6E2215]"
                   >
                     Đọc chi tiết →
@@ -264,20 +303,58 @@ export function HeritageExplorer({
           aria-modal="true"
         >
           <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D4AF37] bg-[#FFFDF8] shadow-2xl">
-            <div className="relative h-64 w-full bg-[#6E2215]">
+            <div className="relative h-72 w-full bg-[#6E2215] sm:h-80">
               <HeritageThumb
-                src={selected.imageUrl}
-                alt={selected.title[lang]}
+                src={
+                  selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl
+                }
+                alt={
+                  selectedPhotos[activePhotoIdx]?.caption ||
+                  selected.title[lang]
+                }
                 district={selected.district}
               />
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="absolute top-4 right-4 rounded-full bg-black/65 p-2 text-white transition hover:bg-black"
+                className="absolute top-4 right-4 z-10 rounded-full bg-black/65 p-2 text-white transition hover:bg-black"
                 aria-label="Đóng chi tiết"
               >
                 <X className="h-5 w-5" />
               </button>
+
+              {selectedPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActivePhotoIdx((prev) =>
+                        prev === 0 ? selectedPhotos.length - 1 : prev - 1
+                      )
+                    }
+                    className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
+                    aria-label="Ảnh trước"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActivePhotoIdx((prev) =>
+                        prev === selectedPhotos.length - 1 ? 0 : prev + 1
+                      )
+                    }
+                    className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
+                    aria-label="Ảnh tiếp theo"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                  <div className="absolute top-4 left-4 z-10 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-[#F3DC99]">
+                    Ảnh {activePhotoIdx + 1} / {selectedPhotos.length}
+                  </div>
+                </>
+              )}
+
               <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 text-white">
                 <span className="rounded-full bg-[#C59B27] px-3 py-0.5 text-xs font-bold text-[#231A16]">
                   {CATEGORY_LABELS[selected.category] ?? selected.category} •{" "}
@@ -286,8 +363,40 @@ export function HeritageExplorer({
                 <h3 className="mt-2 font-serif text-2xl font-bold">
                   {selected.title[lang]}
                 </h3>
+                {selectedPhotos[activePhotoIdx]?.caption && (
+                  <p className="mt-1 text-xs text-white/85">
+                    {selectedPhotos[activePhotoIdx].caption}
+                  </p>
+                )}
               </div>
             </div>
+
+            {selectedPhotos.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto border-b border-[#E2D3B8] bg-[#F4ECE0]/70 px-6 py-3">
+                {selectedPhotos.map((photo, idx) => (
+                  <button
+                    key={`${photo.url}-${idx}`}
+                    type="button"
+                    onClick={() => setActivePhotoIdx(idx)}
+                    className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition ${
+                      idx === activePhotoIdx
+                        ? "border-[#8B2E1E] ring-2 ring-[#C59B27]/60"
+                        : "border-transparent opacity-70 hover:opacity-100"
+                    }`}
+                    title={photo.caption}
+                  >
+                    <Image
+                      src={photo.url}
+                      alt={photo.caption || selected.title[lang]}
+                      fill
+                      unoptimized
+                      referrerPolicy="no-referrer"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className="space-y-5 p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D3B8] pb-4">
@@ -343,7 +452,11 @@ export function HeritageExplorer({
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2D3B8] pt-4 text-xs text-[#6B584C]">
-                <span>Nguồn ảnh: {selected.imageAttribution}</span>
+                <span>
+                  Nguồn ảnh:{" "}
+                  {selectedPhotos[activePhotoIdx]?.attribution ||
+                    selected.imageAttribution}
+                </span>
                 <div className="flex items-center gap-3">
                   {selected.wikiSourceUrl && (
                     <a

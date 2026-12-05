@@ -43,6 +43,7 @@ async function runSeed(): Promise<void> {
             era: item.era,
             imageUrl: item.imageUrl,
             imageAttribution: item.imageAttribution,
+            gallery: item.gallery,
             wikiSourceUrl: item.wikiSourceUrl,
             location: {
               type: "Point" as const,
@@ -82,6 +83,37 @@ async function runSeed(): Promise<void> {
           $set: {
             imageUrl: item.imageUrl,
             imageAttribution: item.imageAttribution,
+          },
+        },
+      },
+    })),
+    { ordered: false }
+  ).catch(() => undefined);
+
+  // Dọn các bài lạc chủ đề (bóng đá, Hà Nội, Chùa Hương Hà Nội...) nếu từng bị quét nhầm ở phiên bản cũ
+  await HeritageItem.deleteMany({
+    isSeeded: false,
+    $or: [
+      { slug: { $in: ["chua-huong", "chua-ha", "chua-ha-ha-tinh"] } },
+      { slug: /ha-noi|bong-da|kinh-dich|song-lam-nghe-an/i },
+      {
+        "title.vi":
+          /câu lạc bộ bóng đá|kình địch bóng đá|thủ đô nước cộng hòa|chùa hà/i,
+      },
+    ],
+  }).catch(() => undefined);
+
+  // Backfill gallery nhiều ảnh cho các bản ghi seed đã tồn tại trong MongoDB nhưng chưa có gallery
+  await HeritageItem.bulkWrite(
+    SEED_HERITAGE_ITEMS.map((item) => ({
+      updateOne: {
+        filter: {
+          slug: item.slug,
+          $or: [{ gallery: { $exists: false } }, { gallery: { $size: 0 } }],
+        },
+        update: {
+          $set: {
+            gallery: item.gallery,
           },
         },
       },

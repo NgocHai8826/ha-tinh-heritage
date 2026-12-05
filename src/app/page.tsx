@@ -50,6 +50,7 @@ async function loadInitialData(): Promise<{
       era: item.era,
       imageUrl: item.imageUrl,
       imageAttribution: item.imageAttribution,
+      gallery: Array.isArray(item.gallery) ? item.gallery : [],
       wikiSourceUrl: item.wikiSourceUrl,
       location: item.location,
     }));

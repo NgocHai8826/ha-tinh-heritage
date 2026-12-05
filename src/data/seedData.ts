@@ -14,6 +14,7 @@ export interface SeedHeritageItem {
   era: string;
   imageUrl: string;
   imageAttribution: string;
+  gallery: Array<{ url: string; caption: string; attribution: string }>;
   wikiSourceUrl: string;
   coordinates: [number, number]; // [lng, lat]
 }
@@ -83,6 +84,28 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG/960px-Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG/960px-Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Chính điện Chùa Hương Tích trên đỉnh Ngàn Hống",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_1%2C_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.JPG/960px-Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_1%2C_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Không gian núi rừng Hồng Lĩnh quanh chùa",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Am_Ph%E1%BA%ADt_B%C3%A0%2C_ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Am Phật Bà tại quần thể Chùa Hương Tích",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/6/6d/%C4%90%C6%B0%E1%BB%9Dng_l%C3%AAn_ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_2%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Bậc đá hành hương xuyên rừng thông lên chùa",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_(H%C3%A0_T%C4%A9nh)",
     coordinates: [105.7885, 18.5142],
   },
@@ -126,6 +149,18 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Nga_Ba_Dong_Loc.jpg/960px-Nga_Ba_Dong_Loc.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Nga_Ba_Dong_Loc.jpg/960px-Nga_Ba_Dong_Loc.jpg",
+        caption: "Cổng chào Khu di tích Quốc gia đặc biệt Ngã ba Đồng Lộc",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Lighting_incense_at_the_Dong_Loc_Junction_memorial.jpg/960px-Lighting_incense_at_the_Dong_Loc_Junction_memorial.jpg",
+        caption: "Du khách dâng hương tưởng niệm 10 nữ anh hùng Thanh niên xung phong",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c",
     coordinates: [105.7294, 18.4317],
   },
@@ -169,6 +204,23 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://upload.wikimedia.org/wikipedia/commons/e/e3/T%C6%B0%E1%BB%A3ng_%C4%91%C3%A0i_c%E1%BB%A5_Nguy%E1%BB%85n_Du.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/e/e3/T%C6%B0%E1%BB%A3ng_%C4%91%C3%A0i_c%E1%BB%A5_Nguy%E1%BB%85n_Du.jpg",
+        caption: "Tượng đài Đại thi hào Nguyễn Du",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Tomb_of_Nguy%E1%BB%85n_Du_and_students_from_Vinh_Middle_School.jpg/960px-Tomb_of_Nguy%E1%BB%85n_Du_and_students_from_Vinh_Middle_School.jpg",
+        caption: "Khu mộ Đại thi hào Nguyễn Du tại Tiên Điền, Nghi Xuân",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Seal_of_Nguy%E1%BB%85n_Du_%28%E9%98%AE%E6%94%B8%29_from_a_book_cover_-_Nh%C3%A2n_D%C3%A2n.png",
+        caption: "Ấn triện Nguyễn Du lưu dấu di sản văn học",
+        attribution: "Wikimedia Commons (Public Domain)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Du",
     coordinates: [105.7642, 18.6756],
   },
@@ -212,6 +264,18 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/H%C3%A0_T%C4%A9nh_Province_scenery.jpg/960px-H%C3%A0_T%C4%A9nh_Province_scenery.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/H%C3%A0_T%C4%A9nh_Province_scenery.jpg/960px-H%C3%A0_T%C4%A9nh_Province_scenery.jpg",
+        caption: "Cảnh quan thiên nhiên vùng duyên hải Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/UBND_huy%E1%BB%87n_C%E1%BA%A9m_Xuy%C3%AAn%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-UBND_huy%E1%BB%87n_C%E1%BA%A9m_Xuy%C3%AAn%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Vùng đất Cẩm Xuyên — cửa ngõ về biển Thiên Cầm",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Bi%E1%BB%83n_Thi%C3%AAn_C%E1%BA%A7m",
     coordinates: [106.1061, 18.2583],
   },
@@ -255,6 +319,18 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Mặt hồ thủy lợi giữa núi rừng xanh Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Th%E1%BB%8B_tr%E1%BA%A5n_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.JPG/960px-Th%E1%BB%8B_tr%E1%BA%A5n_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Cảnh sắc núi đồi và vùng đồng bằng Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",
     coordinates: [105.9469, 18.1489],
   },
@@ -298,6 +374,18 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/T%C6%B0%E1%BB%A3ng_%C4%90%C3%A0i_H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng.jpg/960px-T%C6%B0%E1%BB%A3ng_%C4%90%C3%A0i_H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/T%C6%B0%E1%BB%A3ng_%C4%90%C3%A0i_H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng.jpg/960px-T%C6%B0%E1%BB%A3ng_%C4%90%C3%A0i_H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng.jpg",
+        caption: "Tượng đài Đại danh y Hải Thượng Lãn Ông tại Hương Sơn",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/a/ac/H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_y_t%C3%B4ng_t%C3%A2m_l%C4%A9nh%2C_q.28.jpg",
+        caption: "Trang sách cổ bộ y thư Hải Thượng Y Tông Tâm Lĩnh",
+        attribution: "Wikimedia Commons (Public Domain)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/L%C3%AA_H%E1%BB%AFu_Tr%C3%A1c",
     coordinates: [105.4517, 18.4986],
   },
@@ -341,6 +429,18 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tr%E1%BA%A7n_Ph%C3%BA.jpg/960px-Tr%E1%BA%A7n_Ph%C3%BA.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tr%E1%BA%A7n_Ph%C3%BA.jpg/960px-Tr%E1%BA%A7n_Ph%C3%BA.jpg",
+        caption: "Chân dung Cố Tổng Bí thư Trần Phú",
+        attribution: "Wikimedia Commons (Public Domain)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/TBT_Tr%E1%BA%A7n_Ph%C3%BA.jpg/960px-TBT_Tr%E1%BA%A7n_Ph%C3%BA.jpg",
+        caption: "Tư liệu ảnh lịch sử đồng chí Trần Phú",
+        attribution: "Wikimedia Commons (Public Domain)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_Ph%C3%BA",
     coordinates: [105.6133, 18.5269],
   },
@@ -384,6 +484,23 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl:
       "https://upload.wikimedia.org/wikipedia/commons/3/3f/Toancanhthixa.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
+    gallery: [
+      {
+        url: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Toancanhthixa.jpg",
+        caption: "Toàn cảnh thành phố Hà Tĩnh nhìn từ trên cao",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/H%C3%A0_T%C4%A9nh_view_from_Sailing_Tower.jpg/960px-H%C3%A0_T%C4%A9nh_view_from_Sailing_Tower.jpg",
+        caption: "Đô thị trung tâm TP. Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/V%C3%B2ng_xoay_H%C3%A0_T%C4%A9nh.jpg/960px-V%C3%B2ng_xoay_H%C3%A0_T%C4%A9nh.jpg",
+        caption: "Khu vực trung tâm Thành Sen, TP. Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+    ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_H%C3%A0_T%C4%A9nh",
     coordinates: [105.9014, 18.3428],
   },

@@ -15,6 +15,12 @@ export interface GeoPoint {
   coordinates: [number, number]; // [kinh độ lng, vĩ độ lat]
 }
 
+export interface HeritageGalleryImage {
+  url: string;
+  caption: string;
+  attribution: string;
+}
+
 export type HeritageCategory = "landmark" | "celebrity" | "relic" | "festival";
 
 export interface IHeritageItem extends Document {
@@ -30,6 +36,7 @@ export interface IHeritageItem extends Document {
   era: string;
   imageUrl: string;
   imageAttribution: string;
+  gallery: HeritageGalleryImage[];
   wikiSourceUrl: string;
   location: GeoPoint;
   lastSyncedAt: Date;
@@ -50,6 +57,15 @@ const BilingualListSchema = new Schema<BilingualList>(
   {
     vi: { type: [String], default: [] },
     en: { type: [String], default: [] },
+  },
+  { _id: false }
+);
+
+const GalleryImageSchema = new Schema<HeritageGalleryImage>(
+  {
+    url: { type: String, required: true, trim: true },
+    caption: { type: String, default: "", trim: true },
+    attribution: { type: String, default: "Wikimedia Commons", trim: true },
   },
   { _id: false }
 );
@@ -110,6 +126,10 @@ const HeritageItemSchema = new Schema<IHeritageItem>(
     imageAttribution: {
       type: String,
       default: "Wikimedia Commons (Open License)",
+    },
+    gallery: {
+      type: [GalleryImageSchema],
+      default: [],
     },
     wikiSourceUrl: {
       type: String,

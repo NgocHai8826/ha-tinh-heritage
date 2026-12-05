@@ -334,16 +334,135 @@ async function fetchWikipediaExtract(
   }
 }
 
-async function fetchWikimediaCommonsImage(
-  query: string
-): Promise<{ url: string; attribution: string } | null> {
+interface GalleryEntry {
+  url: string;
+  caption: string;
+  attribution: string;
+}
+
+function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
+  if (!imageUrl || !/\.(jpg|jpeg|png|webp)(\?|$)/i.test(imageUrl)) {
+    return false;
+  }
+  const lower = `${fileTitle} ${imageUrl}`.toLowerCase();
+  const blockedPatterns = [
+    ".svg",
+    ".pdf",
+    ".ogg",
+    ".ogv",
+    ".webm",
+    "biểu_trưng",
+    "bieu_trung",
+    "logo_",
+    "seal_of",
+    "flag_of",
+    "coat_of_arms",
+    "commons-logo",
+    "ambox",
+    "question_book",
+    "wikiquote",
+    "wikisource",
+    "red_pog",
+    "location_of",
+    "locator_map",
+    "map_of",
+    "hành_chính",
+  ];
+  return !blockedPatterns.some((pat) => lower.includes(pat));
+}
+
+async function fetchWikipediaArticleImages(
+  lang: "vi" | "en",
+  title: string
+): Promise<GalleryEntry[]> {
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    titles: title,
+    generator: "images",
+    gimlimit: "10",
+    prop: "imageinfo",
+    iiprop: "url|extmetadata",
+    iiurlwidth: "960",
+    redirects: "1",
+  });
+
+  try {
+    const res = await fetch(
+      `https://${lang}.wikipedia.org/w/api.php?${params.toString()}`,
+      {
+        headers: {
+          "User-Agent":
+            "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+        },
+        signal: AbortSignal.timeout(3000),
+        cache: "no-store",
+      }
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      query?: {
+        pages?: Record<
+          string,
+          {
+            title?: string;
+            imageinfo?: Array<{
+              thumburl?: string;
+              url?: string;
+              extmetadata?: {
+                Artist?: { value?: string };
+                LicenseShortName?: { value?: string };
+                ImageDescription?: { value?: string };
+              };
+            }>;
+          }
+        >;
+      };
+    };
+    const pages = data.query?.pages;
+    if (!pages) return [];
+
+    const results: GalleryEntry[] = [];
+    for (const key of Object.keys(pages)) {
+      const pageTitle = pages[key]?.title ?? "";
+      const info = pages[key]?.imageinfo?.[0];
+      const imageUrl = info?.thumburl || info?.url || "";
+      if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
+
+      const artist = stripHtml(
+        info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
+      );
+      const license = stripHtml(
+        info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
+      );
+      const cleanName = pageTitle
+        .replace(/^File:/i, "")
+        .replace(/\.[a-z0-9]+$/i, "")
+        .replace(/_/g, " ");
+
+      results.push({
+        url: imageUrl,
+        caption: cleanName.slice(0, 120),
+        attribution: `${artist} (${license}) — Wikipedia / Wikimedia Commons`,
+      });
+    }
+    return results;
+  } catch {
+    return [];
+  }
+}
+
+async function fetchWikimediaCommonsImages(
+  query: string,
+  limit = 6
+): Promise<GalleryEntry[]> {
   const params = new URLSearchParams({
     action: "query",
     format: "json",
     generator: "search",
     gsrnamespace: "6",
     gsrsearch: query,
-    gsrlimit: "5",
+    gsrlimit: String(limit),
     prop: "imageinfo",
     iiprop: "url|extmetadata",
     iiurlwidth: "960",
@@ -361,7 +480,7 @@ async function fetchWikimediaCommonsImage(
         cache: "no-store",
       }
     );
-    if (!res.ok) return null;
+    if (!res.ok) return [];
     const data = (await res.json()) as {
       query?: {
         pages?: Record<
@@ -381,30 +500,35 @@ async function fetchWikimediaCommonsImage(
       };
     };
     const pages = data.query?.pages;
-    if (!pages) return null;
+    if (!pages) return [];
 
+    const results: GalleryEntry[] = [];
     for (const key of Object.keys(pages)) {
       const pageTitle = pages[key]?.title ?? "";
-      if (/\.(svg|pdf|ogg|ogv|webm)$/i.test(pageTitle)) continue;
-
       const info = pages[key]?.imageinfo?.[0];
-      const imageUrl = info?.thumburl || info?.url;
-      if (imageUrl && /\.(jpg|jpeg|png|webp)(\?|$)/i.test(imageUrl)) {
-        const artist = stripHtml(
-          info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
-        );
-        const license = stripHtml(
-          info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
-        );
-        return {
-          url: imageUrl,
-          attribution: `${artist} (${license}) — Wikimedia Commons`,
-        };
-      }
+      const imageUrl = info?.thumburl || info?.url || "";
+      if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
+
+      const artist = stripHtml(
+        info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
+      );
+      const license = stripHtml(
+        info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
+      );
+      const cleanName = pageTitle
+        .replace(/^File:/i, "")
+        .replace(/\.[a-z0-9]+$/i, "")
+        .replace(/_/g, " ");
+
+      results.push({
+        url: imageUrl,
+        caption: cleanName.slice(0, 120),
+        attribution: `${artist} (${license}) — Wikimedia Commons`,
+      });
     }
-    return null;
+    return results;
   } catch {
-    return null;
+    return [];
   }
 }
 
@@ -456,14 +580,18 @@ async function discoverDynamicWikiTargets(
       ) {
         continue;
       }
-      // Bỏ qua các bài chung chung cấp tỉnh/danh sách hoặc không liên quan trực tiếp tới Hà Tĩnh
+      // Bỏ qua các bài chung chung cấp tỉnh, bóng đá, Hà Nội hoặc không phải di sản Hà Tĩnh
       const snippetText = stripHtml(c.snippet ?? "").toLowerCase();
       if (
         titleLower === "hà tĩnh" ||
+        titleLower === "chùa hương" ||
+        titleLower.startsWith("chùa hà") ||
         titleLower.startsWith("danh sách") ||
         titleLower.startsWith("bản mẫu") ||
-        (!titleLower.includes("hà tĩnh") && !snippetText.includes("hà tĩnh")) ||
-        titleLower.includes("hà nội")
+        /bóng đá|câu lạc bộ|kình địch|v\.league|hà nội|mỹ đức/i.test(
+          `${titleLower} ${snippetText}`
+        ) ||
+        (!titleLower.includes("hà tĩnh") && !snippetText.includes("hà tĩnh"))
       ) {
         continue;
       }
@@ -492,31 +620,49 @@ async function discoverDynamicWikiTargets(
   }
 }
 
-function pickBestLiveImage(params: {
+function buildGalleryList(params: {
+  titleVi: string;
   viThumb?: string;
   enThumb?: string;
-  commonsImg?: { url: string; attribution: string } | null;
-}): { url: string; attribution: string } | null {
-  if (params.viThumb) {
-    return {
+  articleImages?: GalleryEntry[];
+  commonsImages?: GalleryEntry[];
+  existingGallery?: GalleryEntry[];
+}): GalleryEntry[] {
+  const seen = new Set<string>();
+  const combined: GalleryEntry[] = [];
+
+  const pushUnique = (entry: GalleryEntry) => {
+    const normalized = entry.url.split("?")[0];
+    if (!entry.url || seen.has(normalized)) return;
+    seen.add(normalized);
+    combined.push(entry);
+  };
+
+  if (params.viThumb && isCleanPhotoCandidate(params.titleVi, params.viThumb)) {
+    pushUnique({
       url: params.viThumb,
-      attribution:
-        params.commonsImg?.attribution ??
-        "Wikipedia Tiếng Việt / Wikimedia Commons (CC BY-SA)",
-    };
+      caption: params.titleVi,
+      attribution: "Wikipedia Tiếng Việt / Wikimedia Commons (CC BY-SA)",
+    });
   }
-  if (params.enThumb) {
-    return {
+  if (params.enThumb && isCleanPhotoCandidate(params.titleVi, params.enThumb)) {
+    pushUnique({
       url: params.enThumb,
-      attribution:
-        params.commonsImg?.attribution ??
-        "Wikipedia / Wikimedia Commons (CC BY-SA)",
-    };
+      caption: params.titleVi,
+      attribution: "Wikipedia / Wikimedia Commons (CC BY-SA)",
+    });
   }
-  if (params.commonsImg?.url) {
-    return params.commonsImg;
+  for (const img of params.articleImages ?? []) {
+    pushUnique(img);
   }
-  return null;
+  for (const img of params.commonsImages ?? []) {
+    pushUnique(img);
+  }
+  for (const img of params.existingGallery ?? []) {
+    pushUnique(img);
+  }
+
+  return combined.slice(0, 5);
 }
 
 export interface SyncBatchReport {
@@ -562,10 +708,11 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     for (const target of pendingTargets) {
       if (Date.now() - startedAt > 7200) break;
 
-      const [viWiki, enWiki, commonsImg] = await Promise.all([
+      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
         fetchWikipediaExtract("vi", target.wikiTitleVi),
         fetchWikipediaExtract("en", target.wikiTitleEn),
-        fetchWikimediaCommonsImage(target.commonsQuery),
+        fetchWikipediaArticleImages("vi", target.wikiTitleVi),
+        fetchWikimediaCommonsImages(target.commonsQuery, 6),
       ]);
 
       const rawVi =
@@ -611,11 +758,14 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         ],
       };
 
-      const bestImage = pickBestLiveImage({
+      const gallery = buildGalleryList({
+        titleVi: title.vi,
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
-        commonsImg,
+        articleImages: viArticleImgs,
+        commonsImages: commonsImgs,
       });
+      const coverImage = gallery[0];
 
       const resolvedCoords =
         viWiki?.coordinates ?? enWiki?.coordinates ?? target.coordinates;
@@ -634,9 +784,10 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
             address: { vi: target.addressVi, en: target.addressEn },
             district: target.district,
             era: target.era,
-            imageUrl: bestImage?.url ?? "",
+            imageUrl: coverImage?.url ?? "",
             imageAttribution:
-              bestImage?.attribution ?? "Wikimedia Commons / Wikipedia",
+              coverImage?.attribution ?? "Wikimedia Commons / Wikipedia",
+            gallery,
             wikiSourceUrl:
               viWiki?.url ??
               `https://vi.wikipedia.org/wiki/${encodeURIComponent(
@@ -654,8 +805,8 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       );
 
       processedItems.push(title.vi);
-      if (bestImage?.url) {
-        updatedImages.push({ slug: target.slug, imageUrl: bestImage.url });
+      if (coverImage?.url) {
+        updatedImages.push({ slug: target.slug, imageUrl: coverImage.url });
       }
 
       if (enriched?.quizQuestions?.length) {
@@ -688,22 +839,27 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       );
       const commonsQuery = `${wikiSearchVi} Ha Tinh`;
 
-      const [viWiki, enWiki, commonsImg] = await Promise.all([
+      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
         fetchWikipediaExtract("vi", wikiSearchVi),
         fetchWikipediaExtract("en", item.title.en),
-        fetchWikimediaCommonsImage(commonsQuery),
+        fetchWikipediaArticleImages("vi", wikiSearchVi),
+        fetchWikimediaCommonsImages(commonsQuery, 6),
       ]);
 
-      const bestImage = pickBestLiveImage({
+      const gallery = buildGalleryList({
+        titleVi: item.title.vi,
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
-        commonsImg,
+        articleImages: viArticleImgs,
+        commonsImages: commonsImgs,
+        existingGallery: item.gallery ?? [],
       });
 
-      if (bestImage?.url) {
-        item.imageUrl = bestImage.url;
-        item.imageAttribution = bestImage.attribution;
-        updatedImages.push({ slug: item.slug, imageUrl: bestImage.url });
+      if (gallery.length > 0) {
+        item.gallery = gallery;
+        item.imageUrl = gallery[0].url;
+        item.imageAttribution = gallery[0].attribution;
+        updatedImages.push({ slug: item.slug, imageUrl: gallery[0].url });
       }
 
       if (viWiki?.url) {
