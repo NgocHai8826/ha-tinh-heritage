@@ -90,7 +90,7 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Dọn các bài lạc chủ đề (bóng đá, Hà Nội, Chùa Hương Hà Nội...) và bài đơn vị hành chính (xã, huyện, thị trấn, phường, thành phố...) nếu từng bị quét nhầm ở phiên bản cũ
+  // Dọn triệt để các bài lạc chủ đề (xã, huyện, thành phố, trường học, báo chí, giáo phận, bóng đá, tỉnh khác...) từng bị quét ở phiên bản cũ
   await HeritageItem.deleteMany({
     isSeeded: false,
     $or: [
@@ -104,17 +104,18 @@ async function runSeed(): Promise<void> {
             "khu-du-lich-son-kim-huong-son",
             "bien-thach-hai-quynh-vien",
             "thanh-pho-ha-tinh",
+            "nha-tho-chinh-toa-van-hanh",
           ],
         },
       },
-      { slug: /ha-noi|bong-da|kinh-dich|song-lam-nghe-an/i },
+      { slug: /ha-noi|bong-da|kinh-dich|song-lam-nghe-an|giao-phan|bao-ha-tinh|truong-/i },
       {
         "title.vi":
-          /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh)\b|câu lạc bộ bóng đá|kình địch bóng đá|thủ đô nước cộng hòa|chùa hà/i,
+          /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|trường|báo|tạp chí|đài|giáo phận|giáo xứ|nhà thờ chính tòa|bệnh viện|công an|ubnd)\b|(giáo phận|giáo xứ|trường thpt|trường thcs|tạp chí|câu lạc bộ bóng đá|kình địch bóng đá|thủ đô nước cộng hòa|chùa hà)/i,
       },
       {
         "summary.vi":
-          /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|đơn vị hành chính|xã thuộc huyện)\b/i,
+          /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|đơn vị hành chính|xã thuộc huyện|là một trường|là một tờ báo|là một giáo phận|thuộc tổng giáo phận)\b/i,
       },
     ],
   }).catch(() => undefined);

@@ -4,286 +4,45 @@ import ViGiamSong from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
 import { enrichHeritageWithGemini, generateQuizFromContent } from "@/lib/gemini";
 
-interface WikiTarget {
-  slug: string;
-  wikiTitleVi: string;
-  wikiTitleEn: string;
-  commonsQuery: string;
-  commonsCategory?: string;
-  imageKeywords?: string[];
-  category: HeritageCategory;
-  district: string;
-  era: string;
-  addressVi: string;
-  addressEn: string;
-  coordinates: [number, number]; // [lng, lat]
-}
-
-const DISCOVERY_TARGETS: WikiTarget[] = [
-  {
-    slug: "phan-dinh-phung-ha-tinh",
-    wikiTitleVi: "Phan Đình Phùng",
-    wikiTitleEn: "Phan Đình Phùng",
-    commonsQuery: "Phan Dinh Phung",
-    imageKeywords: ["phan dinh phung", "dongthai", "tung anh", "song la", "duc tho"],
-    category: "celebrity",
-    district: "Đức Thọ",
-    era: "1847 – 1896",
-    addressVi: "Làng Đông Thái, xã Tùng Ảnh, huyện Đức Thọ, tỉnh Hà Tĩnh",
-    addressEn: "Dong Thai Village, Tung Anh Commune, Duc Tho District, Ha Tinh Province",
-    coordinates: [105.6225, 18.5321],
-  },
-  {
-    slug: "khu-di-tich-ha-huy-tap",
-    wikiTitleVi: "Hà Huy Tập",
-    wikiTitleEn: "Hà Huy Tập",
-    commonsQuery: "Ha Huy Tap",
-    commonsCategory: "Category:Hà Huy Tập",
-    imageKeywords: ["ha huy tap", "cam hung"],
-    category: "celebrity",
-    district: "Cẩm Xuyên",
-    era: "1906 – 1941",
-    addressVi: "Thôn Kim Nặc, xã Cẩm Hưng, huyện Cẩm Xuyên, tỉnh Hà Tĩnh",
-    addressEn: "Kim Nac Village, Cam Hung Commune, Cam Xuyen District, Ha Tinh Province",
-    coordinates: [105.9834, 18.2689],
-  },
-  {
-    slug: "nui-hong-linh",
-    wikiTitleVi: "Núi Hồng Lĩnh",
-    wikiTitleEn: "Hồng Lĩnh mountain",
-    commonsQuery: "Hong Linh Ha Tinh",
-    imageKeywords: ["nui hong linh", "hong linh", "ngan hong"],
-    category: "landmark",
-    district: "Thị xã Hồng Lĩnh",
-    era: "Danh thắng Non Hồng",
-    addressVi: "Thị xã Hồng Lĩnh & huyện Nghi Xuân, tỉnh Hà Tĩnh",
-    addressEn: "Hong Linh Town & Nghi Xuan District, Ha Tinh Province",
-    coordinates: [105.7167, 18.5333],
-  },
-  {
-    slug: "hoanh-son-quan-deo-ngang",
-    wikiTitleVi: "Hoành Sơn quan",
-    wikiTitleEn: "Ngang Pass",
-    commonsQuery: "Hoanh Son Quan",
-    imageKeywords: ["hoanh son quan", "hoanh son", "deo ngang", "ham deo ngang"],
-    category: "relic",
-    district: "Thị xã Kỳ Anh",
-    era: "1833 (Thời Minh Mạng)",
-    addressVi: "Đỉnh đèo Ngang, xã Kỳ Nam, thị xã Kỳ Anh, tỉnh Hà Tĩnh",
-    addressEn: "Ngang Pass Summit, Ky Nam Commune, Ky Anh Town, Ha Tinh Province",
-    coordinates: [106.4052, 17.9536],
-  },
-  {
-    slug: "nguyen-cong-tru-nghi-xuan",
-    wikiTitleVi: "Nguyễn Công Trứ",
-    wikiTitleEn: "Nguyễn Công Trứ",
-    commonsQuery: "Nguyen Cong Tru",
-    commonsCategory: "Category:Nguyễn Công Trứ",
-    imageKeywords: ["nguyen cong tru", "song lam", "nghi xuan"],
-    category: "celebrity",
-    district: "Nghi Xuân",
-    era: "1778 – 1858",
-    addressVi: "Thôn Lam Thủy, xã Xuân Giang, huyện Nghi Xuân, tỉnh Hà Tĩnh",
-    addressEn: "Lam Thuy Village, Xuan Giang Commune, Nghi Xuan District, Ha Tinh Province",
-    coordinates: [105.7812, 18.6624],
-  },
-  {
-    slug: "vuon-quoc-gia-vu-quang",
-    wikiTitleVi: "Vườn quốc gia Vũ Quang",
-    wikiTitleEn: "Vũ Quang National Park",
-    commonsQuery: "Vu Quang National Park",
-    imageKeywords: ["vu quang", "song ngan sau", "ngan sau"],
-    category: "landmark",
-    district: "Vũ Quang",
-    era: "Vườn Di sản ASEAN",
-    addressVi: "Vùng núi Trường Sơn, huyện Vũ Quang, tỉnh Hà Tĩnh",
-    addressEn: "Truong Son Range, Vu Quang District, Ha Tinh Province",
-    coordinates: [105.415, 18.308],
-  },
-  {
-    slug: "lang-co-truong-luu-moc-ban",
-    wikiTitleVi: "Mộc bản trường học Phúc Giang",
-    wikiTitleEn: "Truong Luu Village",
-    commonsQuery: "Truong Luu Ha Tinh",
-    imageKeywords: ["truong luu", "phuc giang", "moc ban", "quang thuan"],
-    category: "relic",
-    district: "Can Lộc",
-    era: "Thế kỷ XVIII (Di sản UNESCO)",
-    addressVi: "Làng Trường Lưu, xã Kim Song Trường, huyện Can Lộc, tỉnh Hà Tĩnh",
-    addressEn: "Truong Luu Village, Kim Song Truong Commune, Can Loc District, Ha Tinh Province",
-    coordinates: [105.7108, 18.4724],
-  },
-  {
-    slug: "den-cho-cui-nghi-xuan",
-    wikiTitleVi: "Đền Chợ Củi",
-    wikiTitleEn: "Cho Cui Temple",
-    commonsQuery: "Den Cho Cui Ha Tinh",
-    imageKeywords: ["cho cui", "hoang muoi", "nghi xuan"],
-    category: "relic",
-    district: "Nghi Xuân",
-    era: "Thế kỷ XV – XIX",
-    addressVi: "Chân núi Ngũ Mã, xã Xuân Hồng, huyện Nghi Xuân, tỉnh Hà Tĩnh",
-    addressEn: "Foot of Ngu Ma Mountain, Xuan Hong Commune, Nghi Xuan District, Ha Tinh Province",
-    coordinates: [105.7176, 18.5839],
-  },
-  {
-    slug: "khu-tuong-niem-ly-tu-trong",
-    wikiTitleVi: "Lý Tự Trọng",
-    wikiTitleEn: "Lý Tự Trọng",
-    commonsQuery: "Ly Tu Trong",
-    imageKeywords: ["ly tu trong", "cong vien ly tu trong", "thach ha"],
-    category: "celebrity",
-    district: "Thạch Hà",
-    era: "1914 – 1931",
-    addressVi: "Khu tưởng niệm xã Việt Tiến, huyện Thạch Hà, tỉnh Hà Tĩnh",
-    addressEn: "Viet Tien Commune Memorial Site, Thach Ha District, Ha Tinh Province",
-    coordinates: [105.8472, 18.4112],
-  },
-  {
-    slug: "chua-chan-tien-loc-ha",
-    wikiTitleVi: "Chùa Chân Tiên",
-    wikiTitleEn: "Chan Tien Pagoda Ha Tinh",
-    commonsQuery: "Chua Chan Tien Ha Tinh",
-    imageKeywords: ["chan tien", "thinh loc", "loc ha"],
-    category: "landmark",
-    district: "Lộc Hà",
-    era: "Thế kỷ XIII (Thời Trần)",
-    addressVi: "Núi Tiên Am, xã Thịnh Lộc, huyện Lộc Hà, tỉnh Hà Tĩnh",
-    addressEn: "Tien Am Mountain, Thinh Loc Commune, Loc Ha District, Ha Tinh Province",
-    coordinates: [105.8758, 18.4819],
-  },
-  {
-    slug: "nguyen-thiep-la-son-phu-tu",
-    wikiTitleVi: "Nguyễn Thiếp",
-    wikiTitleEn: "Nguyễn Thiếp",
-    commonsQuery: "Nguyen Thiep Ha Tinh",
-    imageKeywords: ["nguyen thiep", "la son phu tu", "song la", "duc tho"],
-    category: "celebrity",
-    district: "Đức Thọ",
-    era: "1723 – 1804",
-    addressVi: "Núi Thiên Nhẫn & xã Kim Song Trường, huyện Đức Thọ - Can Lộc, Hà Tĩnh",
-    addressEn: "Thien Nhan Mountain & Duc Tho District, Ha Tinh Province",
-    coordinates: [105.6291, 18.5082],
-  },
-  {
-    slug: "den-tho-nguyen-bieu",
-    wikiTitleVi: "Nguyễn Biểu",
-    wikiTitleEn: "Nguyen Bieu",
-    commonsQuery: "Nguyen Bieu Duc Tho",
-    imageKeywords: ["nguyen bieu", "yen ho", "duc tho", "song la"],
-    category: "celebrity",
-    district: "Đức Thọ",
-    era: "Thế kỷ XV (Thời Hậu Trần)",
-    addressVi: "Đền thờ Nghĩa vương Nguyễn Biểu, xã Yên Hồ, huyện Đức Thọ, Hà Tĩnh",
-    addressEn: "Nguyen Bieu Temple, Yen Ho Commune, Duc Tho District, Ha Tinh Province",
-    coordinates: [105.6431, 18.5512],
-  },
-  {
-    slug: "den-le-khoi-cua-sot",
-    wikiTitleVi: "Lê Khôi",
-    wikiTitleEn: "Le Khoi Temple Ha Tinh",
-    commonsQuery: "Den Le Khoi Ha Tinh",
-    imageKeywords: ["le khoi", "chieu trung", "cua sot"],
-    category: "celebrity",
-    district: "Lộc Hà",
-    era: "Thế kỷ XV (Thời Lê sơ)",
-    addressVi: "Đền Chiêu Trưng chân núi Long Ngâm, cửa biển Cửa Sót, Lộc Hà, Hà Tĩnh",
-    addressEn: "Chieu Trung Temple at Cua Sot Estuary, Loc Ha District, Ha Tinh Province",
-    coordinates: [105.9154, 18.4581],
-  },
-  {
-    slug: "hoang-xuan-han-duc-tho",
-    wikiTitleVi: "Hoàng Xuân Hãn",
-    wikiTitleEn: "Hoàng Xuân Hãn",
-    commonsQuery: "Hoang Xuan Han",
-    commonsCategory: "Category:Hoàng Xuân Hãn",
-    imageKeywords: ["hoang xuan han", "yen ho", "duc tho"],
-    category: "celebrity",
-    district: "Đức Thọ",
-    era: "1908 – 1996",
-    addressVi: "Làng Yên Hồ, huyện Đức Thọ, tỉnh Hà Tĩnh",
-    addressEn: "Yen Ho Village, Duc Tho District, Ha Tinh Province",
-    coordinates: [105.6361, 18.5458],
-  },
-  {
-    slug: "nguyen-dong-chi-can-loc",
-    wikiTitleVi: "Nguyễn Đổng Chi",
-    wikiTitleEn: "Nguyễn Đổng Chi",
-    commonsQuery: "Nguyen Dong Chi",
-    commonsCategory: "Category:Nguyễn Đổng Chi",
-    imageKeywords: ["nguyen dong chi", "ich hau", "loc ha"],
-    category: "celebrity",
-    district: "Lộc Hà",
-    era: "1915 – 1984",
-    addressVi: "Làng Ích Hậu, huyện Lộc Hà, tỉnh Hà Tĩnh",
-    addressEn: "Ich Hau Village, Loc Ha District, Ha Tinh Province",
-    coordinates: [105.8264, 18.4648],
-  },
-  {
-    slug: "nha-tho-chinh-toa-van-hanh",
-    wikiTitleVi: "Nhà thờ chính tòa Văn Hạnh",
-    wikiTitleEn: "Văn Hạnh Cathedral",
-    commonsQuery: "Van Hanh Cathedral",
-    commonsCategory: "Category:Văn Hạnh Cathedral",
-    imageKeywords: ["van hanh", "giao phan ha tinh"],
-    category: "landmark",
-    district: "TP. Hà Tĩnh",
-    era: "Công trình kiến trúc tôn giáo",
-    addressVi: "Xã Thạch Trung, TP. Hà Tĩnh, tỉnh Hà Tĩnh",
-    addressEn: "Thach Trung Commune, Ha Tinh City, Ha Tinh Province",
-    coordinates: [105.8935, 18.3742],
-  },
-  {
-    slug: "phong-trao-xo-viet-nghe-tinh",
-    wikiTitleVi: "Xô Viết Nghệ Tĩnh",
-    wikiTitleEn: "Nghệ-Tĩnh Soviets",
-    commonsQuery: "Xo Viet Nghe Tinh",
-    commonsCategory: "Category:Nghệ Tĩnh Soviet",
-    imageKeywords: ["xo viet nghe tinh", "nghe tinh soviet", "thanh nghe tinh"],
-    category: "relic",
-    district: "Can Lộc - Thạch Hà",
-    era: "1930 – 1931",
-    addressVi: "Ngã ba Nghèn (Can Lộc) & Khu lưu niệm Xô Viết Nghệ Tĩnh, Hà Tĩnh",
-    addressEn: "Nghen Crossroads & Xo Viet Nghe Tinh Relic Sites, Ha Tinh Province",
-    coordinates: [105.7641, 18.4485],
-  },
-  {
-    slug: "ho-dac-di-duc-tho",
-    wikiTitleVi: "Hồ Đắc Di",
-    wikiTitleEn: "Hồ Đắc Di",
-    commonsQuery: "Ho Dac Di",
-    commonsCategory: "Category:Hồ Đắc Di",
-    imageKeywords: ["ho dac di"],
-    category: "celebrity",
-    district: "Hà Tĩnh",
-    era: "1900 – 1984",
-    addressVi: "Danh nhân y khoa gắn với vùng đất Hà Tĩnh - Nghệ Tĩnh",
-    addressEn: "Renowned Medical Pioneer honored in Ha Tinh",
-    coordinates: [105.8965, 18.3422],
-  },
-  {
-    slug: "thanh-son-phong-ham-nghi",
-    wikiTitleVi: "Phong trào Cần Vương",
-    wikiTitleEn: "Can Vuong movement",
-    commonsQuery: "Ham Nghi Can Vuong",
-    imageKeywords: ["ham nghi", "can vuong", "son phong"],
-    category: "relic",
-    district: "Hương Khê",
-    era: "1885 – 1888",
-    addressVi: "Thành Sơn Phòng, xã Phú Gia, huyện Hương Khê, tỉnh Hà Tĩnh",
-    addressEn: "Son Phong Citadel, Phu Gia Commune, Huong Khe District, Ha Tinh Province",
-    coordinates: [105.6264, 18.1337],
-  },
+/**
+ * Các chuyên mục & truy vấn gốc trên Wikipedia Tiếng Việt dùng để
+ * hệ thống tự động quét động Danh lam thắng cảnh, Di tích lịch sử và Danh nhân Hà Tĩnh.
+ * Không lưu danh sách bài viết dựng sẵn hay dữ liệu ảnh cứng.
+ */
+const WIKI_DISCOVERY_CATEGORIES = [
+  "Thể loại:Di tích tại Hà Tĩnh",
+  "Thể loại:Du lịch Hà Tĩnh",
+  "Thể loại:Địa danh tại Hà Tĩnh",
+  "Thể loại:Người Hà Tĩnh",
 ];
 
-const WIKI_DISCOVERY_KEYWORDS = [
+const WIKI_DISCOVERY_SEARCHES = [
+  "di tích lịch sử Hà Tĩnh",
   "danh lam thắng cảnh Hà Tĩnh",
-  "khu du lịch sinh thái Hà Tĩnh",
-  "di tích quốc gia đặc biệt Hà Tĩnh",
-  "đền chùa nổi tiếng Hà Tĩnh",
-  "danh nhân lịch sử Hà Tĩnh",
-  "anh hùng liệt sĩ quê Hà Tĩnh",
+  "khu lưu niệm danh nhân Hà Tĩnh",
+  "đền chùa cổ Hà Tĩnh",
   "núi sông hồ thác Hà Tĩnh",
+  "anh hùng liệt sĩ quê Hà Tĩnh",
+  "khu du lịch sinh thái Hà Tĩnh",
+];
+
+const HA_TINH_DISTRICT_COORDS: Array<{
+  name: string;
+  aliases: string[];
+  coords: [number, number];
+}> = [
+  { name: "Can Lộc", aliases: ["can lộc"], coords: [105.755, 18.458] },
+  { name: "Nghi Xuân", aliases: ["nghi xuân", "tiên điền"], coords: [105.768, 18.655] },
+  { name: "Đức Thọ", aliases: ["đức thọ", "tùng ảnh", "yên hồ"], coords: [105.621, 18.528] },
+  { name: "Hương Sơn", aliases: ["hương sơn", "ngàn phố"], coords: [105.442, 18.492] },
+  { name: "Hương Khê", aliases: ["hương khê"], coords: [105.685, 18.182] },
+  { name: "Vũ Quang", aliases: ["vũ quang", "ngàn sâu"], coords: [105.435, 18.308] },
+  { name: "Cẩm Xuyên", aliases: ["cẩm xuyên", "thiên cầm", "kẻ gỗ"], coords: [105.995, 18.248] },
+  { name: "Thạch Hà", aliases: ["thạch hà"], coords: [105.875, 18.382] },
+  { name: "Lộc Hà", aliases: ["lộc hà", "cửa sót"], coords: [105.885, 18.468] },
+  { name: "Thị xã Kỳ Anh", aliases: ["kỳ anh", "đèo ngang", "hoành sơn"], coords: [106.298, 18.065] },
+  { name: "Thị xã Hồng Lĩnh", aliases: ["hồng lĩnh", "ngàn hống"], coords: [105.716, 18.532] },
+  { name: "TP. Hà Tĩnh", aliases: ["thành sen", "thành cổ hà tĩnh"], coords: [105.901, 18.342] },
 ];
 
 export function stripHtml(raw: string): string {
@@ -323,12 +82,150 @@ function extractWikiTitleFromUrl(url: string | undefined, fallback: string): str
   return fallback;
 }
 
+function normalizeSearchText(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Loại bỏ tuyệt đối mọi chủ thể không phải danh thắng, danh nhân hay di tích lịch sử:
+ * - Xã, phường, thị trấn, huyện, thị xã, thành phố, tỉnh, đơn vị hành chính
+ * - Trường học, bệnh viện, trạm y tế, UBND, công an, tòa án
+ * - Báo chí, tạp chí, đài phát thanh/truyền hình, nhà xuất bản
+ * - Giáo phận, giáo xứ, giáo hạt, nhà thờ công giáo
+ * - Công ty, khu công nghiệp, bóng đá, cầu đường, sân bay, địa danh tỉnh khác
+ */
+export function isExcludedTopicTitleOrText(title: string, text: string): boolean {
+  const titleLower = title.trim().toLowerCase();
+  const combinedLower = `${titleLower} ${text.toLowerCase()}`;
+
+  // Loại theo tiền tố tiêu đề rõ ràng
+  if (
+    /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|làng|thôn|trường|báo|tạp chí|đài|giáo phận|giáo xứ|giáo hạt|tổng giáo phận|nhà thờ chính tòa|nhà thờ giáo xứ|bệnh viện|công an|ủy ban|ubnd|câu lạc bộ|bóng đá|danh sách|bản mẫu|thể loại|hệ thống|công ty|tập đoàn|ngân hàng|sân bay|cảng|quốc lộ|tỉnh lộ|đại hội|bầu cử)\b/i.test(
+      titleLower
+    )
+  ) {
+    return true;
+  }
+
+  // Các trang tỉnh chung / địa danh ngoài Hà Tĩnh hay bị lẫn tên
+  if (
+    titleLower === "hà tĩnh" ||
+    titleLower === "hà nội" ||
+    titleLower === "nghệ an" ||
+    titleLower === "chùa hương" ||
+    titleLower.startsWith("chùa hà")
+  ) {
+    return true;
+  }
+
+  // Kiểm tra ngữ cảnh hành chính, trường học, báo chí, giáo phận, thể thao trong nội dung
+  const excludedBodyPattern =
+    /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|là một tỉnh|đơn vị hành chính|xã thuộc huyện|phường thuộc|thị trấn thuộc|huyện thuộc tỉnh|tỉnh lỵ của|là một trường|trường trung học phổ thông|trường trung học cơ sở|trường tiểu học|trường đại học|học viện|bệnh viện đa khoa|cơ quan ngôn luận|là một tờ báo|là tờ báo|tạp chí trực thuộc|đài phát thanh|là một giáo phận|giáo phận công giáo|thuộc tổng giáo phận|giáo xứ trực thuộc|nhà thờ chính tòa|tòa giám mục|câu lạc bộ bóng đá|giải bóng đá|v\.league|kình địch bóng đá|mỹ đức, hà nội|thủ đô hà nội)\b/i;
+
+  if (excludedBodyPattern.test(combinedLower)) {
+    return true;
+  }
+
+  // Các danh từ tổ chức ngay trong tiêu đề
+  if (
+    /(trường thpt|trường thcs|trường tiểu học|đại học|cao đẳng|giáo phận|giáo xứ|tạp chí|tờ báo|phát thanh|truyền hình|công ty|xí nghiệp|nhà máy|khu công nghiệp|khu kinh tế|bệnh viện|ngân hàng|câu lạc bộ)/i.test(
+      titleLower
+    )
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Kiểm tra bài Wikipedia vừa đọc toàn văn có thực sự thuộc 1 trong 3 nhóm:
+ * Danh thắng (landmark), Di tích lịch sử (relic), hoặc Danh nhân (celebrity) gắn với Hà Tĩnh không.
+ */
+function isStrictHaTinhHeritageArticle(title: string, extract: string): boolean {
+  if (isExcludedTopicTitleOrText(title, extract)) {
+    return false;
+  }
+
+  const combined = `${title} ${extract}`.toLowerCase();
+  const haTinhSignals =
+    /(hà tĩnh|hồng lĩnh|ngàn hống|can lộc|nghi xuân|đức thọ|hương sơn|hương khê|cẩm xuyên|kỳ anh|thạch hà|lộc hà|vũ quang|tiên điền|đồng lộc|thiên cầm|kẻ gỗ|sông la|ngàn phố|ngàn sâu|hoành sơn|đèo ngang)/i;
+  if (!haTinhSignals.test(combined)) {
+    return false;
+  }
+
+  const positiveDomainSignals =
+    /(danh lam thắng cảnh|thắng cảnh|di tích lịch sử|di tích quốc gia|di tích văn hóa|di sản|chùa |đền |miếu |lăng |mộ |từ đường|khu lưu niệm|khu tưởng niệm|thành cổ|căn cứ|tượng đài|mộc bản|núi |đỉnh |bãi biển|biển |vườn quốc gia|khu bảo tồn|hồ |thác |suối |đèo |cửa biển|danh nhân|đại thi hào|đại danh y|nhà thơ|nhà văn|nhà cách mạng|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|sĩ phu|chí sĩ|nhà khoa học|tiến sĩ|trạng nguyên|tướng lĩnh)/i;
+
+  return positiveDomainSignals.test(combined);
+}
+
+function inferCategoryFromText(title: string, extract: string): HeritageCategory {
+  const combined = `${title} ${extract}`.toLowerCase();
+  if (
+    /(đại thi hào|đại danh y|chí sĩ|nhà cách mạng|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|nhà thơ|nhà văn|nhà khoa học|sĩ phu|sinh năm|mất năm|tướng quân|danh nhân)/i.test(
+      combined
+    )
+  ) {
+    return "celebrity";
+  }
+  if (
+    /(di tích|đền |chùa |miếu |lăng |mộ |từ đường|thành cổ|tượng đài|khu lưu niệm|khu tưởng niệm|căn cứ|mộc bản|hoành sơn quan)/i.test(
+      combined
+    )
+  ) {
+    return "relic";
+  }
+  return "landmark";
+}
+
+function inferDistrictAndFallbackCoords(
+  title: string,
+  extract: string,
+  slug: string
+): { district: string; coords: [number, number] } {
+  const haystack = `${title} ${extract}`.toLowerCase();
+  let matched = HA_TINH_DISTRICT_COORDS.find((d) =>
+    d.aliases.some((alias) => haystack.includes(alias))
+  );
+  if (!matched) {
+    matched = HA_TINH_DISTRICT_COORDS[HA_TINH_DISTRICT_COORDS.length - 1];
+  }
+
+  // Dịch nhẹ tọa độ theo hash của slug để các marker cùng huyện không chồng khít lên nhau
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) {
+    hash = (hash * 31 + slug.charCodeAt(i)) % 1000;
+  }
+  const lngOffset = ((hash % 40) - 20) * 0.0012;
+  const latOffset = (((Math.floor(hash / 40) % 40) - 20)) * 0.0012;
+
+  return {
+    district: matched.name,
+    coords: [
+      Number((matched.coords[0] + lngOffset).toFixed(4)),
+      Number((matched.coords[1] + latOffset).toFixed(4)),
+    ],
+  };
+}
+
 interface WikiApiPage {
   title?: string;
   extract?: string;
   fullurl?: string;
   thumbnail?: { source?: string };
   coordinates?: Array<{ lat?: number; lon?: number }>;
+  langlinks?: Array<{ lang?: string; "*"?: string }>;
+  pageprops?: { wikibase_item?: string };
 }
 
 async function fetchWikipediaExtract(
@@ -340,20 +237,30 @@ async function fetchWikipediaExtract(
   url: string;
   thumbnail: string;
   coordinates?: [number, number];
+  enTitle?: string;
+  wikibaseItem?: string;
 } | null> {
   const endpoint = `https://${lang}.wikipedia.org/w/api.php`;
   const params = new URLSearchParams({
     action: "query",
     format: "json",
-    prop: "extracts|pageimages|info|coordinates",
+    prop:
+      lang === "vi"
+        ? "extracts|pageimages|info|coordinates|langlinks|pageprops"
+        : "extracts|pageimages|info|coordinates",
     titles: title,
     exintro: "0",
     explaintext: "1",
-    exchars: "3200",
+    exchars: "3400",
     inprop: "url",
     pithumbsize: "960",
     redirects: "1",
   });
+
+  if (lang === "vi") {
+    params.set("lllang", "en");
+    params.set("ppprop", "wikibase_item");
+  }
 
   try {
     const res = await fetch(`${endpoint}?${params.toString()}`, {
@@ -361,7 +268,7 @@ async function fetchWikipediaExtract(
         "User-Agent":
           "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
       },
-      signal: AbortSignal.timeout(3200),
+      signal: AbortSignal.timeout(3400),
       cache: "no-store",
     });
 
@@ -378,13 +285,15 @@ async function fetchWikipediaExtract(
     const cleanExtract = stripHtml(page.extract ?? "");
     if (!cleanExtract) return null;
 
-    const thumb = page.thumbnail?.source ?? "";
-    const validThumb = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(thumb) ? thumb : "";
+    const thumb = (page.thumbnail?.source ?? "").split("?")[0];
+    const validThumb = /\.(jpg|jpeg|png|webp)$/i.test(thumb) ? thumb : "";
     const coord = page.coordinates?.[0];
     const coordinates: [number, number] | undefined =
       typeof coord?.lon === "number" && typeof coord?.lat === "number"
         ? [coord.lon, coord.lat]
         : undefined;
+
+    const enLink = page.langlinks?.find((l) => l.lang === "en")?.["*"];
 
     return {
       title: page.title ?? title,
@@ -394,9 +303,61 @@ async function fetchWikipediaExtract(
         `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,
       thumbnail: validThumb,
       coordinates,
+      enTitle: enLink,
+      wikibaseItem: page.pageprops?.wikibase_item,
     };
   } catch {
     return null;
+  }
+}
+
+/**
+ * Tự động đọc Wikidata của bài viết vừa quét để lấy:
+ * - P373: Category chuẩn của đối tượng trên Wikimedia Commons
+ * - P18: Ảnh đại diện chuẩn từ Wikidata
+ */
+async function fetchWikidataCommonsMetadata(wikibaseItem?: string): Promise<{
+  commonsCategory?: string;
+  wikidataImageFile?: string;
+}> {
+  if (!wikibaseItem || !/^Q\d+$/i.test(wikibaseItem)) return {};
+  try {
+    const url = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(
+      wikibaseItem
+    )}&props=claims&format=json`;
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent":
+          "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+      },
+      signal: AbortSignal.timeout(2600),
+      cache: "no-store",
+    });
+    if (!res.ok) return {};
+    const data = (await res.json()) as {
+      entities?: Record<
+        string,
+        {
+          claims?: {
+            P373?: Array<{
+              mainsnak?: { datavalue?: { value?: string } };
+            }>;
+            P18?: Array<{
+              mainsnak?: { datavalue?: { value?: string } };
+            }>;
+          };
+        }
+      >;
+    };
+    const claims = data.entities?.[wikibaseItem]?.claims;
+    const p373 = claims?.P373?.[0]?.mainsnak?.datavalue?.value;
+    const p18 = claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+    return {
+      commonsCategory: p373 ? `Category:${p373}` : undefined,
+      wikidataImageFile: p18 ? `File:${p18}` : undefined,
+    };
+  } catch {
+    return {};
   }
 }
 
@@ -406,20 +367,7 @@ interface GalleryEntry {
   attribution: string;
 }
 
-function normalizeSearchText(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "d")
-    .toLowerCase()
-    .replace(/[_-]+/g, " ")
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function buildSubjectMatchPhrases(rawTitle: string): string[] {
+function buildSubjectMatchPhrases(rawTitles: string[]): string[] {
   const stopWords = new Set([
     "khu",
     "di",
@@ -432,6 +380,8 @@ function buildSubjectMatchPhrases(rawTitle: string): string[] {
     "biet",
     "luu",
     "niem",
+    "tuong",
+    "dai",
     "danh",
     "thang",
     "lam",
@@ -439,7 +389,6 @@ function buildSubjectMatchPhrases(rawTitle: string): string[] {
     "tong",
     "bi",
     "thu",
-    "dai",
     "thi",
     "hao",
     "chua",
@@ -451,41 +400,46 @@ function buildSubjectMatchPhrases(rawTitle: string): string[] {
     "tinh",
     "huyen",
     "xa",
-    "thi",
     "tran",
     "ha",
-    "tinh",
     "viet",
     "nam",
     "cong",
     "vien",
     "du",
     "va",
+    "category",
   ]);
 
-  const clean = normalizeSearchText(rawTitle.replace(/\([^)]*\)/g, " "));
   const phrases = new Set<string>();
-  if (clean.length >= 4) phrases.add(clean);
+  for (const rawTitle of rawTitles) {
+    if (!rawTitle) continue;
+    const clean = normalizeSearchText(
+      rawTitle.replace(/^Category:/i, "").replace(/\([^)]*\)/g, " ")
+    );
+    if (clean.length >= 4) phrases.add(clean);
 
-  const tokens = clean.split(" ").filter((t) => t.length >= 2 && !stopWords.has(t));
-  if (tokens.length >= 2) {
-    phrases.add(tokens.join(" "));
-    // Thêm cụm 2 từ liên tiếp quan trọng (vd: "huong tich", "dong loc", "nguyen du", "tran phu", "hong linh")
-    for (let i = 0; i < tokens.length - 1; i++) {
-      phrases.add(`${tokens[i]} ${tokens[i + 1]}`);
+    const tokens = clean
+      .split(" ")
+      .filter((t) => t.length >= 2 && !stopWords.has(t));
+    if (tokens.length >= 2) {
+      phrases.add(tokens.join(" "));
+      for (let i = 0; i < tokens.length - 1; i++) {
+        phrases.add(`${tokens[i]} ${tokens[i + 1]}`);
+      }
+    } else if (tokens.length === 1 && tokens[0].length >= 4) {
+      phrases.add(tokens[0]);
     }
-  } else if (tokens.length === 1 && tokens[0].length >= 4) {
-    phrases.add(tokens[0]);
   }
-
   return Array.from(phrases);
 }
 
 function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
-  if (!imageUrl || !/\.(jpg|jpeg|png|webp)(\?|$)/i.test(imageUrl)) {
+  const cleanUrl = imageUrl.split("?")[0];
+  if (!cleanUrl || !/\.(jpg|jpeg|png|webp)$/i.test(cleanUrl)) {
     return false;
   }
-  const lower = `${fileTitle} ${imageUrl}`.toLowerCase();
+  const lower = `${fileTitle} ${cleanUrl}`.toLowerCase();
   const blockedPatterns = [
     ".svg",
     ".pdf",
@@ -510,9 +464,7 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     "map_of",
     "hành_chính",
     "da_lat",
-    "da lat",
     "nha_trang",
-    "nha trang",
     "long_xuyên",
     "long_xuyen",
     "hải_dương",
@@ -564,12 +516,8 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     "benh_vien",
     "trạm_y_tế",
     "tram_y_te",
-    "trường_mầm_non",
-    "truong_mam_non",
-    "trường_tiểu_học",
-    "truong_tieu_hoc",
-    "trường_thpt",
-    "truong_thpt",
+    "trường_",
+    "truong_",
     "agribank",
     "cây_xăng",
     "cay_xang",
@@ -609,6 +557,12 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     "hậu_lộc",
     "hau_loc",
     "rio_san_juan",
+    "giáo_phận",
+    "giao_phan",
+    "giáo_xứ",
+    "giao_xu",
+    "tạp_chí",
+    "tap_chi",
   ];
   return !blockedPatterns.some((pat) => lower.includes(pat));
 }
@@ -616,34 +570,88 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
 function isImageStrictlyRelevantToSubject(
   fileTitle: string,
   descriptionText: string,
-  subjectTitle: string,
-  extraKeywords: string[] = []
+  subjectTitles: string[],
+  trustCategoryMember = false
 ): boolean {
+  if (trustCategoryMember) return true;
   const haystack = normalizeSearchText(`${fileTitle} ${descriptionText}`);
-  const phrases = new Set(buildSubjectMatchPhrases(subjectTitle));
-  for (const kw of extraKeywords) {
-    const cleanKw = normalizeSearchText(kw);
-    if (cleanKw.length >= 4) phrases.add(cleanKw);
+  const phrases = buildSubjectMatchPhrases(subjectTitles);
+  if (phrases.length === 0) return false;
+  return phrases.some((phrase) => haystack.includes(phrase));
+}
+
+interface MediaWikiImagePage {
+  title?: string;
+  imageinfo?: Array<{
+    thumburl?: string;
+    url?: string;
+    extmetadata?: {
+      Artist?: { value?: string };
+      LicenseShortName?: { value?: string };
+      ImageDescription?: { value?: string };
+    };
+  }>;
+}
+
+function extractEntriesFromPages(
+  pages: Record<string, MediaWikiImagePage> | undefined,
+  subjectTitles: string[],
+  sourceLabel: string,
+  trustCategoryMember = false
+): GalleryEntry[] {
+  if (!pages) return [];
+  const results: GalleryEntry[] = [];
+
+  for (const key of Object.keys(pages)) {
+    const pageTitle = pages[key]?.title ?? "";
+    const info = pages[key]?.imageinfo?.[0];
+    const imageUrl = (info?.thumburl || info?.url || "").split("?")[0];
+    if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
+
+    const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
+    if (
+      !isImageStrictlyRelevantToSubject(
+        pageTitle,
+        desc,
+        subjectTitles,
+        trustCategoryMember
+      )
+    ) {
+      continue;
+    }
+
+    const artist = stripHtml(
+      info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
+    );
+    const license = stripHtml(
+      info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
+    );
+    const cleanName = pageTitle
+      .replace(/^(File|Tập tin):/i, "")
+      .replace(/\.[a-z0-9]+$/i, "")
+      .replace(/_/g, " ");
+
+    results.push({
+      url: imageUrl,
+      caption: desc ? desc.slice(0, 120) : cleanName.slice(0, 120),
+      attribution: `${artist} (${license}) — ${sourceLabel}`,
+    });
   }
-  if (phrases.size === 0) return false;
-  for (const phrase of phrases) {
-    if (haystack.includes(phrase)) return true;
-  }
-  return false;
+  return results;
 }
 
 async function fetchWikipediaArticleImages(
   lang: "vi" | "en",
-  title: string,
-  subjectTitle: string,
-  extraKeywords: string[] = []
+  title: string | undefined,
+  subjectTitles: string[]
 ): Promise<GalleryEntry[]> {
+  if (!title) return [];
   const params = new URLSearchParams({
     action: "query",
     format: "json",
     titles: title,
     generator: "images",
-    gimlimit: "18",
+    gimlimit: "25",
     prop: "imageinfo",
     iiprop: "url|extmetadata",
     iiurlwidth: "960",
@@ -658,165 +666,19 @@ async function fetchWikipediaArticleImages(
           "User-Agent":
             "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
         },
-        signal: AbortSignal.timeout(3000),
-        cache: "no-store",
-      }
-    );
-    if (!res.ok) return [];
-    const data = (await res.json()) as {
-      query?: {
-        pages?: Record<
-          string,
-          {
-            title?: string;
-            imageinfo?: Array<{
-              thumburl?: string;
-              url?: string;
-              extmetadata?: {
-                Artist?: { value?: string };
-                LicenseShortName?: { value?: string };
-                ImageDescription?: { value?: string };
-              };
-            }>;
-          }
-        >;
-      };
-    };
-    const pages = data.query?.pages;
-    if (!pages) return [];
-
-    const results: GalleryEntry[] = [];
-    for (const key of Object.keys(pages)) {
-      const pageTitle = pages[key]?.title ?? "";
-      const info = pages[key]?.imageinfo?.[0];
-      const imageUrl = info?.thumburl || info?.url || "";
-      if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
-
-      const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
-      if (
-        !isImageStrictlyRelevantToSubject(
-          pageTitle,
-          desc,
-          subjectTitle,
-          extraKeywords
-        )
-      ) {
-        continue;
-      }
-
-      const artist = stripHtml(
-        info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
-      );
-      const license = stripHtml(
-        info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
-      );
-      const cleanName = pageTitle
-        .replace(/^(File|Tập tin):/i, "")
-        .replace(/\.[a-z0-9]+$/i, "")
-        .replace(/_/g, " ");
-
-      results.push({
-        url: imageUrl.split("?")[0],
-        caption: desc ? desc.slice(0, 120) : cleanName.slice(0, 120),
-        attribution: `${artist} (${license}) — Wikipedia / Wikimedia Commons`,
-      });
-    }
-    return results;
-  } catch {
-    return [];
-  }
-}
-
-async function fetchWikimediaCommonsImages(
-  query: string,
-  subjectTitle: string,
-  limit = 16,
-  extraKeywords: string[] = []
-): Promise<GalleryEntry[]> {
-  const params = new URLSearchParams({
-    action: "query",
-    format: "json",
-    generator: "search",
-    gsrnamespace: "6",
-    gsrsearch: `intitle:"${query}"`,
-    gsrlimit: String(limit),
-    prop: "imageinfo",
-    iiprop: "url|extmetadata",
-    iiurlwidth: "960",
-  });
-
-  try {
-    const res = await fetch(
-      `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
-      {
-        headers: {
-          "User-Agent":
-            "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
-        },
         signal: AbortSignal.timeout(2800),
         cache: "no-store",
       }
     );
     if (!res.ok) return [];
     const data = (await res.json()) as {
-      query?: {
-        pages?: Record<
-          string,
-          {
-            title?: string;
-            imageinfo?: Array<{
-              thumburl?: string;
-              url?: string;
-              extmetadata?: {
-                Artist?: { value?: string };
-                LicenseShortName?: { value?: string };
-                ImageDescription?: { value?: string };
-              };
-            }>;
-          }
-        >;
-      };
+      query?: { pages?: Record<string, MediaWikiImagePage> };
     };
-    const pages = data.query?.pages;
-    if (!pages) return [];
-
-    const results: GalleryEntry[] = [];
-    for (const key of Object.keys(pages)) {
-      const pageTitle = pages[key]?.title ?? "";
-      const info = pages[key]?.imageinfo?.[0];
-      const imageUrl = info?.thumburl || info?.url || "";
-      if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
-
-      const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
-      if (
-        !isImageStrictlyRelevantToSubject(
-          pageTitle,
-          desc,
-          subjectTitle,
-          extraKeywords
-        )
-      ) {
-        continue;
-      }
-
-      const artist = stripHtml(
-        info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
-      );
-      const license = stripHtml(
-        info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
-      );
-      const cleanName = pageTitle
-        .replace(/^(File|Tập tin):/i, "")
-        .replace(/\.[a-z0-9]+$/i, "")
-        .replace(/_/g, " ");
-
-      results.push({
-        url: imageUrl.split("?")[0],
-        caption: desc ? desc.slice(0, 120) : cleanName.slice(0, 120),
-        attribution: `${artist} (${license}) — Wikimedia Commons`,
-      });
-    }
-    return results;
+    return extractEntriesFromPages(
+      data.query?.pages,
+      subjectTitles,
+      "Wikipedia / Wikimedia Commons"
+    );
   } catch {
     return [];
   }
@@ -824,8 +686,7 @@ async function fetchWikimediaCommonsImages(
 
 async function fetchWikimediaCategoryImages(
   categoryTitle: string | undefined,
-  subjectTitle: string,
-  extraKeywords: string[] = [],
+  subjectTitles: string[],
   limit = 20
 ): Promise<GalleryEntry[]> {
   if (!categoryTitle) return [];
@@ -855,90 +716,82 @@ async function fetchWikimediaCategoryImages(
     );
     if (!res.ok) return [];
     const data = (await res.json()) as {
-      query?: {
-        pages?: Record<
-          string,
-          {
-            title?: string;
-            imageinfo?: Array<{
-              thumburl?: string;
-              url?: string;
-              extmetadata?: {
-                Artist?: { value?: string };
-                LicenseShortName?: { value?: string };
-                ImageDescription?: { value?: string };
-              };
-            }>;
-          }
-        >;
-      };
+      query?: { pages?: Record<string, MediaWikiImagePage> };
     };
-    const pages = data.query?.pages;
-    if (!pages) return [];
-
-    const results: GalleryEntry[] = [];
-    for (const key of Object.keys(pages)) {
-      const pageTitle = pages[key]?.title ?? "";
-      const info = pages[key]?.imageinfo?.[0];
-      const imageUrl = (info?.thumburl || info?.url || "").split("?")[0];
-      if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
-
-      const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
-      if (
-        !isImageStrictlyRelevantToSubject(
-          pageTitle,
-          desc,
-          subjectTitle,
-          extraKeywords
-        )
-      ) {
-        continue;
-      }
-
-      const artist = stripHtml(
-        info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
-      );
-      const license = stripHtml(
-        info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
-      );
-      const cleanName = pageTitle
-        .replace(/^(File|Tập tin):/i, "")
-        .replace(/\.[a-z0-9]+$/i, "")
-        .replace(/_/g, " ");
-
-      results.push({
-        url: imageUrl,
-        caption: desc ? desc.slice(0, 120) : cleanName.slice(0, 120),
-        attribution: `${artist} (${license}) — Wikimedia Commons`,
-      });
-    }
-    return results;
+    // Các file nằm trực tiếp trong Category:P373 riêng của đối tượng đều thuộc đối tượng đó (vẫn qua bộ lọc sạch)
+    return extractEntriesFromPages(
+      data.query?.pages,
+      subjectTitles,
+      "Wikimedia Commons",
+      true
+    );
   } catch {
     return [];
   }
 }
 
-async function discoverDynamicWikiTargets(
-  existingSlugs: Set<string>,
-  existingTitlesLower: Set<string>,
-  limit: number
-): Promise<WikiTarget[]> {
-  const keyword =
-    WIKI_DISCOVERY_KEYWORDS[
-      Math.floor(Date.now() / (1000 * 60)) % WIKI_DISCOVERY_KEYWORDS.length
-    ];
-
+async function fetchWikidataMainImage(
+  fileTitle: string | undefined,
+  subjectTitles: string[]
+): Promise<GalleryEntry[]> {
+  if (!fileTitle) return [];
   const params = new URLSearchParams({
     action: "query",
     format: "json",
-    list: "search",
-    srsearch: keyword,
-    srlimit: "10",
+    titles: fileTitle,
+    prop: "imageinfo",
+    iiprop: "url|extmetadata",
+    iiurlwidth: "960",
+  });
+  try {
+    const res = await fetch(
+      `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
+      {
+        headers: {
+          "User-Agent":
+            "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+        },
+        signal: AbortSignal.timeout(2400),
+        cache: "no-store",
+      }
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      query?: { pages?: Record<string, MediaWikiImagePage> };
+    };
+    return extractEntriesFromPages(
+      data.query?.pages,
+      subjectTitles,
+      "Wikidata / Wikimedia Commons",
+      true
+    );
+  } catch {
+    return [];
+  }
+}
+
+async function fetchWikimediaCommonsImages(
+  query: string | undefined,
+  subjectTitles: string[],
+  limit = 16
+): Promise<GalleryEntry[]> {
+  if (!query || query.trim().length < 3) return [];
+  const cleanQuery = query.replace(/\([^)]*\)/g, "").trim();
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    generator: "search",
+    gsrnamespace: "6",
+    gsrsearch: `intitle:"${cleanQuery}"`,
+    gsrlimit: String(limit),
+    prop: "imageinfo",
+    iiprop: "url|extmetadata",
+    iiurlwidth: "960",
   });
 
   try {
     const res = await fetch(
-      `https://vi.wikipedia.org/w/api.php?${params.toString()}`,
+      `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
       {
         headers: {
           "User-Agent":
@@ -950,83 +803,66 @@ async function discoverDynamicWikiTargets(
     );
     if (!res.ok) return [];
     const data = (await res.json()) as {
-      query?: { search?: Array<{ title: string; snippet: string }> };
+      query?: { pages?: Record<string, MediaWikiImagePage> };
     };
-    const candidates = data.query?.search ?? [];
-    const found: WikiTarget[] = [];
-
-    for (const c of candidates) {
-      if (found.length >= limit) break;
-      const titleLower = c.title.toLowerCase();
-      const slug = toSlug(c.title);
-      if (
-        !slug ||
-        existingSlugs.has(slug) ||
-        existingTitlesLower.has(titleLower)
-      ) {
-        continue;
-      }
-      // Bỏ qua tuyệt đối đơn vị hành chính (huyện, xã, thị trấn, phường, tỉnh...), bóng đá, Hà Nội hoặc bài không phải danh thắng/di tích/danh nhân Hà Tĩnh
-      const snippetText = stripHtml(c.snippet ?? "").toLowerCase();
-      const combined = `${titleLower} ${snippetText}`;
-      const isAdministrativeUnit =
-        /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh)\b/i.test(titleLower) ||
-        /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|đơn vị hành chính|xã thuộc huyện|phường thuộc|thị trấn thuộc|huyện thuộc tỉnh|tỉnh lộ|quốc lộ|ủy ban nhân dân|ubnd|công an|bệnh viện|trường thpt|trường thcs|trường tiểu học)\b/i.test(
-          combined
-        );
-      if (
-        isAdministrativeUnit ||
-        titleLower === "hà tĩnh" ||
-        titleLower === "chùa hương" ||
-        titleLower.startsWith("chùa hà") ||
-        titleLower.startsWith("danh sách") ||
-        titleLower.startsWith("bản mẫu") ||
-        /bóng đá|câu lạc bộ|kình địch|v\.league|hà nội|mỹ đức/i.test(combined) ||
-        (!titleLower.includes("hà tĩnh") && !snippetText.includes("hà tĩnh"))
-      ) {
-        continue;
-      }
-
-      found.push({
-        slug,
-        wikiTitleVi: c.title,
-        wikiTitleEn: c.title,
-        commonsQuery: `${c.title} Ha Tinh`,
-        category: /đền|di tích|thành|căn cứ/i.test(c.title)
-          ? "relic"
-          : /nguyễn|phan|trần|hà huy|lê/i.test(c.title)
-          ? "celebrity"
-          : "landmark",
-        district: "Hà Tĩnh",
-        era: "Di sản Hà Tĩnh",
-        addressVi: "Tỉnh Hà Tĩnh, Việt Nam",
-        addressEn: "Ha Tinh Province, Vietnam",
-        coordinates: [105.9014, 18.3428],
-      });
-    }
-
-    return found;
+    return extractEntriesFromPages(
+      data.query?.pages,
+      subjectTitles,
+      "Wikimedia Commons"
+    );
   } catch {
     return [];
   }
 }
 
-function buildGalleryList(params: {
+/**
+ * Khi hệ thống quét được bài viết nào, hàm này tự động truy tìm toàn bộ ảnh xác thực
+ * của chính bài viết đó qua Wikidata (P373/P18), Wikipedia (VI/EN) và Wikimedia Commons.
+ */
+async function fetchDynamicImagesForArticle(params: {
   titleVi: string;
+  titleEn?: string;
+  wikiTitleVi: string;
   viThumb?: string;
   enThumb?: string;
-  articleImages?: GalleryEntry[];
-  commonsImages?: GalleryEntry[];
+  wikibaseItem?: string;
   existingGallery?: GalleryEntry[];
-}): GalleryEntry[] {
+}): Promise<GalleryEntry[]> {
+  const wikidata = await fetchWikidataCommonsMetadata(params.wikibaseItem);
+
+  const subjectTitles = [
+    params.titleVi,
+    params.wikiTitleVi,
+    params.titleEn ?? "",
+    wikidata.commonsCategory ?? "",
+  ].filter(Boolean);
+
+  const [
+    viArticleImgs,
+    enArticleImgs,
+    categoryImgs,
+    wikidataP18Imgs,
+    commonsViImgs,
+    commonsEnImgs,
+  ] = await Promise.all([
+    fetchWikipediaArticleImages("vi", params.wikiTitleVi, subjectTitles),
+    fetchWikipediaArticleImages("en", params.titleEn, subjectTitles),
+    fetchWikimediaCategoryImages(wikidata.commonsCategory, subjectTitles, 20),
+    fetchWikidataMainImage(wikidata.wikidataImageFile, subjectTitles),
+    fetchWikimediaCommonsImages(params.wikiTitleVi, subjectTitles, 16),
+    params.titleEn && params.titleEn !== params.wikiTitleVi
+      ? fetchWikimediaCommonsImages(params.titleEn, subjectTitles, 12)
+      : Promise.resolve([]),
+  ]);
+
   const seen = new Set<string>();
   const combined: GalleryEntry[] = [];
 
   const pushUnique = (entry: GalleryEntry) => {
-    const normalized = entry.url.split("?")[0];
-    if (!entry.url || seen.has(normalized)) return;
-    seen.add(normalized);
-    combined.push(entry);
+    const cleanUrl = entry.url.split("?")[0];
+    if (!cleanUrl || seen.has(cleanUrl)) return;
+    seen.add(cleanUrl);
+    combined.push({ ...entry, url: cleanUrl });
   };
 
   if (params.viThumb && isCleanPhotoCandidate(params.titleVi, params.viThumb)) {
@@ -1043,17 +879,134 @@ function buildGalleryList(params: {
       attribution: "Wikipedia / Wikimedia Commons (CC BY-SA)",
     });
   }
-  for (const img of params.articleImages ?? []) {
-    pushUnique(img);
-  }
-  for (const img of params.commonsImages ?? []) {
-    pushUnique(img);
-  }
-  for (const img of params.existingGallery ?? []) {
-    pushUnique(img);
+
+  for (const list of [
+    categoryImgs,
+    wikidataP18Imgs,
+    viArticleImgs,
+    enArticleImgs,
+    commonsViImgs,
+    commonsEnImgs,
+    params.existingGallery ?? [],
+  ]) {
+    for (const img of list) {
+      pushUnique(img);
+    }
   }
 
   return combined.slice(0, 8);
+}
+
+/**
+ * Tự động quét tìm tên các bài viết ứng viên trực tiếp từ Thể loại và Tìm kiếm Wikipedia.
+ * Lọc bỏ hoàn toàn xã, huyện, TP, trường học, báo chí, giáo phận... ngay từ đầu vào.
+ */
+async function discoverLiveWikiCandidates(
+  existingSlugs: Set<string>,
+  existingTitlesLower: Set<string>,
+  desiredCount: number
+): Promise<Array<{ slug: string; wikiTitleVi: string; snippet: string }>> {
+  const candidates: Array<{ slug: string; wikiTitleVi: string; snippet: string }> =
+    [];
+  const seenCandidateSlugs = new Set<string>();
+
+  const tryPush = (title: string, snippet = "") => {
+    const cleanTitle = title.trim();
+    const titleLower = cleanTitle.toLowerCase();
+    const slug = toSlug(cleanTitle);
+    if (
+      !slug ||
+      existingSlugs.has(slug) ||
+      existingTitlesLower.has(titleLower) ||
+      seenCandidateSlugs.has(slug)
+    ) {
+      return;
+    }
+    if (isExcludedTopicTitleOrText(cleanTitle, snippet)) {
+      return;
+    }
+    seenCandidateSlugs.add(slug);
+    candidates.push({ slug, wikiTitleVi: cleanTitle, snippet });
+  };
+
+  const slotIndex = Math.floor(Date.now() / (1000 * 60));
+  const categoryTitle =
+    WIKI_DISCOVERY_CATEGORIES[slotIndex % WIKI_DISCOVERY_CATEGORIES.length];
+  const searchKeyword =
+    WIKI_DISCOVERY_SEARCHES[slotIndex % WIKI_DISCOVERY_SEARCHES.length];
+  const searchOffset = ((Math.floor(slotIndex / 7) % 3) * 15).toString();
+
+  const catParams = new URLSearchParams({
+    action: "query",
+    format: "json",
+    list: "categorymembers",
+    cmtitle: categoryTitle,
+    cmtype: "page",
+    cmlimit: "40",
+  });
+
+  const searchParams = new URLSearchParams({
+    action: "query",
+    format: "json",
+    list: "search",
+    srsearch: searchKeyword,
+    srlimit: "15",
+    sroffset: searchOffset,
+  });
+
+  const [catRes, searchRes] = await Promise.all([
+    fetch(`https://vi.wikipedia.org/w/api.php?${catParams.toString()}`, {
+      headers: {
+        "User-Agent":
+          "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+      },
+      signal: AbortSignal.timeout(2800),
+      cache: "no-store",
+    }).catch(() => null),
+    fetch(`https://vi.wikipedia.org/w/api.php?${searchParams.toString()}`, {
+      headers: {
+        "User-Agent":
+          "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+      },
+      signal: AbortSignal.timeout(2800),
+      cache: "no-store",
+    }).catch(() => null),
+  ]);
+
+  if (catRes?.ok) {
+    try {
+      const catData = (await catRes.json()) as {
+        query?: { categorymembers?: Array<{ title: string }> };
+      };
+      for (const m of catData.query?.categorymembers ?? []) {
+        tryPush(m.title);
+      }
+    } catch {
+      // ignore malformed JSON
+    }
+  }
+
+  if (searchRes?.ok) {
+    try {
+      const searchData = (await searchRes.json()) as {
+        query?: { search?: Array<{ title: string; snippet: string }> };
+      };
+      for (const s of searchData.query?.search ?? []) {
+        const snippet = stripHtml(s.snippet ?? "");
+        if (
+          !s.title.toLowerCase().includes("hà tĩnh") &&
+          !snippet.toLowerCase().includes("hà tĩnh")
+        ) {
+          continue;
+        }
+        tryPush(s.title, snippet);
+      }
+    } catch {
+      // ignore malformed JSON
+    }
+  }
+
+  return candidates.slice(0, desiredCount);
 }
 
 export interface SyncBatchReport {
@@ -1074,6 +1027,21 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
   let newQuestionsCreated = 0;
   let mode: "discovery" | "refresh" = "discovery";
 
+  // Dọn nhanh nếu trong DB vẫn còn bài cũ lạc chủ đề (xã, huyện, thành phố, trường, báo, giáo phận...)
+  await HeritageItem.deleteMany({
+    isSeeded: false,
+    $or: [
+      {
+        "title.vi":
+          /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|trường|báo|tạp chí|giáo phận|giáo xứ|nhà thờ chính tòa|bệnh viện|công an|câu lạc bộ|kình địch)\b/i,
+      },
+      {
+        "summary.vi":
+          /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|đơn vị hành chính|xã thuộc huyện|là một trường|là một tờ báo|là một giáo phận)\b/i,
+      },
+    ],
+  }).catch(() => undefined);
+
   const existingDocs = await HeritageItem.find(
     {},
     { slug: 1, "title.vi": 1 }
@@ -1083,156 +1051,171 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     existingDocs.map((d) => d.title.vi.toLowerCase())
   );
 
-  let pendingTargets = DISCOVERY_TARGETS.filter(
-    (t) => !existingSlugs.has(t.slug)
-  ).slice(0, limit);
+  // Quét động ứng viên trực tiếp từ Wikipedia (lấy dư vài ứng viên phòng trường hợp bài bị bộ lọc nội dung loại)
+  const rawCandidates = await discoverLiveWikiCandidates(
+    existingSlugs,
+    existingTitlesLower,
+    limit * 3
+  );
 
-  if (pendingTargets.length === 0) {
-    pendingTargets = await discoverDynamicWikiTargets(
-      existingSlugs,
-      existingTitlesLower,
-      limit
+  let savedNewCount = 0;
+
+  for (const candidate of rawCandidates) {
+    if (savedNewCount >= limit || Date.now() - startedAt > 7200) break;
+
+    const viWiki = await fetchWikipediaExtract("vi", candidate.wikiTitleVi);
+    if (!viWiki?.extract) continue;
+
+    if (!isStrictHaTinhHeritageArticle(viWiki.title, viWiki.extract)) {
+      continue;
+    }
+
+    const enWiki = viWiki.enTitle
+      ? await fetchWikipediaExtract("en", viWiki.enTitle)
+      : null;
+
+    const inferredCategory = inferCategoryFromText(viWiki.title, viWiki.extract);
+    const districtGeo = inferDistrictAndFallbackCoords(
+      viWiki.title,
+      viWiki.extract,
+      candidate.slug
     );
+
+    const enriched = await enrichHeritageWithGemini({
+      nameVi: viWiki.title,
+      nameEn: enWiki?.title ?? viWiki.enTitle ?? viWiki.title,
+      rawTextVi: viWiki.extract,
+      rawTextEn: enWiki?.extract ?? "",
+      district: districtGeo.district,
+      category: inferredCategory,
+    });
+
+    // Chốt chặn AI: loại nếu Gemini xác định là xã/TP/trường/báo/giáo phận/không thuộc di sản Hà Tĩnh
+    if (
+      enriched &&
+      (!enriched.isRelevantHeritage || enriched.resolvedCategory === "excluded")
+    ) {
+      continue;
+    }
+
+    const finalCategory: HeritageCategory =
+      enriched && enriched.resolvedCategory !== "excluded"
+        ? enriched.resolvedCategory
+        : inferredCategory;
+
+    const title = enriched?.title ?? {
+      vi: viWiki.title,
+      en: enWiki?.title ?? viWiki.enTitle ?? viWiki.title,
+    };
+
+    if (isExcludedTopicTitleOrText(title.vi, enriched?.summary?.vi ?? "")) {
+      continue;
+    }
+
+    const summary = enriched?.summary ?? {
+      vi: viWiki.extract.slice(0, 260),
+      en: (enWiki?.extract ?? viWiki.extract).slice(0, 260),
+    };
+    const description = enriched?.description ?? {
+      vi: viWiki.extract.slice(0, 650),
+      en: (enWiki?.extract ?? viWiki.extract).slice(0, 650),
+    };
+    const history = enriched?.history ?? {
+      vi: viWiki.extract.slice(0, 500),
+      en: (enWiki?.extract ?? viWiki.extract).slice(0, 500),
+    };
+    const finalDistrict = enriched?.resolvedDistrict || districtGeo.district;
+    const finalEra = enriched?.resolvedEra || "Di sản Hà Tĩnh";
+    const finalAddress = enriched?.resolvedAddress ?? {
+      vi: `${finalDistrict}, tỉnh Hà Tĩnh`,
+      en: `${finalDistrict}, Ha Tinh Province, Vietnam`,
+    };
+    const highlights = enriched?.highlights ?? {
+      vi: [
+        `Gắn liền với vùng đất ${finalDistrict}, tỉnh Hà Tĩnh`,
+        `Di sản tiêu biểu thuộc nhóm ${
+          finalCategory === "celebrity"
+            ? "Danh nhân"
+            : finalCategory === "relic"
+            ? "Di tích lịch sử"
+            : "Danh lam thắng cảnh"
+        }`,
+      ],
+      en: [
+        `Associated with ${finalDistrict}, Ha Tinh Province`,
+        `Notable cultural heritage of Ha Tinh`,
+      ],
+    };
+
+    // Tự động tìm & lọc hình ảnh ngay cho chính bài viết vừa quét được
+    const gallery = await fetchDynamicImagesForArticle({
+      titleVi: title.vi,
+      titleEn: enWiki?.title ?? viWiki.enTitle,
+      wikiTitleVi: viWiki.title,
+      viThumb: viWiki.thumbnail,
+      enThumb: enWiki?.thumbnail,
+      wikibaseItem: viWiki.wikibaseItem,
+    });
+    const coverImage = gallery[0];
+
+    const resolvedCoords =
+      viWiki.coordinates ?? enWiki?.coordinates ?? districtGeo.coords;
+
+    const savedDoc = await HeritageItem.findOneAndUpdate(
+      { slug: candidate.slug },
+      {
+        $set: {
+          slug: candidate.slug,
+          title,
+          category: finalCategory,
+          summary,
+          description,
+          history,
+          highlights,
+          address: finalAddress,
+          district: finalDistrict,
+          era: finalEra,
+          imageUrl: coverImage?.url ?? "",
+          imageAttribution:
+            coverImage?.attribution ?? "Wikimedia Commons / Wikipedia",
+          gallery,
+          wikiSourceUrl: viWiki.url,
+          location: {
+            type: "Point",
+            coordinates: resolvedCoords,
+          },
+          lastSyncedAt: new Date(),
+          isSeeded: false,
+        },
+      },
+      { upsert: true, new: true }
+    );
+
+    savedNewCount++;
+    processedItems.push(title.vi);
+    if (coverImage?.url) {
+      updatedImages.push({ slug: candidate.slug, imageUrl: coverImage.url });
+    }
+
+    if (enriched?.quizQuestions?.length) {
+      const docs = enriched.quizQuestions.slice(0, 5).map((q) => ({
+        question: q.question,
+        options: q.options,
+        correctIndex: Math.min(Math.max(q.correctIndex, 0), 3),
+        explanation: q.explanation,
+        difficulty: q.difficulty ?? "medium",
+        relatedType: "heritage" as const,
+        relatedId: savedDoc._id,
+        relatedTitle: title.vi,
+      }));
+      const inserted = await QuizQuestion.insertMany(docs, { ordered: false });
+      newQuestionsCreated += inserted.length;
+    }
   }
 
-  if (pendingTargets.length > 0) {
-    for (const target of pendingTargets) {
-      if (Date.now() - startedAt > 7200) break;
-
-      const kw = target.imageKeywords ?? [];
-      const [viWiki, enWiki, viArticleImgs, enArticleImgs, commonsImgs, categoryImgs] =
-        await Promise.all([
-          fetchWikipediaExtract("vi", target.wikiTitleVi),
-          fetchWikipediaExtract("en", target.wikiTitleEn),
-          fetchWikipediaArticleImages("vi", target.wikiTitleVi, target.wikiTitleVi, kw),
-          fetchWikipediaArticleImages("en", target.wikiTitleEn, target.wikiTitleVi, kw),
-          fetchWikimediaCommonsImages(
-            target.commonsQuery ||
-              target.wikiTitleVi.replace(/\([^)]*\)/g, "").trim(),
-            target.wikiTitleVi,
-            16,
-            kw
-          ),
-          fetchWikimediaCategoryImages(
-            target.commonsCategory,
-            target.wikiTitleVi,
-            kw,
-            20
-          ),
-        ]);
-
-      const rawVi =
-        viWiki?.extract ??
-        `${target.wikiTitleVi} là một di sản tiêu biểu gắn với lịch sử và văn hóa tỉnh Hà Tĩnh (${target.district}).`;
-      const rawEn =
-        enWiki?.extract ??
-        `${target.wikiTitleEn} is a notable historical and cultural heritage subject of Ha Tinh Province (${target.district}).`;
-
-      const enriched = await enrichHeritageWithGemini({
-        nameVi: target.wikiTitleVi,
-        nameEn: target.wikiTitleEn,
-        rawTextVi: rawVi,
-        rawTextEn: rawEn,
-        district: target.district,
-        category: target.category,
-      });
-
-      const title = enriched?.title ?? {
-        vi: viWiki?.title ?? target.wikiTitleVi,
-        en: enWiki?.title ?? target.wikiTitleEn,
-      };
-      const summary = enriched?.summary ?? {
-        vi: rawVi.slice(0, 260),
-        en: rawEn.slice(0, 260),
-      };
-      const description = enriched?.description ?? {
-        vi: rawVi.slice(0, 650),
-        en: rawEn.slice(0, 650),
-      };
-      const history = enriched?.history ?? {
-        vi: rawVi.slice(0, 500),
-        en: rawEn.slice(0, 500),
-      };
-      const highlights = enriched?.highlights ?? {
-        vi: [
-          `Gắn liền với vùng đất ${target.district}, tỉnh Hà Tĩnh`,
-          `Thuộc giai đoạn ${target.era}`,
-        ],
-        en: [
-          `Located in ${target.district}, Ha Tinh Province`,
-          `Associated with ${target.era}`,
-        ],
-      };
-
-      const gallery = buildGalleryList({
-        titleVi: title.vi,
-        viThumb: viWiki?.thumbnail,
-        enThumb: enWiki?.thumbnail,
-        articleImages: [...viArticleImgs, ...enArticleImgs],
-        commonsImages: [...categoryImgs, ...commonsImgs],
-      });
-      const coverImage = gallery[0];
-
-      const resolvedCoords =
-        viWiki?.coordinates ?? enWiki?.coordinates ?? target.coordinates;
-
-      const savedDoc = await HeritageItem.findOneAndUpdate(
-        { slug: target.slug },
-        {
-          $set: {
-            slug: target.slug,
-            title,
-            category: target.category,
-            summary,
-            description,
-            history,
-            highlights,
-            address: { vi: target.addressVi, en: target.addressEn },
-            district: target.district,
-            era: target.era,
-            imageUrl: coverImage?.url ?? "",
-            imageAttribution:
-              coverImage?.attribution ?? "Wikimedia Commons / Wikipedia",
-            gallery,
-            wikiSourceUrl:
-              viWiki?.url ??
-              `https://vi.wikipedia.org/wiki/${encodeURIComponent(
-                target.wikiTitleVi
-              )}`,
-            location: {
-              type: "Point",
-              coordinates: resolvedCoords,
-            },
-            lastSyncedAt: new Date(),
-            isSeeded: false,
-          },
-        },
-        { upsert: true, new: true }
-      );
-
-      processedItems.push(title.vi);
-      if (coverImage?.url) {
-        updatedImages.push({ slug: target.slug, imageUrl: coverImage.url });
-      }
-
-      if (enriched?.quizQuestions?.length) {
-        const docs = enriched.quizQuestions.slice(0, 5).map((q) => ({
-          question: q.question,
-          options: q.options,
-          correctIndex: Math.min(Math.max(q.correctIndex, 0), 3),
-          explanation: q.explanation,
-          difficulty: q.difficulty ?? "medium",
-          relatedType: "heritage" as const,
-          relatedId: savedDoc._id,
-          relatedTitle: title.vi,
-        }));
-        const inserted = await QuizQuestion.insertMany(docs, { ordered: false });
-        newQuestionsCreated += inserted.length;
-      }
-    }
-  } else {
+  // Nếu chưa có bài mới nào phù hợp trong lượt quét hiện tại -> chuyển sang làm mới ảnh & nội dung bài cũ
+  if (savedNewCount === 0) {
     mode = "refresh";
-    // Ưu tiên làm mới các bài chưa đủ 5 ảnh trước, sau đó tới bài đồng bộ lâu nhất
     const underFilled = await HeritageItem.find({
       $or: [{ gallery: { $exists: false } }, { "gallery.4": { $exists: false } }],
     })
@@ -1247,56 +1230,43 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     for (const item of oldestItems) {
       if (Date.now() - startedAt > 7200) break;
 
-      const matchedTarget = DISCOVERY_TARGETS.find((t) => t.slug === item.slug);
-      const kw = matchedTarget?.imageKeywords ?? [];
+      // Xóa luôn bài tự quét nếu phát hiện tiêu đề/tóm tắt không thuộc danh thắng/di tích/danh nhân
+      if (
+        !item.isSeeded &&
+        isExcludedTopicTitleOrText(item.title.vi, item.summary.vi)
+      ) {
+        await HeritageItem.deleteOne({ _id: item._id }).catch(() => undefined);
+        continue;
+      }
 
       const wikiSearchVi = extractWikiTitleFromUrl(
         item.wikiSourceUrl,
         item.title.vi
       );
-      const cleanSubjectQuery =
-        matchedTarget?.commonsQuery ||
-        wikiSearchVi.replace(/\([^)]*\)/g, "").trim();
 
-      const [
-        viWiki,
-        enWiki,
-        viArticleImgs,
-        enArticleImgs,
-        commonsImgs,
-        categoryImgs,
-      ] = await Promise.all([
-        fetchWikipediaExtract("vi", wikiSearchVi),
-        fetchWikipediaExtract("en", item.title.en),
-        fetchWikipediaArticleImages("vi", wikiSearchVi, item.title.vi, kw),
-        fetchWikipediaArticleImages("en", item.title.en, item.title.vi, kw),
-        fetchWikimediaCommonsImages(cleanSubjectQuery, item.title.vi, 16, kw),
-        fetchWikimediaCategoryImages(
-          matchedTarget?.commonsCategory,
-          item.title.vi,
-          kw,
-          20
-        ),
-      ]);
+      const viWiki = await fetchWikipediaExtract("vi", wikiSearchVi);
+      const enTitleToUse = viWiki?.enTitle || item.title.en;
+      const enWiki = enTitleToUse
+        ? await fetchWikipediaExtract("en", enTitleToUse)
+        : null;
 
-      // Lọc lại cả gallery cũ nếu từng dính ảnh không đúng chủ đề
       const cleanedExisting = (item.gallery ?? []).filter((g) => {
         if (!isCleanPhotoCandidate(g.caption || "", g.url)) return false;
         if (item.isSeeded) return true;
         return isImageStrictlyRelevantToSubject(
           g.caption || "",
           g.url,
-          item.title.vi,
-          kw
+          [item.title.vi, wikiSearchVi, enTitleToUse]
         );
       });
 
-      const gallery = buildGalleryList({
+      const gallery = await fetchDynamicImagesForArticle({
         titleVi: item.title.vi,
+        titleEn: enWiki?.title ?? enTitleToUse,
+        wikiTitleVi: viWiki?.title ?? wikiSearchVi,
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
-        articleImages: [...viArticleImgs, ...enArticleImgs],
-        commonsImages: [...categoryImgs, ...commonsImgs],
+        wikibaseItem: viWiki?.wikibaseItem,
         existingGallery: cleanedExisting,
       });
 
@@ -1327,6 +1297,14 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
           category: item.category,
         });
         if (enriched) {
+          if (
+            !item.isSeeded &&
+            (!enriched.isRelevantHeritage ||
+              enriched.resolvedCategory === "excluded")
+          ) {
+            await HeritageItem.deleteOne({ _id: item._id }).catch(() => undefined);
+            continue;
+          }
           item.summary = enriched.summary;
           item.description = enriched.description;
           item.history = enriched.history;

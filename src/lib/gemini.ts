@@ -13,6 +13,11 @@ function getGeminiClient(): GoogleGenAI {
 }
 
 export interface EnrichedHeritageResult {
+  isRelevantHeritage: boolean;
+  resolvedCategory: "landmark" | "relic" | "celebrity" | "excluded";
+  resolvedDistrict: string;
+  resolvedEra: string;
+  resolvedAddress: { vi: string; en: string };
   title: { vi: string; en: string };
   summary: { vi: string; en: string };
   description: { vi: string; en: string };
@@ -41,29 +46,40 @@ export async function enrichHeritageWithGemini(input: {
 
   const ai = getGeminiClient();
 
-  const celebrityRequirement =
-    input.category === "celebrity"
-      ? `\nYÊU CẦU RIÊNG CHO BÀI DANH NHÂN:
-- Phần "description" (3-4 câu) BẮT BUỘC phải nêu rõ: (1) Vị trí tọa lạc cụ thể của khu lưu niệm, nhà thờ họ hoặc khu mộ tưởng niệm danh nhân tại Hà Tĩnh (${input.district}), và (2) Khung cảnh thiên nhiên, không gian kiến trúc xung quanh khu di tích (ví dụ cây cối, sông núi, khuôn viên sân vườn, nhà trưng bày) giúp người đọc dễ hình dung.
-- Phần "highlights" cần có ít nhất 1 mục mô tả vị trí và cảnh quan quanh khu di tích danh nhân.`
-      : `\nYÊU CẦU NỘI DUNG DI SẢN / DANH THẮNG:
-- Tập trung khắc họa giá trị danh lam thắng cảnh, điểm du lịch nổi tiếng hoặc di tích lịch sử - văn hóa; KHÔNG viết theo lối thống kê hành chính xã/huyện.`;
-
-  const prompt = `Bạn là chuyên gia biên tập Di sản Văn hóa Hà Tĩnh và dịch giả Việt - Anh.
-Dựa trên dữ liệu Wikipedia thô sau đây về "${input.nameVi}" (${input.district}, Hà Tĩnh, loại: ${input.category}):
+  const prompt = `Bạn là chuyên gia kiểm duyệt & biên tập Di sản Văn hóa Hà Tĩnh và dịch giả Việt - Anh.
+Dựa trên dữ liệu Wikipedia thô sau đây về "${input.nameVi}" (gợi ý: ${input.district}, Hà Tĩnh):
 
 --- NGUỒN TIẾNG VIỆT ---
-${input.rawTextVi.slice(0, 3200)}
+${input.rawTextVi.slice(0, 3400)}
 
 --- NGUỒN TIẾNG ANH ---
-${input.rawTextEn.slice(0, 2000)}
-${celebrityRequirement}
+${input.rawTextEn.slice(0, 1800)}
 
-Hãy chuẩn hóa văn phong trang trọng, giàu hình ảnh thực tế, chính xác lịch sử, KHÔNG bịa đặt thông tin ngoài nguồn cung cấp, và trả về đúng JSON hợp lệ (không bọc markdown) theo cấu trúc sau:
+QUY TẮC KIỂM DUYỆT BẮT BUỘC (CỰC KỲ NGHIÊM NGẶT):
+1. CHỈ chấp nhận ("isRelevantHeritage": true) nếu chủ thể thực sự là MỘT TRONG BA LOẠI gắn với tỉnh Hà Tĩnh:
+   - "landmark": Danh lam thắng cảnh, núi sông, hồ, bãi biển, vườn quốc gia, điểm du lịch nổi tiếng tại Hà Tĩnh.
+   - "relic": Di tích lịch sử - văn hóa, di sản, đền, chùa cổ, miếu, thành cổ, khu tưởng niệm tại Hà Tĩnh.
+   - "celebrity": Danh nhân lịch sử, danh nhân văn hóa, thi hào, danh y, anh hùng, nhà cách mạng, học giả nổi tiếng quê hoặc gắn bó với Hà Tĩnh.
+2. BẮT BUỘC LOẠI BỎ ("isRelevantHeritage": false, "resolvedCategory": "excluded") nếu bài viết nói về:
+   - Đơn vị hành chính (xã, phường, thị trấn, huyện, thị xã, thành phố, tỉnh, làng/thôn thuần hành chính).
+   - Trường học (THPT, THCS, tiểu học, đại học, học viện), bệnh viện, trạm y tế, UBND, cơ quan nhà nước.
+   - Báo chí, tạp chí, đài phát thanh/truyền hình, nhà xuất bản.
+   - Giáo phận, giáo xứ, giáo hạt, nhà thờ công giáo, tổ chức tôn giáo hành chính.
+   - Doanh nghiệp, nhà máy, khu công nghiệp, cầu đường, quốc lộ, cảng, câu lạc bộ bóng đá, hoặc địa danh/nhân vật ở tỉnh khác (ví dụ Hà Nội, Nghệ An thuần túy...).
+3. Nếu chủ thể là "celebrity" (Danh nhân):
+   - Phần "description" (3-4 câu) BẮT BUỘC nêu rõ: (a) Vị trí tọa lạc cụ thể của khu lưu niệm/nhà thờ/khu mộ tại Hà Tĩnh và (b) Khung cảnh thiên nhiên, kiến trúc xung quanh khu di tích (sông, núi, khuôn viên cây xanh...).
+   - Phần "highlights" có ít nhất 1 ý nói về vị trí và khung cảnh quanh khu tưởng niệm danh nhân.
+
+Hãy chuẩn hóa văn phong trang trọng, chính xác lịch sử, KHÔNG bịa đặt ngoài nguồn cung cấp, và trả về đúng JSON hợp lệ (không bọc markdown):
 {
+  "isRelevantHeritage": true,
+  "resolvedCategory": "landmark",
+  "resolvedDistrict": "Tên huyện/thị xã tại Hà Tĩnh (hoặc 'Hà Tĩnh')",
+  "resolvedEra": "Thời kỳ lịch sử / năm sinh - mất / danh thắng thiên nhiên",
+  "resolvedAddress": { "vi": "Địa chỉ cụ thể tại Hà Tĩnh", "en": "Specific address in Ha Tinh, Vietnam" },
   "title": { "vi": "Tên chuẩn tiếng Việt", "en": "Standard English Title" },
   "summary": { "vi": "Tóm tắt súc tích 1-2 câu tiếng Việt", "en": "Concise 1-2 sentence English summary" },
-  "description": { "vi": "Mô tả chi tiết giá trị văn hóa/kiến trúc/thiên nhiên (2-3 câu)", "en": "Detailed description in English (2-3 sentences)" },
+  "description": { "vi": "Mô tả chi tiết giá trị văn hóa/kiến trúc/thiên nhiên (và vị trí/cảnh quan khu di tích nếu là danh nhân)", "en": "Detailed English description (3-4 sentences)" },
   "history": { "vi": "Tóm tắt lịch sử hình thành/sự nghiệp (2-3 câu)", "en": "Historical background in English (2-3 sentences)" },
   "highlights": {
     "vi": ["Điểm nổi bật 1", "Điểm nổi bật 2", "Điểm nổi bật 3"],
@@ -82,7 +98,7 @@ Hãy chuẩn hóa văn phong trang trọng, giàu hình ảnh thực tế, chín
     }
   ]
 }
-Lưu ý: Tạo đúng 3 câu hỏi quizQuestions chất lượng cao, mỗi câu có đúng 4 đáp án, correctIndex từ 0 đến 3.`;
+Lưu ý: Nếu isRelevantHeritage là true, tạo đúng 3 câu hỏi quizQuestions chất lượng cao (mỗi câu 4 đáp án, correctIndex từ 0 đến 3). Nếu isRelevantHeritage là false, vẫn giữ đủ key JSON nhưng quizQuestions để mảng rỗng [].`;
 
   try {
     const response = await ai.models.generateContent({
@@ -97,6 +113,17 @@ Lưu ý: Tạo đúng 3 câu hỏi quizQuestions chất lượng cao, mỗi câu
     const text = response.text;
     if (!text) return null;
     const parsed = JSON.parse(text) as EnrichedHeritageResult;
+    if (
+      parsed?.isRelevantHeritage === false ||
+      parsed?.resolvedCategory === "excluded"
+    ) {
+      return {
+        ...parsed,
+        isRelevantHeritage: false,
+        resolvedCategory: "excluded",
+        quizQuestions: [],
+      };
+    }
     if (
       !parsed?.title?.vi ||
       !parsed?.summary?.vi ||
