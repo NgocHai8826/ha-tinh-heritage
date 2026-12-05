@@ -340,6 +340,81 @@ interface GalleryEntry {
   attribution: string;
 }
 
+function normalizeSearchText(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function buildSubjectMatchPhrases(rawTitle: string): string[] {
+  const stopWords = new Set([
+    "khu",
+    "di",
+    "tich",
+    "lich",
+    "su",
+    "quoc",
+    "gia",
+    "dac",
+    "biet",
+    "luu",
+    "niem",
+    "danh",
+    "thang",
+    "lam",
+    "co",
+    "tong",
+    "bi",
+    "thu",
+    "dai",
+    "thi",
+    "hao",
+    "chua",
+    "den",
+    "bien",
+    "ho",
+    "nui",
+    "vuon",
+    "tinh",
+    "huyen",
+    "xa",
+    "thi",
+    "tran",
+    "ha",
+    "tinh",
+    "viet",
+    "nam",
+    "cong",
+    "vien",
+    "du",
+    "va",
+  ]);
+
+  const clean = normalizeSearchText(rawTitle.replace(/\([^)]*\)/g, " "));
+  const phrases = new Set<string>();
+  if (clean.length >= 4) phrases.add(clean);
+
+  const tokens = clean.split(" ").filter((t) => t.length >= 2 && !stopWords.has(t));
+  if (tokens.length >= 2) {
+    phrases.add(tokens.join(" "));
+    // Thêm cụm 2 từ liên tiếp quan trọng (vd: "huong tich", "dong loc", "nguyen du", "tran phu", "hong linh")
+    for (let i = 0; i < tokens.length - 1; i++) {
+      phrases.add(`${tokens[i]} ${tokens[i + 1]}`);
+    }
+  } else if (tokens.length === 1 && tokens[0].length >= 4) {
+    phrases.add(tokens[0]);
+  }
+
+  return Array.from(phrases);
+}
+
 function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
   if (!imageUrl || !/\.(jpg|jpeg|png|webp)(\?|$)/i.test(imageUrl)) {
     return false;
@@ -351,6 +426,7 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     ".ogg",
     ".ogv",
     ".webm",
+    "page1-",
     "biểu_trưng",
     "bieu_trung",
     "logo_",
@@ -367,8 +443,29 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     "locator_map",
     "map_of",
     "hành_chính",
+    "da_lat",
+    "da lat",
+    "nha_trang",
+    "nha trang",
+    "long_xuyên",
+    "long_xuyen",
+    "hải_dương",
+    "hai_duong",
+    "thái_nguyên",
+    "thai_nguyen",
+    "từ_liêm",
+    "tu_liem",
+    "hải_hậu",
+    "hai_hau",
+    "quảng_trị",
+    "quang_tri",
+    "quận_1",
+    "quận_5",
+    "tphcm",
+    "tp.hcm",
     "hoian",
     "hanoi",
+    "ha_noi",
     "cuchi",
     "myson",
     "ngomon",
@@ -380,18 +477,39 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     "thanh_co_hn",
     "marble_mountain",
     "phố_khúc_hạo",
-    "nha_trang",
-    "thái_nguyên",
-    "hải_dương",
-    "long_xuyên",
-    "từ_liêm",
+    "sông_hương",
+    "thánh_duyên",
+    "phụng_tiên",
+    "jaguar",
+    "en_contro",
+    "nairobi",
+    "kenya",
+    "đồ_gỗ",
+    "kệ_gỗ",
+    "nguyên_bảo",
+    "uranographia",
+    "lyra",
+    "cygnus",
+    "messier",
   ];
   return !blockedPatterns.some((pat) => lower.includes(pat));
 }
 
+function isImageStrictlyRelevantToSubject(
+  fileTitle: string,
+  descriptionText: string,
+  subjectTitle: string
+): boolean {
+  const haystack = normalizeSearchText(`${fileTitle} ${descriptionText}`);
+  const phrases = buildSubjectMatchPhrases(subjectTitle);
+  if (phrases.length === 0) return false;
+  return phrases.some((phrase) => haystack.includes(phrase));
+}
+
 async function fetchWikipediaArticleImages(
   lang: "vi" | "en",
-  title: string
+  title: string,
+  subjectTitle: string
 ): Promise<GalleryEntry[]> {
   const params = new URLSearchParams({
     action: "query",
@@ -447,6 +565,11 @@ async function fetchWikipediaArticleImages(
       const imageUrl = info?.thumburl || info?.url || "";
       if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
 
+      const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
+      if (!isImageStrictlyRelevantToSubject(pageTitle, desc, subjectTitle)) {
+        continue;
+      }
+
       const artist = stripHtml(
         info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
       );
@@ -454,7 +577,7 @@ async function fetchWikipediaArticleImages(
         info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
       );
       const cleanName = pageTitle
-        .replace(/^File:/i, "")
+        .replace(/^(File|Tập tin):/i, "")
         .replace(/\.[a-z0-9]+$/i, "")
         .replace(/_/g, " ");
 
@@ -472,14 +595,15 @@ async function fetchWikipediaArticleImages(
 
 async function fetchWikimediaCommonsImages(
   query: string,
-  limit = 6
+  subjectTitle: string,
+  limit = 12
 ): Promise<GalleryEntry[]> {
   const params = new URLSearchParams({
     action: "query",
     format: "json",
     generator: "search",
     gsrnamespace: "6",
-    gsrsearch: query,
+    gsrsearch: `intitle:"${query}"`,
     gsrlimit: String(limit),
     prop: "imageinfo",
     iiprop: "url|extmetadata",
@@ -511,6 +635,7 @@ async function fetchWikimediaCommonsImages(
               extmetadata?: {
                 Artist?: { value?: string };
                 LicenseShortName?: { value?: string };
+                ImageDescription?: { value?: string };
               };
             }>;
           }
@@ -527,6 +652,11 @@ async function fetchWikimediaCommonsImages(
       const imageUrl = info?.thumburl || info?.url || "";
       if (!isCleanPhotoCandidate(pageTitle, imageUrl)) continue;
 
+      const desc = stripHtml(info?.extmetadata?.ImageDescription?.value ?? "");
+      if (!isImageStrictlyRelevantToSubject(pageTitle, desc, subjectTitle)) {
+        continue;
+      }
+
       const artist = stripHtml(
         info?.extmetadata?.Artist?.value ?? "Wikimedia Contributor"
       );
@@ -534,7 +664,7 @@ async function fetchWikimediaCommonsImages(
         info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA"
       );
       const cleanName = pageTitle
-        .replace(/^File:/i, "")
+        .replace(/^(File|Tập tin):/i, "")
         .replace(/\.[a-z0-9]+$/i, "")
         .replace(/_/g, " ");
 
@@ -726,14 +856,20 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     for (const target of pendingTargets) {
       if (Date.now() - startedAt > 7200) break;
 
-      const [viWiki, enWiki, viArticleImgs, commonsImgs, districtCommonsImgs] =
-        await Promise.all([
-          fetchWikipediaExtract("vi", target.wikiTitleVi),
-          fetchWikipediaExtract("en", target.wikiTitleEn),
-          fetchWikipediaArticleImages("vi", target.wikiTitleVi),
-          fetchWikimediaCommonsImages(target.commonsQuery, 12),
-          fetchWikimediaCommonsImages(`"${target.district}" "Hà Tĩnh"`, 8),
-        ]);
+      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
+        fetchWikipediaExtract("vi", target.wikiTitleVi),
+        fetchWikipediaExtract("en", target.wikiTitleEn),
+        fetchWikipediaArticleImages(
+          "vi",
+          target.wikiTitleVi,
+          target.wikiTitleVi
+        ),
+        fetchWikimediaCommonsImages(
+          target.wikiTitleVi.replace(/\([^)]*\)/g, "").trim(),
+          target.wikiTitleVi,
+          12
+        ),
+      ]);
 
       const rawVi =
         viWiki?.extract ??
@@ -783,7 +919,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
         articleImages: viArticleImgs,
-        commonsImages: [...commonsImgs, ...districtCommonsImgs],
+        commonsImages: commonsImgs,
       });
       const coverImage = gallery[0];
 
@@ -865,31 +1001,42 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         item.wikiSourceUrl,
         item.title.vi
       );
-      const commonsQuery = `${wikiSearchVi} Ha Tinh`;
+      const cleanSubjectQuery = wikiSearchVi.replace(/\([^)]*\)/g, "").trim();
 
-      const [viWiki, enWiki, viArticleImgs, commonsImgs, districtCommonsImgs] =
-        await Promise.all([
-          fetchWikipediaExtract("vi", wikiSearchVi),
-          fetchWikipediaExtract("en", item.title.en),
-          fetchWikipediaArticleImages("vi", wikiSearchVi),
-          fetchWikimediaCommonsImages(commonsQuery, 12),
-          fetchWikimediaCommonsImages(`"${item.district}" "Hà Tĩnh"`, 8),
-        ]);
+      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
+        fetchWikipediaExtract("vi", wikiSearchVi),
+        fetchWikipediaExtract("en", item.title.en),
+        fetchWikipediaArticleImages("vi", wikiSearchVi, item.title.vi),
+        fetchWikimediaCommonsImages(cleanSubjectQuery, item.title.vi, 12),
+      ]);
+
+      // Lọc lại cả gallery cũ nếu từng dính ảnh không đúng chủ đề
+      const cleanedExisting = (item.gallery ?? []).filter((g) => {
+        if (!isCleanPhotoCandidate(g.caption || "", g.url)) return false;
+        if (item.isSeeded) return true;
+        return isImageStrictlyRelevantToSubject(
+          g.caption || "",
+          g.url,
+          item.title.vi
+        );
+      });
 
       const gallery = buildGalleryList({
         titleVi: item.title.vi,
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
         articleImages: viArticleImgs,
-        commonsImages: [...commonsImgs, ...districtCommonsImgs],
-        existingGallery: item.gallery ?? [],
+        commonsImages: commonsImgs,
+        existingGallery: cleanedExisting,
       });
 
+      item.gallery = gallery;
       if (gallery.length > 0) {
-        item.gallery = gallery;
         item.imageUrl = gallery[0].url;
         item.imageAttribution = gallery[0].attribution;
         updatedImages.push({ slug: item.slug, imageUrl: gallery[0].url });
+      } else {
+        item.imageUrl = "";
       }
 
       if (viWiki?.url) {
