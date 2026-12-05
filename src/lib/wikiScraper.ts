@@ -367,6 +367,24 @@ function isCleanPhotoCandidate(fileTitle: string, imageUrl: string): boolean {
     "locator_map",
     "map_of",
     "hành_chính",
+    "hoian",
+    "hanoi",
+    "cuchi",
+    "myson",
+    "ngomon",
+    "tay_do",
+    "violac",
+    "hai_van",
+    "ma_pi_leng",
+    "thang_long",
+    "thanh_co_hn",
+    "marble_mountain",
+    "phố_khúc_hạo",
+    "nha_trang",
+    "thái_nguyên",
+    "hải_dương",
+    "long_xuyên",
+    "từ_liêm",
   ];
   return !blockedPatterns.some((pat) => lower.includes(pat));
 }
@@ -380,7 +398,7 @@ async function fetchWikipediaArticleImages(
     format: "json",
     titles: title,
     generator: "images",
-    gimlimit: "10",
+    gimlimit: "18",
     prop: "imageinfo",
     iiprop: "url|extmetadata",
     iiurlwidth: "960",
@@ -662,7 +680,7 @@ function buildGalleryList(params: {
     pushUnique(img);
   }
 
-  return combined.slice(0, 5);
+  return combined.slice(0, 8);
 }
 
 export interface SyncBatchReport {
@@ -708,12 +726,14 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     for (const target of pendingTargets) {
       if (Date.now() - startedAt > 7200) break;
 
-      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
-        fetchWikipediaExtract("vi", target.wikiTitleVi),
-        fetchWikipediaExtract("en", target.wikiTitleEn),
-        fetchWikipediaArticleImages("vi", target.wikiTitleVi),
-        fetchWikimediaCommonsImages(target.commonsQuery, 6),
-      ]);
+      const [viWiki, enWiki, viArticleImgs, commonsImgs, districtCommonsImgs] =
+        await Promise.all([
+          fetchWikipediaExtract("vi", target.wikiTitleVi),
+          fetchWikipediaExtract("en", target.wikiTitleEn),
+          fetchWikipediaArticleImages("vi", target.wikiTitleVi),
+          fetchWikimediaCommonsImages(target.commonsQuery, 12),
+          fetchWikimediaCommonsImages(`"${target.district}" "Hà Tĩnh"`, 8),
+        ]);
 
       const rawVi =
         viWiki?.extract ??
@@ -763,7 +783,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
         articleImages: viArticleImgs,
-        commonsImages: commonsImgs,
+        commonsImages: [...commonsImgs, ...districtCommonsImgs],
       });
       const coverImage = gallery[0];
 
@@ -826,9 +846,17 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     }
   } else {
     mode = "refresh";
-    const oldestItems = await HeritageItem.find({})
+    // Ưu tiên làm mới các bài chưa đủ 5 ảnh trước, sau đó tới bài đồng bộ lâu nhất
+    const underFilled = await HeritageItem.find({
+      $or: [{ gallery: { $exists: false } }, { "gallery.4": { $exists: false } }],
+    })
       .sort({ lastSyncedAt: 1 })
       .limit(limit);
+
+    const oldestItems =
+      underFilled.length > 0
+        ? underFilled
+        : await HeritageItem.find({}).sort({ lastSyncedAt: 1 }).limit(limit);
 
     for (const item of oldestItems) {
       if (Date.now() - startedAt > 7200) break;
@@ -839,19 +867,21 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       );
       const commonsQuery = `${wikiSearchVi} Ha Tinh`;
 
-      const [viWiki, enWiki, viArticleImgs, commonsImgs] = await Promise.all([
-        fetchWikipediaExtract("vi", wikiSearchVi),
-        fetchWikipediaExtract("en", item.title.en),
-        fetchWikipediaArticleImages("vi", wikiSearchVi),
-        fetchWikimediaCommonsImages(commonsQuery, 6),
-      ]);
+      const [viWiki, enWiki, viArticleImgs, commonsImgs, districtCommonsImgs] =
+        await Promise.all([
+          fetchWikipediaExtract("vi", wikiSearchVi),
+          fetchWikipediaExtract("en", item.title.en),
+          fetchWikipediaArticleImages("vi", wikiSearchVi),
+          fetchWikimediaCommonsImages(commonsQuery, 12),
+          fetchWikimediaCommonsImages(`"${item.district}" "Hà Tĩnh"`, 8),
+        ]);
 
       const gallery = buildGalleryList({
         titleVi: item.title.vi,
         viThumb: viWiki?.thumbnail,
         enThumb: enWiki?.thumbnail,
         articleImages: viArticleImgs,
-        commonsImages: commonsImgs,
+        commonsImages: [...commonsImgs, ...districtCommonsImgs],
         existingGallery: item.gallery ?? [],
       });
 

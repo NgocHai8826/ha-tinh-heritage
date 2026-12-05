@@ -105,6 +105,16 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         caption: "Bậc đá hành hương xuyên rừng thông lên chùa",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_H%C3%A0_T%C4%A9nh_N%C6%A1i_C%C3%B4ng_Ch%C3%BAa_Di%E1%BB%87u_Thi%E1%BB%87n_H%C3%B3a_Ph%E1%BA%ADt.jpg/960px-Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_H%C3%A0_T%C4%A9nh_N%C6%A1i_C%C3%B4ng_Ch%C3%BAa_Di%E1%BB%87u_Thi%E1%BB%87n_H%C3%B3a_Ph%E1%BA%ADt.jpg",
+        caption: "Không gian thờ tự Công chúa Diệu Thiện tại Chùa Hương Tích",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/N%C3%BAi_H%E1%BB%93ng_L%C4%A9nh%2C_nh%C3%ACn_t%E1%BB%AB_Can_L%E1%BB%99c.JPG/960px-N%C3%BAi_H%E1%BB%93ng_L%C4%A9nh%2C_nh%C3%ACn_t%E1%BB%AB_Can_L%E1%BB%99c.JPG",
+        caption: "Toàn cảnh dãy Hồng Lĩnh nhìn từ phía Can Lộc",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_(H%C3%A0_T%C4%A9nh)",
     coordinates: [105.7885, 18.5142],
@@ -158,6 +168,26 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
       {
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Lighting_incense_at_the_Dong_Loc_Junction_memorial.jpg/960px-Lighting_incense_at_the_Dong_Loc_Junction_memorial.jpg",
         caption: "Du khách dâng hương tưởng niệm 10 nữ anh hùng Thanh niên xung phong",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/vi/thumb/0/04/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c.jpg/960px-Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c.jpg",
+        caption: "Tư liệu lịch sử Ngã ba Đồng Lộc",
+        attribution: "Wikipedia Tiếng Việt",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Khu_T%C6%B0%E1%BB%9Fng_ni%E1%BB%87m_Ng%C3%A3_ba_Ngh%C3%A8n%2C_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-Khu_T%C6%B0%E1%BB%9Fng_ni%E1%BB%87m_Ng%C3%A3_ba_Ngh%C3%A8n%2C_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Khu tưởng niệm lịch sử tại vùng đất Can Lộc",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Th%E1%BB%8B_tr%E1%BA%A5n_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.JPG/960px-Th%E1%BB%8B_tr%E1%BA%A5n_Can_L%E1%BB%99c%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Quang cảnh huyện Can Lộc trên tuyến đường về Đồng Lộc",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/N%C3%BAi_H%E1%BB%93ng_L%C4%A9nh%2C_nh%C3%ACn_t%E1%BB%AB_x%C3%A3_V%C6%B0%E1%BB%A3ng_L%E1%BB%99c%2C_huy%E1%BB%87n_Can_L%E1%BB%99c%2C_t%E1%BB%89nh_H%C3%A0_T%C4%A9nh.jpg/960px-N%C3%BAi_H%E1%BB%93ng_L%C4%A9nh%2C_nh%C3%ACn_t%E1%BB%AB_x%C3%A3_V%C6%B0%E1%BB%A3ng_L%E1%BB%99c%2C_huy%E1%BB%87n_Can_L%E1%BB%99c%2C_t%E1%BB%89nh_H%C3%A0_T%C4%A9nh.jpg",
+        caption: "Cảnh sắc đồng bằng và núi đồi Can Lộc, Hà Tĩnh",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
@@ -220,6 +250,21 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         caption: "Ấn triện Nguyễn Du lưu dấu di sản văn học",
         attribution: "Wikimedia Commons (Public Domain)",
       },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/S%C3%B4ng_Lam%2C_%C4%91o%E1%BA%A1n_qua_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Lam%2C_%C4%91o%E1%BA%A1n_qua_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Dòng sông Lam đoạn chảy qua quê hương Nghi Xuân",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Th%E1%BB%8B_tr%E1%BA%A5n_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG/960px-Th%E1%BB%8B_tr%E1%BA%A5n_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Vùng đất văn hiến Nghi Xuân, Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Nui_Hong_Linh.jpg/960px-Nui_Hong_Linh.jpg",
+        caption: "Dãy núi Hồng Lĩnh gắn với nguồn cảm hứng thi ca của Nguyễn Du",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Du",
     coordinates: [105.7642, 18.6756],
@@ -273,6 +318,26 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
       {
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/UBND_huy%E1%BB%87n_C%E1%BA%A9m_Xuy%C3%AAn%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-UBND_huy%E1%BB%87n_C%E1%BA%A9m_Xuy%C3%AAn%2C_H%C3%A0_T%C4%A9nh.jpeg",
         caption: "Vùng đất Cẩm Xuyên — cửa ngõ về biển Thiên Cầm",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cang_Vung_Ang.jpg/960px-Cang_Vung_Ang.jpg",
+        caption: "Vùng biển phía Nam tỉnh Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_H%C3%A0_Huy_T%E1%BA%ADp%2C_C%E1%BA%A9m_Xuy%C3%AAn%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-Qu%E1%BA%A3ng_tr%C6%B0%E1%BB%9Dng_H%C3%A0_Huy_T%E1%BA%ADp%2C_C%E1%BA%A9m_Xuy%C3%AAn%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Trung tâm huyện Cẩm Xuyên hướng ra biển Thiên Cầm",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Nui_Hong_Linh_2.jpg/960px-Nui_Hong_Linh_2.jpg",
+        caption: "Non nước trời mây miền biển & núi Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Cảnh sắc sơn thủy ven biển Nam Hà Tĩnh",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
@@ -330,6 +395,26 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         caption: "Cảnh sắc núi đồi và vùng đồng bằng Hà Tĩnh",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Nui_Hong_Linh_3.jpg/960px-Nui_Hong_Linh_3.jpg",
+        caption: "Rừng thông và triền núi xanh thẳm tại Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Nui_Hong_Linh_4.jpg/960px-Nui_Hong_Linh_4.jpg",
+        caption: "Vẻ đẹp đại ngàn thiên nhiên Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Field_in_Hong_Linh_Province.JPG/960px-Field_in_Hong_Linh_Province.JPG",
+        caption: "Cánh đồng xanh được tưới tiêu từ hệ thống thủy nông Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/S%C3%B4ng_Ngh%C3%A8n%2C_%C4%91o%E1%BA%A1n_qua_Can_L%E1%BB%99c.JPG/960px-S%C3%B4ng_Ngh%C3%A8n%2C_%C4%91o%E1%BA%A1n_qua_Can_L%E1%BB%99c.JPG",
+        caption: "Dòng kênh và sông nước phục vụ nông nghiệp Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",
     coordinates: [105.9469, 18.1489],
@@ -385,6 +470,26 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         caption: "Trang sách cổ bộ y thư Hải Thượng Y Tông Tâm Lĩnh",
         attribution: "Wikimedia Commons (Public Domain)",
       },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng%2C_H%E1%BA%A3i_H%E1%BA%ADu.JPG/960px-H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng%2C_H%E1%BA%A3i_H%E1%BA%ADu.JPG",
+        caption: "Không gian tưởng niệm Đại danh y Lê Hữu Trác",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/S%C3%B4ng_La%2C_%C4%91o%E1%BA%A1n_qua_%C4%90%E1%BB%A9c_Th%E1%BB%8D%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_La%2C_%C4%91o%E1%BA%A1n_qua_%C4%90%E1%BB%A9c_Th%E1%BB%8D%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Vùng sông nước thượng nguồn Ngàn Phố — sông La",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Khu_Di_t%C3%ADch_Ti%C3%AAn_S%C6%A1n%2C_Trung_L%C6%B0%C6%A1ng%2C_H%E1%BB%93ng_L%C4%A9nh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-Khu_Di_t%C3%ADch_Ti%C3%AAn_S%C6%A1n%2C_Trung_L%C6%B0%C6%A1ng%2C_H%E1%BB%93ng_L%C4%A9nh%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Kiến trúc đền thờ truyền thống tại Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/H%C3%A0_T%C4%A9nh_Province_scenery.jpg/960px-H%C3%A0_T%C4%A9nh_Province_scenery.jpg",
+        caption: "Núi rừng Hương Sơn nơi Đại danh y ẩn cư bốc thuốc",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/L%C3%AA_H%E1%BB%AFu_Tr%C3%A1c",
     coordinates: [105.4517, 18.4986],
@@ -439,6 +544,26 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/TBT_Tr%E1%BA%A7n_Ph%C3%BA.jpg/960px-TBT_Tr%E1%BA%A7n_Ph%C3%BA.jpg",
         caption: "Tư liệu ảnh lịch sử đồng chí Trần Phú",
         attribution: "Wikimedia Commons (Public Domain)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/S%C3%B4ng_La%2C_%C4%91o%E1%BA%A1n_qua_%C4%90%E1%BB%A9c_Th%E1%BB%8D%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_La%2C_%C4%91o%E1%BA%A1n_qua_%C4%90%E1%BB%A9c_Th%E1%BB%8D%2C_H%C3%A0_T%C4%A9nh.JPG",
+        caption: "Dòng sông La hiền hòa dưới chân đồi Quần Hội, Đức Thọ",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/90_Th%E1%BB%A3_Nhu%E1%BB%99m.JPG/960px-90_Th%E1%BB%A3_Nhu%E1%BB%99m.JPG",
+        caption: "Di tích nơi đồng chí Trần Phú soạn thảo Luận cương Chính trị 1930",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/THPT_Tr%E1%BA%A7n_Ph%C3%BA_TP.HCM_-_T%C6%B0%E1%BB%A3ng_Tr%E1%BA%A7n_Ph%C3%BA_%281%29.JPG/960px-THPT_Tr%E1%BA%A7n_Ph%C3%BA_TP.HCM_-_T%C6%B0%E1%BB%A3ng_Tr%E1%BA%A7n_Ph%C3%BA_%281%29.JPG",
+        caption: "Tượng đồng chí Trần Phú được tôn vinh qua nhiều thế hệ",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Khu_Di_t%C3%ADch_Ti%C3%AAn_S%C6%A1n%2C_Trung_L%C6%B0%C6%A1ng%2C_H%E1%BB%93ng_L%C4%A9nh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-Khu_Di_t%C3%ADch_Ti%C3%AAn_S%C6%A1n%2C_Trung_L%C6%B0%C6%A1ng%2C_H%E1%BB%93ng_L%C4%A9nh%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Vùng đất văn hiến bên sông La – Hồng Lĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_Ph%C3%BA",
@@ -498,6 +623,21 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
       {
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/V%C3%B2ng_xoay_H%C3%A0_T%C4%A9nh.jpg/960px-V%C3%B2ng_xoay_H%C3%A0_T%C4%A9nh.jpg",
         caption: "Khu vực trung tâm Thành Sen, TP. Hà Tĩnh",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Th%C3%A0nh_ph%E1%BB%91_H%C3%A0_T%C4%A9nh.jpg/960px-Th%C3%A0nh_ph%E1%BB%91_H%C3%A0_T%C4%A9nh.jpg",
+        caption: "Quang cảnh TP. Hà Tĩnh ngày nay",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Khu_Di_t%C3%ADch_Ti%C3%AAn_S%C6%A1n%2C_Trung_L%C6%B0%C6%A1ng%2C_H%E1%BB%93ng_L%C4%A9nh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-Khu_Di_t%C3%ADch_Ti%C3%AAn_S%C6%A1n%2C_Trung_L%C6%B0%C6%A1ng%2C_H%E1%BB%93ng_L%C4%A9nh%2C_H%C3%A0_T%C4%A9nh.jpeg",
+        caption: "Kiến trúc di tích cổ truyền thống đất Hồng Lam",
+        attribution: "Wikimedia Commons (CC BY-SA)",
+      },
+      {
+        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/UBND_T%E1%BB%89nh_H%C3%A0_T%C4%A9nh_-_panoramio.jpg/960px-UBND_T%E1%BB%89nh_H%C3%A0_T%C4%A9nh_-_panoramio.jpg",
+        caption: "Không gian đô thị Thành Sen, Hà Tĩnh",
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],

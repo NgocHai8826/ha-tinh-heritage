@@ -103,13 +103,16 @@ async function runSeed(): Promise<void> {
     ],
   }).catch(() => undefined);
 
-  // Backfill gallery nhiều ảnh cho các bản ghi seed đã tồn tại trong MongoDB nhưng chưa có gallery
+  // Backfill hoặc nâng cấp gallery lên 5-6 ảnh cho các bản ghi seed đã tồn tại trong MongoDB
   await HeritageItem.bulkWrite(
     SEED_HERITAGE_ITEMS.map((item) => ({
       updateOne: {
         filter: {
           slug: item.slug,
-          $or: [{ gallery: { $exists: false } }, { gallery: { $size: 0 } }],
+          $or: [
+            { gallery: { $exists: false } },
+            { "gallery.4": { $exists: false } },
+          ],
         },
         update: {
           $set: {
