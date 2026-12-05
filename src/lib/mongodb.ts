@@ -23,10 +23,19 @@ export async function connectDB(): Promise<Mongoose> {
     return cached.conn;
   }
 
-  const mongoUri = process.env.MONGODB_URI;
+  const rawUri = process.env.MONGODB_URI;
+  const mongoUri = rawUri?.trim().replace(/^["']|["']$/g, "");
   if (!mongoUri) {
     throw new Error(
       "Thiếu biến môi trường MONGODB_URI. Vui lòng cấu hình trong file .env.local."
+    );
+  }
+  if (
+    !mongoUri.startsWith("mongodb://") &&
+    !mongoUri.startsWith("mongodb+srv://")
+  ) {
+    throw new Error(
+      "MONGODB_URI không hợp lệ: chỉ dán chuỗi bắt đầu bằng mongodb:// hoặc mongodb+srv:// (không dán kèm tên biến MONGODB_URI= vào ô Value)."
     );
   }
 
