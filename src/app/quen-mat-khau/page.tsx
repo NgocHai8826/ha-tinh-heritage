@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ReCAPTCHA from "react-google-recaptcha";
@@ -11,7 +11,25 @@ import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
 export default function QuenMatKhauPage() {
   const router = useRouter();
   const recaptchaRef = useRef<ReCAPTCHA>(null);
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
+  const [siteKey, setSiteKey] = useState(
+    () => process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim() ?? ""
+  );
+
+  useEffect(() => {
+    if (siteKey) return;
+    let active = true;
+    fetch("/api/auth/recaptcha-config", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { siteKey?: string } | null) => {
+        if (active && data?.siteKey) {
+          setSiteKey(data.siteKey);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [siteKey]);
 
   const [email, setEmail] = useState("");
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);

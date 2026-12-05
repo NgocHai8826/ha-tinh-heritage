@@ -81,7 +81,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "Can Lộc",
     era: "Thế kỷ XIII (Thời Trần)",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Chua_Huong_Tich_Ha_Tinh.jpg/960px-Chua_Huong_Tich_Ha_Tinh.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG/960px-Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C4%A9nh.JPG",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_(H%C3%A0_T%C4%A9nh)",
     coordinates: [105.7885, 18.5142],
@@ -124,7 +124,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "Can Lộc",
     era: "1968 (Kháng chiến chống Mỹ)",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Nga_ba_Dong_Loc_2.jpg/960px-Nga_ba_Dong_Loc_2.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Nga_Ba_Dong_Loc.jpg/960px-Nga_Ba_Dong_Loc.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c",
     coordinates: [105.7294, 18.4317],
@@ -167,7 +167,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "Nghi Xuân",
     era: "1765 – 1820",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Nguyen_Du_statue_Ha_Tinh.jpg/800px-Nguyen_Du_statue_Ha_Tinh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e3/T%C6%B0%E1%BB%A3ng_%C4%91%C3%A0i_c%E1%BB%A5_Nguy%E1%BB%85n_Du.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Du",
     coordinates: [105.7642, 18.6756],
@@ -210,7 +210,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "Cẩm Xuyên",
     era: "Danh thắng thiên nhiên",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Thien_Cam_beach.jpg/960px-Thien_Cam_beach.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/H%C3%A0_T%C4%A9nh_Province_scenery.jpg/960px-H%C3%A0_T%C4%A9nh_Province_scenery.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Bi%E1%BB%83n_Thi%C3%AAn_C%E1%BA%A7m",
     coordinates: [106.1061, 18.2583],
@@ -253,7 +253,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "Cẩm Xuyên",
     era: "1976 – 1979",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ho_Ke_Go.jpg/960px-Ho_Ke_Go.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg/960px-H%E1%BB%93_T%C3%A0u_Voi%2C_K%E1%BB%B3_Th%E1%BB%8Bnh%2C_K%E1%BB%B3_Anh%2C_H%C3%A0_T%C4%A9nh.jpeg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",
     coordinates: [105.9469, 18.1489],
@@ -296,7 +296,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "Hương Sơn",
     era: "1724 – 1791",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Le_Huu_Trac_monument.jpg/800px-Le_Huu_Trac_monument.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/T%C6%B0%E1%BB%A3ng_%C4%90%C3%A0i_H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng.jpg/960px-T%C6%B0%E1%BB%A3ng_%C4%90%C3%A0i_H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/L%C3%AA_H%E1%BB%AFu_Tr%C3%A1c",
     coordinates: [105.4517, 18.4986],
@@ -339,7 +339,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "Đức Thọ",
     era: "1904 – 1931",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tran_Phu_memorial.jpg/960px-Tran_Phu_memorial.jpg",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tr%E1%BA%A7n_Ph%C3%BA.jpg/960px-Tr%E1%BA%A7n_Ph%C3%BA.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_Ph%C3%BA",
     coordinates: [105.6133, 18.5269],
@@ -382,7 +382,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     district: "TP. Hà Tĩnh",
     era: "Thế kỷ XIX (Thời Nguyễn)",
     imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Ha_Tinh_city_center.jpg/960px-Ha_Tinh_city_center.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3f/Toancanhthixa.jpg",
     imageAttribution: "Wikimedia Commons (CC BY-SA)",
     wikiSourceUrl: "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_H%C3%A0_T%C4%A9nh",
     coordinates: [105.9014, 18.3428],

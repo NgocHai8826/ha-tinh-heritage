@@ -58,6 +58,37 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
+  // Tự động thay thế các URL ảnh seed cũ bị lỗi 404 (nếu có trong MongoDB) bằng URL Wikimedia đã xác thực
+  const legacyPlaceholderUrls = [
+    "",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Chua_Huong_Tich_Ha_Tinh.jpg/960px-Chua_Huong_Tich_Ha_Tinh.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Nga_ba_Dong_Loc_2.jpg/960px-Nga_ba_Dong_Loc_2.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Nguyen_Du_statue_Ha_Tinh.jpg/800px-Nguyen_Du_statue_Ha_Tinh.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Thien_Cam_beach.jpg/960px-Thien_Cam_beach.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Ho_Ke_Go.jpg/960px-Ho_Ke_Go.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Le_Huu_Trac_monument.jpg/800px-Le_Huu_Trac_monument.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Tran_Phu_memorial.jpg/960px-Tran_Phu_memorial.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Ha_Tinh_city_center.jpg/960px-Ha_Tinh_city_center.jpg",
+  ];
+
+  await HeritageItem.bulkWrite(
+    SEED_HERITAGE_ITEMS.map((item) => ({
+      updateOne: {
+        filter: {
+          slug: item.slug,
+          imageUrl: { $in: legacyPlaceholderUrls },
+        },
+        update: {
+          $set: {
+            imageUrl: item.imageUrl,
+            imageAttribution: item.imageAttribution,
+          },
+        },
+      },
+    })),
+    { ordered: false }
+  ).catch(() => undefined);
+
   // 2. Idempotent upsert cho ViGiamSong + tự tương thích các trường schema mới
   await ViGiamSong.bulkWrite(
     SEED_VIGIAM_SONGS.map((song) => ({

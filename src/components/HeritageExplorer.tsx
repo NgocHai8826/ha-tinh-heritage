@@ -77,6 +77,7 @@ function HeritageThumb({
       alt={alt}
       fill
       unoptimized
+      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className="object-cover transition-transform duration-500 group-hover:scale-105"
     />

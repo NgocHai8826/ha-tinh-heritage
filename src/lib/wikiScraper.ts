@@ -150,7 +150,8 @@ async function fetchWikipediaExtract(
   try {
     const res = await fetch(`${endpoint}?${params.toString()}`, {
       headers: {
-        "User-Agent": "HaTinhHeritageBot/1.0 (cultural-education-app)",
+        "User-Agent":
+          "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
       },
       signal: AbortSignal.timeout(3200),
       cache: "no-store",
@@ -170,7 +171,7 @@ async function fetchWikipediaExtract(
     if (!cleanExtract) return null;
 
     const thumb = page.thumbnail?.source ?? "";
-    const validThumb = /\.(jpg|jpeg|png|webp)/i.test(thumb) ? thumb : "";
+    const validThumb = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(thumb) ? thumb : "";
 
     return {
       title: page.title ?? title,
@@ -205,7 +206,8 @@ async function fetchWikimediaCommonsImage(
       `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
       {
         headers: {
-          "User-Agent": "HaTinhHeritageBot/1.0 (cultural-education-app)",
+          "User-Agent":
+            "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
         },
         signal: AbortSignal.timeout(2800),
         cache: "no-store",
