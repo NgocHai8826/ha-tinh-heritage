@@ -171,24 +171,28 @@ async function runSeed(): Promise<void> {
   // Bổ sung ảnh trực tiếp khớp chủ thể (không lặp) cho các bài hiện chưa có ảnh
   await backfillEmptyHeritageImages(5).catch(() => undefined);
 
-  // 2. Idempotent upsert cho ViGiamSong + tự tương thích các trường schema mới
+  // 2. Idempotent upsert cho ViGiamSong + đồng bộ metadata bản quyền & liên kết nguồn chính thống
   await ViGiamSong.bulkWrite(
     SEED_VIGIAM_SONGS.map((song) => ({
       updateOne: {
         filter: { slug: song.slug },
         update: {
-          $setOnInsert: {
-            slug: song.slug,
+          $set: {
             title: song.title,
             genre: song.genre,
             origin: song.origin,
             artisticMeaning: song.artisticMeaning,
             lyrics: song.lyrics,
+            performanceContext: song.performanceContext,
             region: song.region,
             isCopyrighted: song.isCopyrighted,
-            youtubeVideoId: song.youtubeVideoId,
             originalSourceUrl: song.originalSourceUrl,
+            listenSourceName: song.listenSourceName,
             copyrightSource: song.copyrightSource,
+          },
+          $setOnInsert: {
+            slug: song.slug,
+            youtubeVideoId: song.youtubeVideoId,
             lastSyncedAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
           },
         },

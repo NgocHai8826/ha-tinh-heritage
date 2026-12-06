@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MessageCircleHeart, Send, X, Sparkles, ArrowUpRight } from "lucide-react";
+import { RichChatText } from "@/components/RichChatText";
 
 interface ChatMsg {
   role: "user" | "assistant";
@@ -99,7 +100,7 @@ export function FloatingGuideWidget() {
   }
 
   return (
-    <div className="fixed right-5 bottom-5 z-50">
+    <div className="fixed right-4 bottom-4 z-30">
       {open ? (
         <div className="flex h-[470px] w-[340px] flex-col overflow-hidden rounded-2xl border border-[#D4AF37]/60 bg-[#FFFDF8] shadow-2xl sm:w-[380px]">
           <div className="flex items-center justify-between bg-gradient-to-r from-[#6E2215] to-[#8B2E1E] px-4 py-3 text-[#FAF6EE]">
@@ -110,7 +111,7 @@ export function FloatingGuideWidget() {
                   Hướng dẫn viên Di sản AI
                 </p>
                 <p className="text-[11px] text-[#F3DC99]">
-                  RAG trực tiếp từ MongoDB
+                  Tra cứu tư liệu Di sản &amp; Ví, Giặm
                 </p>
               </div>
             </div>
@@ -143,13 +144,19 @@ export function FloatingGuideWidget() {
                 }`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap ${
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                     m.role === "user"
                       ? "bg-[#8B2E1E] text-[#FAF6EE]"
                       : "border border-[#E2D3B8] bg-[#F4ECE0] text-[#231A16]"
                   }`}
                 >
-                  {m.content || (streaming ? "Đang tra cứu tư liệu..." : "")}
+                  {m.content ? (
+                    <RichChatText content={m.content} />
+                  ) : streaming ? (
+                    "Đang tra cứu tư liệu..."
+                  ) : (
+                    ""
+                  )}
                 </div>
               </div>
             ))}
@@ -180,10 +187,11 @@ export function FloatingGuideWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] px-4 py-3 text-sm font-semibold text-[#FAF6EE] shadow-xl transition hover:scale-105"
+          className="flex items-center gap-2 rounded-full border border-[#D4AF37] bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] px-3.5 py-3 text-sm font-semibold text-[#FAF6EE] shadow-xl transition hover:scale-105 lg:px-4"
+          aria-label="Hỏi Hướng dẫn viên AI"
         >
           <MessageCircleHeart className="h-5 w-5 text-[#F3DC99]" />
-          <span className="hidden sm:inline">Hỏi Hướng dẫn viên AI</span>
+          <span className="hidden lg:inline">Hỏi Hướng dẫn viên AI</span>
         </button>
       )}
     </div>

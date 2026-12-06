@@ -21,11 +21,23 @@ export interface ViGiamSongItem {
   origin: { vi: string; en: string };
   artisticMeaning: { vi: string; en: string };
   lyrics: { vi: string; en: string };
+  performanceContext?: { vi: string; en: string };
   region: string;
   isCopyrighted: boolean;
   youtubeVideoId: string;
   originalSourceUrl: string;
+  listenSourceName?: string;
   copyrightSource: string;
+}
+
+function isSafeExternalHttpUrl(rawUrl: string | undefined): boolean {
+  if (!rawUrl) return false;
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
 }
 
 const GENRE_FILTERS = [
@@ -115,6 +127,15 @@ function ViGiamSongCard({
           </div>
         </div>
 
+        {song.performanceContext?.[lang] && (
+          <div className="mt-3 rounded-xl border border-[#E2D3B8] bg-[#FAF6EE]/70 px-4 py-3 text-xs leading-relaxed text-[#4A3B32]">
+            <strong className="text-[#6E2215]">
+              {lang === "vi" ? "Ngữ cảnh diễn xướng: " : "Performance Context: "}
+            </strong>
+            {song.performanceContext[lang]}
+          </div>
+        )}
+
         {/* Lời bài hát song ngữ */}
         <div className="mt-5 rounded-2xl border border-[#D4AF37]/60 bg-gradient-to-br from-[#F4ECE0] to-[#FFFDF8] p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D3B8] pb-2.5">
@@ -149,8 +170,14 @@ function ViGiamSongCard({
             </div>
           )}
 
-          {song.originalSourceUrl && (
-            <div className="mt-4 flex justify-end">
+          {isSafeExternalHttpUrl(song.originalSourceUrl) && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2D3B8] pt-3">
+              <span className="text-xs text-[#6B584C]">
+                {lang === "vi" ? "Nguồn nghe tham chiếu: " : "Reference source: "}
+                <strong className="text-[#6E2215]">
+                  {song.listenSourceName || "Tư liệu chính thống"}
+                </strong>
+              </span>
               <a
                 href={song.originalSourceUrl}
                 target="_blank"
@@ -158,8 +185,8 @@ function ViGiamSongCard({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#C59B27] bg-white px-3.5 py-2 text-xs font-semibold text-[#6E2215] transition hover:bg-[#FAF6EE]"
               >
                 {song.isCopyrighted
-                  ? "Nghe bản đầy đủ tại nguồn chính thống"
-                  : "Xem hồ sơ tư liệu nguồn mở"}
+                  ? "Mở nghe tại nguồn chính thống"
+                  : "Mở nghe & xem tư liệu tại nguồn ngoài"}
                 <ExternalLink className="h-3.5 w-3.5 text-[#8B2E1E]" />
               </a>
             </div>
@@ -208,6 +235,20 @@ export function ViGiamShowcase({
 
   return (
     <div className="space-y-6">
+      {/* Lưu ý bản quyền âm nhạc Ví, Giặm */}
+      <div className="flex items-start gap-3 rounded-2xl border border-[#C59B27]/60 bg-[#F4ECE0]/70 p-4 text-xs leading-relaxed text-[#4A3B32] sm:text-sm">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#8B2E1E]" />
+        <div>
+          <strong className="text-[#6E2215]">
+            Cơ chế tham chiếu tôn trọng bản quyền &amp; quyền liên quan:
+          </strong>{" "}
+          Nhằm bảo vệ quyền tác giả và quyền nghệ sĩ biểu diễn Dân ca Ví, Giặm,
+          hệ thống không lưu trữ hay tự ý phát trực tiếp file âm thanh thương mại.
+          Mỗi làn điệu đều kèm ngữ cảnh diễn xướng, lời ca nghiên cứu và liên kết
+          trỏ thẳng tới trang nguồn chính thống để bạn mở nghe hợp pháp.
+        </div>
+      </div>
+
       {/* Search & Genre Filters */}
       <div className="rounded-2xl border border-[#E2D3B8] bg-[#FFFDF8] p-4 shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

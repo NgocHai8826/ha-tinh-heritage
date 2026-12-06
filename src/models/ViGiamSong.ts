@@ -16,10 +16,12 @@ export interface IViGiamSong extends Document {
   origin: BilingualText;
   artisticMeaning: BilingualText;
   lyrics: BilingualText;
+  performanceContext: BilingualText;
   region: string;
   isCopyrighted: boolean;
   youtubeVideoId: string;
   originalSourceUrl: string;
+  listenSourceName: string;
   copyrightSource: string;
   lastSyncedAt: Date;
   createdAt: Date;
@@ -72,6 +74,13 @@ const ViGiamSongSchema = new Schema<IViGiamSong>(
       type: BilingualTextSchema,
       required: true,
     },
+    performanceContext: {
+      type: BilingualTextSchema,
+      default: {
+        vi: "Diễn xướng cộng đồng truyền thống vùng Nghệ Tĩnh",
+        en: "Traditional community folk performance in Nghe Tinh",
+      },
+    },
     region: {
       type: String,
       default: "Hà Tĩnh - Nghệ Tĩnh",
@@ -89,6 +98,11 @@ const ViGiamSongSchema = new Schema<IViGiamSong>(
     originalSourceUrl: {
       type: String,
       default: "",
+      trim: true,
+    },
+    listenSourceName: {
+      type: String,
+      default: "Tư liệu Di sản Văn hóa Chính thống",
       trim: true,
     },
     copyrightSource: {

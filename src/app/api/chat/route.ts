@@ -59,6 +59,18 @@ function extractKeywords(text: string): string[] {
     .slice(0, 8);
 }
 
+function normalizeForRag(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "d")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as ChatRequestBody;
@@ -83,10 +95,25 @@ export async function POST(req: NextRequest) {
 
     await ensureDatabaseSeeded();
 
-    // 1. Truy vấn RAG nhẹ trực tiếp từ MongoDB theo từ khóa
+    // 1. Truy vấn RAG có xếp hạng độ khớp (hỗ trợ cả tiếng Việt có dấu & không dấu)
     const keywords = extractKeywords(question);
+    const normQuestion = normalizeForRag(question);
+    const normKeywords = extractKeywords(normQuestion);
 
-    let matchedHeritages: Pick<
+    const [allHeritages, allSongs] = await Promise.all([
+      HeritageItem.find({})
+        .select(
+          "title category district era address location summary description history highlights wikiSourceUrl isSeeded"
+        )
+        .lean(),
+      ViGiamSong.find({})
+        .select(
+          "title genre region origin artisticMeaning lyrics performanceContext originalSourceUrl listenSourceName copyrightSource"
+        )
+        .lean(),
+    ]);
+
+    type HeritageLean = Pick<
       IHeritageItem,
       | "title"
       | "category"
@@ -98,8 +125,9 @@ export async function POST(req: NextRequest) {
       | "description"
       | "history"
       | "highlights"
-    >[] = [];
-    let matchedSongs: Pick<
+      | "wikiSourceUrl"
+    >;
+    type SongLean = Pick<
       IViGiamSong,
       | "title"
       | "genre"
@@ -107,49 +135,59 @@ export async function POST(req: NextRequest) {
       | "origin"
       | "artisticMeaning"
       | "lyrics"
+      | "performanceContext"
+      | "originalSourceUrl"
+      | "listenSourceName"
       | "copyrightSource"
-    >[] = [];
+    >;
 
-    if (keywords.length > 0) {
-      const pattern = keywords
-        .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-        .join("|");
-      const regex = new RegExp(pattern, "i");
+    const scoreHeritage = (h: HeritageLean): number => {
+      const titleNorm = normalizeForRag(`${h.title.vi} ${h.title.en}`);
+      const metaNorm = normalizeForRag(
+        `${h.district} ${h.summary.vi} ${h.description.vi} ${h.history.vi}`
+      );
+      let score = 0;
+      if (normQuestion.length >= 4 && titleNorm.includes(normQuestion)) score += 20;
+      for (const kw of normKeywords) {
+        if (titleNorm.includes(kw)) score += 8;
+        else if (metaNorm.includes(kw)) score += 3;
+      }
+      for (const rawKw of keywords) {
+        if (h.title.vi.toLowerCase().includes(rawKw)) score += 4;
+      }
+      return score;
+    };
 
-      [matchedHeritages, matchedSongs] = await Promise.all([
-        HeritageItem.find({
-          $or: [
-            { "title.vi": regex },
-            { "title.en": regex },
-            { "summary.vi": regex },
-            { "description.vi": regex },
-            { "history.vi": regex },
-            { district: regex },
-          ],
-        })
-          .limit(5)
-          .lean(),
-        ViGiamSong.find({
-          $or: [
-            { "title.vi": regex },
-            { "title.en": regex },
-            { genre: regex },
-            { "origin.vi": regex },
-            { "lyrics.vi": regex },
-            { region: regex },
-          ],
-        })
-          .limit(4)
-          .lean(),
-      ]);
-    }
+    const scoreSong = (s: SongLean): number => {
+      const titleNorm = normalizeForRag(`${s.title.vi} ${s.genre} ${s.region}`);
+      const bodyNorm = normalizeForRag(`${s.origin.vi} ${s.lyrics.vi}`);
+      let score = 0;
+      if (/(vi|giam|dan ca|hat|lan dieu)/.test(normQuestion)) score += 4;
+      for (const kw of normKeywords) {
+        if (titleNorm.includes(kw)) score += 8;
+        else if (bodyNorm.includes(kw)) score += 3;
+      }
+      return score;
+    };
+
+    let matchedHeritages = (allHeritages as HeritageLean[])
+      .map((h) => ({ h, score: scoreHeritage(h) }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5)
+      .map((x) => x.h);
+
+    let matchedSongs = (allSongs as SongLean[])
+      .map((s) => ({ s, score: scoreSong(s) }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .map((x) => x.s);
 
     // Nếu câu hỏi tổng quát (chưa khớp từ khóa cụ thể), nạp các mục tiêu biểu từ DB
     if (matchedHeritages.length === 0 && matchedSongs.length === 0) {
-      [matchedHeritages, matchedSongs] = await Promise.all([
-        HeritageItem.find({}).sort({ isSeeded: -1 }).limit(6).lean(),
-        ViGiamSong.find({}).limit(3).lean(),
-      ]);
+      matchedHeritages = (allHeritages as HeritageLean[]).slice(0, 6);
+      matchedSongs = (allSongs as SongLean[]).slice(0, 3);
     }
 
     const heritageContext = matchedHeritages
@@ -162,6 +200,7 @@ export async function POST(req: NextRequest) {
 - Mô tả (VI): ${h.description.vi}
 - Lịch sử (VI): ${h.history.vi}
 - Điểm nổi bật: ${h.highlights.vi.join("; ")}
+- Nguồn tham khảo: ${h.wikiSourceUrl || "Cổng tư liệu Di sản Hà Tĩnh"}
 - English Summary: ${h.summary.en}`
       )
       .join("\n\n");
@@ -172,8 +211,10 @@ export async function POST(req: NextRequest) {
           `[DÂN CA VÍ GIẶM: ${s.title.vi} (${s.title.en})]
 - Thể loại: ${s.genre} | Vùng: ${s.region}
 - Xuất xứ: ${s.origin.vi}
+- Ngữ cảnh diễn xướng: ${s.performanceContext?.vi ?? ""}
 - Ý nghĩa nghệ thuật: ${s.artisticMeaning.vi}
 - Trích lời: ${s.lyrics.vi}
+- Liên kết nghe nguồn chính thống (${s.listenSourceName || "Nguồn ngoài"}): ${s.originalSourceUrl || ""}
 - Nguồn tư liệu: ${s.copyrightSource}`
       )
       .join("\n\n");

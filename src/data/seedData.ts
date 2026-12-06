@@ -33,10 +33,12 @@ export interface SeedViGiamSong {
   origin: { vi: string; en: string };
   artisticMeaning: { vi: string; en: string };
   lyrics: { vi: string; en: string };
+  performanceContext: { vi: string; en: string };
   region: string;
   isCopyrighted: boolean;
   youtubeVideoId: string;
   originalSourceUrl: string;
+  listenSourceName: string;
   copyrightSource: string;
 }
 
@@ -710,11 +712,16 @@ Hearing the spinning guild's song, I found my way to visit.
 May crimson silk bind our bond for a hundred years,
 Moonlight rests on the water, our affection deep and true.`,
     },
+    performanceContext: {
+      vi: "Hát trong không gian sinh hoạt phường vải đêm trăng (hát dạo, hát đối, hát xe kết) không dùng nhạc đệm cầu kỳ.",
+      en: "Performed during moonlit village spinning gatherings across opening, responsive, and closing phases without elaborate instrumentation.",
+    },
     region: "Trường Lưu, Can Lộc, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
     originalSourceUrl:
       "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
+    listenSourceName: "Hồ sơ Tư liệu & Video UNESCO (ICH 2014)",
     copyrightSource:
       "Viện Âm nhạc Việt Nam & Sở Văn hóa, Thể thao và Du lịch Hà Tĩnh (Hồ sơ Di sản UNESCO Dân ca Ví, Giặm Nghệ Tĩnh)",
   },
@@ -753,11 +760,15 @@ Sending heartfelt gratitude to travelers afar.
 Though one journeys across ten thousand miles,
 Remember this emerald river, remember home in Ha Tinh!`,
     },
+    performanceContext: {
+      vi: "Hát xướng tự do theo nhịp chèo đò dọc, đò ngang trên bến nước Sông La – Bến Tam Soa.",
+      en: "Sung in free rhythm matching the gentle stroke of river oars at Tam Soa confluence and La River ferries.",
+    },
     region: "Sông La, Đức Thọ, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
-    originalSourceUrl:
-      "https://vi.wikipedia.org/wiki/D%C3%A2n_ca_v%C3%AD,_gi%E1%BA%B7m_Ngh%E1%BB%87_T%C4%A9nh",
+    originalSourceUrl: "https://dancaxunghe.vn/",
+    listenSourceName: "Chuyên trang Bảo tồn Dân ca Xứ Nghệ",
     copyrightSource:
       "Sưu tầm Dân ca Ví, Giặm Hà Tĩnh — Hội Văn nghệ Dân gian Việt Nam",
   },
@@ -798,11 +809,16 @@ The winding Lam River reminds us to persevere.
 Respect your teachers, value your friends, keep integrity,
 So one day you may serve and build our nation.`,
     },
+    performanceContext: {
+      vi: "Hát nhịp chắc theo thể thơ 5 chữ, gõ phách giữ nhịp trong sinh hoạt gia đình và hội làng hiếu học.",
+      en: "Rhythmic five-syllable chant with percussive wooden clappers in family gatherings and scholarly village festivals.",
+    },
     region: "Hồng Lĩnh - Đức Thọ, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
     originalSourceUrl:
-      "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
+      "https://vi.wikipedia.org/wiki/D%C3%A2n_ca_v%C3%AD,_gi%E1%BA%B7m_Ngh%E1%BB%87_T%C4%A9nh",
+    listenSourceName: "Bách khoa Tư liệu Dân ca Ví, Giặm Nghệ Tĩnh",
     copyrightSource:
       "Trung tâm Bảo tồn và Phát huy Di sản Dân ca Ví, Giặm Nghệ Tĩnh",
   },
@@ -851,11 +867,15 @@ We light incense in deep reverence,
 Sacred land of Ha Tinh,
 Whose warmth runs deeper than the sea!`,
     },
+    performanceContext: {
+      vi: "Diễn xướng tự sự trong không gian lễ hội làng, kết hợp nhị và sáo trúc đệm giữa các khổ thơ ngũ ngôn.",
+      en: "Narrative stage and village-festival performance accompanied by two-string fiddle and bamboo flute between five-syllable stanzas.",
+    },
     region: "Toàn tỉnh Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
-    originalSourceUrl:
-      "https://vi.wikipedia.org/wiki/H%C3%A0_T%C4%A9nh",
+    originalSourceUrl: "https://dancaxunghe.vn/",
+    listenSourceName: "Cổng Tư liệu Dân ca Ví, Giặm Nghệ Tĩnh",
     copyrightSource:
       "Tuyển tập Văn nghệ Dân gian Hà Tĩnh — Bảo tàng Tỉnh Hà Tĩnh",
   },
@@ -898,11 +918,16 @@ Human kindness stays warm and sweet as cu do candy.
 Hand in hand we guard this poetic soul,
 A heritage of humanity shining forevermore!`,
     },
+    performanceContext: {
+      vi: "Hát đối đáp giao lưu giữa hai nhóm nam – nữ bên bờ đê sau vụ gặt, kết hợp tự nhiên giữa điệu Ví và điệu Giặm.",
+      en: "Antiphonal exchange between male and female singers along village dikes after harvest, weaving Vi and Giam forms.",
+    },
     region: "Nghệ An - Hà Tĩnh (UNESCO 2014)",
     isCopyrighted: false,
     youtubeVideoId: "",
     originalSourceUrl:
       "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
+    listenSourceName: "UNESCO Intangible Cultural Heritage Archive",
     copyrightSource:
       "Hồ sơ Di sản Văn hóa Phi vật thể UNESCO 2014 — Bộ Văn hóa, Thể thao và Du lịch",
   },
@@ -931,11 +956,16 @@ Mà đời nay đã nên mùa lúa chín..."
 Today they bloom into golden rice harvests..."
 (Please listen to the complete licensed recording via the official source link below.)`,
     },
+    performanceContext: {
+      vi: "Tác phẩm thanh nhạc hiện đại mang âm hưởng Ví, Giặm — người dùng mở nghe bản thu đầy đủ trực tiếp tại trang nguồn bên ngoài.",
+      en: "Modern Vi-Giam-inspired vocal work — listen to the full authorized recording directly via the external source link.",
+    },
     region: "Cẩm Xuyên, Hà Tĩnh",
     isCopyrighted: true,
     youtubeVideoId: "",
     originalSourceUrl:
-      "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%9Di_%C4%91i_x%C3%A2y_h%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",
+      "https://bcdcnt.net/bai-hat/nguoi-di-xay-ho-ke-go-65.html",
+    listenSourceName: "Bài Ca Đi Cùng Năm Tháng (Bản thu chính thống)",
     copyrightSource:
       "Nhạc sĩ Nguyễn Văn Tý — Tư liệu nghiên cứu âm nhạc dân gian & hiện đại Hà Tĩnh",
   },

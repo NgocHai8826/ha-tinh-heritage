@@ -9,6 +9,7 @@ import {
   User,
   Bot,
 } from "lucide-react";
+import { RichChatText } from "@/components/RichChatText";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -130,10 +131,9 @@ export function RagChatStudio() {
             Câu hỏi gợi ý
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
-            Hệ thống RAG tự động trích xuất thông tin khớp từ MongoDB (
-            <code className="rounded bg-[#F4ECE0] px-1">HeritageItem</code> &amp;{" "}
-            <code className="rounded bg-[#F4ECE0] px-1">ViGiamSong</code>) làm
-            ngữ cảnh để Gemini 3.5 Flash-Lite trả lời chính xác, không bịa đặt.
+            Trợ lý AI tự động đối chiếu kho tư liệu{" "}
+            <strong className="text-[#6E2215]">Di sản Hà Tĩnh &amp; Dân ca Ví, Giặm</strong>{" "}
+            đã kiểm chứng để trả lời chính xác, rõ nguồn tham khảo và không bịa đặt.
           </p>
 
           <div className="mt-4 space-y-2.5">
@@ -165,7 +165,7 @@ export function RagChatStudio() {
               </h2>
               <p className="text-xs text-[#F3DC99]">
                 {streaming
-                  ? "Đang tra cứu MongoDB & soạn câu trả lời..."
+                  ? "Đang tra cứu kho tư liệu & soạn câu trả lời..."
                   : "Sẵn sàng đồng hành cùng bạn"}
               </p>
             </div>
@@ -201,8 +201,10 @@ export function RagChatStudio() {
                     : "border border-[#E2D3B8] bg-[#FAF6EE] text-[#231A16]"
                 }`}
               >
-                <div className="whitespace-pre-wrap">
-                  {msg.content || (
+                <div className="text-sm leading-relaxed">
+                  {msg.content ? (
+                    <RichChatText content={msg.content} />
+                  ) : (
                     <span className="inline-flex items-center gap-2 text-xs text-[#8C6A12]">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       Đang tổng hợp tư liệu di sản...
@@ -214,7 +216,7 @@ export function RagChatStudio() {
                   <div className="flex flex-wrap items-center gap-1.5 border-t border-[#E2D3B8] pt-2">
                     <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8C6A12]">
                       <BookMarked className="h-3 w-3" />
-                      Nguồn tham chiếu MongoDB:
+                      Nguồn tư liệu đối chiếu:
                     </span>
                     {msg.sources.map((src, sIdx) => (
                       <span

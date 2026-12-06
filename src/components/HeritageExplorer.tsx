@@ -69,10 +69,12 @@ function HeritageThumb({
   src,
   alt,
   district,
+  category,
 }: {
   src: string;
   alt: string;
   district: string;
+  category?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -94,7 +96,9 @@ function HeritageThumb({
       unoptimized
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="object-cover transition-transform duration-500 group-hover:scale-105"
+      className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
+        category === "celebrity" ? "object-top" : "object-center"
+      }`}
     />
   );
 }
@@ -132,6 +136,17 @@ export function HeritageExplorer({
         : [];
     return list;
   }, [selected, lang]);
+
+  useEffect(() => {
+    if (!selected) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setSelected(null);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
 
   useEffect(() => {
     let active = true;
@@ -249,6 +264,7 @@ export function HeritageExplorer({
                   src={item.imageUrl}
                   alt={item.title[lang]}
                   district={item.district}
+                  category={item.category}
                 />
                 <div className="absolute top-3 left-3 flex items-center gap-2">
                   <span className="rounded-full bg-[#6E2215]/90 px-3 py-1 text-xs font-semibold text-[#F3DC99] backdrop-blur-sm">
@@ -306,8 +322,12 @@ export function HeritageExplorer({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
+          onClick={() => setSelected(null)}
         >
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D4AF37] bg-[#FFFDF8] shadow-2xl">
+          <div
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D4AF37] bg-[#FFFDF8] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="relative h-72 w-full bg-[#6E2215] sm:h-80">
               <HeritageThumb
                 key={selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl}
@@ -320,6 +340,7 @@ export function HeritageExplorer({
                   selected.title[lang]
                 }
                 district={selected.district}
+                category={selected.category}
               />
               <button
                 type="button"
@@ -460,9 +481,12 @@ export function HeritageExplorer({
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2D3B8] pt-4 text-xs text-[#6B584C]">
                 <span>
-                  Nguồn ảnh:{" "}
-                  {selectedPhotos[activePhotoIdx]?.attribution ||
-                    selected.imageAttribution}
+                  {selectedPhotos.length > 0
+                    ? `Nguồn ảnh: ${
+                        selectedPhotos[activePhotoIdx]?.attribution ||
+                        selected.imageAttribution
+                      }`
+                    : "Chưa có ảnh mở phù hợp — hiển thị biểu trưng Di sản Hà Tĩnh"}
                 </span>
                 <div className="flex items-center gap-3">
                   {selected.wikiSourceUrl && (

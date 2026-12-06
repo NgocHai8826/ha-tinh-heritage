@@ -133,7 +133,7 @@ export function HeritageMapWrapper() {
 
     try {
       const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${userLocation.lng},${userLocation.lat};${destLng},${destLat}?overview=full&geometries=geojson`;
-      const res = await fetch(osrmUrl);
+      const res = await fetch(osrmUrl, { signal: AbortSignal.timeout(5500) });
       if (!res.ok) throw new Error("OSRM error");
 
       const data = (await res.json()) as {
@@ -258,7 +258,9 @@ export function HeritageMapWrapper() {
                 Gợi ý di sản gần bạn
               </h3>
               <p className="text-xs text-[#5A4A42]">
-                Sắp xếp qua truy vấn MongoDB 2dsphere
+                {items.length > 0
+                  ? `Sắp xếp theo khoảng cách GPS (${items.length} điểm di sản)`
+                  : "Đang tải danh sách điểm di sản gần bạn..."}
               </p>
             </div>
             {loadingNearby && (

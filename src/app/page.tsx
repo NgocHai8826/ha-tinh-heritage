@@ -113,7 +113,7 @@ export default async function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-[#C59B27] bg-[#FFFDF8] px-5 py-3 text-sm font-semibold text-[#6E2215] shadow-sm transition hover:bg-[#F4ECE0]"
               >
                 <Music className="h-4 w-4 text-[#8B2E1E]" />
-                Nghe lời Dân ca Ví, Giặm
+                Khám phá Dân ca Ví, Giặm
               </Link>
               <Link
                 href="/tro-ly-ai"
@@ -138,11 +138,11 @@ export default async function HomePage() {
                 </span>
               </div>
               <h2 className="mt-3 font-serif text-lg font-bold text-[#231A16]">
-                Bản đồ GeoJSON &amp; OSRM
+                Bản đồ Di sản GPS
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
-                Định vị GPS, gợi ý di sản gần nhất bằng 2dsphere và vẽ đường đi
-                trực tiếp.
+                Định vị GPS, gợi ý các điểm di sản gần bạn nhất và vẽ tuyến đường
+                di chuyển trực tiếp.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
                 Khám phá ngay <ArrowRight className="h-3.5 w-3.5" />
@@ -182,11 +182,11 @@ export default async function HomePage() {
                 </span>
               </div>
               <h2 className="mt-3 font-serif text-lg font-bold text-[#231A16]">
-                Quiz AI Fisher-Yates
+                Thử thách Trắc nghiệm Di sản
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
-                Đề thi độc bản mỗi lượt chơi, giải thích kiến thức &amp; vinh danh
-                Sứ giả Di sản.
+                Đề thi song ngữ ngẫu nhiên mỗi lượt chơi, giải thích kiến thức &amp;
+                Bảng vinh danh Tuần / Tháng.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
                 Thử sức ngay <ArrowRight className="h-3.5 w-3.5" />
@@ -207,8 +207,8 @@ export default async function HomePage() {
                 Hướng dẫn viên AI
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
-                Trả lời trực tiếp theo ngữ cảnh MongoDB với Gemini 3.5 Flash-Lite
-                streaming.
+                Giải đáp câu hỏi lịch sử, danh nhân và làn điệu Ví, Giặm theo dữ
+                liệu di sản đã kiểm chứng.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
                 Trò chuyện <ArrowRight className="h-3.5 w-3.5" />

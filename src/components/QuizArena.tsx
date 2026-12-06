@@ -86,12 +86,14 @@ export function QuizArena() {
   } | null>(null);
 
   const [leaderboard, setLeaderboard] = useState<LeaderboardRow[]>([]);
+  const [leaderboardPeriod, setLeaderboardPeriod] = useState<"week" | "month" | "all">("all");
   const [myHistory, setMyHistory] = useState<MyHistoryRow[]>([]);
   const [bankCount, setBankCount] = useState(0);
+  const [bankLoaded, setBankLoaded] = useState(false);
 
-  const loadLeaderboard = useCallback(async () => {
+  const loadLeaderboard = useCallback(async (period: "week" | "month" | "all" = leaderboardPeriod) => {
     try {
-      const res = await fetch("/api/quiz/leaderboard", { cache: "no-store" });
+      const res = await fetch(`/api/quiz/leaderboard?period=${period}`, { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as {
           totalQuestionsInBank?: number;
@@ -104,12 +106,14 @@ export function QuizArena() {
       }
     } catch {
       // ignore transient error
+    } finally {
+      setBankLoaded(true);
     }
-  }, []);
+  }, [leaderboardPeriod]);
 
   useEffect(() => {
     let active = true;
-    fetch("/api/quiz/leaderboard", { cache: "no-store" })
+    fetch(`/api/quiz/leaderboard?period=${leaderboardPeriod}`, { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then(
         (
@@ -125,11 +129,14 @@ export function QuizArena() {
           setMyHistory(data.myHistory ?? []);
         }
       )
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (active) setBankLoaded(true);
+      });
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [user, leaderboardPeriod]);
 
   useEffect(() => {
     if (phase !== "playing") return;
@@ -304,10 +311,16 @@ export function QuizArena() {
                   Sẵn sàng chinh phục thử thách Di sản?
                 </h2>
                 <p className="mt-1 text-sm text-[#5A4A42]">
-                  Ngân hàng đề hiện có{" "}
-                  <strong className="text-[#8B2E1E]">{bankCount}</strong> câu hỏi
-                  song ngữ. Mỗi lượt chơi được xáo trộn độc bản theo thuật toán
-                  Fisher-Yates.
+                  {bankLoaded ? (
+                    <>
+                      Ngân hàng đề hiện có{" "}
+                      <strong className="text-[#8B2E1E]">{bankCount}</strong> câu
+                      hỏi song ngữ. Mỗi lượt chơi xáo trộn ngẫu nhiên thứ tự câu
+                      và các phương án A, B, C, D.
+                    </>
+                  ) : (
+                    "Đang tải ngân hàng câu hỏi Di sản..."
+                  )}
                 </p>
               </div>
 
@@ -332,8 +345,9 @@ export function QuizArena() {
                       Đăng nhập để thi đấu &amp; ghi danh Sứ giả Di sản
                     </h3>
                     <p className="mt-1 text-sm text-[#4A3B32]">
-                      Hệ thống sử dụng <code className="rounded bg-white px-1.5 py-0.5 text-xs">userId</code> của
-                      bạn để tạo bộ câu hỏi độc bản không trùng lặp và lưu thành tích vào Bảng vinh danh.
+                      Hệ thống tạo bộ câu hỏi ngẫu nhiên riêng cho tài khoản của
+                      bạn, chống trùng lặp và lưu thành tích vào Bảng vinh danh
+                      tuần / tháng.
                     </p>
                     <div className="mt-4 flex flex-wrap gap-3">
                       <Link
@@ -664,9 +678,36 @@ export function QuizArena() {
             </h3>
           </div>
 
+          <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl bg-[#F4ECE0] p-1">
+            {(
+              [
+                { id: "week", label: "Tuần này" },
+                { id: "month", label: "Tháng này" },
+                { id: "all", label: "Tất cả" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setLeaderboardPeriod(tab.id)}
+                className={`rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
+                  leaderboardPeriod === tab.id
+                    ? "bg-[#8B2E1E] text-[#FAF6EE] shadow-xs"
+                    : "text-[#5A4A42] hover:text-[#6E2215]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
           {leaderboard.length === 0 ? (
             <p className="mt-4 text-xs text-[#5A4A42]">
-              Chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!
+              {leaderboardPeriod === "week"
+                ? "Tuần này chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
+                : leaderboardPeriod === "month"
+                ? "Tháng này chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
+                : "Chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"}
             </p>
           ) : (
             <div className="mt-3 space-y-2.5">

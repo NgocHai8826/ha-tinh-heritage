@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
             spherical: true,
           },
         },
-        { $limit: 25 },
+        { $limit: 100 },
       ]);
 
       return NextResponse.json({

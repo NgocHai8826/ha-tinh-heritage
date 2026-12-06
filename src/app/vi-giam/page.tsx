@@ -21,10 +21,12 @@ async function loadSongs(): Promise<ViGiamSongItem[]> {
       origin: d.origin,
       artisticMeaning: d.artisticMeaning,
       lyrics: d.lyrics,
+      performanceContext: d.performanceContext,
       region: d.region,
       isCopyrighted: Boolean(d.isCopyrighted),
       youtubeVideoId: d.youtubeVideoId ?? "",
       originalSourceUrl: d.originalSourceUrl ?? "",
+      listenSourceName: d.listenSourceName ?? "",
       copyrightSource: d.copyrightSource,
     }));
   } catch {
