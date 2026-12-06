@@ -89,7 +89,7 @@ export default async function HomePage() {
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#2A0E08]"
         >
           <div
-            className="absolute inset-0 bg-cover bg-right sm:bg-center opacity-95 saturate-110"
+            className="absolute inset-0 bg-cover bg-center opacity-85 brightness-[0.86] contrast-105 saturate-115 sepia-[0.26]"
             style={{
               backgroundImage: "url('/images/hero-non-hong-song-la.jpg')",
             }}
@@ -98,7 +98,7 @@ export default async function HomePage() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(95deg, rgba(42, 14, 8, 0.95) 0%, rgba(48, 16, 9, 0.84) 36%, rgba(58, 22, 11, 0.38) 64%, rgba(65, 28, 14, 0.08) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.94) 0%, rgba(42, 14, 8, 0.42) 32%, transparent 62%)",
+                "linear-gradient(95deg, rgba(42, 14, 8, 0.96) 0%, rgba(48, 16, 9, 0.86) 38%, rgba(62, 24, 11, 0.48) 68%, rgba(65, 28, 14, 0.24) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.95) 0%, rgba(42, 14, 8, 0.50) 34%, transparent 68%), radial-gradient(circle at 78% 22%, rgba(243, 184, 78, 0.28) 0%, transparent 55%)",
             }}
           />
         </div>

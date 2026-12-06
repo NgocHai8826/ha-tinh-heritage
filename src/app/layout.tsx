@@ -40,7 +40,7 @@ export default function RootLayout({
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#2A0E08]"
         >
           <div
-            className="absolute inset-0 bg-cover bg-right sm:bg-center opacity-75 saturate-110"
+            className="absolute inset-0 bg-cover bg-center opacity-70 brightness-[0.82] contrast-105 saturate-115 sepia-[0.28]"
             style={{
               backgroundImage: "url('/images/hero-non-hong-song-la.jpg')",
             }}
@@ -49,7 +49,7 @@ export default function RootLayout({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(100deg, rgba(42, 14, 8, 0.94) 0%, rgba(52, 18, 10, 0.80) 38%, rgba(65, 28, 14, 0.42) 72%, rgba(65, 28, 14, 0.22) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.90) 0%, rgba(42, 14, 8, 0.35) 38%, rgba(42, 14, 8, 0.08) 78%)",
+                "linear-gradient(100deg, rgba(42, 14, 8, 0.95) 0%, rgba(52, 18, 10, 0.84) 40%, rgba(65, 28, 14, 0.56) 72%, rgba(65, 28, 14, 0.42) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.92) 0%, rgba(42, 14, 8, 0.42) 40%, rgba(42, 14, 8, 0.16) 80%)",
             }}
           />
           <div
