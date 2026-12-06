@@ -40,28 +40,27 @@ export default function RootLayout({
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#2A0E08]"
         >
           <div
-            className="absolute inset-0 scale-105 bg-cover bg-center opacity-55 brightness-75 saturate-125 sepia-[0.22]"
+            className="absolute inset-0 bg-cover bg-right sm:bg-center opacity-75 saturate-110"
             style={{
-              backgroundImage:
-                "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/S%C3%B4ng_Lam%2C_%C4%91o%E1%BA%A1n_qua_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Lam%2C_%C4%91o%E1%BA%A1n_qua_Nghi_Xu%C3%A2n%2C_H%C3%A0_T%C4%A9nh.JPG')",
+              backgroundImage: "url('/images/hero-non-hong-song-la.jpg')",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(125deg, rgba(42, 14, 8, 0.90) 0%, rgba(59, 20, 12, 0.80) 46%, rgba(65, 28, 14, 0.72) 100%)",
+                "linear-gradient(100deg, rgba(42, 14, 8, 0.94) 0%, rgba(52, 18, 10, 0.80) 38%, rgba(65, 28, 14, 0.42) 72%, rgba(65, 28, 14, 0.22) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.90) 0%, rgba(42, 14, 8, 0.35) 38%, rgba(42, 14, 8, 0.08) 78%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 82% 20%, rgba(243, 198, 95, 0.22) 0%, transparent 52%), radial-gradient(circle at 12% 88%, rgba(158, 42, 28, 0.24) 0%, transparent 48%)",
+                "radial-gradient(circle at 82% 24%, rgba(243, 198, 95, 0.24) 0%, transparent 50%), radial-gradient(circle at 12% 88%, rgba(158, 42, 28, 0.22) 0%, transparent 48%)",
             }}
           />
-          <TrongDongWatermark className="absolute -top-24 -right-24 h-[480px] w-[480px] text-[#D4AF37]/14" />
-          <TrongDongWatermark className="absolute -bottom-28 -left-24 h-[400px] w-[400px] text-[#F3C65F]/10" />
+          <TrongDongWatermark className="absolute -top-24 -right-24 h-[480px] w-[480px] text-[#F3C65F]/20" />
+          <TrongDongWatermark className="absolute -bottom-28 -left-24 h-[400px] w-[400px] text-[#F3C65F]/15" />
         </div>
 
         <AuthProvider>

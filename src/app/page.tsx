@@ -83,52 +83,34 @@ export default async function HomePage() {
     <div>
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-[#F5C767]/25">
-        {/* Blended Sunset Heritage Collage Overlay (Núi Hồng Lĩnh, Ngã ba Đồng Lộc, Chùa Hương Tích) */}
+        {/* Non Hồng - Sông La Sunset Heritage Backdrop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#2A0E08]"
         >
-          <div className="grid h-full w-full grid-cols-3 opacity-35 brightness-75 saturate-125 sepia-[0.2]">
-            <div
-              className="bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Nga_Ba_Dong_Loc.jpg/960px-Nga_Ba_Dong_Loc.jpg')",
-              }}
-            />
-            <div
-              className="bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Nui_Hong_Linh_2.jpg/960px-Nui_Hong_Linh_2.jpg')",
-              }}
-            />
-            <div
-              className="bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C3%A9nh.JPG/960px-Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C3%A9nh.JPG')",
-              }}
-            />
-          </div>
+          <div
+            className="absolute inset-0 bg-cover bg-right sm:bg-center opacity-95 saturate-110"
+            style={{
+              backgroundImage: "url('/images/hero-non-hong-song-la.jpg')",
+            }}
+          />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(110deg, rgba(42, 14, 8, 0.92) 0%, rgba(59, 20, 12, 0.84) 48%, rgba(65, 28, 14, 0.72) 100%)",
+                "linear-gradient(95deg, rgba(42, 14, 8, 0.95) 0%, rgba(48, 16, 9, 0.84) 36%, rgba(58, 22, 11, 0.38) 64%, rgba(65, 28, 14, 0.08) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.94) 0%, rgba(42, 14, 8, 0.42) 32%, transparent 62%)",
             }}
           />
         </div>
 
-        <TrongDongWatermark className="absolute -top-20 -right-24 h-[460px] w-[460px] text-[#D4AF37]/20" />
-        <TrongDongWatermark className="absolute -bottom-32 -left-24 h-[360px] w-[360px] text-[#F3C65F]/12" />
+        <TrongDongWatermark className="absolute -top-20 -right-20 h-[440px] w-[440px] text-[#F5C767]/25" />
+        <TrongDongWatermark className="absolute -bottom-32 -left-20 h-[360px] w-[360px] text-[#F5C767]/18" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
           <div className="max-w-3xl">
             <HeritageBadgeSeal label="Di sản Văn hóa Miền Trung • Non Hồng Sông La" />
             <h1 className="heritage-heading-gold mt-5 font-serif text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-              Hành Trình Di Sản{" "}
-              <span className="text-[#F8F1E7]">Hà Tĩnh</span>
+              Hành Trình Di Sản Hà Tĩnh
             </h1>
             <p className="mt-5 text-base leading-relaxed text-[#F8F1E7]/95 sm:text-lg">
               Khám phá chiều sâu lịch sử vùng đất địa linh nhân kiệt — từ đỉnh
