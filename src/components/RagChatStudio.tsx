@@ -126,13 +126,13 @@ export function RagChatStudio() {
       {/* Suggested prompts sidebar */}
       <aside className="space-y-4 lg:col-span-4">
         <div className="giay-do-surface rounded-2xl p-5">
-          <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[#6E2215]">
-            <Sparkles className="h-5 w-5 text-[#C59B27]" />
+          <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[#F5C767]">
+            <Sparkles className="h-5 w-5 text-[#F5C767]" />
             Câu hỏi gợi ý
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
+          <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
             Trợ lý AI tự động đối chiếu kho tư liệu{" "}
-            <strong className="text-[#6E2215]">Di sản Hà Tĩnh &amp; Dân ca Ví, Giặm</strong>{" "}
+            <strong className="text-[#F5C767]">Di sản Hà Tĩnh &amp; Dân ca Ví, Giặm</strong>{" "}
             đã kiểm chứng để trả lời chính xác, rõ nguồn tham khảo và không bịa đặt.
           </p>
 
@@ -143,7 +143,7 @@ export function RagChatStudio() {
                 type="button"
                 disabled={streaming}
                 onClick={() => void sendQuestion(prompt)}
-                className="w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] p-3 text-left text-xs font-medium leading-relaxed text-[#4A3B32] transition hover:border-[#8B2E1E] hover:bg-[#F4ECE0] disabled:opacity-50"
+                className="w-full rounded-xl border border-[#F5C767]/30 bg-[#1E0B07]/75 p-3 text-left text-xs font-medium leading-relaxed text-[#F8F1E7] transition hover:border-[#F5C767] hover:bg-[#3B170F]/80 disabled:opacity-50"
               >
                 {prompt}
               </button>
@@ -154,16 +154,16 @@ export function RagChatStudio() {
 
       {/* Main Streaming Chat Box */}
       <div className="giay-do-surface flex h-[620px] flex-col overflow-hidden rounded-2xl lg:col-span-8">
-        <div className="flex items-center justify-between border-b border-[#E2D3B8] bg-gradient-to-r from-[#6E2215] to-[#8B2E1E] px-5 py-4 text-[#FAF6EE]">
+        <div className="flex items-center justify-between border-b border-[#F5C767]/25 bg-gradient-to-r from-[#5E1910] to-[#9E2A1C] px-5 py-4 text-[#F8F1E7]">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3DC99]/20 text-[#F3DC99]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5C767]/40 bg-[#240E09]/60 text-[#F5C767]">
               <Bot className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="font-serif text-base font-bold">
+              <h2 className="font-serif text-base font-bold text-[#F5C767]">
                 Hướng dẫn viên Di sản Hà Tĩnh
               </h2>
-              <p className="text-xs text-[#F3DC99]">
+              <p className="text-xs text-[#E5D7C6]">
                 {streaming
                   ? "Đang tra cứu kho tư liệu & soạn câu trả lời..."
                   : "Sẵn sàng đồng hành cùng bạn"}
@@ -183,8 +183,8 @@ export function RagChatStudio() {
               <div
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                   msg.role === "user"
-                    ? "bg-[#8B2E1E] text-[#FAF6EE]"
-                    : "bg-[#F4ECE0] text-[#6E2215] border border-[#D4AF37]"
+                    ? "border border-[#F5C767]/40 bg-[#9E2A1C] text-[#F8F1E7]"
+                    : "border border-[#F5C767]/45 bg-[#240E09] text-[#F5C767]"
                 }`}
               >
                 {msg.role === "user" ? (
@@ -197,15 +197,15 @@ export function RagChatStudio() {
               <div
                 className={`max-w-[82%] space-y-2 rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                   msg.role === "user"
-                    ? "bg-[#8B2E1E] text-[#FAF6EE]"
-                    : "border border-[#E2D3B8] bg-[#FAF6EE] text-[#231A16]"
+                    ? "border border-[#F5C767]/40 bg-[#9E2A1C] text-[#F8F1E7]"
+                    : "border border-[#F5C767]/30 bg-[#1B0905]/85 text-[#F8F1E7]"
                 }`}
               >
                 <div className="text-sm leading-relaxed">
                   {msg.content ? (
                     <RichChatText content={msg.content} />
                   ) : (
-                    <span className="inline-flex items-center gap-2 text-xs text-[#8C6A12]">
+                    <span className="inline-flex items-center gap-2 text-xs text-[#F5C767]">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       Đang tổng hợp tư liệu di sản...
                     </span>
@@ -213,15 +213,15 @@ export function RagChatStudio() {
                 </div>
 
                 {msg.sources && msg.sources.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#E2D3B8] pt-2">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8C6A12]">
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#F5C767]/20 pt-2">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F5C767]">
                       <BookMarked className="h-3 w-3" />
                       Nguồn tư liệu đối chiếu:
                     </span>
                     {msg.sources.map((src, sIdx) => (
                       <span
                         key={sIdx}
-                        className="rounded-md bg-[#F4ECE0] px-2 py-0.5 text-[11px] font-medium text-[#6E2215]"
+                        className="rounded-md border border-[#F5C767]/30 bg-[#240E09] px-2 py-0.5 text-[11px] font-medium text-[#E5D7C6]"
                       >
                         {src}
                       </span>
@@ -239,19 +239,19 @@ export function RagChatStudio() {
             e.preventDefault();
             void sendQuestion(input);
           }}
-          className="flex items-center gap-3 border-t border-[#E2D3B8] bg-[#F4ECE0]/70 p-4"
+          className="flex items-center gap-3 border-t border-[#F5C767]/25 bg-[#1B0905]/70 p-4"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Nhập câu hỏi của bạn về di sản, danh nhân, Ví Giặm Hà Tĩnh..."
-            className="flex-1 rounded-xl border border-[#E2D3B8] bg-white px-4 py-3 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+            className="flex-1 rounded-xl border border-[#F5C767]/35 bg-[#240E09]/90 px-4 py-3 text-sm text-[#F8F1E7] placeholder:text-[#CBB8A6] focus:border-[#F5C767] focus:outline-none"
           />
           <button
             type="submit"
             disabled={streaming || !input.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#8B2E1E] px-5 py-3 text-sm font-semibold text-[#FAF6EE] shadow-sm transition hover:bg-[#6E2215] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/45 bg-[#9E2A1C] px-5 py-3 text-sm font-semibold text-[#F8F1E7] shadow-sm transition hover:bg-[#B33323] disabled:opacity-50"
           >
             {streaming ? (
               <Loader2 className="h-4 w-4 animate-spin" />

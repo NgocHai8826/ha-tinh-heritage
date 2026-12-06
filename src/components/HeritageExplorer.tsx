@@ -192,32 +192,32 @@ export function HeritageExplorer({
     <section id="kham-pha" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <span className="text-xs font-bold tracking-widest text-[#8C6A12] uppercase">
-            Kho tàng dữ liệu song ngữ Việt - Anh
+          <span className="text-xs font-bold tracking-widest text-[#F5C767]/90 uppercase">
+            Kho tàng Di sản Văn hóa song ngữ Việt - Anh
           </span>
-          <h2 className="mt-1 font-serif text-3xl font-bold text-[#6E2215] sm:text-4xl">
+          <h2 className="heritage-heading-gold mt-1 font-serif text-3xl font-bold sm:text-4xl">
             Danh thắng, Địa điểm lịch sử, Du lịch &amp; Danh nhân Hà Tĩnh
           </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#5A4A42]">
-            Dữ liệu được chuẩn hóa từ Wikipedia, Wikimedia Commons và tự động
-            quét bổ sung mỗi 5 phút (hiện có{" "}
-            <strong className="text-[#8B2E1E]">{items.length}</strong> di sản)
-            với Google Gemini 3.5 Flash-Lite.
+          <p className="mt-2 max-w-2xl text-sm text-[#E5D7C6]">
+            Khám phá{" "}
+            <strong className="text-[#F5C767]">{items.length}</strong> di tích
+            lịch sử, danh thắng thiên nhiên, điểm du lịch và danh nhân tiêu biểu
+            của vùng đất Hà Tĩnh.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-[#D4AF37] bg-[#FFFDF8] px-4 py-2 text-xs font-semibold text-[#6E2215] shadow-sm transition hover:bg-[#F4ECE0]"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-[#F5C767]/45 bg-[#240E09]/75 px-4 py-2 text-xs font-semibold text-[#F8F1E7] backdrop-blur-md transition hover:bg-[#3B170F] hover:text-[#F5C767]"
         >
-          <Languages className="h-4 w-4 text-[#8B2E1E]" />
+          <Languages className="h-4 w-4 text-[#F5C767]" />
           Ngôn ngữ hiển thị: {lang === "vi" ? "Tiếng Việt" : "English"}
         </button>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="mt-7 flex flex-col gap-4 rounded-2xl border border-[#E2D3B8] bg-[#FFFDF8] p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+      <div className="giay-do-surface mt-7 flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2">
           {CATEGORY_TABS.map((tab) => (
             <button
@@ -226,8 +226,8 @@ export function HeritageExplorer({
               onClick={() => setCategory(tab.id)}
               className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
                 category === tab.id
-                  ? "bg-[#8B2E1E] text-[#FAF6EE] shadow-sm"
-                  : "bg-[#F4ECE0] text-[#4A3B32] hover:bg-[#E2D3B8]/60"
+                  ? "border border-[#F5C767]/50 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
+                  : "border border-[#F5C767]/25 bg-[#1E0B07]/70 text-[#E5D7C6] hover:border-[#F5C767]/50 hover:text-[#F5C767]"
               }`}
             >
               {tab.label}
@@ -236,20 +236,20 @@ export function HeritageExplorer({
         </div>
 
         <div className="relative w-full lg:w-80">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8C6A12]" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#F5C767]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Tìm địa danh, danh nhân, huyện..."
-            className="w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] py-2.5 pr-4 pl-10 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+            className="w-full rounded-xl border border-[#F5C767]/35 bg-[#1E0B07]/80 py-2.5 pr-4 pl-10 text-sm text-[#F8F1E7] placeholder:text-[#CBB8A6] focus:border-[#F5C767] focus:outline-none"
           />
         </div>
       </div>
 
       {/* Cards Grid */}
       {filteredItems.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-[#C59B27] bg-[#FFFDF8] p-10 text-center text-sm text-[#5A4A42]">
+        <div className="giay-do-surface mt-10 rounded-2xl p-10 text-center text-sm text-[#E5D7C6]">
           Không tìm thấy di sản phù hợp với từ khóa &ldquo;{query}&rdquo;.
         </div>
       ) : (
@@ -257,9 +257,9 @@ export function HeritageExplorer({
           {filteredItems.map((item) => (
             <article
               key={item._id}
-              className="giay-do-surface group flex flex-col overflow-hidden rounded-2xl transition-all hover:-translate-y-1 hover:shadow-xl"
+              className="giay-do-surface group flex flex-col overflow-hidden rounded-2xl transition-all hover:-translate-y-1 hover:border-[#F5C767]/65"
             >
-              <div className="relative h-52 w-full overflow-hidden bg-[#F4ECE0]">
+              <div className="relative h-52 w-full overflow-hidden bg-[#240E09]">
                 <HeritageThumb
                   src={item.imageUrl}
                   alt={item.title[lang]}
@@ -267,46 +267,46 @@ export function HeritageExplorer({
                   category={item.category}
                 />
                 <div className="absolute top-3 left-3 flex items-center gap-2">
-                  <span className="rounded-full bg-[#6E2215]/90 px-3 py-1 text-xs font-semibold text-[#F3DC99] backdrop-blur-sm">
+                  <span className="rounded-full border border-[#F5C767]/40 bg-[#240E09]/85 px-3 py-1 text-xs font-semibold text-[#F5C767] backdrop-blur-sm">
                     {CATEGORY_LABELS[item.category] ?? item.category}
                   </span>
                 </div>
                 {item.gallery && item.gallery.length > 1 && (
-                  <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-                    <Images className="h-3 w-3 text-[#F3DC99]" />
+                  <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#F5C767]/30 bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-[#F8F1E7] backdrop-blur-sm">
+                    <Images className="h-3 w-3 text-[#F5C767]" />
                     {item.gallery.length} ảnh
                   </div>
                 )}
-                <div className="absolute right-3 bottom-3 rounded-lg bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                <div className="absolute right-3 bottom-3 rounded-lg bg-black/65 px-2.5 py-1 text-[11px] font-medium text-[#F8F1E7] backdrop-blur-sm">
                   {item.district}
                 </div>
               </div>
 
               <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-[#8C6A12]">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-[#F5C767]/85">
                   <Clock className="h-3.5 w-3.5" />
                   <span>{item.era}</span>
                 </div>
-                <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-[#6E2215]">
+                <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-[#F5C767]">
                   {item.title[lang]}
                 </h3>
-                <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[#4A3B32]">
+                <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-[#E5D7C6]">
                   {item.summary[lang]}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#E2D3B8] pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-[#F5C767]/20 pt-4">
                   <button
                     type="button"
                     onClick={() => handleOpenDetail(item)}
-                    className="text-sm font-semibold text-[#8B2E1E] transition hover:text-[#6E2215]"
+                    className="text-sm font-semibold text-[#F5C767] transition hover:text-[#FBE094]"
                   >
                     Đọc chi tiết →
                   </button>
                   <Link
                     href={`/ban-do?focus=${item.slug}`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#F4ECE0] px-3 py-1.5 text-xs font-semibold text-[#6E2215] transition hover:bg-[#D4AF37]/30"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/40 bg-[#1E0B07]/75 px-3 py-1.5 text-xs font-semibold text-[#F8F1E7] transition hover:border-[#F5C767] hover:text-[#F5C767]"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-[#8B2E1E]" />
+                    <MapPin className="h-3.5 w-3.5 text-[#F5C767]" />
                     Xem bản đồ
                   </Link>
                 </div>
@@ -319,16 +319,16 @@ export function HeritageExplorer({
       {/* Detail Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D4AF37] bg-[#FFFDF8] shadow-2xl"
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#F5C767]/45 bg-[#240E09]/95 text-[#F8F1E7] shadow-2xl backdrop-blur-md"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-72 w-full bg-[#6E2215] sm:h-80">
+            <div className="relative h-72 w-full bg-[#3B140C] sm:h-80">
               <HeritageThumb
                 key={selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl}
                 src={
@@ -400,7 +400,7 @@ export function HeritageExplorer({
             </div>
 
             {selectedPhotos.length > 1 && (
-              <div className="flex gap-2 overflow-x-auto border-b border-[#E2D3B8] bg-[#F4ECE0]/70 px-6 py-3">
+              <div className="flex gap-2 overflow-x-auto border-b border-[#F5C767]/25 bg-[#1B0905]/90 px-6 py-3">
                 {selectedPhotos.map((photo, idx) => (
                   <button
                     key={`${photo.url}-${idx}`}
@@ -408,7 +408,7 @@ export function HeritageExplorer({
                     onClick={() => setActivePhotoIdx(idx)}
                     className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition ${
                       idx === activePhotoIdx
-                        ? "border-[#8B2E1E] ring-2 ring-[#C59B27]/60"
+                        ? "border-[#F5C767] ring-2 ring-[#F5C767]/40"
                         : "border-transparent opacity-70 hover:opacity-100"
                     }`}
                     title={photo.caption}
@@ -427,9 +427,9 @@ export function HeritageExplorer({
             )}
 
             <div className="space-y-5 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D3B8] pb-4">
-                <div className="flex items-center gap-2 text-sm text-[#5A4A42]">
-                  <Compass className="h-4 w-4 text-[#8B2E1E]" />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F5C767]/20 pb-4">
+                <div className="flex items-center gap-2 text-sm text-[#E5D7C6]">
+                  <Compass className="h-4 w-4 text-[#F5C767]" />
                   <span>{selected.address[lang]}</span>
                 </div>
                 <button
@@ -437,7 +437,7 @@ export function HeritageExplorer({
                   onClick={() =>
                     setLang((prev) => (prev === "vi" ? "en" : "vi"))
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37] bg-[#FAF6EE] px-3 py-1.5 text-xs font-semibold text-[#6E2215]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5C767]/45 bg-[#1E0B07] px-3 py-1.5 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170F]"
                 >
                   <Languages className="h-3.5 w-3.5" />
                   {lang === "vi" ? "Switch to English" : "Chuyển Tiếng Việt"}
@@ -445,33 +445,33 @@ export function HeritageExplorer({
               </div>
 
               <div>
-                <h4 className="text-sm font-bold tracking-wide text-[#8B2E1E] uppercase">
+                <h4 className="text-sm font-bold tracking-wide text-[#F5C767] uppercase">
                   {lang === "vi" ? "Giá trị văn hóa & Cảnh quan" : "Cultural & Scenic Value"}
                 </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#231A16]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#F8F1E7]">
                   {selected.description[lang]}
                 </p>
               </div>
 
               <div>
-                <h4 className="text-sm font-bold tracking-wide text-[#8B2E1E] uppercase">
+                <h4 className="text-sm font-bold tracking-wide text-[#F5C767] uppercase">
                   {lang === "vi" ? "Dấu ấn lịch sử" : "Historical Background"}
                 </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#231A16]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#F8F1E7]">
                   {selected.history[lang]}
                 </p>
               </div>
 
               {selected.highlights[lang].length > 0 && (
-                <div className="rounded-xl border border-[#E2D3B8] bg-[#F4ECE0]/70 p-4">
-                  <h4 className="flex items-center gap-1.5 text-sm font-bold text-[#6E2215]">
-                    <Award className="h-4 w-4 text-[#C59B27]" />
+                <div className="rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/80 p-4">
+                  <h4 className="flex items-center gap-1.5 text-sm font-bold text-[#F5C767]">
+                    <Award className="h-4 w-4 text-[#F5C767]" />
                     {lang === "vi" ? "Điểm nhấn tiêu biểu" : "Key Highlights"}
                   </h4>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[#4A3B32]">
+                  <ul className="mt-2 space-y-1.5 text-sm text-[#E5D7C6]">
                     {selected.highlights[lang].map((point, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B2E1E]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F5C767]" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -479,7 +479,7 @@ export function HeritageExplorer({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2D3B8] pt-4 text-xs text-[#6B584C]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5C767]/20 pt-4 text-xs text-[#E5D7C6]">
                 <span>
                   {selectedPhotos.length > 0
                     ? `Nguồn ảnh: ${
@@ -494,16 +494,16 @@ export function HeritageExplorer({
                       href={selected.wikiSourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#8B2E1E] hover:underline"
+                      className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
                     >
-                      Wikipedia <ExternalLink className="h-3.5 w-3.5" />
+                      Tư liệu nguồn <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   )}
                   <Link
                     href={`/ban-do?focus=${selected.slug}`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#8B2E1E] px-3.5 py-2 font-semibold text-[#FAF6EE]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/45 bg-[#9E2A1C] px-3.5 py-2 font-semibold text-[#F8F1E7] transition hover:bg-[#B33323]"
                   >
-                    <MapPin className="h-3.5 w-3.5" />
+                    <MapPin className="h-3.5 w-3.5 text-[#F5C767]" />
                     Chỉ đường trên bản đồ
                   </Link>
                 </div>

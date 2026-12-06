@@ -102,24 +102,24 @@ export function OtpVerifyPanel({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {info && (
-        <div className="flex items-start gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-900">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="flex items-start gap-2 rounded-xl border border-emerald-400/45 bg-emerald-950/65 p-3.5 text-xs text-emerald-100">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
           <span>{info}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-xl border border-red-300 bg-red-50 p-3.5 text-xs text-red-800">
+        <div className="rounded-xl border border-red-400/45 bg-red-950/65 p-3.5 text-xs text-red-200">
           {error}
         </div>
       )}
 
       <div>
-        <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+        <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
           Mã OTP 6 chữ số (qua Gmail)
         </label>
         <div className="relative mt-1.5">
-          <KeyRound className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8C6A12]" />
+          <KeyRound className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#F5C767]" />
           <input
             type="text"
             inputMode="numeric"
@@ -128,14 +128,14 @@ export function OtpVerifyPanel({
             value={otp}
             onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
             placeholder="Ví dụ: 482910"
-            className="w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] py-3 pr-4 pl-10 font-mono text-lg tracking-[0.4em] text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+            className="w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 py-3 pr-4 pl-10 font-mono text-lg tracking-[0.4em] text-[#F8F1E7] placeholder:text-[#E5D7C6]/45 focus:border-[#F5C767] focus:outline-none"
           />
         </div>
       </div>
 
       {purpose === "reset" && (
         <div>
-          <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+          <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
             Mật khẩu mới (tối thiểu 6 ký tự)
           </label>
           <input
@@ -145,7 +145,7 @@ export function OtpVerifyPanel({
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="Nhập mật khẩu mới"
-            className="mt-1.5 w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] px-4 py-3 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 px-4 py-3 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/50 focus:border-[#F5C767] focus:outline-none"
           />
         </div>
       )}
@@ -153,7 +153,7 @@ export function OtpVerifyPanel({
       <button
         type="submit"
         disabled={loading || otp.length !== 6}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] py-3 text-sm font-bold text-[#FAF6EE] shadow-md transition hover:brightness-110 disabled:opacity-50"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] py-3 text-sm font-bold text-[#F8F1E7] shadow-md transition hover:brightness-110 disabled:opacity-50"
       >
         {loading && <Loader2 className="h-4 w-4 animate-spin" />}
         {purpose === "verify"
@@ -162,12 +162,12 @@ export function OtpVerifyPanel({
       </button>
 
       <div className="flex items-center justify-between pt-2 text-xs">
-        <span className="text-[#5A4A42]">Chưa nhận được email?</span>
+        <span className="text-[#E5D7C6]">Chưa nhận được email?</span>
         <button
           type="button"
           disabled={cooldown > 0 || resending}
           onClick={() => void handleResend()}
-          className="inline-flex items-center gap-1.5 font-semibold text-[#8B2E1E] disabled:text-[#9E8B7E]"
+          className="inline-flex items-center gap-1.5 font-semibold text-[#F5C767] disabled:text-[#E5D7C6]/45"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${resending ? "animate-spin" : ""}`}

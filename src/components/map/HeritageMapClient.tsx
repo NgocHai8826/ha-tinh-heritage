@@ -179,10 +179,10 @@ export default function HeritageMapClient({
   const tileConfig = TILE_CONFIGS[tileMode];
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#E2D3B8] shadow-inner">
+    <div className="relative overflow-hidden rounded-2xl border border-[#F5C767]/35 bg-[#240E09]/80 shadow-xl backdrop-blur-md">
       {/* Thanh chuyển kiểu bản đồ */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D3B8] bg-[#FAF6EE] px-3 py-2 text-xs">
-        <span className="font-medium text-[#5A4A42]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F5C767]/25 bg-[#1B0905]/85 px-3 py-2 text-xs">
+        <span className="font-medium text-[#E5D7C6]">
           Chạm vào bản đồ để đặt vị trí xuất phát tùy chọn
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -193,8 +193,8 @@ export default function HeritageMapClient({
               onClick={() => setTileMode(modeKey)}
               className={`rounded-lg px-2.5 py-1 font-semibold transition ${
                 tileMode === modeKey
-                  ? "bg-[#8B2E1E] text-[#FAF6EE]"
-                  : "border border-[#E2D3B8] bg-white text-[#4A3B32] hover:bg-[#F4ECE0]"
+                  ? "border border-[#F5C767]/60 bg-[#9E2A1C] text-[#F8F1E7]"
+                  : "border border-[#F5C767]/30 bg-[#240E09]/85 text-[#E5D7C6] hover:border-[#F5C767]/60 hover:text-[#F5C767]"
               }`}
             >
               {TILE_CONFIGS[modeKey].label}

@@ -41,10 +41,10 @@ export default async function ViGiamPage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 max-w-3xl">
         <HeritageBadgeSeal label="Di sản Văn hóa Phi vật thể UNESCO 2014" />
-        <h1 className="mt-3 font-serif text-3xl font-bold text-[#6E2215] sm:text-4xl">
+        <h1 className="mt-3 font-serif text-3xl font-bold text-[#F5C767] drop-shadow-sm sm:text-4xl">
           Không gian Dân ca Ví, Giặm Nghệ Tĩnh
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#5A4A42]">
+        <p className="mt-2 text-sm leading-relaxed text-[#E5D7C6]">
           Khám phá các làn điệu Ví phường vải, Ví đò đưa sông La, Giặm vè, Giặm
           kể đặc sắc của quê hương Hà Tĩnh với bản dịch song ngữ Việt - Anh và
           nguồn tư liệu bảo tồn chính thống.

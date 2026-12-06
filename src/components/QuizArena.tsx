@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Trophy,
-  Sparkles,
   Play,
   CheckCircle2,
   XCircle,
@@ -72,8 +71,6 @@ export function QuizArena() {
   const [submitting, setSubmitting] = useState(false);
   const [checking, setChecking] = useState(false);
   const [starting, setStarting] = useState(false);
-  const [generatingAi, setGeneratingAi] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [finalResult, setFinalResult] = useState<{
@@ -139,6 +136,20 @@ export function QuizArena() {
   }, [user, leaderboardPeriod]);
 
   useEffect(() => {
+    const handleHeritageUpdated = () => {
+      void loadLeaderboard();
+    };
+    window.addEventListener("heritage:updated", handleHeritageUpdated);
+    const interval = setInterval(() => {
+      void loadLeaderboard();
+    }, 5 * 60 * 1000);
+    return () => {
+      window.removeEventListener("heritage:updated", handleHeritageUpdated);
+      clearInterval(interval);
+    };
+  }, [loadLeaderboard]);
+
+  useEffect(() => {
     if (phase !== "playing") return;
     const timer = setInterval(() => {
       setElapsedSeconds((prev) => prev + 1);
@@ -149,7 +160,6 @@ export function QuizArena() {
   async function handleStartQuiz() {
     setStarting(true);
     setErrorMessage(null);
-    setStatusMessage(null);
 
     try {
       const res = await fetch(
@@ -266,33 +276,6 @@ export function QuizArena() {
     }
   }
 
-  async function handleGenerateAiQuestions() {
-    setGeneratingAi(true);
-    setErrorMessage(null);
-    setStatusMessage(null);
-
-    try {
-      const res = await fetch("/api/quiz/generate", { method: "POST" });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        message?: string;
-        error?: string;
-      };
-      if (res.ok && data.ok) {
-        setStatusMessage(
-          data.message ?? "Đã sinh thêm câu hỏi mới bằng Gemini AI!"
-        );
-        await loadLeaderboard();
-      } else {
-        setErrorMessage(data.error ?? "Không thể sinh câu hỏi AI lúc này.");
-      }
-    } catch {
-      setErrorMessage("Lỗi kết nối khi gọi Gemini AI.");
-    } finally {
-      setGeneratingAi(false);
-    }
-  }
-
   const currentQuestion = questions[currentIdx];
   const currentFeedback = currentQuestion
     ? feedbackMap[currentQuestion.id]
@@ -307,14 +290,14 @@ export function QuizArena() {
           <div className="giay-do-surface rounded-2xl p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-[#6E2215]">
+                <h2 className="font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
                   Sẵn sàng chinh phục thử thách Di sản?
                 </h2>
-                <p className="mt-1 text-sm text-[#5A4A42]">
+                <p className="mt-1 text-sm text-[#E5D7C6]">
                   {bankLoaded ? (
                     <>
                       Ngân hàng đề hiện có{" "}
-                      <strong className="text-[#8B2E1E]">{bankCount}</strong> câu
+                      <strong className="text-[#F5C767]">{bankCount}</strong> câu
                       hỏi song ngữ. Mỗi lượt chơi xáo trộn ngẫu nhiên thứ tự câu
                       và các phương án A, B, C, D.
                     </>
@@ -327,7 +310,7 @@ export function QuizArena() {
               <button
                 type="button"
                 onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37] bg-[#FAF6EE] px-3.5 py-2 text-xs font-bold text-[#6E2215]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-3.5 py-2 text-xs font-bold text-[#F5C767] transition hover:bg-[#3B170E]"
               >
                 <Languages className="h-4 w-4" />
                 {lang === "vi" ? "Tiếng Việt" : "English"}
@@ -335,16 +318,16 @@ export function QuizArena() {
             </div>
 
             {authLoading ? (
-              <div className="mt-6 h-24 animate-pulse rounded-xl bg-[#F4ECE0]" />
+              <div className="mt-6 h-24 animate-pulse rounded-xl bg-[#1B0905]/60" />
             ) : !user ? (
-              <div className="mt-6 rounded-2xl border border-[#D4AF37] bg-[#F4ECE0]/80 p-6">
+              <div className="mt-6 rounded-2xl border border-[#F5C767]/35 bg-[#1B0905]/70 p-6 backdrop-blur-sm">
                 <div className="flex items-start gap-3">
-                  <Lock className="mt-0.5 h-6 w-6 shrink-0 text-[#8B2E1E]" />
+                  <Lock className="mt-0.5 h-6 w-6 shrink-0 text-[#F5C767]" />
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-[#6E2215]">
+                    <h3 className="font-serif text-lg font-bold text-[#F5C767]">
                       Đăng nhập để thi đấu &amp; ghi danh Sứ giả Di sản
                     </h3>
-                    <p className="mt-1 text-sm text-[#4A3B32]">
+                    <p className="mt-1 text-sm text-[#E5D7C6]">
                       Hệ thống tạo bộ câu hỏi ngẫu nhiên riêng cho tài khoản của
                       bạn, chống trùng lặp và lưu thành tích vào Bảng vinh danh
                       tuần / tháng.
@@ -352,13 +335,13 @@ export function QuizArena() {
                     <div className="mt-4 flex flex-wrap gap-3">
                       <Link
                         href="/dang-nhap"
-                        className="rounded-xl bg-[#8B2E1E] px-5 py-2.5 text-sm font-semibold text-[#FAF6EE]"
+                        className="rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-5 py-2.5 text-sm font-semibold text-[#F8F1E7] shadow-sm transition hover:brightness-110"
                       >
                         Đăng nhập ngay
                       </Link>
                       <Link
                         href="/dang-ky"
-                        className="rounded-xl border border-[#8B2E1E]/40 bg-white px-5 py-2.5 text-sm font-semibold text-[#6E2215]"
+                        className="rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-5 py-2.5 text-sm font-semibold text-[#F5C767] transition hover:bg-[#3B170E]"
                       >
                         Tạo tài khoản mới
                       </Link>
@@ -370,7 +353,7 @@ export function QuizArena() {
               <div className="mt-6 space-y-5">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+                    <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
                       Số lượng câu hỏi mỗi lượt
                     </label>
                     <div className="mt-2 flex gap-2">
@@ -381,8 +364,8 @@ export function QuizArena() {
                           onClick={() => setQuestionCount(n)}
                           className={`flex-1 rounded-xl py-2.5 text-sm font-semibold transition ${
                             questionCount === n
-                              ? "bg-[#8B2E1E] text-[#FAF6EE]"
-                              : "border border-[#E2D3B8] bg-[#FAF6EE] text-[#4A3B32]"
+                              ? "border border-[#F5C767]/60 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
+                              : "border border-[#F5C767]/25 bg-[#1B0905]/70 text-[#E5D7C6] hover:border-[#F5C767]/55"
                           }`}
                         >
                           {n} câu
@@ -392,7 +375,7 @@ export function QuizArena() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+                    <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
                       Chủ đề câu hỏi
                     </label>
                     <div className="mt-2 flex gap-2">
@@ -409,8 +392,8 @@ export function QuizArena() {
                           }
                           className={`flex-1 rounded-xl px-2 py-2.5 text-xs font-semibold transition ${
                             topic === t.id
-                              ? "bg-[#8B2E1E] text-[#FAF6EE]"
-                              : "border border-[#E2D3B8] bg-[#FAF6EE] text-[#4A3B32]"
+                              ? "border border-[#F5C767]/60 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
+                              : "border border-[#F5C767]/25 bg-[#1B0905]/70 text-[#E5D7C6] hover:border-[#F5C767]/55"
                           }`}
                         >
                           {t.label}
@@ -421,44 +404,30 @@ export function QuizArena() {
                 </div>
 
                 {errorMessage && (
-                  <div className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+                  <div className="rounded-xl border border-red-400/45 bg-red-950/65 px-4 py-3 text-sm text-red-200">
                     {errorMessage}
                   </div>
                 )}
-                {statusMessage && (
-                  <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                    {statusMessage}
-                  </div>
-                )}
 
-                <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <button
                     type="button"
                     disabled={starting}
                     onClick={() => void handleStartQuiz()}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] px-6 py-3 text-sm font-bold text-[#FAF6EE] shadow-md transition hover:brightness-110 disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-6 py-3 text-sm font-bold text-[#F8F1E7] shadow-md transition hover:brightness-110 disabled:opacity-60"
                   >
                     {starting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <Play className="h-4 w-4 text-[#F3DC99]" />
+                      <Play className="h-4 w-4 text-[#F5C767]" />
                     )}
                     Bắt đầu lượt chơi mới
                   </button>
 
-                  <button
-                    type="button"
-                    disabled={generatingAi}
-                    onClick={() => void handleGenerateAiQuestions()}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#C59B27] bg-[#F4ECE0] px-4 py-3 text-sm font-semibold text-[#6E2215] transition hover:bg-[#E2D3B8]/60 disabled:opacity-60"
-                  >
-                    {generatingAi ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Sparkles className="h-4 w-4 text-[#C59B27]" />
-                    )}
-                    AI sinh thêm câu hỏi từ MongoDB
-                  </button>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5C767]/25 bg-[#1B0905]/65 px-3 py-1.5 text-xs text-[#E5D7C6]/85">
+                    <Clock className="h-3.5 w-3.5 text-[#F5C767]" />
+                    Ngân hàng đề tự động cập nhật mỗi 5 phút
+                  </span>
                 </div>
               </div>
             )}
@@ -467,25 +436,25 @@ export function QuizArena() {
 
         {phase === "playing" && currentQuestion && (
           <div className="giay-do-surface rounded-2xl p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D3B8] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F5C767]/25 pb-4">
               <div className="flex items-center gap-3">
-                <span className="rounded-xl bg-[#8B2E1E] px-3 py-1 text-xs font-bold text-[#F3DC99]">
+                <span className="rounded-xl border border-[#F5C767]/50 bg-[#9E2A1C] px-3 py-1 text-xs font-bold text-[#F8F1E7]">
                   Câu {currentIdx + 1} / {questions.length}
                 </span>
-                <span className="text-xs font-semibold text-[#8C6A12]">
+                <span className="text-xs font-semibold text-[#F5C767]">
                   {currentQuestion.relatedTitle}
                 </span>
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[#F4ECE0] px-2.5 py-1 text-xs font-bold text-[#6E2215]">
-                  <Clock className="h-3.5 w-3.5 text-[#8B2E1E]" />
+                <span className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/25 bg-[#1B0905]/70 px-2.5 py-1 text-xs font-bold text-[#F5C767]">
+                  <Clock className="h-3.5 w-3.5 text-[#F5C767]" />
                   {elapsedSeconds}s
                 </span>
                 <button
                   type="button"
                   onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-                  className="rounded-lg border border-[#D4AF37] px-2.5 py-1 text-xs font-bold text-[#6E2215]"
+                  className="rounded-lg border border-[#F5C767]/50 bg-[#1B0905]/70 px-2.5 py-1 text-xs font-bold text-[#F5C767]"
                 >
                   {lang === "vi" ? "VI" : "EN"}
                 </button>
@@ -493,9 +462,9 @@ export function QuizArena() {
             </div>
 
             {/* Progress Bar */}
-            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#E2D3B8]">
+            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#1B0905]/80">
               <div
-                className="h-full bg-gradient-to-r from-[#8B2E1E] to-[#C59B27] transition-all"
+                className="h-full bg-gradient-to-r from-[#9E2A1C] to-[#F5C767] transition-all"
                 style={{
                   width: `${Math.round(
                     ((currentIdx + 1) / questions.length) * 100
@@ -504,7 +473,7 @@ export function QuizArena() {
               />
             </div>
 
-            <h3 className="mt-6 font-serif text-xl font-bold leading-relaxed text-[#231A16] sm:text-2xl">
+            <h3 className="mt-6 font-serif text-xl font-bold leading-relaxed text-[#F8F1E7] sm:text-2xl">
               {currentQuestion.question[lang]}
             </h3>
 
@@ -518,16 +487,16 @@ export function QuizArena() {
                   currentFeedback?.correctShuffledIndex === idx;
 
                 let btnClass =
-                  "border-[#E2D3B8] bg-[#FAF6EE] hover:border-[#8B2E1E] text-[#231A16]";
+                  "border-[#F5C767]/30 bg-[#1B0905]/70 hover:border-[#F5C767] hover:bg-[#3B170E]/80 text-[#F8F1E7]";
                 if (currentFeedback) {
                   if (isRightOption) {
                     btnClass =
-                      "border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold";
+                      "border-emerald-400/80 bg-emerald-950/75 text-emerald-100 font-semibold";
                   } else if (isSelected && !currentFeedback.isCorrect) {
                     btnClass =
-                      "border-red-500 bg-red-50 text-red-900";
+                      "border-red-400/80 bg-red-950/75 text-red-100";
                   } else {
-                    btnClass = "border-[#E2D3B8] bg-[#FAF6EE]/50 text-[#6B584C]";
+                    btnClass = "border-[#F5C767]/15 bg-[#1B0905]/45 text-[#E5D7C6]/65";
                   }
                 }
 
@@ -542,18 +511,18 @@ export function QuizArena() {
                     className={`flex w-full items-center justify-between gap-3 rounded-xl border p-4 text-left text-sm transition sm:text-base ${btnClass}`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#8B2E1E]/10 text-xs font-bold text-[#6E2215]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#F5C767]/35 bg-[#9E2A1C]/50 text-xs font-bold text-[#F5C767]">
                         {labels[idx]}
                       </span>
                       <span>{optText}</span>
                     </div>
                     {currentFeedback && isRightOption && (
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
                     )}
                     {currentFeedback &&
                       isSelected &&
                       !currentFeedback.isCorrect && (
-                        <XCircle className="h-5 w-5 shrink-0 text-red-600" />
+                        <XCircle className="h-5 w-5 shrink-0 text-red-400" />
                       )}
                   </button>
                 );
@@ -565,11 +534,11 @@ export function QuizArena() {
               <div
                 className={`mt-5 rounded-xl border p-4 text-sm leading-relaxed ${
                   currentFeedback.isCorrect
-                    ? "border-emerald-300 bg-emerald-50/80 text-emerald-950"
-                    : "border-amber-300 bg-amber-50/90 text-amber-950"
+                    ? "border-emerald-400/45 bg-emerald-950/70 text-emerald-100"
+                    : "border-[#F5C767]/45 bg-[#3B170E]/85 text-[#F8F1E7]"
                 }`}
               >
-                <p className="font-bold">
+                <p className="font-bold text-[#F5C767]">
                   {currentFeedback.isCorrect
                     ? "Chính xác! Kiến thức bổ sung:"
                     : "Chưa chính xác. Giải thích kiến thức:"}
@@ -578,8 +547,8 @@ export function QuizArena() {
               </div>
             )}
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#E2D3B8] pt-4">
-              <span className="text-xs text-[#5A4A42]">
+            <div className="mt-6 flex items-center justify-between border-t border-[#F5C767]/25 pt-4">
+              <span className="text-xs text-[#E5D7C6]">
                 Đã trả lời: {answeredCount} / {questions.length}
               </span>
 
@@ -588,7 +557,7 @@ export function QuizArena() {
                   type="button"
                   disabled={!currentFeedback}
                   onClick={() => setCurrentIdx((prev) => prev + 1)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#8B2E1E] px-5 py-2.5 text-sm font-semibold text-[#FAF6EE] transition hover:bg-[#6E2215] disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-5 py-2.5 text-sm font-semibold text-[#F8F1E7] transition hover:brightness-110 disabled:opacity-40"
                 >
                   Câu tiếp theo
                   <ArrowRight className="h-4 w-4" />
@@ -598,12 +567,12 @@ export function QuizArena() {
                   type="button"
                   disabled={!currentFeedback || submitting}
                   onClick={() => void handleFinishQuiz()}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B2E1E] to-[#C59B27] px-6 py-2.5 text-sm font-bold text-[#FAF6EE] shadow-md disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/70 bg-gradient-to-r from-[#9E2A1C] to-[#C59B27] px-6 py-2.5 text-sm font-bold text-[#F8F1E7] shadow-md disabled:opacity-40"
                 >
                   {submitting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <Trophy className="h-4 w-4" />
+                    <Trophy className="h-4 w-4 text-[#F5C767]" />
                   )}
                   Nộp bài &amp; Xem điểm
                 </button>
@@ -614,41 +583,41 @@ export function QuizArena() {
 
         {phase === "finished" && finalResult && (
           <div className="giay-do-surface rounded-2xl p-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8B2E1E] to-[#C59B27] text-[#FAF6EE] shadow-lg">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#F5C767]/60 bg-gradient-to-br from-[#9E2A1C] to-[#C59B27] text-[#F8F1E7] shadow-lg">
               <Trophy className="h-9 w-9" />
             </div>
-            <h2 className="mt-4 font-serif text-3xl font-bold text-[#6E2215]">
+            <h2 className="mt-4 font-serif text-3xl font-bold text-[#F5C767]">
               Hoàn thành hành trình thử thách!
             </h2>
-            <p className="mt-2 text-sm text-[#5A4A42]">
+            <p className="mt-2 text-sm text-[#E5D7C6]">
               Kết quả đã được ghi nhận vào hồ sơ Sứ giả Di sản Hà Tĩnh.
             </p>
 
-            <div className="mt-6 grid grid-cols-3 gap-4 rounded-2xl border border-[#E2D3B8] bg-[#F4ECE0] p-5">
+            <div className="mt-6 grid grid-cols-3 gap-4 rounded-2xl border border-[#F5C767]/30 bg-[#1B0905]/75 p-5">
               <div>
-                <div className="text-xs font-semibold text-[#6B584C] uppercase">
+                <div className="text-xs font-semibold text-[#E5D7C6]/80 uppercase">
                   Tổng điểm
                 </div>
-                <div className="mt-1 font-serif text-3xl font-extrabold text-[#8B2E1E]">
+                <div className="mt-1 font-serif text-3xl font-extrabold text-[#F5C767]">
                   {finalResult.score}
                 </div>
-                <div className="text-[11px] text-[#8C6A12]">
+                <div className="text-[11px] text-[#E5D7C6]">
                   (+{finalResult.speedBonus} thưởng tốc độ)
                 </div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[#6B584C] uppercase">
+                <div className="text-xs font-semibold text-[#E5D7C6]/80 uppercase">
                   Số câu đúng
                 </div>
-                <div className="mt-1 font-serif text-3xl font-extrabold text-[#2B5B5E]">
+                <div className="mt-1 font-serif text-3xl font-extrabold text-emerald-300">
                   {finalResult.correctCount}/{finalResult.totalQuestions}
                 </div>
               </div>
               <div>
-                <div className="text-xs font-semibold text-[#6B584C] uppercase">
+                <div className="text-xs font-semibold text-[#E5D7C6]/80 uppercase">
                   Thời gian
                 </div>
-                <div className="mt-1 font-serif text-3xl font-extrabold text-[#6E2215]">
+                <div className="mt-1 font-serif text-3xl font-extrabold text-[#F8F1E7]">
                   {finalResult.durationSeconds}s
                 </div>
               </div>
@@ -658,7 +627,7 @@ export function QuizArena() {
               <button
                 type="button"
                 onClick={() => setPhase("lobby")}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#8B2E1E] px-6 py-3 text-sm font-semibold text-[#FAF6EE]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-6 py-3 text-sm font-semibold text-[#F8F1E7] shadow-md transition hover:brightness-110"
               >
                 <RotateCcw className="h-4 w-4" />
                 Chơi lượt mới (Đề ngẫu nhiên)
@@ -671,14 +640,14 @@ export function QuizArena() {
       {/* Right: Leaderboard & My History */}
       <aside className="space-y-6 lg:col-span-4">
         <div className="giay-do-surface rounded-2xl p-5">
-          <div className="flex items-center gap-2 border-b border-[#E2D3B8] pb-3">
-            <Medal className="h-5 w-5 text-[#C59B27]" />
-            <h3 className="font-serif text-lg font-bold text-[#6E2215]">
+          <div className="flex items-center gap-2 border-b border-[#F5C767]/25 pb-3">
+            <Medal className="h-5 w-5 text-[#F5C767]" />
+            <h3 className="font-serif text-lg font-bold text-[#F5C767]">
               Bảng vinh danh Sứ giả Di sản
             </h3>
           </div>
 
-          <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl bg-[#F4ECE0] p-1">
+          <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-[#F5C767]/20 bg-[#1B0905]/70 p-1">
             {(
               [
                 { id: "week", label: "Tuần này" },
@@ -692,8 +661,8 @@ export function QuizArena() {
                 onClick={() => setLeaderboardPeriod(tab.id)}
                 className={`rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
                   leaderboardPeriod === tab.id
-                    ? "bg-[#8B2E1E] text-[#FAF6EE] shadow-xs"
-                    : "text-[#5A4A42] hover:text-[#6E2215]"
+                    ? "bg-[#9E2A1C] text-[#F8F1E7] shadow-xs"
+                    : "text-[#E5D7C6] hover:text-[#F5C767]"
                 }`}
               >
                 {tab.label}
@@ -702,7 +671,7 @@ export function QuizArena() {
           </div>
 
           {leaderboard.length === 0 ? (
-            <p className="mt-4 text-xs text-[#5A4A42]">
+            <p className="mt-4 text-xs text-[#E5D7C6]">
               {leaderboardPeriod === "week"
                 ? "Tuần này chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
                 : leaderboardPeriod === "month"
@@ -714,33 +683,33 @@ export function QuizArena() {
               {leaderboard.map((row) => (
                 <div
                   key={row.userId}
-                  className="flex items-center justify-between rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] px-3.5 py-2.5"
+                  className="flex items-center justify-between rounded-xl border border-[#F5C767]/25 bg-[#1B0905]/65 px-3.5 py-2.5"
                 >
                   <div className="flex items-center gap-2.5">
                     <span
                       className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
                         row.rank === 1
-                          ? "bg-[#C59B27] text-white"
+                          ? "bg-[#F5C767] text-[#2A0E08]"
                           : row.rank === 2
-                          ? "bg-[#8B2E1E] text-[#F3DC99]"
+                          ? "bg-[#9E2A1C] text-[#F5C767]"
                           : row.rank === 3
-                          ? "bg-[#2B5B5E] text-white"
-                          : "bg-[#E2D3B8] text-[#4A3B32]"
+                          ? "bg-amber-800 text-[#F8F1E7]"
+                          : "bg-[#3B170E] text-[#E5D7C6]"
                       }`}
                     >
                       {row.rank}
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-[#231A16]">
+                      <p className="text-sm font-bold text-[#F8F1E7]">
                         {row.userName}
                       </p>
-                      <p className="text-[11px] text-[#6B584C]">
+                      <p className="text-[11px] text-[#E5D7C6]/80">
                         {row.attempts} lượt • Nhanh nhất {row.bestTime}s
                       </p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="font-serif text-base font-extrabold text-[#8B2E1E]">
+                    <span className="font-serif text-base font-extrabold text-[#F5C767]">
                       {row.bestScore} đ
                     </span>
                   </div>
@@ -752,20 +721,20 @@ export function QuizArena() {
 
         {user && myHistory.length > 0 && (
           <div className="giay-do-surface rounded-2xl p-5">
-            <h3 className="border-b border-[#E2D3B8] pb-3 font-serif text-base font-bold text-[#6E2215]">
+            <h3 className="border-b border-[#F5C767]/25 pb-3 font-serif text-base font-bold text-[#F5C767]">
               Lịch sử thi của {user.name}
             </h3>
             <div className="mt-3 space-y-2">
               {myHistory.map((item) => (
                 <div
                   key={item._id}
-                  className="flex items-center justify-between rounded-lg bg-[#FAF6EE] px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-lg border border-[#F5C767]/20 bg-[#1B0905]/65 px-3 py-2 text-xs"
                 >
-                  <span className="text-[#4A3B32]">
+                  <span className="text-[#E5D7C6]">
                     Đúng {item.correctCount}/{item.totalQuestions} •{" "}
                     {item.durationSeconds}s
                   </span>
-                  <span className="font-bold text-[#8B2E1E]">
+                  <span className="font-bold text-[#F5C767]">
                     {item.score} điểm
                   </span>
                 </div>

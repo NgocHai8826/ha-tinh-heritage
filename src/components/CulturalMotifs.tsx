@@ -105,8 +105,8 @@ export function SongLaWaveDivider({ className = "" }: { className?: string }) {
 
 export function HeritageBadgeSeal({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/50 bg-[#F4ECE0] px-3 py-1 text-xs font-semibold tracking-wide text-[#6E2215]">
-      <span className="inline-block h-2 w-2 rounded-full bg-[#C59B27]" />
+    <span className="inline-flex items-center gap-2 rounded-full border border-[#F5C767]/45 bg-[#240E09]/80 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#F5C767] backdrop-blur-sm">
+      <span className="inline-block h-2 w-2 rounded-full bg-[#F5C767] shadow-[0_0_8px_rgba(245,199,103,0.8)]" />
       {label}
     </span>
   );

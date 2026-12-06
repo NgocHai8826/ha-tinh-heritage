@@ -60,23 +60,23 @@ function ViGiamSongCard({
   const [lang, setLang] = useState<"vi" | "en">(defaultLang);
 
   return (
-    <article className="giay-do-surface flex flex-col justify-between rounded-2xl p-6 transition hover:shadow-xl">
+    <article className="giay-do-surface flex flex-col justify-between rounded-2xl p-6 transition hover:border-[#F5C767]/55 hover:shadow-xl">
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#8B2E1E] px-3 py-1 text-xs font-semibold text-[#F3DC99]">
-              <Music className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5C767]/40 bg-[#9E2A1C] px-3 py-1 text-xs font-semibold text-[#F8F1E7]">
+              <Music className="h-3.5 w-3.5 text-[#F5C767]" />
               {song.genre}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#F4ECE0] px-3 py-1 text-xs font-medium text-[#6E2215]">
-              <MapPin className="h-3 w-3 text-[#C59B27]" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#F5C767]/25 bg-[#1B0905]/70 px-3 py-1 text-xs font-medium text-[#E5D7C6]">
+              <MapPin className="h-3 w-3 text-[#F5C767]" />
               {song.region}
             </span>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
                 song.isCopyrighted
-                  ? "border border-[#C59B27] bg-amber-50 text-[#8C6A12]"
-                  : "bg-[#2B5B5E]/10 text-[#2B5B5E]"
+                  ? "border border-[#F5C767]/45 bg-[#3B170E]/85 text-[#F5C767]"
+                  : "border border-emerald-400/35 bg-emerald-950/60 text-emerald-200"
               }`}
             >
               <ShieldCheck className="h-3 w-3" />
@@ -89,47 +89,47 @@ function ViGiamSongCard({
           <button
             type="button"
             onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37] bg-[#FAF6EE] px-3 py-1.5 text-xs font-bold text-[#6E2215] transition hover:bg-[#F4ECE0]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/45 bg-[#1B0905]/75 px-3 py-1.5 text-xs font-bold text-[#F5C767] transition hover:bg-[#3B170E]"
           >
-            <Languages className="h-3.5 w-3.5 text-[#8B2E1E]" />
+            <Languages className="h-3.5 w-3.5 text-[#F5C767]" />
             {lang === "vi" ? "Tiếng Việt → EN" : "English → VI"}
           </button>
         </div>
 
-        <h2 className="mt-4 font-serif text-2xl font-bold text-[#6E2215]">
+        <h2 className="mt-4 font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
           {song.title[lang]}
         </h2>
-        <p className="mt-1 text-xs font-medium text-[#8C6A12]">
+        <p className="mt-1 text-xs font-medium text-[#E5D7C6]/80">
           {lang === "vi" ? song.title.en : song.title.vi}
         </p>
 
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-[#E2D3B8] bg-[#FAF6EE]/80 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#8B2E1E] uppercase">
+          <div className="rounded-xl border border-[#F5C767]/25 bg-[#1B0905]/65 p-4 backdrop-blur-sm">
+            <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#F5C767] uppercase">
               <BookOpen className="h-3.5 w-3.5" />
               {lang === "vi"
                 ? "Xuất xứ & Hoàn cảnh ra đời"
                 : "Origin & Historical Context"}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#231A16]">
+            <p className="mt-2 text-sm leading-relaxed text-[#F8F1E7]">
               {song.origin[lang]}
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E2D3B8] bg-[#FAF6EE]/80 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#8B2E1E] uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#C59B27]" />
+          <div className="rounded-xl border border-[#F5C767]/25 bg-[#1B0905]/65 p-4 backdrop-blur-sm">
+            <h3 className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#F5C767] uppercase">
+              <Sparkles className="h-3.5 w-3.5 text-[#F5C767]" />
               {lang === "vi" ? "Ý nghĩa nghệ thuật" : "Artistic Significance"}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#231A16]">
+            <p className="mt-2 text-sm leading-relaxed text-[#F8F1E7]">
               {song.artisticMeaning[lang]}
             </p>
           </div>
         </div>
 
         {song.performanceContext?.[lang] && (
-          <div className="mt-3 rounded-xl border border-[#E2D3B8] bg-[#FAF6EE]/70 px-4 py-3 text-xs leading-relaxed text-[#4A3B32]">
-            <strong className="text-[#6E2215]">
+          <div className="mt-3 rounded-xl border border-[#F5C767]/20 bg-[#1B0905]/60 px-4 py-3 text-xs leading-relaxed text-[#E5D7C6]">
+            <strong className="text-[#F5C767]">
               {lang === "vi" ? "Ngữ cảnh diễn xướng: " : "Performance Context: "}
             </strong>
             {song.performanceContext[lang]}
@@ -137,9 +137,9 @@ function ViGiamSongCard({
         )}
 
         {/* Lời bài hát song ngữ */}
-        <div className="mt-5 rounded-2xl border border-[#D4AF37]/60 bg-gradient-to-br from-[#F4ECE0] to-[#FFFDF8] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D3B8] pb-2.5">
-            <span className="text-xs font-bold tracking-widest text-[#6E2215] uppercase">
+        <div className="mt-5 rounded-2xl border border-[#F5C767]/35 bg-[#1B0905]/75 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F5C767]/25 pb-2.5">
+            <span className="text-xs font-bold tracking-widest text-[#F5C767] uppercase">
               {song.isCopyrighted
                 ? lang === "vi"
                   ? "Đoạn trích nghiên cứu (Tiếng Việt)"
@@ -148,33 +148,19 @@ function ViGiamSongCard({
                 ? "Lời bài hát (Tiếng Việt)"
                 : "Lyrics (English Translation)"}
             </span>
-            <span className="text-[11px] font-semibold text-[#8C6A12]">
-              {lang === "vi" ? "Bản gốc sưu tầm" : "Translated via Gemini AI"}
+            <span className="text-[11px] font-semibold text-[#E5D7C6]/80">
+              {lang === "vi" ? "Bản gốc sưu tầm" : "Bilingual Translation"}
             </span>
           </div>
-          <pre className="mt-3 font-serif text-base leading-relaxed whitespace-pre-wrap text-[#231A16]">
+          <pre className="mt-3 font-serif text-base leading-relaxed whitespace-pre-wrap text-[#F8F1E7]">
             {song.lyrics[lang]}
           </pre>
 
-          {song.youtubeVideoId && (
-            <div className="mt-4 overflow-hidden rounded-xl border border-[#E2D3B8] bg-black">
-              <div className="aspect-video w-full">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${song.youtubeVideoId}`}
-                  title={song.title.vi}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="h-full w-full"
-                />
-              </div>
-            </div>
-          )}
-
           {isSafeExternalHttpUrl(song.originalSourceUrl) && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2D3B8] pt-3">
-              <span className="text-xs text-[#6B584C]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F5C767]/25 pt-3">
+              <span className="text-xs text-[#E5D7C6]">
                 {lang === "vi" ? "Nguồn nghe tham chiếu: " : "Reference source: "}
-                <strong className="text-[#6E2215]">
+                <strong className="text-[#F5C767]">
                   {song.listenSourceName || "Tư liệu chính thống"}
                 </strong>
               </span>
@@ -182,12 +168,12 @@ function ViGiamSongCard({
                 href={song.originalSourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C59B27] bg-white px-3.5 py-2 text-xs font-semibold text-[#6E2215] transition hover:bg-[#FAF6EE]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-3.5 py-2 text-xs font-semibold text-[#F8F1E7] shadow-sm transition hover:brightness-110"
               >
                 {song.isCopyrighted
                   ? "Mở nghe tại nguồn chính thống"
                   : "Mở nghe & xem tư liệu tại nguồn ngoài"}
-                <ExternalLink className="h-3.5 w-3.5 text-[#8B2E1E]" />
+                <ExternalLink className="h-3.5 w-3.5 text-[#F5C767]" />
               </a>
             </div>
           )}
@@ -195,12 +181,12 @@ function ViGiamSongCard({
       </div>
 
       {/* Khung trích dẫn bản quyền bắt buộc */}
-      <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#C59B27]/60 bg-[#F4ECE0]/90 p-3.5 text-xs leading-relaxed text-[#4A3B32]">
-        <Quote className="mt-0.5 h-4 w-4 shrink-0 text-[#8B2E1E]" />
+      <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/65 p-3.5 text-xs leading-relaxed text-[#E5D7C6]">
+        <Quote className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C767]" />
         <p className="italic">
           Tư liệu và lời bài hát này được tham khảo nhằm mục đích nghiên cứu,
           bảo tồn văn hóa phi thương mại. Trích nguồn từ:{" "}
-          <strong className="not-italic text-[#6E2215]">
+          <strong className="not-italic text-[#F5C767]">
             {song.copyrightSource}
           </strong>
         </p>
@@ -236,10 +222,10 @@ export function ViGiamShowcase({
   return (
     <div className="space-y-6">
       {/* Lưu ý bản quyền âm nhạc Ví, Giặm */}
-      <div className="flex items-start gap-3 rounded-2xl border border-[#C59B27]/60 bg-[#F4ECE0]/70 p-4 text-xs leading-relaxed text-[#4A3B32] sm:text-sm">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#8B2E1E]" />
+      <div className="flex items-start gap-3 rounded-2xl border border-[#F5C767]/35 bg-[#240E09]/75 p-4 text-xs leading-relaxed text-[#E5D7C6] backdrop-blur-md sm:text-sm">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#F5C767]" />
         <div>
-          <strong className="text-[#6E2215]">
+          <strong className="text-[#F5C767]">
             Cơ chế tham chiếu tôn trọng bản quyền &amp; quyền liên quan:
           </strong>{" "}
           Nhằm bảo vệ quyền tác giả và quyền nghệ sĩ biểu diễn Dân ca Ví, Giặm,
@@ -250,7 +236,7 @@ export function ViGiamShowcase({
       </div>
 
       {/* Search & Genre Filters */}
-      <div className="rounded-2xl border border-[#E2D3B8] bg-[#FFFDF8] p-4 shadow-sm">
+      <div className="giay-do-surface rounded-2xl p-4 shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {GENRE_FILTERS.map((g) => (
@@ -260,8 +246,8 @@ export function ViGiamShowcase({
                 onClick={() => setGenre(g)}
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   genre === g
-                    ? "bg-[#8B2E1E] text-[#FAF6EE] shadow-sm"
-                    : "bg-[#F4ECE0] text-[#4A3B32] hover:bg-[#E2D3B8]/70"
+                    ? "border border-[#F5C767]/60 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
+                    : "border border-[#F5C767]/25 bg-[#1B0905]/65 text-[#E5D7C6] hover:border-[#F5C767]/50 hover:text-[#F5C767]"
                 }`}
               >
                 {g}
@@ -271,13 +257,13 @@ export function ViGiamShowcase({
 
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#8C6A12]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#F5C767]/80" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Tìm làn điệu, lời ca..."
-                className="w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] py-2 pr-3 pl-9 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+                className="w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 py-2 pr-3 pl-9 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/55 focus:border-[#F5C767] focus:outline-none"
               />
             </div>
 
@@ -286,7 +272,7 @@ export function ViGiamShowcase({
               onClick={() =>
                 setGlobalLang((prev) => (prev === "vi" ? "en" : "vi"))
               }
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#C59B27] bg-[#F4ECE0] px-3.5 py-2 text-xs font-bold text-[#6E2215]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-3.5 py-2 text-xs font-bold text-[#F5C767] transition hover:bg-[#3B170E]"
             >
               <Languages className="h-4 w-4" />
               Mặc định: {globalLang === "vi" ? "Tiếng Việt" : "English"}
@@ -297,7 +283,7 @@ export function ViGiamShowcase({
 
       {/* Songs List */}
       {filteredSongs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#C59B27] bg-[#FFFDF8] p-10 text-center text-sm text-[#5A4A42]">
+        <div className="giay-do-surface rounded-2xl border-dashed border-[#F5C767]/45 p-10 text-center text-sm text-[#E5D7C6]">
           Chưa tìm thấy làn điệu Ví, Giặm phù hợp với bộ lọc hiện tại.
         </div>
       ) : (

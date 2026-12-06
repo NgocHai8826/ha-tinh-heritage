@@ -49,13 +49,13 @@ export default function DangKyPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
       <div className="giay-do-surface rounded-2xl p-6 sm:p-8">
-        <HeritageBadgeSeal label="Xác thực Email qua Gmail OTP" />
-        <h1 className="mt-4 font-serif text-2xl font-bold text-[#6E2215]">
+        <HeritageBadgeSeal label="Di sản Văn hóa Miền Trung • Non Hồng Sông La" />
+        <h1 className="mt-4 font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
           {step === "form"
             ? "Đăng ký Sứ giả Di sản"
             : "Xác thực Email qua Gmail OTP"}
         </h1>
-        <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
+        <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
           {step === "form"
             ? "Tạo tài khoản để tham gia Quiz AI độc bản và ghi danh Bảng vinh danh Di sản Hà Tĩnh."
             : "Nhập mã 6 chữ số đã gửi về hộp thư Gmail của bạn để kích hoạt tài khoản."}
@@ -65,13 +65,13 @@ export default function DangKyPage() {
           {step === "form" ? (
             <form onSubmit={handleRegister} className="space-y-4">
               {error && (
-                <div className="rounded-xl border border-red-300 bg-red-50 p-3.5 text-xs text-red-800">
+                <div className="rounded-xl border border-red-400/45 bg-red-950/65 p-3.5 text-xs text-red-200">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+                <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
                   Họ và tên
                 </label>
                 <input
@@ -81,12 +81,12 @@ export default function DangKyPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nguyễn Văn A"
-                  className="mt-1.5 w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] px-4 py-2.5 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 px-4 py-2.5 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/50 focus:border-[#F5C767] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+                <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
                   Địa chỉ Gmail / Email
                 </label>
                 <input
@@ -95,12 +95,12 @@ export default function DangKyPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ban@gmail.com"
-                  className="mt-1.5 w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] px-4 py-2.5 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 px-4 py-2.5 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/50 focus:border-[#F5C767] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+                <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
                   Mật khẩu (tối thiểu 6 ký tự)
                 </label>
                 <input
@@ -110,19 +110,19 @@ export default function DangKyPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-1.5 w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] px-4 py-2.5 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 px-4 py-2.5 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/50 focus:border-[#F5C767] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] py-3 text-sm font-bold text-[#FAF6EE] shadow-md transition hover:brightness-110 disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] py-3 text-sm font-bold text-[#F8F1E7] shadow-md transition hover:brightness-110 disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <UserPlus className="h-4 w-4" />
+                  <UserPlus className="h-4 w-4 text-[#F5C767]" />
                 )}
                 Đăng ký &amp; Nhận mã OTP
               </button>
@@ -140,11 +140,11 @@ export default function DangKyPage() {
           )}
         </div>
 
-        <div className="mt-6 border-t border-[#E2D3B8] pt-4 text-center text-xs text-[#5A4A42]">
+        <div className="mt-6 border-t border-[#F5C767]/25 pt-4 text-center text-xs text-[#E5D7C6]">
           Đã có tài khoản?{" "}
           <Link
             href="/dang-nhap"
-            className="font-bold text-[#8B2E1E] hover:underline"
+            className="font-bold text-[#F5C767] hover:underline"
           >
             Đăng nhập ngay
           </Link>

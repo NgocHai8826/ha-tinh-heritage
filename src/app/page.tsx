@@ -82,18 +82,55 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-[#E2D3B8] bg-gradient-to-b from-[#F4ECE0] via-[#FAF6EE] to-[#FAF6EE]">
-        <TrongDongWatermark className="absolute -top-20 -right-24 h-[460px] w-[460px] text-[#C59B27]/20" />
-        <TrongDongWatermark className="absolute -bottom-32 -left-24 h-[360px] w-[360px] text-[#8B2E1E]/10" />
+      <section className="relative overflow-hidden border-b border-[#F5C767]/25">
+        {/* Blended Sunset Heritage Collage Overlay (Núi Hồng Lĩnh, Ngã ba Đồng Lộc, Chùa Hương Tích) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        >
+          <div className="grid h-full w-full grid-cols-3 opacity-35 brightness-75 saturate-125 sepia-[0.2]">
+            <div
+              className="bg-cover bg-center"
+              style={{
+                backgroundImage:
+                  "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Nga_Ba_Dong_Loc.jpg/960px-Nga_Ba_Dong_Loc.jpg')",
+              }}
+            />
+            <div
+              className="bg-cover bg-center"
+              style={{
+                backgroundImage:
+                  "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Nui_Hong_Linh_2.jpg/960px-Nui_Hong_Linh_2.jpg')",
+              }}
+            />
+            <div
+              className="bg-cover bg-center"
+              style={{
+                backgroundImage:
+                  "url('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C3%A9nh.JPG/960px-Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch%2C_H%C3%A0_T%C3%A9nh.JPG')",
+              }}
+            />
+          </div>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(110deg, rgba(42, 14, 8, 0.92) 0%, rgba(59, 20, 12, 0.84) 48%, rgba(65, 28, 14, 0.72) 100%)",
+            }}
+          />
+        </div>
+
+        <TrongDongWatermark className="absolute -top-20 -right-24 h-[460px] w-[460px] text-[#D4AF37]/20" />
+        <TrongDongWatermark className="absolute -bottom-32 -left-24 h-[360px] w-[360px] text-[#F3C65F]/12" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
           <div className="max-w-3xl">
             <HeritageBadgeSeal label="Di sản Văn hóa Miền Trung • Non Hồng Sông La" />
-            <h1 className="mt-5 font-serif text-4xl font-extrabold tracking-tight text-[#6E2215] sm:text-5xl lg:text-6xl">
+            <h1 className="heritage-heading-gold mt-5 font-serif text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
               Hành Trình Di Sản{" "}
-              <span className="text-[#A83B24]">Hà Tĩnh</span>
+              <span className="text-[#F8F1E7]">Hà Tĩnh</span>
             </h1>
-            <p className="mt-5 text-base leading-relaxed text-[#4A3B32] sm:text-lg">
+            <p className="mt-5 text-base leading-relaxed text-[#F8F1E7]/95 sm:text-lg">
               Khám phá chiều sâu lịch sử vùng đất địa linh nhân kiệt — từ đỉnh
               Ngàn Hống linh thiêng, Ngã ba Đồng Lộc bất tử đến câu hát Dân ca
               Ví, Giặm Nghệ Tĩnh ngọt ngào, kết hợp bản đồ số GPS và Trợ lý AI
@@ -103,23 +140,23 @@ export default async function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/ban-do"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] px-6 py-3 text-sm font-semibold text-[#FAF6EE] shadow-md transition hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/50 bg-[#9E2A1C] px-6 py-3 text-sm font-semibold text-[#F8F1E7] shadow-md transition hover:bg-[#B33323]"
               >
-                <MapPin className="h-4 w-4 text-[#F3DC99]" />
+                <MapPin className="h-4 w-4 text-[#F5C767]" />
                 Mở Bản đồ Di sản GPS
               </Link>
               <Link
                 href="/vi-giam"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#C59B27] bg-[#FFFDF8] px-5 py-3 text-sm font-semibold text-[#6E2215] shadow-sm transition hover:bg-[#F4ECE0]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/55 bg-[#240E09]/75 px-5 py-3 text-sm font-semibold text-[#F8F1E7] backdrop-blur-md transition hover:bg-[#3B170F] hover:text-[#F5C767]"
               >
-                <Music className="h-4 w-4 text-[#8B2E1E]" />
+                <Music className="h-4 w-4 text-[#F5C767]" />
                 Khám phá Dân ca Ví, Giặm
               </Link>
               <Link
                 href="/tro-ly-ai"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#E2D3B8] bg-[#F4ECE0] px-5 py-3 text-sm font-semibold text-[#4A3B32] transition hover:border-[#8B2E1E] hover:text-[#8B2E1E]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/45 bg-[#240E09]/70 px-5 py-3 text-sm font-semibold text-[#E5D7C6] backdrop-blur-md transition hover:border-[#F5C767] hover:text-[#F5C767]"
               >
-                <Sparkles className="h-4 w-4 text-[#C59B27]" />
+                <Sparkles className="h-4 w-4 text-[#F5C767]" />
                 Hỏi Hướng dẫn viên AI
               </Link>
             </div>
@@ -129,88 +166,88 @@ export default async function HomePage() {
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               href="/ban-do"
-              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5"
+              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-[#F5C767]/65"
             >
               <div className="flex items-center justify-between">
-                <MapPin className="h-6 w-6 text-[#8B2E1E]" />
-                <span className="font-serif text-2xl font-bold text-[#6E2215]">
+                <MapPin className="h-6 w-6 text-[#F5C767]" />
+                <span className="font-serif text-2xl font-bold text-[#F5C767]">
                   {stats.heritageCount}
                 </span>
               </div>
-              <h2 className="mt-3 font-serif text-lg font-bold text-[#231A16]">
+              <h2 className="mt-3 font-serif text-lg font-bold text-[#F5C767]">
                 Bản đồ Di sản GPS
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
+              <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
                 Định vị GPS, gợi ý các điểm di sản gần bạn nhất và vẽ tuyến đường
                 di chuyển trực tiếp.
               </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F5C767]">
                 Khám phá ngay <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
 
             <Link
               href="/vi-giam"
-              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5"
+              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-[#F5C767]/65"
             >
               <div className="flex items-center justify-between">
-                <Music className="h-6 w-6 text-[#8B2E1E]" />
-                <span className="font-serif text-2xl font-bold text-[#6E2215]">
+                <Music className="h-6 w-6 text-[#F5C767]" />
+                <span className="font-serif text-2xl font-bold text-[#F5C767]">
                   {stats.songCount}
                 </span>
               </div>
-              <h2 className="mt-3 font-serif text-lg font-bold text-[#231A16]">
+              <h2 className="mt-3 font-serif text-lg font-bold text-[#F5C767]">
                 Không gian Ví, Giặm
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
+              <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
                 Lời hát song ngữ Việt - Anh, xuất xứ và nguồn trích dẫn bảo tồn
                 UNESCO.
               </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F5C767]">
                 Thưởng thức <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
 
             <Link
               href="/quiz"
-              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5"
+              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-[#F5C767]/65"
             >
               <div className="flex items-center justify-between">
-                <Trophy className="h-6 w-6 text-[#C59B27]" />
-                <span className="font-serif text-2xl font-bold text-[#6E2215]">
+                <Trophy className="h-6 w-6 text-[#F5C767]" />
+                <span className="font-serif text-2xl font-bold text-[#F5C767]">
                   {stats.quizCount}
                 </span>
               </div>
-              <h2 className="mt-3 font-serif text-lg font-bold text-[#231A16]">
+              <h2 className="mt-3 font-serif text-lg font-bold text-[#F5C767]">
                 Thử thách Trắc nghiệm Di sản
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
+              <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
                 Đề thi song ngữ ngẫu nhiên mỗi lượt chơi, giải thích kiến thức &amp;
                 Bảng vinh danh Tuần / Tháng.
               </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F5C767]">
                 Thử sức ngay <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
 
             <Link
               href="/tro-ly-ai"
-              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5"
+              className="giay-do-surface group rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-[#F5C767]/65"
             >
               <div className="flex items-center justify-between">
-                <MessageCircleHeart className="h-6 w-6 text-[#8B2E1E]" />
-                <span className="rounded-full bg-[#F4ECE0] px-2.5 py-0.5 text-xs font-bold text-[#8C6A12]">
-                  RAG AI
+                <MessageCircleHeart className="h-6 w-6 text-[#F5C767]" />
+                <span className="rounded-full border border-[#F5C767]/40 bg-[#9E2A1C]/70 px-2.5 py-0.5 text-xs font-bold text-[#F5C767]">
+                  Trợ lý AI
                 </span>
               </div>
-              <h2 className="mt-3 font-serif text-lg font-bold text-[#231A16]">
+              <h2 className="mt-3 font-serif text-lg font-bold text-[#F5C767]">
                 Hướng dẫn viên AI
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
+              <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
                 Giải đáp câu hỏi lịch sử, danh nhân và làn điệu Ví, Giặm theo dữ
                 liệu di sản đã kiểm chứng.
               </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#8B2E1E]">
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F5C767]">
                 Trò chuyện <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
@@ -220,10 +257,9 @@ export default async function HomePage() {
 
       {dbError && (
         <div className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[#8B2E1E]/40 bg-[#FFFDF8] p-5 text-sm text-[#6E2215]">
-            <strong>Lưu ý kết nối cơ sở dữ liệu:</strong> {dbError}. Hãy kiểm
-            tra biến <code className="rounded bg-[#F4ECE0] px-1.5 py-0.5">MONGODB_URI</code>{" "}
-            trong file <code className="rounded bg-[#F4ECE0] px-1.5 py-0.5">.env.local</code>.
+          <div className="giay-do-surface rounded-2xl p-5 text-sm text-[#F8F1E7]">
+            <strong className="text-[#F5C767]">Lưu ý kết nối cơ sở dữ liệu:</strong>{" "}
+            {dbError}.
           </div>
         </div>
       )}

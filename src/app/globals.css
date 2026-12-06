@@ -26,37 +26,44 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF6EE;
-    color: #231A16;
+    background-color: #2A0E08;
+    color: #F8F1E7;
   }
 
   body {
-    background-color: #FAF6EE;
-    color: #231A16;
+    background-color: #2A0E08;
+    color: #F8F1E7;
     background-image:
-      radial-gradient(circle at 12% 18%, rgba(197, 155, 39, 0.07) 0%, transparent 40%),
-      radial-gradient(circle at 88% 82%, rgba(139, 46, 30, 0.06) 0%, transparent 45%);
+      radial-gradient(circle at 18% 12%, rgba(245, 199, 103, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 82% 88%, rgba(158, 42, 28, 0.22) 0%, transparent 50%);
     min-height: 100vh;
   }
 }
 
-/* Custom subtle dó-paper texture overlay */
+/* Warm Dark Glassmorphism Heritage Card */
 .giay-do-surface {
-  background-color: #FFFDF8;
+  background-color: rgba(36, 14, 9, 0.72);
   background-image: linear-gradient(
-    to bottom right,
-    rgba(255, 253, 248, 0.96),
-    rgba(244, 236, 224, 0.55)
+    145deg,
+    rgba(48, 19, 12, 0.78),
+    rgba(28, 10, 7, 0.72)
   );
-  border: 1px solid #E2D3B8;
-  box-shadow: 0 8px 28px -10px rgba(110, 34, 21, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 199, 103, 0.35);
+  box-shadow: 0 12px 32px -12px rgba(10, 4, 2, 0.65);
+}
+
+.heritage-heading-gold {
+  color: #F5C767;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 /* Leaflet map container customization */
 .leaflet-container {
   font-family: var(--font-be-vietnam), sans-serif;
   z-index: 10;
-  background-color: #EFE5D5;
+  background-color: #2A120C;
 }
 
 .leaflet-container img.leaflet-tile,

@@ -59,13 +59,13 @@ export default function DangNhapPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
       <div className="giay-do-surface rounded-2xl p-6 sm:p-8">
-        <HeritageBadgeSeal label="Xác thực JWT HttpOnly Cookie" />
-        <h1 className="mt-4 font-serif text-2xl font-bold text-[#6E2215]">
+        <HeritageBadgeSeal label="Di sản Văn hóa Miền Trung • Non Hồng Sông La" />
+        <h1 className="mt-4 font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
           {needsVerify
             ? "Hoàn tất xác thực Gmail OTP"
             : "Đăng nhập Hành Trình Di Sản"}
         </h1>
-        <p className="mt-1 text-xs leading-relaxed text-[#5A4A42]">
+        <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
           {needsVerify
             ? "Tài khoản của bạn cần xác thực mã OTP 6 chữ số trước khi đăng nhập."
             : "Đăng nhập để thi Quiz AI độc bản và theo dõi điểm vinh danh."}
@@ -75,13 +75,13 @@ export default function DangNhapPage() {
           {!needsVerify ? (
             <form onSubmit={handleLogin} className="space-y-4">
               {error && (
-                <div className="rounded-xl border border-red-300 bg-red-50 p-3.5 text-xs text-red-800">
+                <div className="rounded-xl border border-red-400/45 bg-red-950/65 p-3.5 text-xs text-red-200">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+                <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
                   Email
                 </label>
                 <input
@@ -90,18 +90,18 @@ export default function DangNhapPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ban@gmail.com"
-                  className="mt-1.5 w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] px-4 py-2.5 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 px-4 py-2.5 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/50 focus:border-[#F5C767] focus:outline-none"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold tracking-wider text-[#6E2215] uppercase">
+                  <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
                     Mật khẩu
                   </label>
                   <Link
                     href="/quen-mat-khau"
-                    className="text-xs font-semibold text-[#8B2E1E] hover:underline"
+                    className="text-xs font-semibold text-[#F5C767] hover:underline"
                   >
                     Quên mật khẩu?
                   </Link>
@@ -112,19 +112,19 @@ export default function DangNhapPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-1.5 w-full rounded-xl border border-[#E2D3B8] bg-[#FAF6EE] px-4 py-2.5 text-sm text-[#231A16] focus:border-[#8B2E1E] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 px-4 py-2.5 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/50 focus:border-[#F5C767] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B2E1E] to-[#A83B24] py-3 text-sm font-bold text-[#FAF6EE] shadow-md transition hover:brightness-110 disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] py-3 text-sm font-bold text-[#F8F1E7] shadow-md transition hover:brightness-110 disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
-                  <LogIn className="h-4 w-4" />
+                  <LogIn className="h-4 w-4 text-[#F5C767]" />
                 )}
                 Đăng nhập
               </button>
@@ -142,11 +142,11 @@ export default function DangNhapPage() {
           )}
         </div>
 
-        <div className="mt-6 border-t border-[#E2D3B8] pt-4 text-center text-xs text-[#5A4A42]">
+        <div className="mt-6 border-t border-[#F5C767]/25 pt-4 text-center text-xs text-[#E5D7C6]">
           Chưa có tài khoản?{" "}
           <Link
             href="/dang-ky"
-            className="font-bold text-[#8B2E1E] hover:underline"
+            className="font-bold text-[#F5C767] hover:underline"
           >
             Đăng ký ngay
           </Link>

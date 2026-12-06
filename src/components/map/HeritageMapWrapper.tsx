@@ -180,28 +180,28 @@ export function HeritageMapWrapper() {
       {/* Control Toolbar */}
       <div className="giay-do-surface flex flex-col gap-4 rounded-2xl p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#6E2215]">
-            <Compass className="h-4 w-4 text-[#8B2E1E]" />
+          <div className="flex items-center gap-2 text-sm font-semibold text-[#F5C767]">
+            <Compass className="h-4 w-4 text-[#F5C767]" />
             <span>{userLocation.label}</span>
           </div>
-          <p className="text-xs text-[#5A4A42]">{gpsStatus}</p>
+          <p className="text-xs text-[#E5D7C6]">{gpsStatus}</p>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             onClick={handleDetectGps}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#8B2E1E] px-4 py-2.5 text-xs font-semibold text-[#FAF6EE] shadow-sm transition hover:bg-[#6E2215]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-4 py-2.5 text-xs font-semibold text-[#F8F1E7] shadow-sm transition hover:brightness-110"
           >
-            <LocateFixed className="h-4 w-4 text-[#F3DC99]" />
+            <LocateFixed className="h-4 w-4 text-[#F5C767]" />
             Định vị GPS của tôi
           </button>
           <button
             type="button"
             onClick={handleUseMockHaTinh}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#C59B27] bg-[#FAF6EE] px-4 py-2.5 text-xs font-semibold text-[#6E2215] transition hover:bg-[#F4ECE0]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-4 py-2.5 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170E]"
           >
-            <MapPin className="h-4 w-4 text-[#8B2E1E]" />
+            <MapPin className="h-4 w-4 text-[#F5C767]" />
             Vị trí mẫu TP. Hà Tĩnh
           </button>
         </div>
@@ -209,12 +209,12 @@ export function HeritageMapWrapper() {
 
       {/* Route Banner */}
       {routeInfo && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#C59B27] bg-gradient-to-r from-[#6E2215] to-[#8B2E1E] p-4 text-[#FAF6EE] shadow-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#F5C767]/55 bg-gradient-to-r from-[#5B170E]/95 via-[#8B271A]/90 to-[#6B2110]/95 p-4 text-[#F8F1E7] shadow-md backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <Route className="h-6 w-6 shrink-0 text-[#F3DC99]" />
+            <Route className="h-6 w-6 shrink-0 text-[#F5C767]" />
             <div>
-              <p className="text-xs font-semibold tracking-wider text-[#F3DC99] uppercase">
-                Lộ trình OSRM đề xuất
+              <p className="text-xs font-semibold tracking-wider text-[#F5C767] uppercase">
+                Lộ trình di chuyển đề xuất
               </p>
               <p className="text-sm font-bold">
                 Đến {routeInfo.targetName}: {routeInfo.distanceKm} km (~
@@ -227,7 +227,7 @@ export function HeritageMapWrapper() {
               href={`https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${selectedSite.location.coordinates[1]},${selectedSite.location.coordinates[0]}&travelmode=driving`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 self-start rounded-xl bg-[#F3DC99] px-4 py-2 text-xs font-bold text-[#6E2215] transition hover:brightness-105 sm:self-auto"
+              className="inline-flex items-center gap-1.5 self-start rounded-xl border border-[#F5C767]/60 bg-[#F5C767] px-4 py-2 text-xs font-bold text-[#2A0E08] transition hover:brightness-105 sm:self-auto"
             >
               Mở Google Maps chỉ đường
               <ExternalLink className="h-3.5 w-3.5" />
@@ -251,20 +251,20 @@ export function HeritageMapWrapper() {
         </div>
 
         {/* Nearby Sorted List */}
-        <div className="flex flex-col rounded-2xl border border-[#E2D3B8] bg-[#FFFDF8] p-4 shadow-sm lg:col-span-4">
-          <div className="flex items-center justify-between border-b border-[#E2D3B8] pb-3">
+        <div className="giay-do-surface flex flex-col rounded-2xl p-4 shadow-sm lg:col-span-4">
+          <div className="flex items-center justify-between border-b border-[#F5C767]/25 pb-3">
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#6E2215]">
+              <h3 className="font-serif text-lg font-bold text-[#F5C767]">
                 Gợi ý di sản gần bạn
               </h3>
-              <p className="text-xs text-[#5A4A42]">
+              <p className="text-xs text-[#E5D7C6]">
                 {items.length > 0
                   ? `Sắp xếp theo khoảng cách GPS (${items.length} điểm di sản)`
                   : "Đang tải danh sách điểm di sản gần bạn..."}
               </p>
             </div>
             {loadingNearby && (
-              <Loader2 className="h-4 w-4 animate-spin text-[#8B2E1E]" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#F5C767]" />
             )}
           </div>
 
@@ -278,24 +278,24 @@ export function HeritageMapWrapper() {
                   onClick={() => setSelectedId(item._id)}
                   className={`cursor-pointer rounded-xl border p-3.5 transition ${
                     active
-                      ? "border-[#8B2E1E] bg-[#F4ECE0] shadow-sm"
-                      : "border-[#E2D3B8] bg-[#FAF6EE]/60 hover:border-[#C59B27]"
+                      ? "border-[#F5C767]/75 bg-[#3B170E]/85 shadow-sm"
+                      : "border-[#F5C767]/25 bg-[#1B0905]/65 hover:border-[#F5C767]/55"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#8B2E1E] text-[11px] font-bold text-[#F3DC99]">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#F5C767]/40 bg-[#9E2A1C] text-[11px] font-bold text-[#F5C767]">
                       {idx + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-serif text-sm font-bold text-[#6E2215]">
+                      <h4 className="font-serif text-sm font-bold text-[#F5C767]">
                         {item.title.vi}
                       </h4>
-                      <p className="mt-0.5 text-xs text-[#5A4A42]">
+                      <p className="mt-0.5 text-xs text-[#E5D7C6]">
                         {item.district}
                       </p>
                     </div>
                     {typeof item.distanceKm === "number" && (
-                      <span className="shrink-0 rounded-lg bg-[#2B5B5E]/10 px-2 py-0.5 text-xs font-bold text-[#2B5B5E]">
+                      <span className="shrink-0 rounded-lg border border-emerald-400/35 bg-emerald-950/60 px-2 py-0.5 text-xs font-bold text-emerald-200">
                         {item.distanceKm} km
                       </span>
                     )}
@@ -309,9 +309,9 @@ export function HeritageMapWrapper() {
                         e.stopPropagation();
                         void handleDrawOsrmRoute(item);
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#8B2E1E] px-3 py-1.5 text-xs font-semibold text-[#FAF6EE] transition hover:bg-[#6E2215] disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/50 bg-[#9E2A1C] px-3 py-1.5 text-xs font-semibold text-[#F8F1E7] transition hover:brightness-110 disabled:opacity-50"
                     >
-                      <Navigation className="h-3.5 w-3.5" />
+                      <Navigation className="h-3.5 w-3.5 text-[#F5C767]" />
                       {routingLoading && active ? "Đang tìm..." : "Vẽ đường đi"}
                     </button>
                     <a
@@ -319,7 +319,7 @@ export function HeritageMapWrapper() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E2D3B8] bg-white px-3 py-1.5 text-xs font-semibold text-[#4A3B32] hover:border-[#8B2E1E]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/35 bg-[#1B0905]/75 px-3 py-1.5 text-xs font-semibold text-[#F5C767] hover:bg-[#3B170E]"
                     >
                       Google Maps
                       <ExternalLink className="h-3 w-3" />

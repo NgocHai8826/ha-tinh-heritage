@@ -36,7 +36,7 @@ function renderInlineSegments(text: string): React.ReactNode[] {
             href={cleaned}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-[#C59B27] underline-offset-2 hover:text-[#8B2E1E]"
+            className="text-[#F5C767] underline decoration-[#F5C767]/70 underline-offset-2 hover:text-[#FBE094]"
           >
             {cleaned}
           </a>
@@ -62,7 +62,7 @@ export function RichChatText({ content }: { content: string }) {
 
         if (/^###\s+/.test(line)) {
           return (
-            <h4 key={lineIdx} className="pt-1 font-serif text-sm font-bold text-[#6E2215]">
+            <h4 key={lineIdx} className="pt-1 font-serif text-sm font-bold text-[#F5C767]">
               {renderInlineSegments(line.replace(/^###\s+/, ""))}
             </h4>
           );
