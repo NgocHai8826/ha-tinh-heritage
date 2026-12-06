@@ -35,6 +35,16 @@ export interface ArticleImageContext {
   verifyHttp?: boolean;
 }
 
+export function stripInjectedCaptionSuffix(caption: string): string {
+  return (caption || "")
+    .replace(
+      /\s*\((?:cảnh quan|tư liệu)[^)]*(?:liên quan tới|hà tĩnh)[^)]*\)\s*/gi,
+      " "
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function canonicalImageKey(url: string): string {
   const clean = (url || "").split("?")[0].trim();
   if (!clean) return "";
@@ -437,11 +447,60 @@ const BLOCKED_PHOTO_PATTERNS = [
   "khuê_văn_các",
   "khue_van_cac",
   "pagode_de_la_litterature",
-  "đường_",
-  "duong_",
+  "duong ha huy tap",
   "phố_",
   "street_",
+  "hcmvn",
+  "ho chi minh city",
+  "thành phố hồ chí minh",
+  "bao tang my thuat",
+  "museum of fine arts",
+  "pho chi lang",
+  "nga ba pho",
+  "day phong hoc",
+  "ha tinh province scenery",
+  "nui tram may",
+  "hoang hon nhin nui tram may",
 ];
+
+const NORMALIZED_BLOCKED_PHRASES = [
+  "nghia trang liet si",
+  "cong an huyen",
+  "benh vien",
+  "truong thpt",
+  "truong thcs",
+  "truong tieu hoc",
+  "cong vien ly tu trong",
+  "hai duong",
+  "dong khoi",
+  "phan thiet",
+  "binh thuan",
+  "hcmvn",
+  "ho chi minh city",
+  "thanh pho ho chi minh",
+  "bao tang my thuat",
+  "museum of fine arts",
+  "pho chi lang",
+  "nga ba pho",
+  "day phong hoc",
+  "sailing tower",
+  "nha van hoa thanh pho ha tinh",
+  "cang vung ang",
+  "survdrill",
+  "asian highway",
+  "maritime bank",
+  "resident representative",
+  "ha tinh province scenery",
+  "nui tram may",
+];
+
+function safeDecodeUrl(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
 
 export function isCleanPhotoCandidate(
   fileTitle: string,
@@ -455,8 +514,20 @@ export function isCleanPhotoCandidate(
   if (typeof width === "number" && width > 0 && width < 400) {
     return false;
   }
-  const lower = `${fileTitle} ${cleanUrl}`.toLowerCase();
-  return !BLOCKED_PHOTO_PATTERNS.some((pat) => lower.includes(pat));
+  const decodedUrl = safeDecodeUrl(cleanUrl);
+  const rawCombined = `${fileTitle} ${decodedUrl}`.toLowerCase();
+  const spaceCombined = rawCombined.replace(/_/g, " ");
+  if (
+    BLOCKED_PHOTO_PATTERNS.some(
+      (pat) => rawCombined.includes(pat) || spaceCombined.includes(pat)
+    )
+  ) {
+    return false;
+  }
+  const asciiNorm = normalizeImageSearchText(`${fileTitle} ${decodedUrl}`);
+  return !NORMALIZED_BLOCKED_PHRASES.some((phrase) =>
+    asciiNorm.includes(phrase)
+  );
 }
 
 function isStrictOpenLicense(licenseRaw: string): boolean {
@@ -1138,20 +1209,22 @@ export async function resolveContextualHeritageGallery(
   }
 
   for (const existing of ctx.existingGallery ?? []) {
-    if (!isCleanPhotoCandidate(existing.caption || ctx.titleVi, existing.url)) {
+    const cleanExistingCaption = stripInjectedCaptionSuffix(
+      existing.caption || ""
+    );
+    if (!isCleanPhotoCandidate(cleanExistingCaption, existing.url)) {
       continue;
     }
-    const haystack = normalizeImageSearchText(
-      `${existing.caption} ${existing.alt ?? ""} ${existing.url}`
-    );
+    const key = canonicalImageKey(existing.url);
+    const haystack = normalizeImageSearchText(`${cleanExistingCaption} ${key}`);
     const hits = subjectPhrases.filter((p) => haystack.includes(p)).length;
     if (hits === 0) {
       continue;
     }
     candidates.push({
       url: existing.url.split("?")[0],
-      caption: existing.caption || ctx.titleVi,
-      alt: existing.alt || `${ctx.titleVi} — ${existing.caption || "Di sản Hà Tĩnh"}`,
+      caption: cleanExistingCaption || ctx.titleVi,
+      alt: existing.alt || cleanExistingCaption || ctx.titleVi,
       attribution: existing.attribution || "Wikimedia Commons (CC BY-SA)",
       license: existing.license || "CC BY-SA",
       source: existing.source || "Wikimedia Commons",

@@ -10,6 +10,7 @@ import {
   normalizeImageSearchText,
   resolveContextualHeritageGallery,
   stripImageHtml,
+  stripInjectedCaptionSuffix,
 } from "@/lib/imageSources";
 
 /**
@@ -609,15 +610,20 @@ export async function sanitizeStoredHeritageGalleries(): Promise<number> {
 
     for (const img of currentGallery) {
       if (!img?.url) continue;
-      if (!isCleanPhotoCandidate(img.caption || titleVi, img.url)) continue;
+      const rawCaption = stripInjectedCaptionSuffix(img.caption ?? "");
+      if (!isCleanPhotoCandidate(rawCaption, img.url)) continue;
 
       const key = canonicalImageKey(img.url);
       if (!key || seenLocal.has(key) || globalUsedKeys.has(key)) continue;
 
-      const metaNorm = normalizeImageSearchText(
-        `${img.caption ?? ""} ${img.alt ?? ""} ${key}`
-      );
+      const metaNorm = normalizeImageSearchText(`${rawCaption} ${key}`);
+      const isVuQuangSpecies =
+        doc.slug === "vuon-quoc-gia-vu-quang" &&
+        /(pelodiscus|amolops|kurixalus|leptobrachium|quasipaa|xenophrys|pseudoryx|saola)/i.test(
+          `${rawCaption} ${key}`
+        );
       const isRelated =
+        isVuQuangSpecies ||
         subjectPhrases.length === 0 ||
         subjectPhrases.some((p) => metaNorm.includes(p));
       if (!isRelated) continue;
@@ -625,12 +631,29 @@ export async function sanitizeStoredHeritageGalleries(): Promise<number> {
       seenLocal.add(key);
       cleanGallery.push({
         url: img.url.split("?")[0],
-        caption: img.caption || titleVi,
+        caption: rawCaption || titleVi,
         alt: img.alt,
         attribution: img.attribution || "Wikimedia Commons",
         license: img.license,
         source: img.source,
       });
+    }
+
+    if (doc.slug === "vuon-quoc-gia-vu-quang") {
+      const riverUrl =
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG";
+      const riverKey = canonicalImageKey(riverUrl);
+      if (riverKey && !seenLocal.has(riverKey) && !globalUsedKeys.has(riverKey)) {
+        seenLocal.add(riverKey);
+        cleanGallery.unshift({
+          url: riverUrl,
+          caption: "Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh",
+          alt: "Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh",
+          attribution: "Wikimedia Commons (CC BY-SA)",
+          license: "CC BY-SA",
+          source: "Wikimedia Commons",
+        });
+      }
     }
 
     for (const k of seenLocal) {

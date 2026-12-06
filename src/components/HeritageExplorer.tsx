@@ -310,6 +310,7 @@ export function HeritageExplorer({
           <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D4AF37] bg-[#FFFDF8] shadow-2xl">
             <div className="relative h-72 w-full bg-[#6E2215] sm:h-80">
               <HeritageThumb
+                key={selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl}
                 src={
                   selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl
                 }

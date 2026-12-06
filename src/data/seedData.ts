@@ -432,14 +432,6 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         source: "Wikimedia Commons",
       },
       {
-        url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG",
-        caption: "Sông suối vùng rừng núi Trường Sơn tiếp giáp dải bảo tồn thiên nhiên Kẻ Gỗ",
-        alt: "Hệ sinh thái sông rừng núi Hà Tĩnh",
-        attribution: "Wikimedia Commons (CC BY-SA)",
-        license: "CC BY-SA",
-        source: "Wikimedia Commons",
-      },
-      {
         url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/D%C3%A3y_n%C3%BAi_Ho%C3%A0nh_S%C6%A1n%2C_nh%C3%ACn_t%E1%BB%AB_H%C3%A0_T%C4%A9nh.JPG/960px-D%C3%A3y_n%C3%BAi_Ho%C3%A0nh_S%C6%A1n%2C_nh%C3%ACn_t%E1%BB%AB_H%C3%A0_T%C4%A9nh.JPG",
         caption: "Dải núi rừng nguyên sinh xanh thẳm phía Nam tỉnh Hà Tĩnh",
         alt: "Núi rừng tự nhiên Hà Tĩnh",
