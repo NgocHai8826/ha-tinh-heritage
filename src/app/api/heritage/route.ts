@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureDatabaseSeeded } from "@/lib/seed";
+import { serializePublicHeritageImages } from "@/lib/imageLicense";
 import HeritageItem from "@/models/HeritageItem";
 
 export const dynamic = "force-dynamic";
@@ -34,10 +35,16 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       ok: true,
-      items: items.map((item) => ({
-        ...item,
-        _id: String(item._id),
-      })),
+      items: items.map((item) => {
+        const publicImg = serializePublicHeritageImages(item);
+        return {
+          ...item,
+          _id: String(item._id),
+          imageUrl: publicImg.imageUrl,
+          imageAttribution: publicImg.imageAttribution,
+          gallery: publicImg.gallery,
+        };
+      }),
     });
   } catch (error) {
     const message =

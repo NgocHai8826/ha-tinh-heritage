@@ -9,6 +9,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { ensureDatabaseSeeded } from "@/lib/seed";
+import { serializePublicHeritageImages } from "@/lib/imageLicense";
 import HeritageItem from "@/models/HeritageItem";
 import ViGiamSong from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
@@ -36,24 +37,27 @@ async function loadInitialData(): Promise<{
       QuizQuestion.countDocuments(),
     ]);
 
-    const heritages: HeritageCardItem[] = rawItems.map((item) => ({
-      _id: String(item._id),
-      slug: item.slug,
-      title: item.title,
-      category: item.category,
-      summary: item.summary,
-      description: item.description,
-      history: item.history,
-      highlights: item.highlights,
-      address: item.address,
-      district: item.district,
-      era: item.era,
-      imageUrl: item.imageUrl,
-      imageAttribution: item.imageAttribution,
-      gallery: Array.isArray(item.gallery) ? item.gallery : [],
-      wikiSourceUrl: item.wikiSourceUrl,
-      location: item.location,
-    }));
+    const heritages: HeritageCardItem[] = rawItems.map((item) => {
+      const publicImg = serializePublicHeritageImages(item);
+      return {
+        _id: String(item._id),
+        slug: item.slug,
+        title: item.title,
+        category: item.category,
+        summary: item.summary,
+        description: item.description,
+        history: item.history,
+        highlights: item.highlights,
+        address: item.address,
+        district: item.district,
+        era: item.era,
+        imageUrl: publicImg.imageUrl,
+        imageAttribution: publicImg.imageAttribution,
+        gallery: publicImg.gallery,
+        wikiSourceUrl: item.wikiSourceUrl,
+        location: item.location,
+      };
+    });
 
     return {
       heritages,

@@ -1,17 +1,25 @@
 import connectDB from "@/lib/mongodb";
-import HeritageItem, { type HeritageCategory } from "@/models/HeritageItem";
+import HeritageItem, {
+  type HeritageCategory,
+  type HeritageGalleryImage,
+} from "@/models/HeritageItem";
 import ViGiamSong from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
 import { enrichHeritageWithGemini, generateQuizFromContent } from "@/lib/gemini";
 import {
   buildSubjectMatchPhrases,
   canonicalImageKey,
-  isCleanPhotoCandidate,
+  isValidSubjectForArticle,
   normalizeImageSearchText,
   resolveContextualHeritageGallery,
   stripImageHtml,
   stripInjectedCaptionSuffix,
 } from "@/lib/imageSources";
+import {
+  deriveOriginalSourceUrl,
+  extractLicenseFromAttribution,
+  isImagePubliclyPublishable,
+} from "@/lib/imageLicense";
 
 /**
  * Các chuyên mục & truy vấn gốc trên Wikipedia Tiếng Việt dùng để
@@ -606,15 +614,19 @@ export async function sanitizeStoredHeritageGalleries(): Promise<number> {
 
     const currentGallery = doc.gallery ?? [];
     const seenLocal = new Set<string>();
-    const cleanGallery = [];
+    const cleanGallery: HeritageGalleryImage[] = [];
 
     for (const img of currentGallery) {
       if (!img?.url) continue;
       const rawCaption = stripInjectedCaptionSuffix(img.caption ?? "");
-      if (!isCleanPhotoCandidate(rawCaption, img.url)) continue;
+      if (!isValidSubjectForArticle({ slug: doc.slug, titleVi }, rawCaption, img.url)) {
+        continue;
+      }
 
       const key = canonicalImageKey(img.url);
-      if (!key || seenLocal.has(key) || globalUsedKeys.has(key)) continue;
+      if (!key || seenLocal.has(key) || (globalUsedKeys.has(key) && img.verified !== false)) {
+        continue;
+      }
 
       const metaNorm = normalizeImageSearchText(`${rawCaption} ${key}`);
       const isVuQuangSpecies =
@@ -623,19 +635,50 @@ export async function sanitizeStoredHeritageGalleries(): Promise<number> {
           `${rawCaption} ${key}`
         );
       const isRelated =
+        img.uploadedManually ||
         isVuQuangSpecies ||
         subjectPhrases.length === 0 ||
         subjectPhrases.some((p) => metaNorm.includes(p));
       if (!isRelated) continue;
 
+      const cleanUrl = img.url.split("?")[0];
+      const classified = extractLicenseFromAttribution(
+        img.attribution,
+        img.license,
+        cleanUrl
+      );
+      const isVerified =
+        img.verified === true
+          ? classified.license !== "Unverified"
+          : img.verified === false
+          ? false
+          : classified.verifiedByRule;
+      const resolvedAuthor =
+        img.author ||
+        (img.attribution || "")
+          .replace(/\([^)]*\)/g, "")
+          .replace(/—.*$/, "")
+          .trim() ||
+        "Wikimedia Contributor";
+
       seenLocal.add(key);
       cleanGallery.push({
-        url: img.url.split("?")[0],
+        locationName: img.locationName || titleVi,
+        url: cleanUrl,
         caption: rawCaption || titleVi,
-        alt: img.alt,
-        attribution: img.attribution || "Wikimedia Commons",
-        license: img.license,
-        source: img.source,
+        description: img.description || rawCaption || titleVi,
+        alt: img.alt || rawCaption || titleVi,
+        author: resolvedAuthor,
+        attribution: img.attribution || `${resolvedAuthor} (${classified.license})`,
+        source: img.source || "Wikimedia Commons",
+        originalUrl: img.originalUrl || deriveOriginalSourceUrl(cleanUrl),
+        license: classified.license,
+        licenseUrl: img.licenseUrl || classified.licenseUrl,
+        permission: img.permission || classified.permission,
+        verified: isVerified,
+        verifiedAt: img.verifiedAt ?? (isVerified ? new Date() : null),
+        isPrimary: Boolean(img.isPrimary),
+        uploadedManually: Boolean(img.uploadedManually),
       });
     }
 
@@ -713,7 +756,24 @@ export async function sanitizeStoredHeritageGalleries(): Promise<number> {
         const k = canonicalImageKey(item.url);
         if (!k || globalUsedKeys.has(k)) continue;
         seenLocal.add(k);
-        cleanGallery.push(item);
+        const classified = extractLicenseFromAttribution(
+          item.attribution,
+          item.license,
+          item.url
+        );
+        cleanGallery.push({
+          ...item,
+          locationName: titleVi,
+          description: item.caption,
+          author: "Wikimedia Commons Contributor",
+          originalUrl: deriveOriginalSourceUrl(item.url),
+          license: classified.license,
+          licenseUrl: classified.licenseUrl,
+          permission: classified.permission,
+          verified: true,
+          verifiedAt: new Date(),
+          isPrimary: cleanGallery.length === 0,
+        });
       }
     }
 
@@ -721,14 +781,18 @@ export async function sanitizeStoredHeritageGalleries(): Promise<number> {
       globalUsedKeys.add(k);
     }
 
-    const nextCover = cleanGallery[0]?.url ?? "";
-    const nextAttr = cleanGallery[0]?.attribution ?? "";
+    const publicGallery = cleanGallery.filter((g) => isImagePubliclyPublishable(g));
+    const primaryImg = publicGallery.find((g) => g.isPrimary) ?? publicGallery[0];
+    const nextCover = primaryImg?.url ?? "";
+    const nextAttr = primaryImg?.attribution ?? "";
     const galleryChanged =
       cleanGallery.length !== currentGallery.length ||
       cleanGallery.some(
         (g, idx) =>
           canonicalImageKey(g.url) !==
-          canonicalImageKey(currentGallery[idx]?.url ?? "")
+            canonicalImageKey(currentGallery[idx]?.url ?? "") ||
+          !currentGallery[idx]?.originalUrl ||
+          currentGallery[idx]?.verified === undefined
       );
     const coverChanged =
       canonicalImageKey(nextCover) !== canonicalImageKey(doc.imageUrl ?? "");
@@ -763,6 +827,7 @@ export async function backfillEmptyHeritageImages(
   maxItems = 5
 ): Promise<number> {
   const emptyItems = await HeritageItem.find({
+    hasManualImageOverride: { $ne: true },
     $or: [
       { imageUrl: "" },
       { imageUrl: { $exists: false } },
@@ -888,8 +953,9 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       .filter(Boolean)
   );
 
-  // Ưu tiên hàng đầu: sửa các bài đang có 0 ảnh trước để không bị bỏ sót bởi luồng quét bài mới
+  // Ưu tiên hàng đầu: sửa các bài đang có 0 ảnh (trừ bài đã khóa/chỉnh sửa thủ công)
   const zeroImageItems = await HeritageItem.find({
+    hasManualImageOverride: { $ne: true },
     $or: [
       { imageUrl: "" },
       { imageUrl: { $exists: false } },
@@ -1134,32 +1200,42 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         : null;
 
       const usedKeys = await getUsedImageKeys(item.slug);
-      const gallery = await resolveContextualHeritageGallery({
-        slug: item.slug,
-        titleVi: item.title.vi,
-        titleEn: enWiki?.title ?? enTitleToUse,
-        wikiTitleVi: viWiki?.title ?? wikiSearchVi,
-        category: item.category,
-        district: item.district,
-        summaryVi: item.summary.vi,
-        descriptionVi: item.description.vi,
-        historyVi: item.history.vi,
-        highlightsVi: item.highlights?.vi ?? [],
-        viThumb: viWiki?.thumbnail,
-        enThumb: enWiki?.thumbnail,
-        wikibaseItem: viWiki?.wikibaseItem,
-        existingGallery: item.gallery ?? [],
-        excludeUrls: usedKeys,
-        verifyHttp: true,
-      });
+      if (!item.hasManualImageOverride) {
+        const resolvedGallery = await resolveContextualHeritageGallery({
+          slug: item.slug,
+          titleVi: item.title.vi,
+          titleEn: enWiki?.title ?? enTitleToUse,
+          wikiTitleVi: viWiki?.title ?? wikiSearchVi,
+          category: item.category,
+          district: item.district,
+          summaryVi: item.summary.vi,
+          descriptionVi: item.description.vi,
+          historyVi: item.history.vi,
+          highlightsVi: item.highlights?.vi ?? [],
+          viThumb: viWiki?.thumbnail,
+          enThumb: enWiki?.thumbnail,
+          wikibaseItem: viWiki?.wikibaseItem,
+          existingGallery: item.gallery ?? [],
+          excludeUrls: usedKeys,
+          verifyHttp: true,
+        });
 
-      item.gallery = gallery;
-      if (gallery.length > 0) {
-        item.imageUrl = gallery[0].url;
-        item.imageAttribution = gallery[0].attribution;
-        updatedImages.push({ slug: item.slug, imageUrl: gallery[0].url });
-      } else {
-        item.imageUrl = "";
+        const pendingPreserved = (item.gallery ?? []).filter(
+          (g) =>
+            g.verified === false &&
+            !resolvedGallery.some(
+              (r) => canonicalImageKey(r.url) === canonicalImageKey(g.url)
+            )
+        );
+        item.gallery = [...resolvedGallery, ...pendingPreserved];
+        const publicImgs = item.gallery.filter((g) => isImagePubliclyPublishable(g));
+        if (publicImgs.length > 0) {
+          item.imageUrl = publicImgs[0].url;
+          item.imageAttribution = publicImgs[0].attribution;
+          updatedImages.push({ slug: item.slug, imageUrl: publicImgs[0].url });
+        } else {
+          item.imageUrl = "";
+        }
       }
 
       if (viWiki?.url) {

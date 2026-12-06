@@ -16,15 +16,25 @@ import {
   Images,
   ChevronLeft,
   ChevronRight,
+  ShieldCheck,
 } from "lucide-react";
 
 export interface HeritageGalleryPhoto {
+  id?: string;
+  locationName?: string;
   url: string;
+  imageUrl?: string;
   caption: string;
+  description?: string;
+  author?: string;
   attribution: string;
   alt?: string;
   license?: string;
+  licenseUrl?: string;
+  permission?: string;
   source?: string;
+  originalUrl?: string;
+  verified?: boolean;
 }
 
 export interface HeritageCardItem {
@@ -80,10 +90,12 @@ function HeritageThumb({
 
   if (!src || failed) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#6E2215] via-[#8B2E1E] to-[#A83B24] p-4 text-center text-[#F3DC99]">
+      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#3B140C] via-[#5A1D12] to-[#240E09] p-4 text-center text-[#F5C767]">
         <Landmark className="h-10 w-10 opacity-85" />
         <span className="mt-2 font-serif text-sm font-semibold">{district}</span>
-        <span className="mt-0.5 text-[11px] opacity-80">Di sản Hà Tĩnh</span>
+        <span className="mt-0.5 text-[11px] text-[#E5D7C6]/85">
+          Di sản Hà Tĩnh • Chờ ảnh xác minh
+        </span>
       </div>
     );
   }
@@ -479,15 +491,66 @@ export function HeritageExplorer({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F5C767]/20 pt-4 text-xs text-[#E5D7C6]">
-                <span>
-                  {selectedPhotos.length > 0
-                    ? `Nguồn ảnh: ${
-                        selectedPhotos[activePhotoIdx]?.attribution ||
-                        selected.imageAttribution
-                      }`
-                    : "Chưa có ảnh mở phù hợp — hiển thị biểu trưng Di sản Hà Tĩnh"}
-                </span>
+              <div className="flex flex-col gap-3 border-t border-[#F5C767]/20 pt-4 text-xs text-[#E5D7C6] sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1">
+                  {selectedPhotos.length > 0 ? (
+                    <>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#F5C767]" />
+                        <span>
+                          Tác giả:{" "}
+                          <strong className="text-[#F8F1E7]">
+                            {selectedPhotos[activePhotoIdx]?.author ||
+                              selectedPhotos[activePhotoIdx]?.attribution ||
+                              selected.imageAttribution}
+                          </strong>
+                        </span>
+                        {selectedPhotos[activePhotoIdx]?.license && (
+                          <span className="rounded-full border border-[#F5C767]/40 bg-[#9E2A1C]/70 px-2 py-0.5 text-[10px] font-bold text-[#F5C767]">
+                            {selectedPhotos[activePhotoIdx].license}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-3 text-[11px]">
+                        <span>
+                          Nguồn:{" "}
+                          {selectedPhotos[activePhotoIdx]?.source ||
+                            "Tư liệu mở"}
+                        </span>
+                        {selectedPhotos[activePhotoIdx]?.originalUrl && (
+                          <a
+                            href={selectedPhotos[activePhotoIdx].originalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#F5C767] hover:underline"
+                          >
+                            Ảnh gốc <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {selectedPhotos[activePhotoIdx]?.licenseUrl && (
+                          <a
+                            href={selectedPhotos[activePhotoIdx].licenseUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#F5C767] hover:underline"
+                          >
+                            Giấy phép <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        <Link
+                          href="/nguon-tu-lieu-ban-quyen"
+                          className="text-[#E5D7C6]/85 underline hover:text-[#F5C767]"
+                        >
+                          Trang bản quyền
+                        </Link>
+                      </div>
+                    </>
+                  ) : (
+                    <span>
+                      Chưa có ảnh mở xác minh bản quyền — hiển thị biểu trưng trung tính Di sản Hà Tĩnh
+                    </span>
+                  )}
+                </div>
                 <div className="flex items-center gap-3">
                   {selected.wikiSourceUrl && (
                     <a

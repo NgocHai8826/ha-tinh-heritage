@@ -7,10 +7,11 @@ import QuizQuestion from "@/models/QuizQuestion";
 import { enrichHeritageWithGemini } from "@/lib/gemini";
 import {
   canonicalImageKey,
-  isCleanPhotoCandidate,
+  isValidSubjectForArticle,
   MIN_TARGET_GALLERY_IMAGES,
   resolveContextualHeritageGallery,
 } from "@/lib/imageSources";
+import { isImagePubliclyPublishable } from "@/lib/imageLicense";
 import {
   extractCanonicalHeritageKey,
   extractWikiTitleFromUrl,
@@ -174,7 +175,11 @@ async function deduplicateGroupList(
         if (
           img.url &&
           !seenUrls.has(img.url) &&
-          isCleanPhotoCandidate(img.caption || keeper.title.vi, img.url)
+          isValidSubjectForArticle(
+            { slug: keeper.slug, titleVi: keeper.title.vi },
+            img.caption || keeper.title.vi,
+            img.url
+          )
         ) {
           seenUrls.add(img.url);
           keeper.gallery.push(img);
@@ -344,8 +349,10 @@ export async function runFullHeritageAudit(
     }
 
     const hadNoImages = !item.imageUrl && existingCount === 0;
-    const cleanExistingCount = (item.gallery ?? []).filter((g) =>
-      isCleanPhotoCandidate(g.caption || titleVi, g.url)
+    const cleanExistingCount = (item.gallery ?? []).filter(
+      (g) =>
+        isImagePubliclyPublishable(g) &&
+        isValidSubjectForArticle({ slug: item.slug, titleVi }, g.caption || titleVi, g.url)
     ).length;
 
     const needsImageUpdate =

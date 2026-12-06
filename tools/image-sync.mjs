@@ -86,6 +86,7 @@ require.extensions[".ts"] = function (mod, filename) {
 
 const {
   isCleanPhotoCandidate,
+  isValidSubjectForArticle,
   resolveContextualHeritageGallery,
   MIN_TARGET_GALLERY_IMAGES,
   MAX_GALLERY_IMAGES,
@@ -242,6 +243,15 @@ function isOffTopicForArticle(photo, article) {
   if (!isCleanPhotoCandidate(photo.caption || article.title?.vi || "", photo.url)) {
     return "Ảnh thuộc danh sách chặn (SVG/logo/bản đồ/UBND/tỉnh khác/watermark)";
   }
+  if (
+    !isValidSubjectForArticle(
+      { slug: article.slug, titleVi: article.title?.vi || "" },
+      `${photo.caption || ""} ${photo.alt || ""}`,
+      photo.url
+    )
+  ) {
+    return `Ảnh không khớp hoặc sai địa danh đối với "${article.title?.vi || article.slug}"`;
+  }
   if (/ha_long|ha long/i.test(metaLower) && !titleLower.includes("hạ long")) {
     return "Ảnh Vịnh Hạ Long lạc sang bài Hà Tĩnh";
   }
@@ -266,40 +276,6 @@ function isOffTopicForArticle(photo, article) {
     }
   }
   return null;
-}
-
-/**
- * Tìm thêm ảnh miễn phí từ Pixabay API (nếu có PIXABAY_API_KEY) làm nguồn phụ trợ hợp lệ.
- */
-async function fetchPixabayFallbackImages(article, subjectKey) {
-  const apiKey = process.env.PIXABAY_API_KEY;
-  if (!apiKey || article.category === "celebrity") return [];
-  const q =
-    article.category === "tourism" || /biển/i.test(article.title?.vi || "")
-      ? "vietnam beach coast nature"
-      : /chùa|đền/i.test(article.title?.vi || "")
-      ? "vietnam ancient pagoda temple"
-      : "vietnam forest lake mountain";
-  try {
-    const url = `https://pixabay.com/api/?key=${encodeURIComponent(
-      apiKey
-    )}&q=${encodeURIComponent(q)}&image_type=photo&orientation=horizontal&safesearch=true&per_page=6`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return (data.hits || [])
-      .filter((h) => h.webformatURL && (h.imageWidth || 0) >= 600)
-      .map((h) => ({
-        url: h.largeImageURL || h.webformatURL,
-        caption: `Ảnh minh họa ${article.title?.vi || subjectKey} (${h.tags || "Vietnam"})`,
-        alt: `${article.title?.vi || subjectKey}`,
-        attribution: `${h.user || "Pixabay Contributor"} (Pixabay License)`,
-        license: "Pixabay Content License",
-        source: "Pixabay",
-      }));
-  } catch {
-    return [];
-  }
 }
 
 async function runRollback(rollbackFile) {
@@ -545,11 +521,7 @@ async function main() {
         verifyHttp: true,
       });
 
-      const pixabayImgs =
-        resolved.length < MIN_TARGET_GALLERY_IMAGES
-          ? await fetchPixabayFallbackImages(article, subjectKey)
-          : [];
-
+      // Chỉ giữ ảnh xác thực đúng địa danh (không chèn ảnh chung chung từ nơi khác)
       const merged = [];
       const localIds = new Set();
 
@@ -557,7 +529,6 @@ async function main() {
       for (const candidate of [
         ...validExisting,
         ...resolved,
-        ...pixabayImgs,
       ]) {
         if (merged.length >= MAX_GALLERY_IMAGES) break;
         const imgId = canonicalImageIdentity(candidate.url);

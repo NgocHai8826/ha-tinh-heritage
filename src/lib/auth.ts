@@ -119,3 +119,16 @@ export async function getCurrentUser(): Promise<AuthTokenPayload | null> {
   if (!token) return null;
   return verifyAuthToken(token);
 }
+
+export function isConfiguredAdminEmail(email: string | undefined): boolean {
+  if (!email) return false;
+  const raw = process.env.ADMIN_EMAILS || "";
+  if (!raw.trim()) return false;
+  const target = email.trim().toLowerCase();
+  return raw
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean)
+    .includes(target);
+}
+

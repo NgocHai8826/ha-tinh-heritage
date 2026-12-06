@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureDatabaseSeeded } from "@/lib/seed";
+import { serializePublicHeritageImages } from "@/lib/imageLicense";
 import HeritageItem, { type IHeritageItem } from "@/models/HeritageItem";
 
 export const dynamic = "force-dynamic";
@@ -65,11 +66,17 @@ export async function GET(req: NextRequest) {
         ok: true,
         origin: { lat: latParam, lng: lngParam },
         method: "mongodb-2dsphere",
-        items: geoResults.map((doc) => ({
-          ...doc,
-          _id: String(doc._id),
-          distanceKm: Math.round((doc.distanceMeters / 1000) * 100) / 100,
-        })),
+        items: geoResults.map((doc) => {
+          const publicImg = serializePublicHeritageImages(doc);
+          return {
+            ...doc,
+            _id: String(doc._id),
+            imageUrl: publicImg.imageUrl,
+            imageAttribution: publicImg.imageAttribution,
+            gallery: publicImg.gallery,
+            distanceKm: Math.round((doc.distanceMeters / 1000) * 100) / 100,
+          };
+        }),
       });
     } catch {
       // Haversine fallback nếu index 2dsphere đang khởi tạo
@@ -77,9 +84,13 @@ export async function GET(req: NextRequest) {
       const sorted = allItems
         .map((doc) => {
           const [docLng, docLat] = doc.location.coordinates;
+          const publicImg = serializePublicHeritageImages(doc);
           return {
             ...doc,
             _id: String(doc._id),
+            imageUrl: publicImg.imageUrl,
+            imageAttribution: publicImg.imageAttribution,
+            gallery: publicImg.gallery,
             distanceKm: haversineKm(latParam, lngParam, docLat, docLng),
           };
         })

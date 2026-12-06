@@ -16,12 +16,30 @@ export interface GeoPoint {
 }
 
 export interface HeritageGalleryImage {
+  _id?: string;
+  id?: string;
+  locationName?: string;
   url: string;
+  imageUrl?: string;
   caption: string;
-  attribution: string;
+  description?: string;
   alt?: string;
-  license?: string;
+  author?: string;
+  attribution: string;
   source?: string;
+  originalUrl?: string;
+  license?: string;
+  licenseUrl?: string;
+  permission?:
+    | "approved"
+    | "non-commercial-only"
+    | "no-derivatives"
+    | "pending-verification"
+    | "restricted";
+  verified?: boolean;
+  verifiedAt?: Date | string | null;
+  isPrimary?: boolean;
+  uploadedManually?: boolean;
 }
 
 export type HeritageCategory =
@@ -49,6 +67,7 @@ export interface IHeritageItem extends Document {
   location: GeoPoint;
   lastSyncedAt: Date;
   isSeeded: boolean;
+  hasManualImageOverride?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -71,14 +90,34 @@ const BilingualListSchema = new Schema<BilingualList>(
 
 const GalleryImageSchema = new Schema<HeritageGalleryImage>(
   {
+    locationName: { type: String, default: "", trim: true },
     url: { type: String, required: true, trim: true },
     caption: { type: String, default: "", trim: true },
-    attribution: { type: String, default: "Wikimedia Commons", trim: true },
+    description: { type: String, default: "", trim: true },
     alt: { type: String, default: "", trim: true },
-    license: { type: String, default: "", trim: true },
+    author: { type: String, default: "", trim: true },
+    attribution: { type: String, default: "Wikimedia Commons", trim: true },
     source: { type: String, default: "", trim: true },
+    originalUrl: { type: String, default: "", trim: true },
+    license: { type: String, default: "Unverified", trim: true },
+    licenseUrl: { type: String, default: "", trim: true },
+    permission: {
+      type: String,
+      enum: [
+        "approved",
+        "non-commercial-only",
+        "no-derivatives",
+        "pending-verification",
+        "restricted",
+      ],
+      default: "pending-verification",
+    },
+    verified: { type: Boolean, default: false },
+    verifiedAt: { type: Date, default: null },
+    isPrimary: { type: Boolean, default: false },
+    uploadedManually: { type: Boolean, default: false },
   },
-  { _id: false }
+  { _id: true }
 );
 
 const HeritageItemSchema = new Schema<IHeritageItem>(
@@ -174,6 +213,10 @@ const HeritageItemSchema = new Schema<IHeritageItem>(
       index: true,
     },
     isSeeded: {
+      type: Boolean,
+      default: false,
+    },
+    hasManualImageOverride: {
       type: Boolean,
       default: false,
     },

@@ -14,6 +14,8 @@ import {
   UserCheck,
   Menu,
   X,
+  ShieldCheck,
+  ImagePlus,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 
@@ -23,6 +25,7 @@ const NAV_ITEMS = [
   { href: "/vi-giam", label: "Dân ca Ví, Giặm", icon: Music },
   { href: "/quiz", label: "Quiz AI", icon: Trophy },
   { href: "/tro-ly-ai", label: "Trợ lý Di sản", icon: MessageCircleHeart },
+  { href: "/nguon-tu-lieu-ban-quyen", label: "Bản quyền ảnh", icon: ShieldCheck },
 ];
 
 export function Navbar() {
@@ -64,7 +67,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors xl:text-sm ${
                   active
                     ? "border border-[#F5C767]/45 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
                     : "text-[#E5D7C6] hover:bg-[#3B170F]/80 hover:text-[#F5C767]"
@@ -75,6 +78,19 @@ export function Navbar() {
               </Link>
             );
           })}
+          {user?.role === "admin" && (
+            <Link
+              href="/quan-tri-hinh-anh"
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors xl:text-sm ${
+                pathname.startsWith("/quan-tri-hinh-anh")
+                  ? "border border-[#F5C767]/45 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
+                  : "border border-[#F5C767]/30 text-[#F5C767] hover:bg-[#3B170F]/80"
+              }`}
+            >
+              <ImagePlus className="h-4 w-4" />
+              Quản trị ảnh
+            </Link>
+          )}
         </nav>
 
         {/* Auth Actions */}
@@ -155,6 +171,20 @@ export function Navbar() {
                 </Link>
               );
             })}
+            {user?.role === "admin" && (
+              <Link
+                href="/quan-tri-hinh-anh"
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium ${
+                  pathname.startsWith("/quan-tri-hinh-anh")
+                    ? "border border-[#F5C767]/45 bg-[#9E2A1C] text-[#F8F1E7]"
+                    : "text-[#F5C767] hover:bg-[#3B170F]"
+                }`}
+              >
+                <ImagePlus className="h-4 w-4" />
+                Quản trị ảnh
+              </Link>
+            )}
           </div>
           <div className="mt-4 border-t border-[#F5C767]/25 pt-3">
             {user ? (

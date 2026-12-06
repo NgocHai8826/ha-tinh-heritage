@@ -140,11 +140,12 @@ async function runSeed(): Promise<void> {
     { $set: { category: "relic" } }
   ).catch(() => undefined);
 
-  // Đồng bộ tiêu đề, danh mục, gallery và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
+  // Đồng bộ tiêu đề, danh mục và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
+  // (không ghi đè thư viện ảnh nếu quản trị viên đã chỉnh sửa thủ công)
   await HeritageItem.bulkWrite(
     SEED_HERITAGE_ITEMS.map((item) => ({
       updateOne: {
-        filter: { slug: item.slug },
+        filter: { slug: item.slug, hasManualImageOverride: { $ne: true } },
         update: {
           $set: {
             title: item.title,
@@ -152,14 +153,30 @@ async function runSeed(): Promise<void> {
             description: item.description,
             history: item.history,
             highlights: item.highlights,
-            imageUrl: item.imageUrl,
-            imageAttribution: item.imageAttribution,
-            gallery: item.gallery,
           },
         },
       },
     })),
     { ordered: false }
+  ).catch(() => undefined);
+
+  // Làm sạch riêng bài Hồ Kẻ Gỗ nếu vẫn còn ảnh sai địa danh cũ (Hồ Tàu Voi / Pelodiscus / Hoành Sơn)
+  await HeritageItem.updateOne(
+    {
+      slug: "ho-ke-go",
+      hasManualImageOverride: { $ne: true },
+      $or: [
+        { imageUrl: /H%E1%BB%93_T%C3%A0u_Voi|Ho_Tau_Voi|Pelodiscus|Ho%C3%A0nh_S%C6%A1n/i },
+        { "gallery.url": /H%E1%BB%93_T%C3%A0u_Voi|Ho_Tau_Voi|Pelodiscus|Ho%C3%A0nh_S%C6%A1n/i },
+      ],
+    },
+    {
+      $set: {
+        imageUrl: "",
+        imageAttribution: "Chờ tư liệu ảnh được cấp phép cho Hồ Kẻ Gỗ",
+        gallery: [],
+      },
+    }
   ).catch(() => undefined);
 
   // Tự động gộp & xóa mọi cặp bài trùng lặp (vd: "Khu du lịch Thiên Cầm", "Dãy núi Hồng Lĩnh", "Khu bảo tồn Kẻ Gỗ")

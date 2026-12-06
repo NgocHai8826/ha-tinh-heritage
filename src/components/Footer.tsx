@@ -37,6 +37,14 @@ export function Footer() {
                 Không gian Dân ca Ví, Giặm
               </Link>
             </li>
+            <li>
+              <Link
+                href="/nguon-tu-lieu-ban-quyen"
+                className="transition hover:text-[#F5C767]"
+              >
+                Nguồn tư liệu &amp; Bản quyền ảnh
+              </Link>
+            </li>
           </ul>
         </div>
 

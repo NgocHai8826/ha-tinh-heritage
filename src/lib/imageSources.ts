@@ -1,15 +1,29 @@
 import type { HeritageCategory, HeritageGalleryImage } from "@/models/HeritageItem";
+import {
+  classifyLicense,
+  deriveOriginalSourceUrl,
+  type ImageLicenseType,
+  type ImagePermissionStatus,
+} from "@/lib/imageLicense";
+import { findPriorityProfile } from "@/data/priorityLocations";
 
 export const MIN_TARGET_GALLERY_IMAGES = 3;
 export const MAX_GALLERY_IMAGES = 8;
 
 export interface RawImageCandidate {
   url: string;
+  locationName: string;
   caption: string;
+  description: string;
   alt: string;
+  author: string;
   attribution: string;
-  license: string;
+  license: ImageLicenseType;
+  licenseUrl: string;
+  permission: ImagePermissionStatus;
+  verified: boolean;
   source: string;
+  originalUrl: string;
   width?: number;
   height?: number;
   score: number;
@@ -476,6 +490,15 @@ const BLOCKED_PHOTO_PATTERNS = [
   "thuong_ngon_ho_ngan_truoi_(16)",
   "thuong_ngon_ho_ngan_truoi_(28)",
   "thuong_ngon_ho_ngan_truoi_(1)",
+  "iaea",
+  "yukiya_amano",
+  "chua_mot_cot",
+  "chuamotcot",
+  "quan_thanh",
+  "la_son_phu_tu_street",
+  "can-ban-nha",
+  "ban-nha-mat-pho",
+  "shell_gas",
 ];
 
 const NORMALIZED_BLOCKED_PHRASES = [
@@ -511,6 +534,14 @@ const NORMALIZED_BLOCKED_PHRASES = [
   "saola horns",
   "thuong ngon ho ngan truoi 16",
   "thuong ngon ho ngan truoi 28",
+  "iaea imagebank",
+  "yukiya amano",
+  "chua mot cot",
+  "quan thanh temple",
+  "la son phu tu street",
+  "can ban nha",
+  "ban nha mat pho",
+  "shell gas station",
 ];
 
 function safeDecodeUrl(raw: string): string {
@@ -527,7 +558,11 @@ export function isCleanPhotoCandidate(
   width?: number
 ): boolean {
   const cleanUrl = imageUrl.split("?")[0];
-  if (!cleanUrl || !/\.(jpg|jpeg|png|webp)$/i.test(cleanUrl)) {
+  if (!cleanUrl) return false;
+  if (cleanUrl.startsWith("/api/media/")) {
+    return true;
+  }
+  if (!/\.(jpg|jpeg|png|webp)$/i.test(cleanUrl)) {
     return false;
   }
   if (typeof width === "number" && width > 0 && width < 400) {
@@ -549,14 +584,30 @@ export function isCleanPhotoCandidate(
   );
 }
 
-function isStrictOpenLicense(licenseRaw: string): boolean {
-  if (!licenseRaw) return true; // Wikipedia/Commons API fallback defaults to CC BY-SA
-  const l = licenseRaw.toLowerCase();
-  if (/(all rights reserved|copyrighted|non-free|fair use)/i.test(l)) {
+export function isValidSubjectForArticle(
+  ctx: { slug?: string; titleVi?: string },
+  metaText: string,
+  imageUrl: string
+): boolean {
+  if (!isCleanPhotoCandidate(metaText, imageUrl)) return false;
+  const profile = findPriorityProfile(ctx.slug, ctx.titleVi);
+  if (!profile) return true;
+
+  const decodedUrl = safeDecodeUrl(imageUrl);
+  const combinedNorm = normalizeImageSearchText(`${metaText} ${decodedUrl}`);
+  if (
+    profile.forbiddenTerms.some((term) =>
+      combinedNorm.includes(normalizeImageSearchText(term))
+    )
+  ) {
     return false;
   }
-  return /(cc|public domain|pd|bsd|mit|gfdl|free|pexels|unsplash|pixabay|wikimedia|wikipedia)/i.test(
-    l
+
+  // Ảnh upload thủ công nội bộ theo địa điểm đã qua kiểm duyệt quản trị
+  if (imageUrl.startsWith("/api/media/")) return true;
+
+  return profile.mustContainAny.some((kw) =>
+    combinedNorm.includes(normalizeImageSearchText(kw))
   );
 }
 
@@ -604,10 +655,12 @@ function parseMediaWikiPages(
     if (!isCleanPhotoCandidate(`${pageTitle} ${desc}`, imageUrl, width)) {
       continue;
     }
-    const license =
+    const classified = classifyLicense(
       stripImageHtml(info?.extmetadata?.LicenseShortName?.value ?? "CC BY-SA") ||
-      "CC BY-SA";
-    if (!isStrictOpenLicense(license)) continue;
+        "CC BY-SA",
+      imageUrl
+    );
+    if (!classified.verifiedByRule) continue;
 
     const artist =
       stripImageHtml(
@@ -620,7 +673,11 @@ function parseMediaWikiPages(
       .replace(/_/g, " ")
       .trim();
 
-    // Các ảnh sinh vật/sinh cảnh nghiên cứu tại Hà Tĩnh chỉ dùng đúng cho Vườn quốc gia Vũ Quang (hoặc Kẻ Gỗ nếu ghi rõ tên)
+    if (!isValidSubjectForArticle(ctx, `${cleanName} ${desc}`, imageUrl)) {
+      continue;
+    }
+
+    // Các ảnh sinh vật/sinh cảnh nghiên cứu tại Hà Tĩnh chỉ dùng đúng cho Vườn quốc gia Vũ Quang
     const isNatureResearchPhoto =
       /(pelodiscus|amolops|kurixalus|leptobrachium|quasipaa|xenophrys|pseudoryx|saola)/i.test(
         `${cleanName} ${desc}`
@@ -628,10 +685,7 @@ function parseMediaWikiPages(
     const isVuQuangSubject = /vũ quang/i.test(
       `${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`
     );
-    const matchesKeGoExplicitly =
-      /kẻ gỗ/i.test(`${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`) &&
-      /(kẻ gỗ|ke go)/i.test(`${cleanName} ${desc}`);
-    if (isNatureResearchPhoto && !isVuQuangSubject && !matchesKeGoExplicitly) {
+    if (isNatureResearchPhoto && !isVuQuangSubject) {
       continue;
     }
 
@@ -653,11 +707,18 @@ function parseMediaWikiPages(
 
     results.push({
       url: imageUrl,
+      locationName: ctx.titleVi,
       caption: displayCaption,
+      description: desc || displayCaption,
       alt: altText,
-      attribution: `${artist} (${license}) — ${sourceLabel}`,
-      license,
+      author: artist,
+      attribution: `${artist} (${classified.license}) — ${sourceLabel}`,
+      license: classified.license,
+      licenseUrl: classified.licenseUrl,
+      permission: classified.permission,
+      verified: true,
       source: sourceLabel,
+      originalUrl: deriveOriginalSourceUrl(imageUrl),
       width,
       height,
       score: baseScore + resBonus,
@@ -894,13 +955,70 @@ async function fetchCommonsSearch(
 }
 
 /**
- * Nguồn mở Openverse (tổng hợp Flickr CC, WordPress Photo Directory, Wikimedia, Smithsonian, Rawpixel, StockSnap).
- * Lọc chặt giấy phép mở (CC0/PDM/CC-BY/CC-BY-SA) và khớp ngữ cảnh Hà Tĩnh hoặc chủ thể đặc hữu.
+ * Tìm kiếm mở rộng theo bộ từ khóa cụm chính xác trên Wikimedia Commons (không giới hạn intitle).
+ */
+async function fetchCommonsExactKeywordSearch(
+  ctx: ArticleImageContext,
+  subjectPhrases: string[]
+): Promise<RawImageCandidate[]> {
+  const profile = findPriorityProfile(ctx.slug, ctx.titleVi);
+  const queries = profile
+    ? profile.keywords.slice(0, 4).map((k) => `"${k}"`)
+    : [`"${(ctx.wikiTitleVi || ctx.titleVi).replace(/\([^)]*\)/g, "").trim()}"`];
+
+  const batches = await Promise.all(
+    queries.map(async (q) => {
+      const params = new URLSearchParams({
+        action: "query",
+        format: "json",
+        generator: "search",
+        gsrnamespace: "6",
+        gsrsearch: q,
+        gsrlimit: "8",
+        prop: "imageinfo",
+        iiprop: "url|size|mime|extmetadata",
+        iiurlwidth: "960",
+      });
+      try {
+        const res = await fetch(
+          `https://commons.wikimedia.org/w/api.php?${params.toString()}`,
+          {
+            headers: {
+              "User-Agent":
+                "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+            },
+            signal: AbortSignal.timeout(2600),
+            cache: "no-store",
+          }
+        );
+        if (!res.ok) return [];
+        const data = (await res.json()) as {
+          query?: { pages?: Record<string, MediaWikiImagePage> };
+        };
+        return parseMediaWikiPages(
+          data.query?.pages,
+          subjectPhrases,
+          ctx,
+          "Wikimedia Commons"
+        );
+      } catch {
+        return [];
+      }
+    })
+  );
+
+  return batches.flat();
+}
+
+/**
+ * Nguồn mở Openverse (Flickr CC, Wikimedia, WordPress Photo Directory, Smithsonian...).
+ * Hỗ trợ đầy đủ CC0, PDM, CC BY, CC BY-SA, CC BY-NC, CC BY-ND, CC BY-NC-SA, CC BY-NC-ND cho mục đích học thuật phi thương mại.
  */
 async function fetchOpenverseImages(
   subjectPhrases: string[],
   ctx: ArticleImageContext
 ): Promise<RawImageCandidate[]> {
+  const profile = findPriorityProfile(ctx.slug, ctx.titleVi);
   const cleanTitle = (ctx.wikiTitleVi || ctx.titleVi)
     .replace(/\([^)]*\)/g, "")
     .trim();
@@ -912,6 +1030,8 @@ async function fetchOpenverseImages(
         "Nomascus siki",
         "Lophura nycthemera",
       ]
+    : profile
+    ? profile.keywords.slice(0, 4)
     : [`${cleanTitle} Ha Tinh`, cleanTitle];
 
   const results: RawImageCandidate[] = [];
@@ -920,7 +1040,7 @@ async function fetchOpenverseImages(
     queries.map(async (q) => {
       const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(
         q
-      )}&license=cc0,pdm,by,by-sa&page_size=10`;
+      )}&license=cc0,pdm,by,by-sa,by-nc,by-nd,by-nc-sa,by-nc-nd&page_size=10`;
       try {
         const res = await fetch(url, {
           headers: {
@@ -934,10 +1054,12 @@ async function fetchOpenverseImages(
         const data = (await res.json()) as {
           results?: Array<{
             url?: string;
+            foreign_landing_url?: string;
             title?: string;
             creator?: string;
             license?: string;
             license_version?: string;
+            license_url?: string;
             source?: string;
             width?: number;
             height?: number;
@@ -948,11 +1070,14 @@ async function fetchOpenverseImages(
           const imgUrl = (item.url ?? "").split("?")[0];
           const title = item.title ?? "";
           const tagNames = (item.tags ?? []).map((t) => t.name ?? "").join(" ");
-          if (!isCleanPhotoCandidate(`${title} ${tagNames}`, imgUrl, item.width)) {
+          if (!isValidSubjectForArticle(ctx, `${title} ${tagNames}`, imgUrl)) {
             continue;
           }
           const norm = normalizeImageSearchText(`${title} ${tagNames}`);
-          const hasHaTinh = norm.includes("ha tinh") || norm.includes("ngan truoi");
+          const hasHaTinh =
+            norm.includes("ha tinh") ||
+            norm.includes("ngan truoi") ||
+            Boolean(profile);
           const isSpecificVuQuangMatch =
             isVuQuang &&
             /(ngan truoi|hatinhensis|nomascus siki|lophura nycthemera|pseudoryx)/.test(
@@ -963,18 +1088,28 @@ async function fetchOpenverseImages(
             continue;
           }
 
-          const licenseLabel = item.license
+          const licenseRaw = item.license
             ? `${item.license.toUpperCase()} ${item.license_version ?? ""}`.trim()
-            : "Open License";
-          if (!isStrictOpenLicense(licenseLabel)) continue;
+            : "";
+          const classified = classifyLicense(licenseRaw, imgUrl);
+          if (!classified.verifiedByRule) continue;
 
+          const author = item.creator || "Openverse Contributor";
           results.push({
             url: imgUrl,
+            locationName: ctx.titleVi,
             caption: title ? title.slice(0, 130) : ctx.titleVi,
+            description: title || `Tư liệu ${ctx.titleVi} từ Openverse`,
             alt: (title || ctx.titleVi).slice(0, 140),
-            attribution: `${item.creator || "Openverse Contributor"} (${licenseLabel}) — Openverse / ${item.source || "Open Archive"}`,
-            license: licenseLabel,
+            author,
+            attribution: `${author} (${classified.license}) — Openverse / ${item.source || "Open Archive"}`,
+            license: classified.license,
+            licenseUrl: item.license_url || classified.licenseUrl,
+            permission: classified.permission,
+            verified: true,
             source: `Openverse (${item.source || "Open CC"})`,
+            originalUrl:
+              item.foreign_landing_url || deriveOriginalSourceUrl(imgUrl),
             width: item.width,
             height: item.height,
             score: 95,
@@ -1036,14 +1171,23 @@ async function fetchINaturalistWildlifeImages(
             .split("?")[0];
           if (!largeUrl || !isCleanPhotoCandidate(q, largeUrl)) continue;
           const lic = (photo?.license_code || "CC-BY").toUpperCase();
-          if (!isStrictOpenLicense(lic)) continue;
+          const classified = classifyLicense(lic, largeUrl);
+          if (!classified.verifiedByRule) continue;
+          const author = obs.user?.name || obs.user?.login || "iNaturalist Observer";
           collected.push({
             url: largeUrl,
+            locationName: ctx.titleVi,
             caption: `${labelVi} (${obs.taxon?.name || q})`,
+            description: `${labelVi} (${obs.taxon?.name || q})`,
             alt: labelVi,
-            attribution: `${obs.user?.name || obs.user?.login || "iNaturalist Observer"} (${lic}) — iNaturalist`,
-            license: lic,
+            author,
+            attribution: `${author} (${classified.license}) — iNaturalist`,
+            license: classified.license,
+            licenseUrl: classified.licenseUrl,
+            permission: classified.permission,
+            verified: true,
             source: "iNaturalist",
+            originalUrl: largeUrl,
             score: 112,
             directMatch: true,
           });
@@ -1095,13 +1239,22 @@ async function fetchGbifOpenNatureImages(
         : rec.license?.includes("by-nc")
         ? "CC BY-NC 4.0"
         : "CC BY 4.0";
+      const classified = classifyLicense(lic, imgUrl);
+      const author = rec.recordedBy || "GBIF Contributor";
       results.push({
         url: imgUrl,
+        locationName: ctx.titleVi,
         caption: `Voọc Hà Tĩnh (${rec.species || "Trachypithecus hatinhensis"}) quan sát tự nhiên`,
+        description: `Voọc Hà Tĩnh (${rec.species || "Trachypithecus hatinhensis"}) quan sát tự nhiên`,
         alt: "Voọc Hà Tĩnh ngoài tự nhiên tại Hà Tĩnh",
-        attribution: `${rec.recordedBy || "GBIF Contributor"} (${lic}) — GBIF`,
-        license: lic,
+        author,
+        attribution: `${author} (${classified.license}) — GBIF`,
+        license: classified.license,
+        licenseUrl: classified.licenseUrl,
+        permission: classified.permission,
+        verified: true,
         source: "GBIF Open Data",
+        originalUrl: imgUrl,
         score: 108,
         directMatch: true,
       });
@@ -1150,7 +1303,7 @@ async function fetchWordPressPhotoDirectoryImages(
       const desc = stripImageHtml(
         media?.alt_text || it.content?.rendered || ""
       );
-      if (!imgUrl || !isCleanPhotoCandidate(desc, imgUrl)) continue;
+      if (!isValidSubjectForArticle(ctx, desc, imgUrl)) continue;
       const norm = normalizeImageSearchText(desc);
       if (
         !norm.includes("ha tinh") &&
@@ -1158,13 +1311,21 @@ async function fetchWordPressPhotoDirectoryImages(
       ) {
         continue;
       }
+      const classified = classifyLicense("CC0", imgUrl);
       results.push({
         url: imgUrl,
+        locationName: ctx.titleVi,
         caption: desc.slice(0, 130) || ctx.titleVi,
+        description: desc || ctx.titleVi,
         alt: desc.slice(0, 140) || ctx.titleVi,
+        author: "WordPress Photo Directory Contributor",
         attribution: "WordPress Photo Directory (CC0 Public Domain)",
-        license: "CC0",
+        license: classified.license,
+        licenseUrl: classified.licenseUrl,
+        permission: classified.permission,
+        verified: true,
         source: "WordPress Photo Directory",
+        originalUrl: imgUrl,
         score: 88,
         directMatch: true,
       });
@@ -1176,111 +1337,135 @@ async function fetchWordPressPhotoDirectoryImages(
 }
 
 /**
- * Các nguồn ảnh miễn phí bản quyền tùy chọn (chỉ kích hoạt khi có API key miễn phí
- * trong .env.local và chỉ dùng bổ sung cảnh quan thiên nhiên cho Danh thắng / Di tích thiên nhiên).
+ * Tìm ứng viên chờ xác minh từ Nhóm 1/Nhóm 2/Nhóm 3 (chỉ dùng cho giao diện Quản trị viên xem xét duyệt,
+ * KHÔNG bao giờ tự động đưa vào thư viện công khai).
  */
-async function fetchOptionalStockSceneryImages(
+export async function searchAdminImageCandidates(
   ctx: ArticleImageContext
 ): Promise<RawImageCandidate[]> {
-  if (ctx.category === "celebrity") return [];
+  const profile = findPriorityProfile(ctx.slug, ctx.titleVi);
+  const subjectTitles = [
+    ctx.titleVi,
+    ctx.wikiTitleVi ?? "",
+    ctx.titleEn ?? "",
+    ...(profile?.aliases ?? []),
+  ].filter(Boolean);
+  const subjectPhrases = buildSubjectMatchPhrases(subjectTitles);
 
-  const query =
-    ctx.titleEn && ctx.titleEn !== ctx.titleVi
-      ? `${ctx.titleEn} Vietnam landscape`
-      : "Vietnam coastal mountain nature";
   const collected: RawImageCandidate[] = [];
 
-  const pexelsKey = process.env.PEXELS_API_KEY;
-  if (pexelsKey) {
+  const [commonsExact, openverseImgs] = await Promise.all([
+    fetchCommonsExactKeywordSearch(ctx, subjectPhrases),
+    fetchOpenverseImages(subjectPhrases, ctx),
+  ]);
+  collected.push(...commonsExact, ...openverseImgs);
+
+  // Flickr Public Feed (cần kiểm duyệt thủ công vì mặc định Flickr feed có thể là All Rights Reserved)
+  const flickrTag = (profile?.keywords[0] || ctx.titleVi).slice(0, 60);
+  try {
+    const fRes = await fetch(
+      `https://www.flickr.com/services/feeds/photos_public.gne?format=json&nojsoncallback=1&tags=${encodeURIComponent(
+        flickrTag
+      )}`,
+      {
+        headers: { "User-Agent": "HaTinhHeritageApp/1.0" },
+        signal: AbortSignal.timeout(2800),
+        cache: "no-store",
+      }
+    );
+    if (fRes.ok) {
+      const fData = (await fRes.json()) as {
+        items?: Array<{
+          title?: string;
+          link?: string;
+          author?: string;
+          media?: { m?: string };
+        }>;
+      };
+      for (const item of (fData.items ?? []).slice(0, 6)) {
+        const thumbUrl = item.media?.m?.replace("_m.", "_b.") || "";
+        const title = item.title || "";
+        if (!thumbUrl || !isValidSubjectForArticle(ctx, title, thumbUrl)) continue;
+        collected.push({
+          url: thumbUrl,
+          locationName: ctx.titleVi,
+          caption: title || ctx.titleVi,
+          description: `${title || ctx.titleVi} — Cần kiểm tra giấy phép trực tiếp trên trang nguồn Flickr`,
+          alt: title || ctx.titleVi,
+          author: item.author || "Flickr Contributor (Cần xác minh)",
+          attribution: `${item.author || "Flickr"} (Chưa xác minh giấy phép)`,
+          license: "Unverified",
+          licenseUrl: "",
+          permission: "pending-verification",
+          verified: false,
+          source: "Flickr",
+          originalUrl: item.link || thumbUrl,
+          score: 70,
+          directMatch: true,
+        });
+      }
+    }
+  } catch {
+    // ignore transient Flickr failure
+  }
+
+  // Nhóm 2 tùy chọn (Pixabay / Pexels / Unsplash nếu có API key trong env): chỉ dùng khi khớp tên địa điểm
+  const pixabayKey = process.env.PIXABAY_API_KEY;
+  if (pixabayKey) {
     try {
-      const res = await fetch(
-        `https://api.pexels.com/v1/search?query=${encodeURIComponent(
-          query
-        )}&per_page=5&orientation=landscape`,
-        {
-          headers: { Authorization: pexelsKey },
-          signal: AbortSignal.timeout(2600),
-          cache: "no-store",
-        }
+      const pRes = await fetch(
+        `https://pixabay.com/api/?key=${encodeURIComponent(pixabayKey)}&q=${encodeURIComponent(
+          profile?.keywords[1] || `${ctx.titleVi} Ha Tinh`
+        )}&image_type=photo&per_page=5`,
+        { signal: AbortSignal.timeout(2600), cache: "no-store" }
       );
-      if (res.ok) {
-        const data = (await res.json()) as {
-          photos?: Array<{
-            alt?: string;
-            photographer?: string;
-            width?: number;
-            height?: number;
-            src?: { large2x?: string; large?: string };
+      if (pRes.ok) {
+        const pData = (await pRes.json()) as {
+          hits?: Array<{
+            webformatURL?: string;
+            pageURL?: string;
+            tags?: string;
+            user?: string;
+            imageWidth?: number;
+            imageHeight?: number;
           }>;
         };
-        for (const p of data.photos ?? []) {
-          const url = p.src?.large2x || p.src?.large || "";
-          if (!url) continue;
+        for (const h of pData.hits ?? []) {
+          if (!h.webformatURL || !isValidSubjectForArticle(ctx, h.tags || "", h.webformatURL)) continue;
+          const classified = classifyLicense("Pixabay License", h.webformatURL);
           collected.push({
-            url,
-            caption: `Cảnh quan thiên nhiên minh họa cho ${ctx.titleVi}`,
-            alt: p.alt || `Minh họa thiên nhiên ${ctx.titleVi}`,
-            attribution: `${p.photographer || "Pexels"} (Pexels License)`,
-            license: "Pexels Free License",
-            source: "Pexels",
-            width: p.width,
-            height: p.height,
-            score: 35,
-            directMatch: false,
+            url: h.webformatURL,
+            locationName: ctx.titleVi,
+            caption: h.tags || ctx.titleVi,
+            description: h.tags || ctx.titleVi,
+            alt: h.tags || ctx.titleVi,
+            author: h.user || "Pixabay Contributor",
+            attribution: `${h.user || "Pixabay"} (Pixabay License)`,
+            license: classified.license,
+            licenseUrl: classified.licenseUrl,
+            permission: "pending-verification",
+            verified: false,
+            source: "Pixabay",
+            originalUrl: h.pageURL || h.webformatURL,
+            width: h.imageWidth,
+            height: h.imageHeight,
+            score: 65,
+            directMatch: true,
           });
         }
       }
     } catch {
-      // ignore optional Pexels failure
+      // ignore Pixabay failure
     }
   }
 
-  const unsplashKey = process.env.UNSPLASH_ACCESS_KEY;
-  if (unsplashKey) {
-    try {
-      const res = await fetch(
-        `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
-          query
-        )}&per_page=5&orientation=landscape`,
-        {
-          headers: { Authorization: `Client-ID ${unsplashKey}` },
-          signal: AbortSignal.timeout(2600),
-          cache: "no-store",
-        }
-      );
-      if (res.ok) {
-        const data = (await res.json()) as {
-          results?: Array<{
-            alt_description?: string;
-            width?: number;
-            height?: number;
-            user?: { name?: string };
-            urls?: { regular?: string };
-          }>;
-        };
-        for (const u of data.results ?? []) {
-          const url = u.urls?.regular || "";
-          if (!url) continue;
-          collected.push({
-            url,
-            caption: `Không gian thiên nhiên liên quan tới ${ctx.titleVi}`,
-            alt: u.alt_description || `Cảnh quan ${ctx.titleVi}`,
-            attribution: `${u.user?.name || "Unsplash"} (Unsplash License)`,
-            license: "Unsplash License",
-            source: "Unsplash",
-            width: u.width,
-            height: u.height,
-            score: 35,
-            directMatch: false,
-          });
-        }
-      }
-    } catch {
-      // ignore optional Unsplash failure
-    }
+  const dedup = new Map<string, RawImageCandidate>();
+  for (const c of collected) {
+    const k = canonicalImageKey(c.url);
+    if (!k || dedup.has(k)) continue;
+    dedup.set(k, c);
   }
-
-  return collected;
+  return Array.from(dedup.values()).slice(0, 12);
 }
 
 async function checkSingleImageUrl(url: string): Promise<boolean> {
@@ -1418,12 +1603,14 @@ export async function resolveContextualHeritageGallery(
   ctx: ArticleImageContext
 ): Promise<HeritageGalleryImage[]> {
   const wikidata = await fetchWikidataCommonsMetadata(ctx.wikibaseItem);
+  const priorityProfile = findPriorityProfile(ctx.slug, ctx.titleVi);
 
   const subjectTitles = [
     ctx.titleVi,
     ctx.wikiTitleVi ?? "",
     ctx.titleEn ?? "",
     wikidata.commonsCategory ?? "",
+    ...(priorityProfile?.aliases ?? []),
   ].filter(Boolean);
   const subjectPhrases = buildSubjectMatchPhrases(subjectTitles);
   const paragraphAnchors = extractParagraphAnchors(ctx);
@@ -1447,6 +1634,7 @@ export async function resolveContextualHeritageGallery(
     wikidataP18Imgs,
     commonsViImgs,
     commonsEnImgs,
+    commonsExactImgs,
     openverseImgs,
     wpPhotoImgs,
     iNatWildlifeImgs,
@@ -1464,6 +1652,7 @@ export async function resolveContextualHeritageGallery(
     ctx.titleEn && ctx.titleEn !== ctx.wikiTitleVi
       ? fetchCommonsSearch(ctx.titleEn, subjectPhrases, ctx, 12)
       : Promise.resolve([]),
+    fetchCommonsExactKeywordSearch(ctx, subjectPhrases),
     fetchOpenverseImages(subjectPhrases, ctx),
     fetchWordPressPhotoDirectoryImages(subjectPhrases, ctx),
     fetchINaturalistWildlifeImages(ctx),
@@ -1473,27 +1662,45 @@ export async function resolveContextualHeritageGallery(
 
   const candidates: RawImageCandidate[] = [];
 
-  if (ctx.viThumb && isCleanPhotoCandidate(ctx.titleVi, ctx.viThumb)) {
+  if (ctx.viThumb && isValidSubjectForArticle(ctx, ctx.titleVi, ctx.viThumb)) {
+    const cleanThumb = ctx.viThumb.split("?")[0];
+    const classified = classifyLicense("CC BY-SA", cleanThumb);
     candidates.push({
-      url: ctx.viThumb.split("?")[0],
+      url: cleanThumb,
+      locationName: ctx.titleVi,
       caption: `Hình ảnh đại diện ${ctx.titleVi}`,
+      description: `Hình ảnh đại diện ${ctx.titleVi}`,
       alt: ctx.titleVi,
+      author: "Wikipedia Tiếng Việt Contributor",
       attribution: "Wikipedia Tiếng Việt (CC BY-SA)",
-      license: "CC BY-SA",
+      license: classified.license,
+      licenseUrl: classified.licenseUrl,
+      permission: classified.permission,
+      verified: true,
       source: "Wikipedia Tiếng Việt",
+      originalUrl: deriveOriginalSourceUrl(cleanThumb),
       score: 120,
       directMatch: true,
     });
   }
 
-  if (ctx.enThumb && isCleanPhotoCandidate(ctx.titleVi, ctx.enThumb)) {
+  if (ctx.enThumb && isValidSubjectForArticle(ctx, ctx.titleVi, ctx.enThumb)) {
+    const cleanThumb = ctx.enThumb.split("?")[0];
+    const classified = classifyLicense("CC BY-SA", cleanThumb);
     candidates.push({
-      url: ctx.enThumb.split("?")[0],
+      url: cleanThumb,
+      locationName: ctx.titleVi,
       caption: `${ctx.titleVi} (tư liệu Wikipedia)`,
+      description: `${ctx.titleVi} (tư liệu Wikipedia)`,
       alt: ctx.titleVi,
+      author: "Wikipedia / Wikimedia Commons Contributor",
       attribution: "Wikipedia / Wikimedia Commons (CC BY-SA)",
-      license: "CC BY-SA",
+      license: classified.license,
+      licenseUrl: classified.licenseUrl,
+      permission: classified.permission,
+      verified: true,
       source: "Wikipedia English",
+      originalUrl: deriveOriginalSourceUrl(cleanThumb),
       score: 110,
       directMatch: true,
     });
@@ -1503,23 +1710,38 @@ export async function resolveContextualHeritageGallery(
     const cleanExistingCaption = stripInjectedCaptionSuffix(
       existing.caption || ""
     );
-    if (!isCleanPhotoCandidate(cleanExistingCaption, existing.url)) {
+    if (!isValidSubjectForArticle(ctx, cleanExistingCaption, existing.url)) {
       continue;
     }
-    const key = canonicalImageKey(existing.url);
+    const cleanUrl = existing.url.split("?")[0];
+    const classified = classifyLicense(
+      existing.license || existing.attribution,
+      cleanUrl
+    );
+    if (!classified.verifiedByRule && !existing.uploadedManually) {
+      continue;
+    }
+    const key = canonicalImageKey(cleanUrl);
     const haystack = normalizeImageSearchText(`${cleanExistingCaption} ${key}`);
     const hits = subjectPhrases.filter((p) => haystack.includes(p)).length;
-    if (hits === 0) {
+    if (hits === 0 && !existing.uploadedManually) {
       continue;
     }
     candidates.push({
-      url: existing.url.split("?")[0],
+      url: cleanUrl,
+      locationName: existing.locationName || ctx.titleVi,
       caption: cleanExistingCaption || ctx.titleVi,
+      description: existing.description || cleanExistingCaption || ctx.titleVi,
       alt: existing.alt || cleanExistingCaption || ctx.titleVi,
-      attribution: existing.attribution || "Wikimedia Commons (CC BY-SA)",
-      license: existing.license || "CC BY-SA",
+      author: existing.author || "Wikimedia Commons Contributor",
+      attribution: existing.attribution || `Wikimedia Commons (${classified.license})`,
+      license: classified.license,
+      licenseUrl: existing.licenseUrl || classified.licenseUrl,
+      permission: existing.permission || classified.permission,
+      verified: existing.verified !== false,
       source: existing.source || "Wikimedia Commons",
-      score: 105 + hits * 10,
+      originalUrl: existing.originalUrl || deriveOriginalSourceUrl(cleanUrl),
+      score: existing.uploadedManually ? 160 : 105 + hits * 10,
       directMatch: true,
     });
   }
@@ -1531,6 +1753,7 @@ export async function resolveContextualHeritageGallery(
     ...enArticleImgs,
     ...commonsViImgs,
     ...commonsEnImgs,
+    ...commonsExactImgs,
     ...openverseImgs,
     ...wpPhotoImgs,
     ...iNatWildlifeImgs,
@@ -1550,10 +1773,6 @@ export async function resolveContextualHeritageGallery(
     const thematicImgs = await fetchThematicHaTinhScenery(ctx, subjectPhrases);
     candidates.push(...thematicImgs);
   }
-  if (uniqueDirectKeys.size === 0) {
-    const stockScenery = await fetchOptionalStockSceneryImages(ctx);
-    candidates.push(...stockScenery);
-  }
 
   // Cộng điểm thưởng cho ảnh khớp với từng đoạn/ý cụ thể trong nội dung bài (tượng đài, nhà thờ, sông núi xung quanh...)
   if (paragraphAnchors.length > 0) {
@@ -1568,10 +1787,10 @@ export async function resolveContextualHeritageGallery(
     }
   }
 
-  // Khử trùng theo khóa tên file chuẩn (chống lặp giữa các bài & các kích thước thumb khác nhau)
+  // Khử trùng theo khóa tên file chuẩn và chỉ công khai ảnh đã kiểm chứng bản quyền
   const deduped = new Map<string, RawImageCandidate>();
   for (const c of candidates) {
-    if (!c.directMatch) continue;
+    if (!c.directMatch || !c.verified || c.license === "Unverified") continue;
     const key = canonicalImageKey(c.url);
     if (!key || excludeKeySet.has(key)) continue;
     const prev = deduped.get(key);
@@ -1589,7 +1808,7 @@ export async function resolveContextualHeritageGallery(
     const checks = await Promise.all(
       ranked.map(async (item) => ({
         item,
-        ok: await checkSingleImageUrl(item.url),
+        ok: item.url.startsWith("/api/media/") || (await checkSingleImageUrl(item.url)),
       }))
     );
     for (const c of checks) {
@@ -1597,12 +1816,21 @@ export async function resolveContextualHeritageGallery(
     }
   }
 
+  const verifiedAt = new Date();
   return selectedList.slice(0, MAX_GALLERY_IMAGES).map((img) => ({
+    locationName: img.locationName || ctx.titleVi,
     url: img.url,
     caption: img.caption,
+    description: img.description || img.caption,
     alt: img.alt,
+    author: img.author,
     attribution: img.attribution,
     license: img.license,
+    licenseUrl: img.licenseUrl,
+    permission: img.permission,
+    verified: true,
+    verifiedAt,
     source: img.source,
+    originalUrl: img.originalUrl,
   }));
 }

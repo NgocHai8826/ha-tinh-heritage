@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import User from "@/models/User";
 import {
+  isConfiguredAdminEmail,
   setAuthCookie,
   signAuthToken,
   verifyPassword,
@@ -55,6 +56,11 @@ export async function POST(req: NextRequest) {
         },
         { status: 403 }
       );
+    }
+
+    if (isConfiguredAdminEmail(user.email) && user.role !== "admin") {
+      user.role = "admin";
+      await user.save();
     }
 
     const token = await signAuthToken({
