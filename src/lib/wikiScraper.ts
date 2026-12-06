@@ -640,19 +640,80 @@ export async function sanitizeStoredHeritageGalleries(): Promise<number> {
     }
 
     if (doc.slug === "vuon-quoc-gia-vu-quang") {
-      const riverUrl =
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG";
-      const riverKey = canonicalImageKey(riverUrl);
-      if (riverKey && !seenLocal.has(riverKey) && !globalUsedKeys.has(riverKey)) {
-        seenLocal.add(riverKey);
-        cleanGallery.unshift({
-          url: riverUrl,
-          caption: "Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh",
-          alt: "Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh",
+      const curatedVuQuang = [
+        {
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Thuong_ngon_Ho_Ngan_Truoi_%285%29.jpg/960px-Thuong_ngon_Ho_Ngan_Truoi_%285%29.jpg",
+          caption: "Toàn cảnh Thượng nguồn Hồ chứa nước Ngàn Trươi giữa núi rừng Vườn quốc gia Vũ Quang",
+          alt: "Toàn cảnh Hồ Ngàn Trươi — Vườn quốc gia Vũ Quang",
           attribution: "Wikimedia Commons (CC BY-SA)",
           license: "CC BY-SA",
           source: "Wikimedia Commons",
-        });
+        },
+        {
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Thuong_ngon_Ho_Ngan_Truoi_%2838%29.jpg/960px-Thuong_ngon_Ho_Ngan_Truoi_%2838%29.jpg",
+          caption: "Cảnh quan rừng nguyên sinh và khe suối trong Vườn quốc gia Vũ Quang",
+          alt: "Rừng suối tự nhiên tại Vườn quốc gia Vũ Quang",
+          attribution: "Wikimedia Commons (CC BY-SA)",
+          license: "CC BY-SA",
+          source: "Wikimedia Commons",
+        },
+        {
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG/960px-S%C3%B4ng_Ng%C3%A0n_S%C3%A2u%2C_%C4%91o%E1%BA%A1n_qua_V%C5%A9_Quang%2C_H%C3%A0_T%C4%A9nh.JPG",
+          caption: "Sông Ngàn Sâu chảy qua vùng rừng núi Vườn quốc gia Vũ Quang, Hà Tĩnh",
+          alt: "Sông Ngàn Sâu đoạn qua Vũ Quang",
+          attribution: "Wikimedia Commons (CC BY-SA)",
+          license: "CC BY-SA",
+          source: "Wikimedia Commons",
+        },
+        {
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Thuong_ngon_Ho_Ngan_Truoi_%2822%29.jpg/960px-Thuong_ngon_Ho_Ngan_Truoi_%2822%29.jpg",
+          caption: "Nguồn nước xanh ngọc vùng thượng nguồn Hồ Ngàn Trươi — Vườn quốc gia Vũ Quang",
+          alt: "Thượng nguồn Hồ Ngàn Trươi xanh ngọc",
+          attribution: "Wikimedia Commons (CC BY-SA)",
+          license: "CC BY-SA",
+          source: "Wikimedia Commons",
+        },
+        {
+          url: "https://upload.wikimedia.org/wikipedia/commons/7/72/Pseudoryx_nghetinhensis.PNG",
+          caption: "Sao la (Pseudoryx nghetinhensis) còn sống ngoài tự nhiên — loài thú quý hiếm phát hiện tại Vũ Quang",
+          alt: "Sao la sống ngoài tự nhiên tại Vườn quốc gia Vũ Quang",
+          attribution: "Wikimedia Commons (CC BY-SA)",
+          license: "CC BY-SA",
+          source: "Wikimedia Commons",
+        },
+        {
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Trachypithecus_hatinhensis_64485672.jpg/960px-Trachypithecus_hatinhensis_64485672.jpg",
+          caption: "Voọc Hà Tĩnh (Trachypithecus hatinhensis) sinh sống trên tán rừng Trường Sơn",
+          alt: "Voọc Hà Tĩnh sống ngoài tự nhiên",
+          attribution: "Wikimedia Commons / iNaturalist (CC BY)",
+          license: "CC BY",
+          source: "Wikimedia Commons",
+        },
+        {
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Nomascus_siki_%28subadult%29.jpg/960px-Nomascus_siki_%28subadult%29.jpg",
+          caption: "Vượn đen má trắng Trường Sơn (Nomascus siki) trong môi trường sống tự nhiên",
+          alt: "Vượn đen má trắng Trường Sơn",
+          attribution: "Wikimedia Commons (CC BY-SA)",
+          license: "CC BY-SA",
+          source: "Wikimedia Commons",
+        },
+        {
+          url: "https://upload.wikimedia.org/wikipedia/commons/f/f1/Lophura_nycthemera%2C_Exiandong_reserve%2C_Fujian_1.jpg",
+          caption: "Gà lôi trắng (Lophura nycthemera) — loài chim quý hiếm đặc trưng của rừng Vũ Quang",
+          alt: "Gà lôi trắng sống ngoài tự nhiên",
+          attribution: "Wikimedia Commons (CC0)",
+          license: "CC0",
+          source: "Wikimedia Commons",
+        },
+      ];
+
+      cleanGallery.length = 0;
+      seenLocal.clear();
+      for (const item of curatedVuQuang) {
+        const k = canonicalImageKey(item.url);
+        if (!k || globalUsedKeys.has(k)) continue;
+        seenLocal.add(k);
+        cleanGallery.push(item);
       }
     }
 

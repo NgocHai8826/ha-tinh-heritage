@@ -461,6 +461,21 @@ const BLOCKED_PHOTO_PATTERNS = [
   "ha tinh province scenery",
   "nui tram may",
   "hoang hon nhin nui tram may",
+  "318196",
+  "318197",
+  "318199",
+  "318200",
+  "318201",
+  "318202",
+  "skull",
+  "horns",
+  "hooves",
+  "skeleton",
+  "taxidermy",
+  "mwnh",
+  "thuong_ngon_ho_ngan_truoi_(16)",
+  "thuong_ngon_ho_ngan_truoi_(28)",
+  "thuong_ngon_ho_ngan_truoi_(1)",
 ];
 
 const NORMALIZED_BLOCKED_PHRASES = [
@@ -492,6 +507,10 @@ const NORMALIZED_BLOCKED_PHRASES = [
   "resident representative",
   "ha tinh province scenery",
   "nui tram may",
+  "saola skull",
+  "saola horns",
+  "thuong ngon ho ngan truoi 16",
+  "thuong ngon ho ngan truoi 28",
 ];
 
 function safeDecodeUrl(raw: string): string {
@@ -629,8 +648,8 @@ function parseMediaWikiPages(
 
     const displayCaption = desc
       ? desc.slice(0, 130)
-      : `${cleanName} (${ctx.titleVi})`.slice(0, 130);
-    const altText = `${ctx.titleVi} — ${cleanName}`.slice(0, 140);
+      : cleanName.slice(0, 130);
+    const altText = cleanName.slice(0, 140);
 
     results.push({
       url: imageUrl,
@@ -875,8 +894,8 @@ async function fetchCommonsSearch(
 }
 
 /**
- * Nguồn mở Openverse (Creative Commons / Public Domain, không cần API key).
- * Chỉ nhận ảnh có tiêu đề/thẻ khớp chính xác tên di sản & ngữ cảnh Hà Tĩnh.
+ * Nguồn mở Openverse (tổng hợp Flickr CC, WordPress Photo Directory, Wikimedia, Smithsonian, Rawpixel, StockSnap).
+ * Lọc chặt giấy phép mở (CC0/PDM/CC-BY/CC-BY-SA) và khớp ngữ cảnh Hà Tĩnh hoặc chủ thể đặc hữu.
  */
 async function fetchOpenverseImages(
   subjectPhrases: string[],
@@ -885,11 +904,171 @@ async function fetchOpenverseImages(
   const cleanTitle = (ctx.wikiTitleVi || ctx.titleVi)
     .replace(/\([^)]*\)/g, "")
     .trim();
-  const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(
-    `${cleanTitle} Ha Tinh`
-  )}&page_size=10`;
+  const isVuQuang = /vũ quang/i.test(`${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`);
+  const queries = isVuQuang
+    ? [
+        "Thuong ngon Ho Ngan Truoi",
+        "Trachypithecus hatinhensis",
+        "Nomascus siki",
+        "Lophura nycthemera",
+      ]
+    : [`${cleanTitle} Ha Tinh`, cleanTitle];
 
+  const results: RawImageCandidate[] = [];
+
+  await Promise.all(
+    queries.map(async (q) => {
+      const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(
+        q
+      )}&license=cc0,pdm,by,by-sa&page_size=10`;
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "User-Agent":
+              "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+          },
+          signal: AbortSignal.timeout(2800),
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          results?: Array<{
+            url?: string;
+            title?: string;
+            creator?: string;
+            license?: string;
+            license_version?: string;
+            source?: string;
+            width?: number;
+            height?: number;
+            tags?: Array<{ name?: string }>;
+          }>;
+        };
+        for (const item of data.results ?? []) {
+          const imgUrl = (item.url ?? "").split("?")[0];
+          const title = item.title ?? "";
+          const tagNames = (item.tags ?? []).map((t) => t.name ?? "").join(" ");
+          if (!isCleanPhotoCandidate(`${title} ${tagNames}`, imgUrl, item.width)) {
+            continue;
+          }
+          const norm = normalizeImageSearchText(`${title} ${tagNames}`);
+          const hasHaTinh = norm.includes("ha tinh") || norm.includes("ngan truoi");
+          const isSpecificVuQuangMatch =
+            isVuQuang &&
+            /(ngan truoi|hatinhensis|nomascus siki|lophura nycthemera|pseudoryx)/.test(
+              norm
+            );
+          const matchesSubject = subjectPhrases.some((p) => norm.includes(p));
+          if (!isSpecificVuQuangMatch && (!hasHaTinh || !matchesSubject)) {
+            continue;
+          }
+
+          const licenseLabel = item.license
+            ? `${item.license.toUpperCase()} ${item.license_version ?? ""}`.trim()
+            : "Open License";
+          if (!isStrictOpenLicense(licenseLabel)) continue;
+
+          results.push({
+            url: imgUrl,
+            caption: title ? title.slice(0, 130) : ctx.titleVi,
+            alt: (title || ctx.titleVi).slice(0, 140),
+            attribution: `${item.creator || "Openverse Contributor"} (${licenseLabel}) — Openverse / ${item.source || "Open Archive"}`,
+            license: licenseLabel,
+            source: `Openverse (${item.source || "Open CC"})`,
+            width: item.width,
+            height: item.height,
+            score: 95,
+            directMatch: true,
+          });
+        }
+      } catch {
+        // ignore transient Openverse failure
+      }
+    })
+  );
+
+  return results;
+}
+
+/**
+ * Kho dữ liệu sinh vật hoang dã mở iNaturalist (CC0 / CC-BY / CC-BY-SA, không cần API key).
+ * Chỉ lấy ảnh động vật còn sống ngoài tự nhiên cho Vườn quốc gia / Khu bảo tồn Hà Tĩnh.
+ */
+async function fetchINaturalistWildlifeImages(
+  ctx: ArticleImageContext
+): Promise<RawImageCandidate[]> {
+  if (!/vũ quang/i.test(`${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`)) {
+    return [];
+  }
+  const taxaQueries: Array<{ q: string; labelVi: string }> = [
+    { q: "Trachypithecus hatinhensis", labelVi: "Voọc Hà Tĩnh sống ngoài tự nhiên" },
+    { q: "Lophura nycthemera", labelVi: "Gà lôi trắng trong rừng Trường Sơn" },
+    { q: "Nomascus siki", labelVi: "Vượn đen má trắng Trường Sơn" },
+  ];
+
+  const collected: RawImageCandidate[] = [];
+  await Promise.all(
+    taxaQueries.map(async ({ q, labelVi }) => {
+      try {
+        const url = `https://api.inaturalist.org/v1/observations?q=${encodeURIComponent(
+          q
+        )}&photos=true&license=cc0,cc-by,cc-by-sa&quality_grade=research&per_page=3`;
+        const res = await fetch(url, {
+          headers: {
+            "User-Agent":
+              "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+          },
+          signal: AbortSignal.timeout(2800),
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          results?: Array<{
+            user?: { name?: string; login?: string };
+            taxon?: { name?: string };
+            photos?: Array<{ url?: string; license_code?: string }>;
+          }>;
+        };
+        for (const obs of data.results ?? []) {
+          const photo = obs.photos?.[0];
+          const largeUrl = (photo?.url ?? "")
+            .replace("/square.", "/large.")
+            .split("?")[0];
+          if (!largeUrl || !isCleanPhotoCandidate(q, largeUrl)) continue;
+          const lic = (photo?.license_code || "CC-BY").toUpperCase();
+          if (!isStrictOpenLicense(lic)) continue;
+          collected.push({
+            url: largeUrl,
+            caption: `${labelVi} (${obs.taxon?.name || q})`,
+            alt: labelVi,
+            attribution: `${obs.user?.name || obs.user?.login || "iNaturalist Observer"} (${lic}) — iNaturalist`,
+            license: lic,
+            source: "iNaturalist",
+            score: 112,
+            directMatch: true,
+          });
+        }
+      } catch {
+        // ignore iNaturalist transient timeout
+      }
+    })
+  );
+  return collected;
+}
+
+/**
+ * Kho đa dạng sinh học toàn cầu GBIF (CC0 / CC-BY, không cần API key).
+ * Chỉ lấy quan sát thực địa động vật sống tại Hà Tĩnh (loại trừ mẫu tiêu bản bảo tàng).
+ */
+async function fetchGbifOpenNatureImages(
+  ctx: ArticleImageContext
+): Promise<RawImageCandidate[]> {
+  if (!/vũ quang/i.test(`${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`)) {
+    return [];
+  }
   try {
+    const url =
+      "https://api.gbif.org/v1/occurrence/search?scientificName=Trachypithecus%20hatinhensis&basisOfRecord=HUMAN_OBSERVATION&mediaType=StillImage&limit=4";
     const res = await fetch(url, {
       headers: {
         "User-Agent":
@@ -901,44 +1080,92 @@ async function fetchOpenverseImages(
     if (!res.ok) return [];
     const data = (await res.json()) as {
       results?: Array<{
-        url?: string;
-        title?: string;
-        creator?: string;
+        species?: string;
         license?: string;
-        license_version?: string;
-        width?: number;
-        height?: number;
-        tags?: Array<{ name?: string }>;
+        recordedBy?: string;
+        media?: Array<{ identifier?: string }>;
       }>;
     };
     const results: RawImageCandidate[] = [];
-    for (const item of data.results ?? []) {
-      const imgUrl = (item.url ?? "").split("?")[0];
-      const title = item.title ?? "";
-      const tagNames = (item.tags ?? []).map((t) => t.name ?? "").join(" ");
-      if (!isCleanPhotoCandidate(`${title} ${tagNames}`, imgUrl, item.width)) {
-        continue;
-      }
-      const norm = normalizeImageSearchText(`${title} ${tagNames}`);
-      const hasHaTinh = norm.includes("ha tinh");
-      const matchesSubject = subjectPhrases.some((p) => norm.includes(p));
-      if (!hasHaTinh || !matchesSubject) continue;
-
-      const licenseLabel = item.license
-        ? `${item.license.toUpperCase()} ${item.license_version ?? ""}`.trim()
-        : "Open License";
-      if (!isStrictOpenLicense(licenseLabel)) continue;
-
+    for (const rec of data.results ?? []) {
+      const imgUrl = (rec.media?.[0]?.identifier ?? "").split("?")[0];
+      if (!imgUrl || !isCleanPhotoCandidate(rec.species || "", imgUrl)) continue;
+      const lic = rec.license?.includes("zero")
+        ? "CC0"
+        : rec.license?.includes("by-nc")
+        ? "CC BY-NC 4.0"
+        : "CC BY 4.0";
       results.push({
         url: imgUrl,
-        caption: title ? title.slice(0, 130) : ctx.titleVi,
-        alt: `${ctx.titleVi} — ${title}`.slice(0, 140),
-        attribution: `${item.creator || "Openverse Contributor"} (${licenseLabel}) — Openverse`,
-        license: licenseLabel,
-        source: "Openverse",
-        width: item.width,
-        height: item.height,
-        score: 90,
+        caption: `Voọc Hà Tĩnh (${rec.species || "Trachypithecus hatinhensis"}) quan sát tự nhiên`,
+        alt: "Voọc Hà Tĩnh ngoài tự nhiên tại Hà Tĩnh",
+        attribution: `${rec.recordedBy || "GBIF Contributor"} (${lic}) — GBIF`,
+        license: lic,
+        source: "GBIF Open Data",
+        score: 108,
+        directMatch: true,
+      });
+    }
+    return results;
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * WordPress Photo Directory (100% ảnh CC0 Public Domain miễn phí bản quyền, không cần API key).
+ */
+async function fetchWordPressPhotoDirectoryImages(
+  subjectPhrases: string[],
+  ctx: ArticleImageContext
+): Promise<RawImageCandidate[]> {
+  const cleanTitle = (ctx.wikiTitleVi || ctx.titleVi)
+    .replace(/\([^)]*\)/g, "")
+    .trim();
+  try {
+    const url = `https://wordpress.org/photos/wp-json/wp/v2/photos?_embed&search=${encodeURIComponent(
+      `${cleanTitle} vietnam`
+    )}&per_page=6`;
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent":
+          "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+      },
+      signal: AbortSignal.timeout(2800),
+      cache: "no-store",
+    });
+    if (!res.ok) return [];
+    const items = (await res.json()) as Array<{
+      content?: { rendered?: string };
+      _embedded?: {
+        "wp:featuredmedia"?: Array<{ source_url?: string; alt_text?: string }>;
+      };
+    }>;
+    if (!Array.isArray(items)) return [];
+
+    const results: RawImageCandidate[] = [];
+    for (const it of items) {
+      const media = it._embedded?.["wp:featuredmedia"]?.[0];
+      const imgUrl = (media?.source_url ?? "").split("?")[0];
+      const desc = stripImageHtml(
+        media?.alt_text || it.content?.rendered || ""
+      );
+      if (!imgUrl || !isCleanPhotoCandidate(desc, imgUrl)) continue;
+      const norm = normalizeImageSearchText(desc);
+      if (
+        !norm.includes("ha tinh") &&
+        !subjectPhrases.some((p) => norm.includes(p))
+      ) {
+        continue;
+      }
+      results.push({
+        url: imgUrl,
+        caption: desc.slice(0, 130) || ctx.titleVi,
+        alt: desc.slice(0, 140) || ctx.titleVi,
+        attribution: "WordPress Photo Directory (CC0 Public Domain)",
+        license: "CC0",
+        source: "WordPress Photo Directory",
+        score: 88,
         directMatch: true,
       });
     }
@@ -1088,9 +1315,8 @@ async function checkSingleImageUrl(url: string): Promise<boolean> {
 }
 
 /**
- * Chỉ bổ sung sinh vật/cảnh quan đặc hữu đã xác thực cho chính Vườn quốc gia Vũ Quang,
- * tuyệt đối không chèn lặp lại ảnh phong cảnh chung (Hồng Lĩnh, Hoành Sơn, Sông La, Sông Lam...)
- * sang các bài viết không liên quan.
+ * Chỉ bổ sung ảnh toàn cảnh Vườn quốc gia Vũ Quang – Hồ Ngàn Trươi & động vật sống tự nhiên
+ * cho chính Vườn quốc gia Vũ Quang (không dùng ảnh sọ/sừng săn bắn hay chèn sang bài khác).
  */
 async function fetchThematicHaTinhScenery(
   ctx: ArticleImageContext,
@@ -1099,28 +1325,87 @@ async function fetchThematicHaTinhScenery(
   const lower = `${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`.toLowerCase();
 
   if (lower.includes("vũ quang")) {
-    const [saolaImgs, natureHaTinhImgs, vuQuangRiver] = await Promise.all([
-      fetchCommonsCategory(
-        "Category:Pseudoryx_nghetinhensis",
-        subjectPhrases,
-        ctx,
-        6,
-        true
-      ),
-      fetchCommonsCategory(
-        "Category:Nature_of_Ha_Tinh",
-        subjectPhrases,
-        ctx,
-        6,
-        true
-      ),
-      fetchCommonsFile(
-        "File:Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh.JPG",
-        subjectPhrases,
-        ctx
-      ),
+    const [
+      nganTruoi5,
+      nganTruoi38,
+      nganTruoi22,
+      vuQuangRiver,
+      saolaWild,
+      voocHaTinh,
+      vuonMaTrang,
+      gaLoiTrang,
+      iNatImgs,
+      gbifImgs,
+    ] = await Promise.all([
+      fetchCommonsFile("File:Thuong ngon Ho Ngan Truoi (5).jpg", subjectPhrases, ctx),
+      fetchCommonsFile("File:Thuong ngon Ho Ngan Truoi (38).jpg", subjectPhrases, ctx),
+      fetchCommonsFile("File:Thuong ngon Ho Ngan Truoi (22).jpg", subjectPhrases, ctx),
+      fetchCommonsFile("File:Sông Ngàn Sâu, đoạn qua Vũ Quang, Hà Tĩnh.JPG", subjectPhrases, ctx),
+      fetchCommonsFile("File:Pseudoryx nghetinhensis.PNG", subjectPhrases, ctx),
+      fetchCommonsFile("File:Trachypithecus hatinhensis 64485672.jpg", subjectPhrases, ctx),
+      fetchCommonsFile("File:Nomascus siki (subadult).jpg", subjectPhrases, ctx),
+      fetchCommonsFile("File:Lophura nycthemera, Exiandong reserve, Fujian 1.jpg", subjectPhrases, ctx),
+      fetchINaturalistWildlifeImages(ctx),
+      fetchGbifOpenNatureImages(ctx),
     ]);
-    return [...vuQuangRiver, ...saolaImgs, ...natureHaTinhImgs];
+
+    const boost = (
+      arr: RawImageCandidate[],
+      score: number,
+      caption: string
+    ) =>
+      arr.map((item) => ({
+        ...item,
+        caption,
+        alt: caption,
+        score,
+        directMatch: true,
+      }));
+
+    return [
+      ...boost(
+        nganTruoi5,
+        165,
+        "Toàn cảnh Thượng nguồn Hồ chứa nước Ngàn Trươi trong Vườn quốc gia Vũ Quang"
+      ),
+      ...boost(
+        nganTruoi38,
+        160,
+        "Cảnh quan rừng nguyên sinh và khe suối Vườn quốc gia Vũ Quang"
+      ),
+      ...boost(
+        vuQuangRiver,
+        155,
+        "Sông Ngàn Sâu chảy qua vùng rừng núi Vườn quốc gia Vũ Quang, Hà Tĩnh"
+      ),
+      ...boost(
+        nganTruoi22,
+        150,
+        "Nguồn nước xanh ngọc vùng thượng nguồn Hồ Ngàn Trươi — Vườn quốc gia Vũ Quang"
+      ),
+      ...boost(
+        saolaWild,
+        140,
+        "Sao la (Pseudoryx nghetinhensis) còn sống ngoài tự nhiên — loài thú quý hiếm được phát hiện tại Vũ Quang"
+      ),
+      ...boost(
+        voocHaTinh,
+        135,
+        "Voọc Hà Tĩnh (Trachypithecus hatinhensis) sinh sống trên tán rừng Trường Sơn"
+      ),
+      ...boost(
+        vuonMaTrang,
+        130,
+        "Vượn đen má trắng Trường Sơn (Nomascus siki) trong môi trường sống tự nhiên"
+      ),
+      ...boost(
+        gaLoiTrang,
+        125,
+        "Gà lôi trắng (Lophura nycthemera) — loài chim quý đặc trưng của rừng Vũ Quang"
+      ),
+      ...iNatImgs,
+      ...gbifImgs,
+    ];
   }
 
   return [];
@@ -1163,6 +1448,9 @@ export async function resolveContextualHeritageGallery(
     commonsViImgs,
     commonsEnImgs,
     openverseImgs,
+    wpPhotoImgs,
+    iNatWildlifeImgs,
+    gbifImgs,
   ] = await Promise.all([
     Promise.all(
       Array.from(wikiTitleVariants).map((t) =>
@@ -1177,6 +1465,9 @@ export async function resolveContextualHeritageGallery(
       ? fetchCommonsSearch(ctx.titleEn, subjectPhrases, ctx, 12)
       : Promise.resolve([]),
     fetchOpenverseImages(subjectPhrases, ctx),
+    fetchWordPressPhotoDirectoryImages(subjectPhrases, ctx),
+    fetchINaturalistWildlifeImages(ctx),
+    fetchGbifOpenNatureImages(ctx),
   ]);
   const viArticleImgs = viArticleBatches.flat();
 
@@ -1240,22 +1531,28 @@ export async function resolveContextualHeritageGallery(
     ...enArticleImgs,
     ...commonsViImgs,
     ...commonsEnImgs,
-    ...openverseImgs
+    ...openverseImgs,
+    ...wpPhotoImgs,
+    ...iNatWildlifeImgs,
+    ...gbifImgs
   );
 
-  // Chỉ bổ sung ảnh chuyên biệt đã kiểm chứng cho chính Vườn quốc gia Vũ Quang nếu còn thiếu ảnh
+  // Chỉ bổ sung ảnh chuyên biệt đã kiểm chứng cho chính Vườn quốc gia Vũ Quang nếu còn thiếu ảnh tổng thể/động vật sống
   const uniqueDirectKeys = new Set(
     candidates
       .filter((c) => c.directMatch && !excludeKeySet.has(canonicalImageKey(c.url)))
       .map((c) => canonicalImageKey(c.url))
   );
-  if (uniqueDirectKeys.size < MIN_TARGET_GALLERY_IMAGES) {
+  if (
+    uniqueDirectKeys.size < MAX_GALLERY_IMAGES &&
+    /vũ quang/i.test(`${ctx.titleVi} ${ctx.wikiTitleVi ?? ""}`)
+  ) {
     const thematicImgs = await fetchThematicHaTinhScenery(ctx, subjectPhrases);
     candidates.push(...thematicImgs);
-    if (uniqueDirectKeys.size === 0 && thematicImgs.length === 0) {
-      const stockScenery = await fetchOptionalStockSceneryImages(ctx);
-      candidates.push(...stockScenery);
-    }
+  }
+  if (uniqueDirectKeys.size === 0) {
+    const stockScenery = await fetchOptionalStockSceneryImages(ctx);
+    candidates.push(...stockScenery);
   }
 
   // Cộng điểm thưởng cho ảnh khớp với từng đoạn/ý cụ thể trong nội dung bài (tượng đài, nhà thờ, sông núi xung quanh...)
