@@ -29,7 +29,10 @@ import { resolveOfficialSourceUrl } from "@/data/officialSources";
 const WIKI_DISCOVERY_CATEGORIES = [
   "Thể loại:Di tích tại Hà Tĩnh",
   "Thể loại:Du lịch Hà Tĩnh",
-  "Thể loại:Địa danh tại Hà Tĩnh",
+  "Thể loại:Chùa tại Hà Tĩnh",
+  "Thể loại:Đền tại Hà Tĩnh",
+  "Thể loại:Núi tại Hà Tĩnh",
+  "Thể loại:Sông tại Hà Tĩnh",
   "Thể loại:Người Hà Tĩnh",
 ];
 
@@ -42,6 +45,7 @@ const WIKI_DISCOVERY_SEARCHES = [
   "đền chùa cổ Hà Tĩnh",
   "núi sông hồ thác Hà Tĩnh",
   "anh hùng liệt sĩ quê Hà Tĩnh",
+  "danh nhân văn hóa Hà Tĩnh",
 ];
 
 const HA_TINH_DISTRICT_COORDS: Array<{
@@ -106,6 +110,10 @@ export function isExcludedTopicTitleOrText(title: string, text: string): boolean
   const titleLower = title.trim().toLowerCase();
   const combinedLower = `${titleLower} ${text.toLowerCase()}`;
 
+  if (titleLower.includes(":")) {
+    return true;
+  }
+
   if (
     /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|làng|thôn|trường|báo|tạp chí|đài|giáo phận|giáo xứ|giáo hạt|tổng giáo phận|nhà thờ chính tòa|nhà thờ giáo xứ|bệnh viện|công an|ủy ban|ubnd|câu lạc bộ|bóng đá|danh sách|bản mẫu|thể loại|hệ thống|công ty|tập đoàn|ngân hàng|sân bay|cảng|quốc lộ|tỉnh lộ|đại hội|bầu cử)\b/i.test(
       titleLower
@@ -136,8 +144,16 @@ export function isExcludedTopicTitleOrText(title: string, text: string): boolean
   }
 
   if (
-    /(trường thpt|trường thcs|trường tiểu học|đại học|cao đẳng|giáo phận|giáo xứ|tạp chí|tờ báo|phát thanh|truyền hình|công ty|xí nghiệp|nhà máy|khu công nghiệp|khu kinh tế|bệnh viện|ngân hàng|câu lạc bộ)/i.test(
+    /(trường thpt|trường thcs|trường tiểu học|đại học|cao đẳng|giáo phận|giáo xứ|tạp chí|tờ báo|phát thanh|truyền hình|công ty|xí nghiệp|nhà máy|khu công nghiệp|khu kinh tế|bệnh viện|ngân hàng|câu lạc bộ|cầu thủ bóng đá|hoa hậu|á hậu|tuyển thủ|vận động viên|huấn luyện viên|diễn viên hài|người mẫu)/i.test(
       titleLower
+    )
+  ) {
+    return true;
+  }
+
+  if (
+    /\b(cầu thủ bóng đá|hoa hậu hoàn vũ|hoa hậu việt nam|á hậu|ca sĩ nhạc trẻ|rapper|streamer|youtuber|tiktoker)\b/i.test(
+      combinedLower
     )
   ) {
     return true;
@@ -166,7 +182,7 @@ export function isStrictHaTinhHeritageArticle(
   }
 
   const positiveDomainSignals =
-    /(danh lam thắng cảnh|thắng cảnh|địa điểm du lịch|khu du lịch|điểm du lịch|du lịch sinh thái|suối nước nóng|khu nghỉ dưỡng|làng du lịch|di tích lịch sử|di tích quốc gia|di tích văn hóa|di sản|chùa |đền |miếu |lăng |mộ |từ đường|khu lưu niệm|khu tưởng niệm|thành cổ|căn cứ|tượng đài|mộc bản|núi |đỉnh |bãi biển|bãi tắm|biển |vườn quốc gia|khu bảo tồn|hồ |thác |suối |đèo |cửa biển|danh nhân|đại thi hào|đại danh y|nhà thơ|nhà văn|nhà cách mạng|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|sĩ phu|chí sĩ|nhà khoa học|tiến sĩ|trạng nguyên|tướng lĩnh)/i;
+    /(danh lam thắng cảnh|thắng cảnh|địa điểm du lịch|khu du lịch|điểm du lịch|du lịch sinh thái|suối nước nóng|khu nghỉ dưỡng|làng du lịch|di tích lịch sử|di tích quốc gia|di tích văn hóa|di chỉ|di sản|chùa |đền |miếu |lăng |mộ |từ đường|khu lưu niệm|khu tưởng niệm|thành cổ|căn cứ|tượng đài|mộc bản|núi |đỉnh |bãi biển|bãi tắm|biển |vườn quốc gia|khu bảo tồn|hồ |sông |thác |suối |đèo |cửa biển|danh nhân|đại thi hào|đại danh y|nhà thơ|nhà văn|nhà cách mạng|nhà yêu nước|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|sĩ phu|chí sĩ|nhà khoa học|nhà toán học|họa sĩ|giáo sư|tiến sĩ|trạng nguyên|tướng lĩnh|nghĩa quân)/i;
 
   return positiveDomainSignals.test(combined);
 }
@@ -241,7 +257,7 @@ export function inferCategoryFromText(
 ): HeritageCategory {
   const combined = `${title} ${extract}`.toLowerCase();
   if (
-    /(đại thi hào|đại danh y|chí sĩ|nhà cách mạng|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|nhà thơ|nhà văn|nhà khoa học|sĩ phu|sinh năm|mất năm|tướng quân|danh nhân)/i.test(
+    /(đại thi hào|đại danh y|chí sĩ|nhà cách mạng|nhà yêu nước|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|nhà thơ|nhà văn|nhà khoa học|nhà toán học|họa sĩ|giáo sư|sĩ phu|sinh năm|mất năm|tướng quân|danh thần|danh nhân)/i.test(
       combined
     )
   ) {
@@ -410,6 +426,7 @@ export async function purgeHeritageItemsWithReferences(
 async function discoverLiveWikiCandidates(
   existingSlugs: Set<string>,
   existingTitlesLower: Set<string>,
+  existingCanonicalKeys: Set<string>,
   desiredCount: number
 ): Promise<Array<{ slug: string; wikiTitleVi: string; snippet: string }>> {
   const candidates: Array<{ slug: string; wikiTitleVi: string; snippet: string }> =
@@ -418,13 +435,16 @@ async function discoverLiveWikiCandidates(
 
   const tryPush = (title: string, snippet = "") => {
     const cleanTitle = title.trim();
+    if (!cleanTitle || cleanTitle.includes(":")) return;
     const titleLower = cleanTitle.toLowerCase();
     const slug = toSlug(cleanTitle);
+    const canonicalKey = extractCanonicalHeritageKey(cleanTitle);
     if (
       !slug ||
       existingSlugs.has(slug) ||
       existingTitlesLower.has(titleLower) ||
-      seenCandidateSlugs.has(slug)
+      seenCandidateSlugs.has(slug) ||
+      (canonicalKey.length >= 5 && existingCanonicalKeys.has(canonicalKey))
     ) {
       return;
     }
@@ -438,9 +458,14 @@ async function discoverLiveWikiCandidates(
   const slotIndex = Math.floor(Date.now() / (1000 * 60));
   const categoryTitle =
     WIKI_DISCOVERY_CATEGORIES[slotIndex % WIKI_DISCOVERY_CATEGORIES.length];
+  const secondaryCategoryTitle =
+    WIKI_DISCOVERY_CATEGORIES[
+      (slotIndex + 3) % (WIKI_DISCOVERY_CATEGORIES.length - 1)
+    ];
   const searchKeyword =
     WIKI_DISCOVERY_SEARCHES[slotIndex % WIKI_DISCOVERY_SEARCHES.length];
   const searchOffset = ((Math.floor(slotIndex / 7) % 3) * 15).toString();
+  const cmdir = slotIndex % 2 === 0 ? "ascending" : "descending";
 
   const catParams = new URLSearchParams({
     action: "query",
@@ -448,7 +473,18 @@ async function discoverLiveWikiCandidates(
     list: "categorymembers",
     cmtitle: categoryTitle,
     cmtype: "page",
-    cmlimit: "40",
+    cmlimit: "100",
+    cmsort: "sortkey",
+    cmdir,
+  });
+
+  const secondaryCatParams = new URLSearchParams({
+    action: "query",
+    format: "json",
+    list: "categorymembers",
+    cmtitle: secondaryCategoryTitle,
+    cmtype: "page",
+    cmlimit: "60",
   });
 
   const searchParams = new URLSearchParams({
@@ -456,28 +492,45 @@ async function discoverLiveWikiCandidates(
     format: "json",
     list: "search",
     srsearch: searchKeyword,
-    srlimit: "15",
+    srlimit: "20",
     sroffset: searchOffset,
   });
 
-  const [catRes, searchRes] = await Promise.all([
+  const wikiHeaders = {
+    "User-Agent":
+      "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
+  };
+
+  const [catRes, secCatRes, searchRes] = await Promise.all([
     fetch(`https://vi.wikipedia.org/w/api.php?${catParams.toString()}`, {
-      headers: {
-        "User-Agent":
-          "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
-      },
-      signal: AbortSignal.timeout(2800),
+      headers: wikiHeaders,
+      signal: AbortSignal.timeout(3000),
+      cache: "no-store",
+    }).catch(() => null),
+    fetch(`https://vi.wikipedia.org/w/api.php?${secondaryCatParams.toString()}`, {
+      headers: wikiHeaders,
+      signal: AbortSignal.timeout(3000),
       cache: "no-store",
     }).catch(() => null),
     fetch(`https://vi.wikipedia.org/w/api.php?${searchParams.toString()}`, {
-      headers: {
-        "User-Agent":
-          "HaTinhHeritageApp/1.0 (https://github.com/NgocHai8826/ha-tinh-heritage)",
-      },
-      signal: AbortSignal.timeout(2800),
+      headers: wikiHeaders,
+      signal: AbortSignal.timeout(3000),
       cache: "no-store",
     }).catch(() => null),
   ]);
+
+  if (secCatRes?.ok) {
+    try {
+      const secData = (await secCatRes.json()) as {
+        query?: { categorymembers?: Array<{ title: string }> };
+      };
+      for (const m of secData.query?.categorymembers ?? []) {
+        tryPush(m.title);
+      }
+    } catch {
+      // ignore malformed JSON
+    }
+  }
 
   if (catRes?.ok) {
     try {
@@ -954,26 +1007,13 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       .filter(Boolean)
   );
 
-  // Ưu tiên hàng đầu: sửa các bài đang có 0 ảnh (trừ bài đã khóa/chỉnh sửa thủ công)
-  const zeroImageItems = await HeritageItem.find({
-    hasManualImageOverride: { $ne: true },
-    $or: [
-      { imageUrl: "" },
-      { imageUrl: { $exists: false } },
-      { gallery: { $size: 0 } },
-    ],
-  })
-    .sort({ lastSyncedAt: 1 })
-    .limit(limit);
-
-  const rawCandidates =
-    zeroImageItems.length > 0
-      ? []
-      : await discoverLiveWikiCandidates(
-          existingSlugs,
-          existingTitlesLower,
-          limit * 3
-        );
+  // Luôn ưu tiên quét và phát hiện bài mới (không để các bài chờ xác minh ảnh chặn đứng việc quét bài mới)
+  const rawCandidates = await discoverLiveWikiCandidates(
+    existingSlugs,
+    existingTitlesLower,
+    existingCanonicalKeys,
+    Math.max(limit * 6, 12)
+  );
 
   let savedNewCount = 0;
 
@@ -1153,19 +1193,17 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
 
   if (savedNewCount === 0) {
     mode = "refresh";
-    // Ưu tiên tuyệt đối bài 0 ảnh trước, sau đó mới tới bài thiếu ảnh (< 4 ảnh) và bài cũ nhất
-    const underFilled =
-      zeroImageItems.length > 0
-        ? zeroImageItems
-        : await HeritageItem.find({
-            $or: [
-              { imageUrl: "" },
-              { gallery: { $exists: false } },
-              { "gallery.3": { $exists: false } },
-            ],
-          })
-            .sort({ lastSyncedAt: 1 })
-            .limit(limit);
+    // Nếu không tìm thấy bài mới trong lượt này, làm mới các bài cũ nhất hoặc chưa có ảnh
+    const underFilled = await HeritageItem.find({
+      hasManualImageOverride: { $ne: true },
+      $or: [
+        { imageUrl: "" },
+        { gallery: { $exists: false } },
+        { "gallery.3": { $exists: false } },
+      ],
+    })
+      .sort({ lastSyncedAt: 1 })
+      .limit(limit);
 
     const oldestItems =
       underFilled.length > 0

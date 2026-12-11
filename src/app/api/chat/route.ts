@@ -202,7 +202,7 @@ export async function POST(req: NextRequest) {
 - Mô tả (VI): ${h.description.vi}
 - Lịch sử (VI): ${h.history.vi}
 - Điểm nổi bật: ${h.highlights.vi.join("; ")}
-- Nguồn tham khảo: ${resolveOfficialSourceUrl(h.slug, h.wikiSourceUrl) || "Cổng tư liệu Di sản Hà Tĩnh"}
+- Nguồn tham khảo: ${resolveOfficialSourceUrl(h.slug, h.wikiSourceUrl, h.title?.vi) || "Cổng tư liệu Di sản Hà Tĩnh"}
 - English Summary: ${h.summary.en}`
       )
       .join("\n\n");

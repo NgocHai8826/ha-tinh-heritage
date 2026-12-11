@@ -146,26 +146,45 @@ export const OFFICIAL_HERITAGE_SOURCE_MAP: Record<string, OfficialSourceInfo> = 
   },
 };
 
+function detectPublisherName(url: string): string {
+  const lower = url.toLowerCase();
+  if (lower.includes("baohatinh.vn")) return "Báo Hà Tĩnh";
+  if (lower.includes("hatinh.gov.vn")) return "Cổng TTĐT tỉnh Hà Tĩnh";
+  if (lower.includes("nhandan.vn")) return "Báo Nhân Dân";
+  if (lower.includes("vnanet.vn")) return "Thông tấn xã Việt Nam";
+  if (lower.includes("baotanglichsu.vn")) return "Bảo tàng Lịch sử Quốc gia";
+  if (lower.includes("vnexpress.net")) return "Báo VnExpress";
+  return "Tư liệu chính thống";
+}
+
 export function resolveOfficialSourceInfo(
   slug: string,
-  fallbackUrl?: string | null
+  fallbackUrl?: string | null,
+  titleVi?: string | null
 ): OfficialSourceInfo | null {
   const mapped = OFFICIAL_HERITAGE_SOURCE_MAP[slug];
   if (mapped) return mapped;
   const trimmed = String(fallbackUrl || "").trim();
-  if (!trimmed || /wikipedia\.org/i.test(trimmed)) {
-    return null;
+  if (!trimmed || /wikipedia\.org|wikimedia\.org/i.test(trimmed)) {
+    const queryText = (titleVi || slug.replace(/-/g, " ")).trim();
+    if (!queryText) return null;
+    return {
+      url: `https://baohatinh.vn/tim-kiem.html?q=${encodeURIComponent(queryText)}`,
+      publisherName: "Báo Hà Tĩnh",
+      title: `Tra cứu tư liệu ${queryText} trên Báo Hà Tĩnh`,
+    };
   }
   return {
     url: trimmed,
-    publisherName: "Tư liệu chính thống",
-    title: "Trang tư liệu tham khảo",
+    publisherName: detectPublisherName(trimmed),
+    title: titleVi ? `Bài viết tư liệu về ${titleVi}` : "Trang tư liệu tham khảo",
   };
 }
 
 export function resolveOfficialSourceUrl(
   slug: string,
-  fallbackUrl?: string | null
+  fallbackUrl?: string | null,
+  titleVi?: string | null
 ): string {
-  return resolveOfficialSourceInfo(slug, fallbackUrl)?.url || "";
+  return resolveOfficialSourceInfo(slug, fallbackUrl, titleVi)?.url || "";
 }

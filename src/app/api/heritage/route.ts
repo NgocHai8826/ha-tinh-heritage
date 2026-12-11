@@ -41,7 +41,12 @@ export async function GET(req: NextRequest) {
         return {
           ...item,
           _id: String(item._id),
-          wikiSourceUrl: resolveOfficialSourceUrl(item.slug, item.wikiSourceUrl) || item.wikiSourceUrl,
+          wikiSourceUrl:
+            resolveOfficialSourceUrl(
+              item.slug,
+              item.wikiSourceUrl,
+              item.title?.vi
+            ) || item.wikiSourceUrl,
           imageUrl: publicImg.imageUrl,
           imageAttribution: publicImg.imageAttribution,
           gallery: publicImg.gallery,

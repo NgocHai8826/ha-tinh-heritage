@@ -55,7 +55,12 @@ async function loadInitialData(): Promise<{
         imageUrl: publicImg.imageUrl,
         imageAttribution: publicImg.imageAttribution,
         gallery: publicImg.gallery,
-        wikiSourceUrl: resolveOfficialSourceUrl(item.slug, item.wikiSourceUrl) || item.wikiSourceUrl,
+        wikiSourceUrl:
+          resolveOfficialSourceUrl(
+            item.slug,
+            item.wikiSourceUrl,
+            item.title?.vi
+          ) || item.wikiSourceUrl,
         location: item.location,
       };
     });

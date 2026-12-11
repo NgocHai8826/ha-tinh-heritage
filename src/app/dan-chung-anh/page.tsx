@@ -232,7 +232,8 @@ export default async function ImageEvidencePage({
               {(() => {
                 const sourceInfo = resolveOfficialSourceInfo(
                   item.slug,
-                  item.wikiSourceUrl
+                  item.wikiSourceUrl,
+                  item.title?.vi
                 );
                 if (!sourceInfo) return null;
                 return (

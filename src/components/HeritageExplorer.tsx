@@ -565,7 +565,8 @@ export function HeritageExplorer({
                   {(() => {
                     const sourceInfo = resolveOfficialSourceInfo(
                       selected.slug,
-                      selected.wikiSourceUrl
+                      selected.wikiSourceUrl,
+                      selected.title?.vi
                     );
                     if (!sourceInfo) return null;
                     return (
