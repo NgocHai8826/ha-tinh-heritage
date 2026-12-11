@@ -144,7 +144,7 @@ export function isExcludedTopicTitleOrText(title: string, text: string): boolean
   }
 
   if (
-    /(trường thpt|trường thcs|trường tiểu học|đại học|cao đẳng|giáo phận|giáo xứ|tạp chí|tờ báo|phát thanh|truyền hình|công ty|xí nghiệp|nhà máy|khu công nghiệp|khu kinh tế|bệnh viện|ngân hàng|câu lạc bộ|cầu thủ bóng đá|hoa hậu|á hậu|tuyển thủ|vận động viên|huấn luyện viên|diễn viên hài|người mẫu)/i.test(
+    /(trường thpt|trường thcs|trường tiểu học|đại học|cao đẳng|giáo phận|giáo xứ|tạp chí|tờ báo|phát thanh|truyền hình|công ty|xí nghiệp|nhà máy|khu công nghiệp|khu kinh tế|bệnh viện|ngân hàng|câu lạc bộ|cầu thủ bóng đá|hoa hậu|á hậu|tuyển thủ|vận động viên|huấn luyện viên|diễn viên hài|người mẫu|\(chính khách\)|\(chính trị gia\)|\(cầu thủ)/i.test(
       titleLower
     )
   ) {
@@ -1017,10 +1017,16 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
 
   let savedNewCount = 0;
 
-  for (const candidate of rawCandidates) {
-    if (savedNewCount >= limit || Date.now() - startedAt > 20000) break;
+  // Tải song song tối đa 6 bài ứng viên đầu tiên để lọc nhanh trong 1–2 giây, tránh hết timeout 20s
+  const prefetched = await Promise.all(
+    rawCandidates.slice(0, 8).map(async (candidate) => ({
+      candidate,
+      viWiki: await fetchWikipediaExtract("vi", candidate.wikiTitleVi),
+    }))
+  );
 
-    const viWiki = await fetchWikipediaExtract("vi", candidate.wikiTitleVi);
+  for (const { candidate, viWiki } of prefetched) {
+    if (savedNewCount >= limit || Date.now() - startedAt > 20000) break;
     if (!viWiki?.extract) continue;
 
     if (!isStrictHaTinhHeritageArticle(viWiki.title, viWiki.extract)) {
