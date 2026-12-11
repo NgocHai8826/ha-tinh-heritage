@@ -14,7 +14,6 @@ import {
   UserCheck,
   Menu,
   X,
-  ShieldCheck,
   ImagePlus,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
@@ -25,7 +24,6 @@ const NAV_ITEMS = [
   { href: "/vi-giam", label: "Dân ca Ví, Giặm", icon: Music },
   { href: "/quiz", label: "Quiz AI", icon: Trophy },
   { href: "/tro-ly-ai", label: "Trợ lý Di sản", icon: MessageCircleHeart },
-  { href: "/nguon-tu-lieu-ban-quyen", label: "Bản quyền ảnh", icon: ShieldCheck },
 ];
 
 export function Navbar() {

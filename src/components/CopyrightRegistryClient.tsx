@@ -227,17 +227,13 @@ export function CopyrightRegistryClient({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 border-t border-[#F5C767]/20 pt-2.5 text-xs">
-                  {item.originalUrl && (
-                    <a
-                      href={item.originalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
-                    >
-                      Ảnh gốc
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  )}
+                  <Link
+                    href={`/dan-chung-anh?slug=${encodeURIComponent(item.slug)}&url=${encodeURIComponent(item.url)}`}
+                    className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
+                  >
+                    Ảnh gốc &amp; dẫn chứng
+                    <ExternalLink className="h-3 w-3" />
+                  </Link>
                   {item.licenseUrl && (
                     <a
                       href={item.licenseUrl}

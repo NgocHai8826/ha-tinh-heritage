@@ -130,7 +130,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch_(H%C3%A0_T%C4%A9nh)",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch",
     coordinates: [105.7885, 18.5142],
   },
   {
@@ -373,7 +373,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         source: "Wikipedia Tiếng Việt",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Bi%E1%BB%83n_Thi%C3%AAn_C%E1%BA%A7m",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/B%C3%A3i_bi%E1%BB%83n_Thi%C3%AAn_C%E1%BA%A7m",
     coordinates: [106.1061, 18.2583],
   },
   {
@@ -641,7 +641,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (Public Domain)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Th%C3%A0nh_c%E1%BB%95_H%C3%A0_T%C4%A9nh",
+    wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%C3%A0_T%C4%A9nh_(th%C3%A0nh_ph%E1%BB%91)",
     coordinates: [105.9014, 18.3428],
   },
 ];

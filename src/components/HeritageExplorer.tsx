@@ -75,6 +75,15 @@ const CATEGORY_LABELS: Record<string, string> = {
   festival: "Lễ hội",
 };
 
+function toWikimediaThumbFallback(src: string): string {
+  const m = src.match(
+    /^https:\/\/upload\.wikimedia\.org\/wikipedia\/(commons|vi|en)\/([^/]+\/[^/]+)\/([^/?#]+)$/i
+  );
+  if (!m) return "";
+  const [, proj, hashPath, file] = m;
+  return `https://thumb.wikimedia.org/wikipedia/${proj}/thumb/${hashPath}/${file}/960px-${file}`;
+}
+
 function HeritageThumb({
   src,
   alt,
@@ -86,9 +95,10 @@ function HeritageThumb({
   district: string;
   category?: string;
 }) {
+  const [attemptSrc, setAttemptSrc] = useState(src);
   const [failed, setFailed] = useState(false);
 
-  if (!src || failed) {
+  if (!attemptSrc || failed) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#3B140C] via-[#5A1D12] to-[#240E09] p-4 text-center text-[#F5C767]">
         <Landmark className="h-10 w-10 opacity-85" />
@@ -102,12 +112,19 @@ function HeritageThumb({
 
   return (
     <Image
-      src={src}
+      src={attemptSrc}
       alt={alt}
       fill
       unoptimized
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => {
+        const fallback = toWikimediaThumbFallback(attemptSrc);
+        if (fallback && fallback !== attemptSrc) {
+          setAttemptSrc(fallback);
+        } else {
+          setFailed(true);
+        }
+      }}
       className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
         category === "celebrity" ? "object-top" : "object-center"
       }`}
@@ -517,32 +534,24 @@ export function HeritageExplorer({
                           {selectedPhotos[activePhotoIdx]?.source ||
                             "Tư liệu mở"}
                         </span>
-                        {selectedPhotos[activePhotoIdx]?.originalUrl && (
-                          <a
-                            href={selectedPhotos[activePhotoIdx].originalUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#F5C767] hover:underline"
-                          >
-                            Ảnh gốc <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
+                        <Link
+                          href={`/dan-chung-anh?slug=${encodeURIComponent(
+                            selected.slug
+                          )}&idx=${activePhotoIdx}`}
+                          className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
+                        >
+                          Xem ảnh gốc &amp; dẫn chứng <ExternalLink className="h-3 w-3" />
+                        </Link>
                         {selectedPhotos[activePhotoIdx]?.licenseUrl && (
                           <a
                             href={selectedPhotos[activePhotoIdx].licenseUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#F5C767] hover:underline"
+                            className="inline-flex items-center gap-1 text-[#E5D7C6] hover:text-[#F5C767] hover:underline"
                           >
                             Giấy phép <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
-                        <Link
-                          href="/nguon-tu-lieu-ban-quyen"
-                          className="text-[#E5D7C6]/85 underline hover:text-[#F5C767]"
-                        >
-                          Trang bản quyền
-                        </Link>
                       </div>
                     </>
                   ) : (

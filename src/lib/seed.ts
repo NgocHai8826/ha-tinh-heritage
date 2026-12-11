@@ -140,7 +140,7 @@ async function runSeed(): Promise<void> {
     { $set: { category: "relic" } }
   ).catch(() => undefined);
 
-  // Đồng bộ tiêu đề, danh mục và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
+  // Đồng bộ tiêu đề, danh mục, link dẫn chứng và mô tả vị trí/cảnh quan từ bộ dữ liệu seed chuẩn hóa
   // (không ghi đè thư viện ảnh nếu quản trị viên đã chỉnh sửa thủ công)
   await HeritageItem.bulkWrite(
     SEED_HERITAGE_ITEMS.map((item) => ({
@@ -153,6 +153,7 @@ async function runSeed(): Promise<void> {
             description: item.description,
             history: item.history,
             highlights: item.highlights,
+            wikiSourceUrl: item.wikiSourceUrl,
           },
         },
       },
@@ -160,7 +161,18 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Làm sạch riêng bài Hồ Kẻ Gỗ nếu vẫn còn ảnh sai địa danh cũ (Hồ Tàu Voi / Pelodiscus / Hoành Sơn)
+  // Sửa các wikiSourceUrl cũ trỏ tới trang định hướng hoặc không tồn tại trên Wikipedia Tiếng Việt
+  await HeritageItem.updateOne(
+    { slug: "chua-chan-tien-loc-ha" },
+    {
+      $set: {
+        wikiSourceUrl:
+          "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Ch%C3%A2n_Ti%C3%AAn_(H%C3%A0_T%C4%A9nh)",
+      },
+    }
+  ).catch(() => undefined);
+
+  // Làm sạch riêng bài Hồ Kẻ Gỗ và Nguyễn Thiếp nếu vẫn còn ảnh sai địa danh/nhân vật cũ
   await HeritageItem.updateOne(
     {
       slug: "ho-ke-go",
@@ -174,6 +186,24 @@ async function runSeed(): Promise<void> {
       $set: {
         imageUrl: "",
         imageAttribution: "Chờ tư liệu ảnh được cấp phép cho Hồ Kẻ Gỗ",
+        gallery: [],
+      },
+    }
+  ).catch(() => undefined);
+
+  await HeritageItem.updateOne(
+    {
+      slug: "nguyen-thiep-la-son-phu-tu",
+      hasManualImageOverride: { $ne: true },
+      $or: [
+        { imageUrl: /staticflickr|Michael_Adipo|01410640|01311686|01611365|01611372|0111485/i },
+        { "gallery.url": /staticflickr|Michael_Adipo|01410640|01311686|01611365|01611372|0111485/i },
+      ],
+    },
+    {
+      $set: {
+        imageUrl: "",
+        imageAttribution: "Chờ tư liệu ảnh xác thực cho Nguyễn Thiếp (La Sơn Phu Tử)",
         gallery: [],
       },
     }
