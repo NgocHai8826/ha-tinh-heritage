@@ -165,7 +165,11 @@ export function resolveOfficialSourceInfo(
   const mapped = OFFICIAL_HERITAGE_SOURCE_MAP[slug];
   if (mapped) return mapped;
   const trimmed = String(fallbackUrl || "").trim();
-  if (!trimmed || /wikipedia\.org|wikimedia\.org/i.test(trimmed)) {
+  if (
+    !trimmed ||
+    /wikipedia\.org|wikimedia\.org/i.test(trimmed) ||
+    (titleVi && /baohatinh\.vn\/tim-kiem\.html\?q=/i.test(trimmed))
+  ) {
     const queryText = (titleVi || slug.replace(/-/g, " ")).trim();
     if (!queryText) return null;
     return {

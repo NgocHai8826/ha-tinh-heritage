@@ -1163,7 +1163,9 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
           imageAttribution:
             coverImage?.attribution ?? "Wikimedia Commons / Wikipedia",
           gallery,
-          wikiSourceUrl: resolveOfficialSourceUrl(candidate.slug, viWiki.url) || viWiki.url,
+          wikiSourceUrl:
+            resolveOfficialSourceUrl(candidate.slug, viWiki.url, title.vi) ||
+            viWiki.url,
           location: {
             type: "Point",
             coordinates: resolvedCoords,
@@ -1283,7 +1285,11 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         }
       }
 
-      const curatedSource = resolveOfficialSourceUrl(item.slug, viWiki?.url);
+      const curatedSource = resolveOfficialSourceUrl(
+        item.slug,
+        viWiki?.url,
+        item.title?.vi
+      );
       if (curatedSource) {
         item.wikiSourceUrl = curatedSource;
       } else if (viWiki?.url) {
