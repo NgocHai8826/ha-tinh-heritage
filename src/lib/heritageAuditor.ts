@@ -21,6 +21,7 @@ import {
   isStrictHaTinhHeritageArticle,
   purgeHeritageItemsWithReferences,
 } from "@/lib/wikiScraper";
+import { resolveOfficialSourceUrl } from "@/data/officialSources";
 
 export interface DuplicateMergeSummary {
   keptSlug: string;
@@ -442,7 +443,10 @@ export async function runFullHeritageAudit(
       item.imageUrl = newGallery[0]?.url ?? "";
       item.imageAttribution =
         newGallery[0]?.attribution ?? "Wikimedia Commons (Open License)";
-      if (viWiki?.url) {
+      const curatedSource = resolveOfficialSourceUrl(item.slug, viWiki?.url);
+      if (curatedSource) {
+        item.wikiSourceUrl = curatedSource;
+      } else if (viWiki?.url) {
         item.wikiSourceUrl = viWiki.url;
       }
       item.lastSyncedAt = new Date();

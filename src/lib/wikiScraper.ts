@@ -20,6 +20,7 @@ import {
   extractLicenseFromAttribution,
   isImagePubliclyPublishable,
 } from "@/lib/imageLicense";
+import { resolveOfficialSourceUrl } from "@/data/officialSources";
 
 /**
  * Các chuyên mục & truy vấn gốc trên Wikipedia Tiếng Việt dùng để
@@ -1116,7 +1117,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
           imageAttribution:
             coverImage?.attribution ?? "Wikimedia Commons / Wikipedia",
           gallery,
-          wikiSourceUrl: viWiki.url,
+          wikiSourceUrl: resolveOfficialSourceUrl(candidate.slug, viWiki.url) || viWiki.url,
           location: {
             type: "Point",
             coordinates: resolvedCoords,
@@ -1238,7 +1239,10 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         }
       }
 
-      if (viWiki?.url) {
+      const curatedSource = resolveOfficialSourceUrl(item.slug, viWiki?.url);
+      if (curatedSource) {
+        item.wikiSourceUrl = curatedSource;
+      } else if (viWiki?.url) {
         item.wikiSourceUrl = viWiki.url;
       }
 

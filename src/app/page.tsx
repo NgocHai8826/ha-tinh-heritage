@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { ensureDatabaseSeeded } from "@/lib/seed";
 import { serializePublicHeritageImages } from "@/lib/imageLicense";
+import { resolveOfficialSourceUrl } from "@/data/officialSources";
 import HeritageItem from "@/models/HeritageItem";
 import ViGiamSong from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
@@ -54,7 +55,7 @@ async function loadInitialData(): Promise<{
         imageUrl: publicImg.imageUrl,
         imageAttribution: publicImg.imageAttribution,
         gallery: publicImg.gallery,
-        wikiSourceUrl: item.wikiSourceUrl,
+        wikiSourceUrl: resolveOfficialSourceUrl(item.slug, item.wikiSourceUrl) || item.wikiSourceUrl,
         location: item.location,
       };
     });

@@ -3,6 +3,7 @@ import { ensureDatabaseSeeded } from "@/lib/seed";
 import HeritageItem, { type IHeritageItem } from "@/models/HeritageItem";
 import ViGiamSong, { type IViGiamSong } from "@/models/ViGiamSong";
 import { streamHeritageGuideChat } from "@/lib/gemini";
+import { resolveOfficialSourceUrl } from "@/data/officialSources";
 
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
@@ -103,7 +104,7 @@ export async function POST(req: NextRequest) {
     const [allHeritages, allSongs] = await Promise.all([
       HeritageItem.find({})
         .select(
-          "title category district era address location summary description history highlights wikiSourceUrl isSeeded"
+          "slug title category district era address location summary description history highlights wikiSourceUrl isSeeded"
         )
         .lean(),
       ViGiamSong.find({})
@@ -115,6 +116,7 @@ export async function POST(req: NextRequest) {
 
     type HeritageLean = Pick<
       IHeritageItem,
+      | "slug"
       | "title"
       | "category"
       | "district"
@@ -200,7 +202,7 @@ export async function POST(req: NextRequest) {
 - Mô tả (VI): ${h.description.vi}
 - Lịch sử (VI): ${h.history.vi}
 - Điểm nổi bật: ${h.highlights.vi.join("; ")}
-- Nguồn tham khảo: ${h.wikiSourceUrl || "Cổng tư liệu Di sản Hà Tĩnh"}
+- Nguồn tham khảo: ${resolveOfficialSourceUrl(h.slug, h.wikiSourceUrl) || "Cổng tư liệu Di sản Hà Tĩnh"}
 - English Summary: ${h.summary.en}`
       )
       .join("\n\n");

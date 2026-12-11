@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureDatabaseSeeded } from "@/lib/seed";
 import { serializePublicHeritageImages } from "@/lib/imageLicense";
+import { resolveOfficialSourceUrl } from "@/data/officialSources";
 import HeritageItem from "@/models/HeritageItem";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,7 @@ export async function GET(req: NextRequest) {
         return {
           ...item,
           _id: String(item._id),
+          wikiSourceUrl: resolveOfficialSourceUrl(item.slug, item.wikiSourceUrl) || item.wikiSourceUrl,
           imageUrl: publicImg.imageUrl,
           imageAttribution: publicImg.imageAttribution,
           gallery: publicImg.gallery,

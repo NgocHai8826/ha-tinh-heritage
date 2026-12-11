@@ -14,6 +14,7 @@ import HeritageItem from "@/models/HeritageItem";
 import { serializePublicHeritageImages } from "@/lib/imageLicense";
 import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
 import { EvidenceImageClient } from "@/components/EvidenceImageClient";
+import { resolveOfficialSourceInfo } from "@/data/officialSources";
 
 export const dynamic = "force-dynamic";
 
@@ -213,17 +214,25 @@ export default async function ImageEvidencePage({
             </dl>
 
             <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#F5C767]/20 pt-4 text-xs">
-              {item.wikiSourceUrl && (
-                <a
-                  href={item.wikiSourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-4 py-2 font-semibold text-[#F8F1E7] hover:brightness-110"
-                >
-                  Trang bài viết dẫn chứng (Wikipedia)
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
+              {(() => {
+                const sourceInfo = resolveOfficialSourceInfo(
+                  item.slug,
+                  item.wikiSourceUrl
+                );
+                if (!sourceInfo) return null;
+                return (
+                  <a
+                    href={sourceInfo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={sourceInfo.title}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-4 py-2 font-semibold text-[#F8F1E7] hover:brightness-110"
+                  >
+                    Nguồn tư liệu chính thống ({sourceInfo.publisherName})
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                );
+              })()}
               <Link
                 href={`/ban-do?focus=${encodeURIComponent(item.slug)}`}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/45 bg-[#1B0905]/75 px-4 py-2 font-semibold text-[#F5C767] hover:bg-[#3B170E]"

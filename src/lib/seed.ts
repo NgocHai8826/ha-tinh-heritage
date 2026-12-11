@@ -15,6 +15,7 @@ import {
   sanitizeStoredHeritageGalleries,
 } from "@/lib/wikiScraper";
 import { deduplicateExistingHeritageItems } from "@/lib/heritageAuditor";
+import { OFFICIAL_HERITAGE_SOURCE_MAP } from "@/data/officialSources";
 
 let seedPromise: Promise<void> | null = null;
 let alreadyChecked = false;
@@ -161,15 +162,19 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Sửa các wikiSourceUrl cũ trỏ tới trang định hướng hoặc không tồn tại trên Wikipedia Tiếng Việt
-  await HeritageItem.updateOne(
-    { slug: "chua-chan-tien-loc-ha" },
-    {
-      $set: {
-        wikiSourceUrl:
-          "https://vi.wikipedia.org/wiki/Ch%C3%B9a_Ch%C3%A2n_Ti%C3%AAn_(H%C3%A0_T%C4%A9nh)",
+  // Đồng bộ toàn bộ liên kết nguồn tư liệu chính thống (ngoài Wikipedia/Wikimedia) cho 27 điểm di sản
+  await HeritageItem.bulkWrite(
+    Object.entries(OFFICIAL_HERITAGE_SOURCE_MAP).map(([slug, info]) => ({
+      updateOne: {
+        filter: { slug },
+        update: {
+          $set: {
+            wikiSourceUrl: info.url,
+          },
+        },
       },
-    }
+    })),
+    { ordered: false }
   ).catch(() => undefined);
 
   // Làm sạch riêng bài Hồ Kẻ Gỗ và Nguyễn Thiếp nếu vẫn còn ảnh sai địa danh/nhân vật cũ

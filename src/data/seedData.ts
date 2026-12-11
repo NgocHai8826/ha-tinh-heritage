@@ -130,7 +130,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng_T%C3%ADch",
+    wikiSourceUrl: "https://nongthonmoi.hatinh.gov.vn/Giai-tri-Thu-gian/Chua-Huong-Tich-2621.html",
     coordinates: [105.7885, 18.5142],
   },
   {
@@ -200,7 +200,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c",
+    wikiSourceUrl: "https://baohatinh.vn/quan-the-khu-di-tich-nga-ba-dong-loc-post250821.html",
     coordinates: [105.7294, 18.4317],
   },
   {
@@ -280,7 +280,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Du",
+    wikiSourceUrl: "https://tiendien.hatinh.gov.vn/vi/bai-viet/khu-di-tich-quoc-gia-dac-biet-nguyen-du-60-nam-gin-giu-toa-sang-gia-tri-di-san",
     coordinates: [105.7642, 18.6756],
   },
   {
@@ -373,7 +373,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         source: "Wikipedia Tiếng Việt",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/B%C3%A3i_bi%E1%BB%83n_Thi%C3%AAn_C%E1%BA%A7m",
+    wikiSourceUrl: "https://baohatinh.vn/cam-nang-du-lich-bien-thien-cam-post308678.html",
     coordinates: [106.1061, 18.2583],
   },
   {
@@ -416,7 +416,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
     imageUrl: "",
     imageAttribution: "Chờ tư liệu ảnh được cấp phép cho Hồ Kẻ Gỗ",
     gallery: [],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%E1%BB%93_K%E1%BA%BB_G%E1%BB%97",
+    wikiSourceUrl: "https://baohatinh.vn/du-ngoan-ho-ke-go-post132530.html",
     coordinates: [105.9469, 18.1489],
   },
   {
@@ -481,7 +481,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/L%C3%AA_H%E1%BB%AFu_Tr%C3%A1c",
+    wikiSourceUrl: "https://baohatinh.vn/kham-pha-quan-the-khu-di-tich-hai-thuong-lan-ong-le-huu-trac-post277928.html",
     coordinates: [105.4517, 18.4986],
   },
   {
@@ -556,7 +556,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_Ph%C3%BA",
+    wikiSourceUrl: "https://chinhsachcuocsong.vnanet.vn/khu-di-tich-tong-bi-thu-tran-phu-dia-chi-do-giao-duc-truyen-thong-cach-mang/36647.html",
     coordinates: [105.6133, 18.5269],
   },
   {
@@ -641,7 +641,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (Public Domain)",
       },
     ],
-    wikiSourceUrl: "https://vi.wikipedia.org/wiki/H%C3%A0_T%C4%A9nh_(th%C3%A0nh_ph%E1%BB%91)",
+    wikiSourceUrl: "https://baohatinh.vn/cho-ngay-khai-hoi-van-mieu-o-ha-tinh-post307758.html",
     coordinates: [105.9014, 18.3428],
   },
 ];
