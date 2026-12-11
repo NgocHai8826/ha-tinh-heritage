@@ -1,3 +1,5 @@
+import { lookupVerifiedPhotoMeta } from "@/data/verifiedPhotoAuthors";
+
 export const IMAGE_LICENSE_TYPES = [
   "CC0",
   "Public Domain",
@@ -452,34 +454,56 @@ export function normalizeImageMetadata(
   index = 0
 ): NormalizedImageMetadata {
   const cleanUrl = (img.url || "").split("?")[0].trim();
+  const verifiedMeta = !img.uploadedManually
+    ? lookupVerifiedPhotoMeta(cleanUrl)
+    : null;
   const classified = extractLicenseFromAttribution(
     img.attribution,
-    img.license,
+    img.license || verifiedMeta?.licenseShort,
     cleanUrl
   );
-  const author =
+  const rawAuthor =
     (img.author || "").trim() ||
     (img.attribution || "")
       .replace(/\([^)]*\)/g, "")
       .replace(/—.*$/, "")
-      .trim() ||
-    "Chưa xác minh";
+      .trim();
+  const isGenericRepoAuthor =
+    !rawAuthor ||
+    /^(Wikimedia Commons|Wikipedia Ti[eế]ng Vi[eệ]t|Wikipedia|Wikimedia Commons \/ Wikipedia|Openverse|Ch[uư]a x[aá]c minh)$/i.test(
+      rawAuthor
+    );
+  const author = !isGenericRepoAuthor
+    ? rawAuthor
+    : verifiedMeta?.author || "Tác giả cộng đồng Wikimedia Commons";
+  const resolvedLicenseClass =
+    !img.uploadedManually &&
+    verifiedMeta?.licenseShort &&
+    classifyLicense(verifiedMeta.licenseShort, cleanUrl).license !== "Unverified"
+      ? classifyLicense(verifiedMeta.licenseShort, cleanUrl)
+      : classified;
   const verified = isImagePubliclyPublishable({
     url: cleanUrl,
     verified: img.verified,
-    license: classified.license,
-    permission: img.permission || classified.permission,
+    license: resolvedLicenseClass.license,
+    permission: img.permission || resolvedLicenseClass.permission,
   });
 
   const resolvedPermission: ImagePermissionStatus = verified
     ? ((img.permission as ImagePermissionStatus | undefined) ??
-        classified.permission)
+        resolvedLicenseClass.permission)
     : "pending-verification";
 
   const verifiedAtStr =
     verified && img.verifiedAt
       ? new Date(img.verifiedAt).toISOString()
       : null;
+
+  const resolvedSource =
+    (img.source || "").trim() ||
+    (cleanUrl.includes("/wikipedia/vi/")
+      ? "Wikipedia Tiếng Việt"
+      : "Wikimedia Commons");
 
   return {
     id: img.id || (img._id ? String(img._id) : `${index}-${cleanUrl.slice(-24)}`),
@@ -491,12 +515,14 @@ export function normalizeImageMetadata(
       (img.description || img.caption || "").trim() || defaultLocationName,
     alt: (img.alt || img.caption || "").trim() || defaultLocationName,
     author,
-    attribution:
-      (img.attribution || "").trim() || `${author} (${classified.license})`,
-    source: (img.source || "").trim() || "Wikimedia Commons",
+    attribution: `${author} (${resolvedLicenseClass.license})`,
+    source: resolvedSource,
     originalUrl: deriveOriginalSourceUrl(cleanUrl, img.originalUrl),
-    license: classified.license,
-    licenseUrl: (img.licenseUrl || "").trim() || classified.licenseUrl,
+    license: resolvedLicenseClass.license,
+    licenseUrl:
+      (img.licenseUrl || "").trim() ||
+      verifiedMeta?.licenseUrl ||
+      resolvedLicenseClass.licenseUrl,
     permission: resolvedPermission,
     verified,
     verifiedAt: verifiedAtStr,

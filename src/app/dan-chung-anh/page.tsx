@@ -145,8 +145,11 @@ export default async function ImageEvidencePage({
           <div className="giay-do-surface rounded-2xl p-6">
             <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[#F5C767]">
               <FileCheck2 className="h-5 w-5" />
-              Thông tin đối chiếu dẫn chứng &amp; nguồn gốc
+              Thông tin bản quyền &amp; nguồn gốc hình ảnh
             </h2>
+            <p className="mt-1 text-xs text-[#E5D7C6]/85">
+              Hình ảnh minh họa được sử dụng từ kho ảnh mở công cộng theo đúng điều khoản giấy phép.
+            </p>
 
             <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
               <div className="rounded-xl border border-[#F5C767]/25 bg-[#1B0905]/70 p-3.5">
@@ -163,28 +166,31 @@ export default async function ImageEvidencePage({
 
               <div className="rounded-xl border border-[#F5C767]/25 bg-[#1B0905]/70 p-3.5">
                 <dt className="text-xs font-bold text-[#F5C767] uppercase">
-                  Tên tệp ảnh gốc
+                  Tên tệp &amp; Kho ảnh mở
                 </dt>
                 <dd className="mt-1 break-all text-xs font-medium text-[#F8F1E7]">
                   {extractFileNameFromUrl(activePhoto.url)}
                 </dd>
                 <dd className="mt-1 text-[11px] text-[#E5D7C6]/80">
-                  Kho lưu trữ: {activePhoto.source}
+                  Kho lưu trữ ảnh mở: {activePhoto.source}
                 </dd>
               </div>
 
               <div className="rounded-xl border border-[#F5C767]/25 bg-[#1B0905]/70 p-3.5">
                 <dt className="flex items-center gap-1.5 text-xs font-bold text-[#F5C767] uppercase">
-                  <User className="h-3.5 w-3.5" /> Tác giả / Đơn vị cung cấp
+                  <User className="h-3.5 w-3.5" /> Tác giả / Người chụp ảnh
                 </dt>
-                <dd className="mt-1 text-xs text-[#F8F1E7]">
+                <dd className="mt-1 text-xs font-semibold text-[#F8F1E7]">
                   {activePhoto.author}
                 </dd>
+                <dd className="mt-0.5 text-[11px] text-[#E5D7C6]/75">
+                  Đóng góp qua {activePhoto.source}
+                </dd>
               </div>
 
               <div className="rounded-xl border border-[#F5C767]/25 bg-[#1B0905]/70 p-3.5">
                 <dt className="flex items-center gap-1.5 text-xs font-bold text-[#F5C767] uppercase">
-                  <ShieldCheck className="h-3.5 w-3.5" /> Giấy phép sử dụng
+                  <ShieldCheck className="h-3.5 w-3.5" /> Giấy phép sử dụng ảnh
                 </dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#F8F1E7]">
                   <span className="rounded-full border border-[#F5C767]/50 bg-[#9E2A1C] px-2.5 py-0.5 font-bold">
@@ -212,8 +218,17 @@ export default async function ImageEvidencePage({
                 </dd>
               </div>
             </dl>
+          </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#F5C767]/20 pt-4 text-xs">
+          <div className="giay-do-surface rounded-2xl p-6">
+            <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-[#F5C767]">
+              <Landmark className="h-5 w-5" />
+              Bài viết tư liệu tham khảo về địa danh
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]/85">
+              Thông tin lịch sử, văn hóa về địa danh được tham khảo từ nguồn báo chí và cổng thông tin chính thống (tách biệt với nguồn ảnh mở phía trên).
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs">
               {(() => {
                 const sourceInfo = resolveOfficialSourceInfo(
                   item.slug,
@@ -228,7 +243,7 @@ export default async function ImageEvidencePage({
                     title={sourceInfo.title}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-4 py-2 font-semibold text-[#F8F1E7] hover:brightness-110"
                   >
-                    Nguồn tư liệu chính thống ({sourceInfo.publisherName})
+                    Đọc bài viết về địa danh trên {sourceInfo.publisherName}
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 );

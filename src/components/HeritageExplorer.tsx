@@ -516,7 +516,7 @@ export function HeritageExplorer({
                       <div className="flex flex-wrap items-center gap-2">
                         <ShieldCheck className="h-3.5 w-3.5 text-[#F5C767]" />
                         <span>
-                          Tác giả:{" "}
+                          Tác giả ảnh:{" "}
                           <strong className="text-[#F8F1E7]">
                             {selectedPhotos[activePhotoIdx]?.author ||
                               selectedPhotos[activePhotoIdx]?.attribution ||
@@ -531,7 +531,7 @@ export function HeritageExplorer({
                       </div>
                       <div className="flex flex-wrap items-center gap-3 text-[11px]">
                         <span>
-                          Nguồn:{" "}
+                          Kho ảnh:{" "}
                           {selectedPhotos[activePhotoIdx]?.source ||
                             "Tư liệu mở"}
                         </span>
@@ -573,10 +573,10 @@ export function HeritageExplorer({
                         href={sourceInfo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        title={`${sourceInfo.publisherName}: ${sourceInfo.title}`}
+                        title={`Bài viết tư liệu địa danh (${sourceInfo.publisherName}): ${sourceInfo.title}`}
                         className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
                       >
-                        Nguồn tư liệu ({sourceInfo.publisherName}) <ExternalLink className="h-3.5 w-3.5" />
+                        Bài viết tham khảo ({sourceInfo.publisherName}) <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     );
                   })()}
