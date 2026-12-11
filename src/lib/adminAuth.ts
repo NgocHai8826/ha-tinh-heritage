@@ -37,9 +37,25 @@ export function unauthorizedAdminResponse(hasSession: boolean): NextResponse {
     {
       ok: false,
       error: hasSession
-        ? "Tài khoản của bạn chưa có quyền quản trị hình ảnh."
+        ? "Tài khoản của bạn chưa có quyền quản trị hệ thống."
         : "Vui lòng đăng nhập bằng tài khoản quản trị.",
     },
     { status: hasSession ? 403 : 401 }
   );
+}
+
+/**
+ * Shared guard for all admin route handlers; returns either the verified
+ * admin session or a ready-to-return 401/403 JSON response.
+ */
+export async function requireAdmin(): Promise<
+  | { session: VerifiedAdminSession; response?: never }
+  | { session?: never; response: NextResponse }
+> {
+  const session = await getVerifiedAdminSession();
+  if (!session) {
+    const current = await getCurrentUser();
+    return { response: unauthorizedAdminResponse(Boolean(current)) };
+  }
+  return { session };
 }

@@ -14,7 +14,7 @@ import {
   UserCheck,
   Menu,
   X,
-  ImagePlus,
+  ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 
@@ -78,15 +78,16 @@ export function Navbar() {
           })}
           {user?.role === "admin" && (
             <Link
-              href="/quan-tri-hinh-anh"
+              href="/admin"
               className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors xl:text-sm ${
+                pathname.startsWith("/admin") ||
                 pathname.startsWith("/quan-tri-hinh-anh")
                   ? "border border-[#F5C767]/45 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
                   : "border border-[#F5C767]/30 text-[#F5C767] hover:bg-[#3B170F]/80"
               }`}
             >
-              <ImagePlus className="h-4 w-4" />
-              Quản trị ảnh
+              <ShieldCheck className="h-4 w-4" />
+              Quản trị
             </Link>
           )}
         </nav>
@@ -171,16 +172,17 @@ export function Navbar() {
             })}
             {user?.role === "admin" && (
               <Link
-                href="/quan-tri-hinh-anh"
+                href="/admin"
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium ${
+                  pathname.startsWith("/admin") ||
                   pathname.startsWith("/quan-tri-hinh-anh")
                     ? "border border-[#F5C767]/45 bg-[#9E2A1C] text-[#F8F1E7]"
                     : "text-[#F5C767] hover:bg-[#3B170F]"
                 }`}
               >
-                <ImagePlus className="h-4 w-4" />
-                Quản trị ảnh
+                <ShieldCheck className="h-4 w-4" />
+                Quản trị Admin
               </Link>
             )}
           </div>
