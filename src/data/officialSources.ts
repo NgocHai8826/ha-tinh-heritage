@@ -45,9 +45,9 @@ export const OFFICIAL_HERITAGE_SOURCE_MAP: Record<string, OfficialSourceInfo> = 
     title: "Chờ ngày khai hội Văn Miếu ở Hà Tĩnh",
   },
   "chua-huong-tich-ha-tinh": {
-    url: "https://nongthonmoi.hatinh.gov.vn/Giai-tri-Thu-gian/Chua-Huong-Tich-2621.html",
-    publisherName: "Cổng TTĐT Hà Tĩnh",
-    title: "Chùa Hương Tích - Hoan Châu đệ nhất danh lam",
+    url: "https://baohatinh.vn/can-loc-to-chuc-le-khanh-dan-chua-huong-tich-nam-2025-post284380.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Can Lộc tổ chức lễ khánh đản chùa Hương Tích",
   },
   "phan-dinh-phung-ha-tinh": {
     url: "https://ductho.hatinh.gov.vn/vi/bai-viet/tham-khu-di-tich-nha-tho-dinh-nguyen-tien-sy-phan-dinh-phung-tai-lang-dong-thai",

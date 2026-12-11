@@ -130,7 +130,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://nongthonmoi.hatinh.gov.vn/Giai-tri-Thu-gian/Chua-Huong-Tich-2621.html",
+    wikiSourceUrl: "https://baohatinh.vn/can-loc-to-chuc-le-khanh-dan-chua-huong-tich-nam-2025-post284380.html",
     coordinates: [105.7885, 18.5142],
   },
   {
