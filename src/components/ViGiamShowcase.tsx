@@ -242,7 +242,6 @@ export function ViGiamShowcase({
   const [liveSongs, setLiveSongs] = useState<ViGiamSongItem[] | null>(null);
   const songs = liveSongs ?? initialSongs;
   const [genre, setGenre] = useState("Tất cả");
-  const [onlyFreeFolklore, setOnlyFreeFolklore] = useState(false);
   const [query, setQuery] = useState("");
   const [globalLang, setGlobalLang] = useState<"vi" | "en">("vi");
 
@@ -266,14 +265,8 @@ export function ViGiamShowcase({
     return () => window.removeEventListener("vigiam:updated", handleUpdated);
   }, []);
 
-  const freeCount = useMemo(
-    () => songs.filter((s) => !s.isCopyrighted).length,
-    [songs]
-  );
-
   const filteredSongs = useMemo(() => {
     return songs.filter((song) => {
-      if (onlyFreeFolklore && song.isCopyrighted) return false;
       if (genre !== "Tất cả" && song.genre !== genre) return false;
       if (!query.trim()) return true;
       const q = query.trim().toLowerCase();
@@ -285,25 +278,10 @@ export function ViGiamShowcase({
         song.region.toLowerCase().includes(q)
       );
     });
-  }, [songs, onlyFreeFolklore, genre, query]);
+  }, [songs, genre, query]);
 
   return (
     <div className="space-y-6">
-      {/* Lưu ý bản quyền âm nhạc Ví, Giặm */}
-      <div className="flex items-start gap-3 rounded-2xl border border-[#F5C767]/35 bg-[#240E09]/75 p-4 text-xs leading-relaxed text-[#E5D7C6] backdrop-blur-md sm:text-sm">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#F5C767]" />
-        <div>
-          <strong className="text-[#F5C767]">
-            Cơ chế tham chiếu tôn trọng bản quyền &amp; tự động quét 5 phút:
-          </strong>{" "}
-          Nhằm bảo vệ quyền tác giả và quyền nghệ sĩ biểu diễn Dân ca Ví, Giặm,
-          hệ thống không lưu trữ hay phát lậu file âm thanh thương mại. Mỗi 5
-          phút hệ thống tự động rà soát liên kết thực tế và chọn lọc bổ sung các
-          làn điệu cổ truyền Hà Tĩnh miễn phí bản quyền kèm 2 đường dẫn thật: trang
-          phát nhạc/video hợp pháp và tư liệu di sản chính thống.
-        </div>
-      </div>
-
       {/* Search & Genre Filters */}
       <div className="giay-do-surface rounded-2xl p-4 shadow-sm">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -324,20 +302,7 @@ export function ViGiamShowcase({
             ))}
           </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-            <button
-              type="button"
-              onClick={() => setOnlyFreeFolklore((prev) => !prev)}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
-                onlyFreeFolklore
-                  ? "border-emerald-400/70 bg-emerald-950/85 text-emerald-200 shadow-sm"
-                  : "border-emerald-500/35 bg-[#1B0905]/75 text-emerald-200/85 hover:border-emerald-400/60"
-              }`}
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Bản cổ truyền miễn phí ({freeCount})
-            </button>
-
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative w-full sm:w-64">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#F5C767]/80" />
               <input
