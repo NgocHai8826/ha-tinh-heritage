@@ -253,6 +253,9 @@ export function AdminViGiamTab() {
               >
                 <option value="Ví phường vải">Ví phường vải</option>
                 <option value="Ví đò đưa">Ví đò đưa</option>
+                <option value="Ví phường cấy">Ví phường cấy</option>
+                <option value="Ví phường nón">Ví phường nón</option>
+                <option value="Giặm ru">Giặm ru</option>
                 <option value="Giặm vè">Giặm vè</option>
                 <option value="Giặm kể">Giặm kể</option>
                 <option value="Ví giặm đối đáp">Ví giặm đối đáp</option>

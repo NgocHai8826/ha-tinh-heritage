@@ -9,6 +9,9 @@ export const dynamic = "force-dynamic";
 const ALLOWED_GENRES = new Set<ViGiamGenre>([
   "Ví phường vải",
   "Ví đò đưa",
+  "Ví phường cấy",
+  "Ví phường nón",
+  "Giặm ru",
   "Giặm vè",
   "Giặm kể",
   "Ví giặm đối đáp",

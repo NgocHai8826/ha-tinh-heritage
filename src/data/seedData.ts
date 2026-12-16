@@ -655,15 +655,21 @@ export const SEED_VIGIAM_SONGS: SeedViGiamSong[] = [
     },
     genre: "Ví phường vải",
     origin: {
-      vi: "Ra đời từ sinh hoạt kéo sợi, dệt vải ban đêm của các cô gái làng Trường Lưu (huyện Can Lộc, Hà Tĩnh) cùng những chàng trai nho sĩ, nông dân tới hát đối đáp giao duyên từ thế kỷ XVIII. Đây là cái nôi tiêu biểu gắn với danh nhân Nguyễn Huy Tự, Nguyễn Du.",
-      en: "Originated in the 18th century from nighttime cotton-spinning gatherings in Truong Luu village (Can Loc, Ha Tinh), where young women and visiting scholars exchanged lyrical call-and-response verses. Closely associated with literary masters Nguyen Huy Tu and Nguyen Du.",
+      vi: "Ra đời từ sinh hoạt kéo sợi, dệt vải ban đêm của các cô gái làng cổ Trường Lưu (huyện Can Lộc, Hà Tĩnh) cùng các chàng trai nho sĩ, nông dân tới hát đối đáp giao duyên từ thế kỷ XVIII. Đây là 'cái nôi' hát ví bác học bậc nhất Xứ Nghệ gắn liền với danh nhân Nguyễn Huy Oánh, Nguyễn Huy Tự và Đại thi hào Nguyễn Du.",
+      en: "Originated in the 18th century from nighttime cotton-spinning gatherings in ancient Truong Luu Village (Can Loc, Ha Tinh), where young weavers and visiting scholars traded lyrical call-and-response verses—famously linked to literary masters Nguyen Huy Tu and Nguyen Du.",
     },
     artisticMeaning: {
       vi: "Thể hiện sự thông minh, tinh tế, ứng khẩu tài hoa trong ngôn từ và tình cảm thủy chung, thanh cao của người dân xứ Nghệ - Hà Tĩnh. Nhịp điệu khoan thai, luyến láy sâu lắng theo âm hưởng giọng Nghệ.",
       en: "Showcases wit, poetic improvisation, and sincere devotion among the people of Nghe Tinh. Its unhurried cadence and expressive vocal ornamentations mirror the distinctive local dialect.",
     },
     lyrics: {
-      vi: `Nữ hát mời:
+      vi: `Nữ hát dạo mở đầu:
+Trăng lên đỉnh núi Thiên Thai,
+Phường em kéo sợi dệt vải đêm trường.
+Ai qua bến vắng bên đường,
+Nghe tiếng guồng quay, nhớ thương ghé vào.
+
+Nữ hát mời:
 Đêm khuya trăng đã xế tà,
 Ai qua bến vắng ghé nhà phường em.
 Quay tơ dệt sợi thâu đêm,
@@ -674,30 +680,100 @@ Nam đối đáp:
 Nghe tiếng phường vải tìm đường ghé thăm.
 Tơ hồng xe mối trăm năm,
 Trăng soi bóng nước, tình thâm nghĩa dày.`,
-      en: `Woman's invitation:
+      en: `Woman's opening chant:
+The moon rises above Mount Thien Thai,
+Our spinning guild weaves cotton thread through the long night.
+Whoever passes by the quiet lane,
+Hear our spinning wheels and step inside awhile.
+
+Woman's invitation:
 Deep in the night as the moon dips low,
-Whoever passes the quiet landing, step into our spinning guild.
-Spinning silk and cotton thread through the night,
-Hear our waiting Vi melody, warming every heart.
+Step gently into our village weaving courtyard.
+Spinning silk and cotton till dawn arrives,
+Our waiting Vi melody warms every heart.
 
 Man's response:
 No distant road nor frost and wind can hold me back,
-Hearing the spinning guild's song, I found my way to visit.
-May crimson silk bind our bond for a hundred years,
+Guided by your guild's song, I found my way to visit.
+May crimson silk bind our promise for a hundred years,
 Moonlight rests on the water, our affection deep and true.`,
     },
     performanceContext: {
-      vi: "Hát trong không gian sinh hoạt phường vải đêm trăng (hát dạo, hát đối, hát xe kết) không dùng nhạc đệm cầu kỳ.",
-      en: "Performed during moonlit village spinning gatherings across opening, responsive, and closing phases without elaborate instrumentation.",
+      vi: "Hát không nhạc đệm trong không gian sinh hoạt phường vải đêm trăng (đủ các chặng hát dạo, hát chào, hát mời trầu, hát đố, hát đối, hát xe kết và hát tiễn).",
+      en: "Performed a cappella during moonlit village spinning gatherings across formal opening, greeting, riddle, courtship, and farewell stages.",
     },
     region: "Trường Lưu, Can Lộc, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
     originalSourceUrl:
-      "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
-    listenSourceName: "Hồ sơ Tư liệu & Video UNESCO (ICH 2014)",
+      "https://baohatinh.vn/truong-luu-cai-noi-cua-hat-vi-phuong-vai-post91908.html",
+    listenSourceName: "Báo Hà Tĩnh (Chuyên đề Ví phường vải Trường Lưu)",
     copyrightSource:
-      "Viện Âm nhạc Việt Nam & Sở Văn hóa, Thể thao và Du lịch Hà Tĩnh (Hồ sơ Di sản UNESCO Dân ca Ví, Giặm Nghệ Tĩnh)",
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tư liệu Trường Lưu & UNESCO 2014",
+  },
+  {
+    slug: "vi-phuong-vai-hat-xe-ket-tien",
+    title: {
+      vi: "Ví phường vải cổ truyền: Chặng hát mời, hát đố & hát tiễn",
+      en: "Ancient Cotton-Guild Vi: Invitation, Riddle & Farewell Stages",
+    },
+    genre: "Ví phường vải",
+    origin: {
+      vi: "Phục dựng và bảo tồn nguyên bản các lớp hát cổ truyền tiêu biểu trong một canh hát phường vải xưa ở vùng Can Lộc – Nghi Xuân (Hà Tĩnh). Lời hát lưu truyền qua nhiều thế hệ nghệ nhân trước khi được sưu tầm thành văn bản di sản phi vật thể.",
+      en: "Preserves classic traditional sequence verses performed during a traditional night session of the Can Loc–Nghi Xuan weaving guilds, handed down orally across generations before UNESCO documentation.",
+    },
+    artisticMeaning: {
+      vi: "Phản ánh nghi lễ ứng xử thanh lịch của người lao động Xứ Nghệ: trọng nghĩa tình, kín đáo trong trao gửi tình cảm, dùng câu đố văn chương thử tài trí lẫn nhau và lưu luyến lúc chia tay khi trời hửng sáng.",
+      en: "Highlights refined folk etiquette in Nghe Tinh: expressing courtesy through betel-offering songs, testing literary wit with improvised riddles, and parting gracefully at dawn.",
+    },
+    lyrics: {
+      vi: `Hát mời trầu (Nữ):
+Miếng trầu têm cánh phượng hoàng,
+Em xin dâng bạn đôi đàng làm duyên.
+Dẫu rằng lá úa cau hèn,
+Tình trong nghĩa nặng xin đừng phụ nhau.
+
+Hát đố thử tài (Nam):
+Hỏi cô ngồi dệt khung cửi,
+Cây chi chín lá, quả thời chín môi?
+Đố ai giải được cho rồi,
+Thì em kết bạn cùng tôi trọn đời.
+
+Hát tiễn lúc canh tàn (Nữ & Nam):
+Gà gáy sáng, sao tàn cuối bãi,
+Kẻ ra về nhớ lại người thương.
+Dẫu xa cách mấy dặm trường,
+Câu ví phường vải còn vương tấc lòng.`,
+      en: `Betel invitation (Woman):
+This betel leaf folded like phoenix wings,
+I offer humbly to begin our bond.
+Though simple the areca nut and leaf,
+True warmth inside bids us stay faithful.
+
+Poetic riddle (Man):
+I ask you seated by the weaving loom:
+What tree bears nine leaves and nine-lobed fruit?
+Whoever solves this riddle cleanly,
+Shall walk beside me all through life.
+
+Dawn farewell (Duet):
+Roosters crow as stars fade above the riverbanks,
+Parting steps recall dear faces left behind.
+Though many distant miles divide our paths,
+The spinning guild's Vi song lingers in our hearts.`,
+    },
+    performanceContext: {
+      vi: "Canh hát đối đáp nam nữ bên khung cửi đêm trăng theo quy trình bài bản cổ truyền từ lúc gặp gỡ đến lúc tiễn chân.",
+      en: "Full nocturnal courtship exchange around village looms following classic welcoming, riddle, and dawn farewell sequence.",
+    },
+    region: "Can Lộc - Nghi Xuân, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://baohatinh.vn/con-ngan-vang-cau-vi-truong-luu-post269220.html",
+    listenSourceName: "Báo Hà Tĩnh (Còn ngân vang câu ví Trường Lưu)",
+    copyrightSource:
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Sưu tầm Nghệ nhân Hà Tĩnh",
   },
   {
     slug: "vi-do-dua-song-la",
@@ -707,12 +783,12 @@ Moonlight rests on the water, our affection deep and true.`,
     },
     genre: "Ví đò đưa",
     origin: {
-      vi: "Hình thành trên những chuyến đò dọc, đò ngang qua dòng sông La hiền hòa (Đức Thọ, Hà Tĩnh) nối bến Tam Soa xuống sông Lam. Người lái đò và khách sang sông cất tiếng hát để xua tan nhọc nhằn sông nước.",
-      en: "Born aboard ferries crossing the serene La River (Duc Tho, Ha Tinh) from Tam Soa confluence down to the Lam River, sung by boatmen and travelers to ease the toil of river journeys.",
+      vi: "Hình thành lâu đời trên những chuyến đò dọc, đò ngang qua dòng sông La hiền hòa (Đức Thọ, Hà Tĩnh) nối bến Tam Soa xuống sông Lam. Người lái đò và khách sang sông cất tiếng hát tự nhiên để xua tan nhọc nhằn sông nước.",
+      en: "Born centuries ago aboard wooden ferries crossing the serene La River (Duc Tho, Ha Tinh) from Tam Soa confluence down to the Lam River, sung by boatmen and travelers to ease river labor.",
     },
     artisticMeaning: {
-      vi: "Âm hưởng phóng khoáng, dập dềnh theo nhịp chèo khua nước, ca ngợi vẻ đẹp xanh trong của dòng sông La, tình nghĩa quê hương sâu nặng và khát vọng vươn lên trong cuộc sống.",
-      en: "Carries an airy, swaying rhythm echoing the dip of oars, praising the emerald La River, enduring hometown bonds, and resilient optimism.",
+      vi: "Âm hưởng phóng khoáng, dập dềnh theo nhịp chèo khua nước, ca ngợi vẻ đẹp xanh trong của dòng sông La, tình nghĩa quê hương sâu nặng và tinh thần lạc quan của người lao động.",
+      en: "Carries an airy, swaying cadence echoing river oars, praising the jade waters of the La River, lifelong homeland affection, and folk resilience.",
     },
     lyrics: {
       vi: `Đò em xuôi ngược sông La,
@@ -723,43 +799,270 @@ Nghe câu đò đưa, vấn vương suốt đời.
 Mái chèo khua sóng chơi vơi,
 Gửi câu ân nghĩa cho người phương xa.
 Dẫu đi muôn dặm sơn hà,
-Nhớ dòng sông biếc, nhớ nhà Hà Tĩnh ơi!`,
-      en: `My ferry glides up and down the La River,
-Waters jade-green beneath an ivory moon.
+Nhớ dòng sông biếc, nhớ nhà Hà Tĩnh ơi!
+
+Thuyền ai thấp thoáng bến sông,
+Cho em gửi gắm tấm lòng thủy chung.
+Nước chảy xuôi dòng về biển rộng,
+Tình quê giữ trọn chẳng phai nhòa.`,
+      en: `My ferry glides along the La River,
+Waters bright as jade beneath an ivory moon.
 Whoever returns to beloved Duc Tho,
-Hears the ferry song and cherishes it for life.
+Hears the boat song and treasures it for life.
 
 Oars stir gentle ripples across the stream,
 Sending heartfelt gratitude to travelers afar.
 Though one journeys across ten thousand miles,
-Remember this emerald river, remember home in Ha Tinh!`,
+Remember this emerald river, remember home in Ha Tinh!
+
+Whose boat gleams faintly beside the landing,
+Let me entrust an ever-faithful heart.
+Though waters rush onward toward the open sea,
+Homeland affection never fades away.`,
     },
     performanceContext: {
-      vi: "Hát xướng tự do theo nhịp chèo đò dọc, đò ngang trên bến nước Sông La – Bến Tam Soa.",
-      en: "Sung in free rhythm matching the gentle stroke of river oars at Tam Soa confluence and La River ferries.",
+      vi: "Hát xướng tự do theo nhịp chèo đò dọc, đò ngang trên bến nước Sông La – Bến Tam Soa không cần nhạc cụ.",
+      en: "Sung a cappella in free swaying rhythm matching river oar strokes at Tam Soa confluence and La River ferries.",
     },
     region: "Sông La, Đức Thọ, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
-    originalSourceUrl: "https://dancaxunghe.vn/",
-    listenSourceName: "Chuyên trang Bảo tồn Dân ca Xứ Nghệ",
+    originalSourceUrl:
+      "https://nhandan.vn/muot-ma-dieu-vi-giam-xu-nghe-post853821.html",
+    listenSourceName: "Báo Nhân Dân (Mượt mà điệu ví, giặm xứ Nghệ)",
     copyrightSource:
-      "Sưu tầm Dân ca Ví, Giặm Hà Tĩnh — Hội Văn nghệ Dân gian Việt Nam",
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Hội Văn nghệ Dân gian Việt Nam",
+  },
+  {
+    slug: "vi-do-dua-ben-tam-soa",
+    title: {
+      vi: "Ví đò đưa cổ truyền: Gặp gỡ bến Tam Soa",
+      en: "Traditional Ferryman's Vi: Meeting at Tam Soa Confluence",
+    },
+    genre: "Ví đò đưa",
+    origin: {
+      vi: "Câu ví đò ngang truyền miệng lâu đời tại vùng ngã ba sông Tam Soa — nơi dòng Ngàn Phố và Ngàn Sâu hội tụ thành sông La dưới chân núi Tùng Lĩnh (Đức Thọ, Hà Tĩnh). Lời hát mộc mạc phản ánh giao thương đường thủy xưa.",
+      en: "Oral ferryboat folk song preserved around Tam Soa Confluence—where the Ngan Pho and Ngan Sau rivers merge into the La River in Duc Tho—reflecting lively historical river crossings.",
+    },
+    artisticMeaning: {
+      vi: "Ngôn từ giàu chất trữ tình bình dị, ví von thiên nhiên sông núi xứ Nghệ với lòng người thủy chung, giúp hành trình vượt sông trở nên ấm áp tình người.",
+      en: "Pairs vivid river imagery with down-to-earth warmth, transforming routine boat crossings into memorable poetic encounters.",
+    },
+    lyrics: {
+      vi: `Đò ai đậu bến Tam Soa,
+Để em cất tiếng gọi đò sang sông.
+Trên bờ tre biếc rợp bóng,
+Dưới dòng nước lặng soi lồng mây trôi.
+
+Chèo lên khúc Ngàn Phố xa xôi,
+Chèo xuống Ngàn Sâu thương người đợi trông.
+Sông sâu còn đo được lòng,
+Tình người Hà Tĩnh mênh mông khôn lường.`,
+      en: `Whose ferry waits at Tam Soa landing,
+Let me call softly to cross the river.
+Green bamboo groves shade the upper banks,
+Calm waters mirror drifting clouds below.
+
+Rowing upstream toward distant Ngan Pho,
+Gliding down Ngan Sau thinking of waiting hearts.
+Deep rivers may yet be fathomed,
+But Ha Tinh kindness knows no bounds.`,
+    },
+    performanceContext: {
+      vi: "Hát gọi đò và đối đáp qua lại giữa hai bờ sông nước vào sáng sớm hoặc chiều muộn.",
+      en: "Sung across riverbanks at dawn and dusk while calling ferries and conversing across the water.",
+    },
+    region: "Ngã ba Tam Soa, Đức Thọ, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://baohatinh.vn/lang-dong-dong-la-post175443.html",
+    listenSourceName: "Báo Hà Tĩnh (Lắng đọng dòng La)",
+    copyrightSource:
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Bảo tồn Di sản Hà Tĩnh",
+  },
+  {
+    slug: "vi-phuong-cay-dong-ruong",
+    title: {
+      vi: "Ví phường cấy cổ truyền: Hỏi đáp mùa cấy đồng quê",
+      en: "Traditional Rice-Planters' Vi: Field Work Call & Response",
+    },
+    genre: "Ví phường cấy",
+    origin: {
+      vi: "Làn điệu ví lao động nông nghiệp cổ truyền ra đời ngay trên các thửa ruộng lúa Hà Tĩnh khi từng tốp thợ cấy vừa cúi xuống cấy mạ vừa hát đối đáp với nhau hoặc với phường cày ở ruộng bên cạnh để quên đi cái nắng gió khắc nghiệt.",
+      en: "Ancient agricultural work song born on Ha Tinh's paddy fields, where groups of rice-planters sang back and forth with nearby plowmen to lift spirits under harsh seasonal sun.",
+    },
+    artisticMeaning: {
+      vi: "Gắn kết chặt chẽ giữa âm nhạc và nhịp điệu lao động tập thể, toát lên nét dí dỏm, hồn hậu, trân trọng giá trị hạt gạo và tình nghĩa bà con nông dân đất Hồng Lam.",
+      en: "Unites melody directly with collective farming labor, radiating earthy humor, mutual respect, and deep pride in rustic rice farming.",
+    },
+    lyrics: {
+      vi: `Phường cấy hát hỏi:
+Đến đây hỏi thật thợ cày,
+Một trăm mẫu ruộng mấy công cày bừa?
+Trời trưa nắng rát lưng rồi,
+Chàng đi đường ấy có lời chi chăng?
+
+Thợ cày hát đáp:
+Nhà nông đêm nghỉ ngày làm,
+Một trăm mẫu ruộng, một ngàn ngày công.
+Thương ai tay cấy trên đồng,
+Mồ hôi thấm đất, lúa bông vàng mùa!
+
+Cả phường hòa ca:
+Tay cấy thẳng hàng mạ xanh,
+Mai sau hạt ngọc nuôi thành quê hương.`,
+      en: `Planters sing:
+Let me ask the plowmen straight ahead,
+How many workdays till a hundred acres?
+The midday sun already burns our backs,
+As you pass by, have you a word to share?
+
+Plowman replies:
+Farmers rest by night and toil by day,
+A hundred acres take a thousand hands.
+Warmest sympathy for gentle planting hands,
+Whose sweat turns soil to golden harvest!
+
+Chorus together:
+Straight emerald rows of seedlings thrive,
+Nurturing golden grain for our homeland.`,
+    },
+    performanceContext: {
+      vi: "Hát trực tiếp giữa đồng ruộng trong vụ chiêm – vụ mùa không cần nhạc cụ, kết hợp lối hát ví ngân dài giữa trời rộng.",
+      en: "Sung outdoors in open fields during planting seasons without instruments, letting resonant Vi phrases carry across the paddies.",
+    },
+    region: "Can Lộc - Thạch Hà - Cẩm Xuyên, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://nhandan.vn/dan-ca-vi-giam-duoc-cong-nhan-la-di-san-van-hoa-phi-vat-the-dai-dien-cua-nhan-loai-post219241.html",
+    listenSourceName: "Báo Nhân Dân (Di sản Dân ca Ví, Giặm UNESCO)",
+    copyrightSource:
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tuyển tập Dân ca lao động Xứ Nghệ",
+  },
+  {
+    slug: "vi-phuong-non-tien-dien",
+    title: {
+      vi: "Ví phường nón cổ truyền: Trai Tiên Điền hát ví chằm nón",
+      en: "Traditional Conical-Hat Guild Vi: Tien Dien Craft Song",
+    },
+    genre: "Ví phường nón",
+    origin: {
+      vi: "Gắn liền với nghề làm nón lá truyền thống vùng Nghi Xuân (tiêu biểu là vùng Tiên Điền – quê hương Đại thi hào Nguyễn Du). Trong lúc vót vành, xếp lá, chằm nón, các chàng trai cô gái cất câu ví giao duyên đầy tài hoa giữa các phường nghề.",
+      en: "Rooted in traditional palm-leaf conical hat making in Nghi Xuan—specifically Tien Dien, hometown of Great Poet Nguyen Du—sung as young artisans split bamboo hoops and stitched hat brims.",
+    },
+    artisticMeaning: {
+      vi: "Kết hợp khéo léo giữa nét mộc mạc nghề thủ công với ngôn từ thi ca tinh tế, thể hiện sự gắn kết giao lưu văn hóa nổi tiếng giữa trai phường nón Tiên Điền và gái phường vải Trường Lưu.",
+      en: "Marries humble artisan craft with refined literary phrasing, recalling historic cultural exchanges between Tien Dien's hat-makers and Truong Luu's cotton-weavers.",
+    },
+    lyrics: {
+      vi: `Nam phường nón hát:
+Tay chuốt vòng tre uốn vành,
+Mười sáu nan nhỏ đan thành nón xinh.
+Gửi sang bến nước hữu tình,
+Che nắng che gió cho mình sớm trưa.
+
+Nữ đáp lại:
+Nhận nón mà thương công người,
+Mũi kim sợi cước dệt lời thủy chung.
+Ví dầu đi khắp tây đông,
+Nón Tiên Điền đội, ấm lòng quê hương.`,
+      en: `Man from the hat guild sings:
+Hands shave bamboo strips into graceful rings,
+Sixteen slender ribs woven into a lovely hat.
+I send it across the friendly riverside landing,
+To shelter you gently from sun and rain.
+
+Woman replies:
+Receiving this hat warms my heart for your craft,
+Every stitch and thread weaves loyal affection.
+Wherever one travels east or west,
+Wearing a Tien Dien hat keeps homeland close.`,
+    },
+    performanceContext: {
+      vi: "Hát trong không gian lao động thủ công chằm nón tại gia đình hoặc các đêm giao lưu giữa hai phường nghề Nghi Xuân - Can Lộc.",
+      en: "Sung inside village craft courtyards while stitching hats or during cultural visits between neighboring guilds.",
+    },
+    region: "Tiên Điền, Nghi Xuân, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://hatinh.gov.vn/vi/emagazine/truong-luu---de-mach-nguon-di-san-tiep-noi-giua-dong-chay-thoi-gian",
+    listenSourceName: "Cổng TTĐT Tỉnh Hà Tĩnh (E-magazine Di sản)",
+    copyrightSource:
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tư liệu Nghi Xuân & Hà Tĩnh",
+  },
+  {
+    slug: "giam-ru-phu-tu-tinh-tham",
+    title: {
+      vi: "Giặm ru cổ truyền: Phụ tử tình thâm (Công cha nghĩa mẹ)",
+      en: "Ancient Giam Lullaby: Fatherly & Motherly Devotion",
+    },
+    genre: "Giặm ru",
+    origin: {
+      vi: "Là khúc giặm cổ kinh điển lưu truyền hàng trăm năm trong các gia đình ở Hà Tĩnh và Nghệ An. Người mẹ, người bà thường ngân nga điệu Giặm ru bên cánh võng đưa nôi để ru con trẻ ngủ say đồng thời khắc sâu đạo hiếu.",
+      en: "A centuries-old classic Giam chant passed down across Ha Tinh and Nghe An households, sung gently beside swaying hammocks and cradles to soothe infants while instilling filial gratitude.",
+    },
+    artisticMeaning: {
+      vi: "Vận dụng cấu trúc thơ 5 chữ chặt chẽ của điệu Giặm hòa cùng âm hưởng ru hời êm dịu, sử dụng nhiều cổ ngữ xứ Nghệ sâu lắng để ca ngợi công lao sinh thành dưỡng dục.",
+      en: "Blends five-syllable Giam cadence with tender lullaby phrasing and time-honored Nghe-Tinh vocabulary celebrating parental sacrifice.",
+    },
+    lyrics: {
+      vi: `Phụ tử tình thâm,
+Công thầy rồi nghĩa mẹ.
+Đừng có tiếng tăm chi nặng lời,
+Đừng cả tiếng dài hơi...
+
+Đêm nằm nghĩ lại,
+Nhớ đến cội thung uyên,
+Công cù lao ai đền,
+Chín chữ sinh thành nặng lắm con ơi!
+
+Khi ăn cơm rồi bát nước,
+Ước phụ tử tình thâm,
+Giữ tròn hiếu đạo muôn năm chớ sờn.`,
+      en: `Deep bond between parents and child,
+Remember your father's care and mother's love.
+Never speak harsh or thoughtless words,
+Never raise a cold or bitter voice...
+
+Lying awake in the quiet night,
+Remember those who sheltered your youth,
+Who can ever repay such boundless devotion?
+Nine sacred virtues of birth and nurture remain forever!
+
+With every humble bowl of rice and cup of water,
+Cherish this lifelong family bond,
+Keep filial loyalty bright through all your years.`,
+    },
+    performanceContext: {
+      vi: "Hát ru bên nôi, võng đay trong không gian ấm áp gia đình nông thôn Hà Tĩnh với giọng trầm ấm, ngân rung sâu lắng.",
+      en: "Sung quietly beside bamboo cradles in rural Ha Tinh homes with warm, tender vocal timbre.",
+    },
+    region: "Hà Tĩnh - Nghệ Tĩnh (Cổ truyền)",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://dsvh.gov.vn/dan-ca-vi-giam-nghe-tinh-3029",
+    listenSourceName: "Cục Di sản Văn hóa (Bộ VHTTDL)",
+    copyrightSource:
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Kho tàng Di sản Phi vật thể Quốc gia",
   },
   {
     slug: "giam-ve-khuyen-hoc",
     title: {
-      vi: "Giặm vè Khuyên học đất Hồng Lam",
-      en: "Giam Ve Chant: Encouraging Scholarship in Hong Lam",
+      vi: "Giặm vè cổ truyền: Khuyên học đất Hồng Lam",
+      en: "Traditional Giam Ve Chant: Encouraging Scholarship in Hong Lam",
     },
     genre: "Giặm vè",
     origin: {
-      vi: "Lưu truyền rộng rãi trong dân gian Hà Tĩnh — vùng đất nổi tiếng hiếu học, nhiều dòng họ khoa bảng ở Nghi Xuân, Đức Thọ, Can Lộc. Các bậc phụ huynh và thầy đồ thường hát giặm để răn dạy con cháu chăm chỉ đèn sách.",
-      en: "Widely preserved across Ha Tinh—a land celebrated for scholarly lineages in Nghi Xuan, Duc Tho, and Can Loc—used by parents and village teachers to inspire diligence in learning.",
+      vi: "Lưu truyền rộng rãi trong dân gian Hà Tĩnh — vùng đất nổi tiếng hiếu học với nhiều dòng họ khoa bảng ở Đức Thọ, Can Lộc, Nghi Xuân. Các bậc cha ông thường đọc hát vè điệu giặm để khuyên răn con cháu vượt khó đèn sách.",
+      en: "Widely preserved across Ha Tinh's storied scholarly districts of Duc Tho, Can Loc, and Nghi Xuan, recited by elders to inspire perseverance in study despite rural hardship.",
     },
     artisticMeaning: {
-      vi: "Thể Giặm có nhịp phách dồn dập, rõ chữ, giàu tính tự sự và giáo huấn, giúp người nghe dễ nhớ, dễ thuộc những đạo lý làm người và truyền thống tôn sư trọng đạo.",
-      en: "The Giam form features brisk, rhythmic recitation and clear diction ideal for storytelling and moral counsel, instilling respect for teachers and lifelong learning.",
+      vi: "Thể Giặm vè có nhịp phách rõ chữ, chắc nhịp và giàu tính giáo huấn, giúp người nghe thuộc lòng những đạo lý quý báu về sự học và lòng tôn sư trọng đạo.",
+      en: "Features crisp five-syllable rhythm and clear diction ideal for memorable moral lessons and veneration of learning.",
     },
     lyrics: {
       vi: `Nghe vẻ nghe ve, nghe vè khuyến học:
@@ -791,10 +1094,60 @@ So one day you may serve and build our nation.`,
     isCopyrighted: false,
     youtubeVideoId: "",
     originalSourceUrl:
-      "https://vi.wikipedia.org/wiki/D%C3%A2n_ca_v%C3%AD,_gi%E1%BA%B7m_Ngh%E1%BB%87_T%C4%A9nh",
-    listenSourceName: "Bách khoa Tư liệu Dân ca Ví, Giặm Nghệ Tĩnh",
+      "https://baohatinh.vn/vi-giam-va-nhung-tho-san-cua-van-hoa-xu-nghe-post274079.html",
+    listenSourceName: "Báo Hà Tĩnh (Ví, giặm và những thổ sản văn hóa xứ Nghệ)",
     copyrightSource:
-      "Trung tâm Bảo tồn và Phát huy Di sản Dân ca Ví, Giặm Nghệ Tĩnh",
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Trung tâm Bảo tồn Ví, Giặm Nghệ Tĩnh",
+  },
+  {
+    slug: "giam-ve-guong-chieu-dat-nghe",
+    title: {
+      vi: "Giặm vè dân gian: Nghĩa tình làng xóm & Đạo làm người",
+      en: "Folk Giam Ve: Neighborly Solidarity & Moral Integrity",
+    },
+    genre: "Giặm vè",
+    origin: {
+      vi: "Làn điệu giặm vè truyền khẩu cổ trong sinh hoạt cộng đồng làng xã Hà Tĩnh xưa, răn dạy nếp sống cần kiệm, thương yêu đùm bọc nhau lúc thiên tai gió bão và giữ trọn nhân cách ngay thẳng.",
+      en: "Ancient oral Giam Ve verses sung at Ha Tinh village gatherings, teaching diligence, mutual aid during harsh storms, and upright moral character.",
+    },
+    artisticMeaning: {
+      vi: "Lối vè ngắn gọn, tiết tấu khỏe khoắn dễ nhớ, phác họa chân thực cốt cách thẳng thắn, 'đói cho sạch, rách cho thơm' của người dân miền Trung.",
+      en: "Lively, memorable cadence reflecting the straightforward honesty and enduring dignity of Central Vietnamese villagers.",
+    },
+    lyrics: {
+      vi: `Nghe vẻ nghe ve, nghe vè ở đời:
+Làng trên xóm dưới, tắt lửa tối đèn có nhau,
+Bát cơm sẻ nửa, củ khoai chia đôi.
+Dẫu qua nắng hạn gió Lào,
+Nghĩa tình giữ trọn không phai tấm lòng.
+
+Chớ thấy giàu sang mà ham,
+Đói cho sạch sẽ, rách thơm tiếng đời.
+Làm ăn ngay thẳng ở đời,
+Xóm làng quý mến, muôn đời lưu danh.`,
+      en: `Hearken to these village verses on how to live:
+Neighbors up and down the lane help when lights go out,
+Sharing half a bowl of rice and dividing humble yams.
+Even through scorching drought and fierce dry winds,
+Our community warmth never grows cold.
+
+Do not covet fleeting wealth,
+Stay clean in poverty, fragrant in hardship.
+Live honestly and work uprightly every day,
+And neighborhood respect endures forever.`,
+    },
+    performanceContext: {
+      vi: "Hát tập thể hoặc đối đáp vè trong những buổi lao động cộng đồng, họp xóm, sửa đường đê làng.",
+      en: "Recited or sung in village work parties, neighborhood gatherings, and communal dike repairs.",
+    },
+    region: "Thạch Hà - Cẩm Xuyên, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://nhandan.vn/tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post382935.html",
+    listenSourceName: "Báo Nhân Dân (Từ thổ sản vùng miền đến di sản nhân loại)",
+    copyrightSource:
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Sưu tầm Văn nghệ Dân gian Hà Tĩnh",
   },
   {
     slug: "giam-ke-que-huong-ha-tinh",
@@ -804,12 +1157,12 @@ So one day you may serve and build our nation.`,
     },
     genre: "Giặm kể",
     origin: {
-      vi: "Làn điệu Giặm kể truyền thống thường được biểu diễn trong các dịp lễ hội làng, sinh hoạt cộng đồng tại Hà Tĩnh để kể lại lịch sử địa danh, danh nhân và vẻ đẹp thiên nhiên quê hương.",
-      en: "A traditional narrative Giam style performed during village festivals and community gatherings in Ha Tinh to recount local landmarks, heroes, and natural beauty.",
+      vi: "Làn điệu Giặm kể truyền thống thường được trình diễn tại các sân đình, hội làng và sinh hoạt cộng đồng tại Hà Tĩnh để kể lại lịch sử địa danh, danh nhân và vẻ đẹp núi sông quê hương theo thể thơ ngũ ngôn.",
+      en: "A traditional narrative Giam style performed at communal courtyards and village festivals in Ha Tinh to recount local landmarks, historical heroes, and natural beauty in five-syllable verse.",
     },
     artisticMeaning: {
-      vi: "Kết hợp lối kể chuyện mộc mạc theo thể thơ ngũ ngôn với nhạc đệm nhị, sáo, tạo nên bức tranh toàn cảnh đầy tự hào về con người Hà Tĩnh cần cù, kiên trung mà giàu tình nghĩa.",
-      en: "Blends five-syllable poetic narration with traditional two-string fiddle and bamboo flute, painting a proud portrait of Ha Tinh's resilient yet compassionate people.",
+      vi: "Kết hợp lối kể chuyện mộc mạc theo thể thơ ngũ ngôn với âm sắc mộc mạc của nhị và sáo trúc, khắc họa bức tranh toàn cảnh tự hào về vùng đất địa linh nhân kiệt.",
+      en: "Combines five-syllable poetic narration with traditional two-string fiddle and bamboo flute, painting a proud portrait of Ha Tinh's resilient culture.",
     },
     lyrics: {
       vi: `Kể từ núi Hồng Lĩnh,
@@ -842,16 +1195,67 @@ Sacred land of Ha Tinh,
 Whose warmth runs deeper than the sea!`,
     },
     performanceContext: {
-      vi: "Diễn xướng tự sự trong không gian lễ hội làng, kết hợp nhị và sáo trúc đệm giữa các khổ thơ ngũ ngôn.",
-      en: "Narrative stage and village-festival performance accompanied by two-string fiddle and bamboo flute between five-syllable stanzas.",
+      vi: "Diễn xướng tự sự tại hội làng, sinh hoạt câu lạc bộ ví, giặm kết hợp gõ phách, nhị và sáo trúc.",
+      en: "Narrative community performance accompanied by rhythmic clappers, two-string fiddle, and bamboo flute.",
     },
     region: "Toàn tỉnh Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
-    originalSourceUrl: "https://dancaxunghe.vn/",
-    listenSourceName: "Cổng Tư liệu Dân ca Ví, Giặm Nghệ Tĩnh",
+    originalSourceUrl:
+      "https://baohatinh.vn/vi-giam-hanh-trinh-tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post89299.html",
+    listenSourceName: "Báo Hà Tĩnh (Hành trình di sản nhân loại)",
     copyrightSource:
-      "Tuyển tập Văn nghệ Dân gian Hà Tĩnh — Bảo tàng Tỉnh Hà Tĩnh",
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Bảo tàng Tỉnh Hà Tĩnh",
+  },
+  {
+    slug: "giam-ke-duong-len-xu-nghe",
+    title: {
+      vi: "Giặm kể cổ truyền: Đường lên Xứ Nghệ non xanh nước biếc",
+      en: "Traditional Giam Ke: Journey Through Verdant Nghe-Tinh",
+    },
+    genre: "Giặm kể",
+    origin: {
+      vi: "Khúc giặm kể cổ truyền lưu truyền rộng rãi dọc theo tuyến đường thiên lý Bắc – Nam từ Hoành Sơn, Đèo Ngang ngược lên sông La, núi Hồng, phản ánh ký ức cảnh quan và nếp sống cần cù của người Hà Tĩnh xưa.",
+      en: "Classic folk narrative Giam passed down along the ancient north-south road from Hoanh Son and Ngang Pass up to the La River and Hong Linh peaks.",
+    },
+    artisticMeaning: {
+      vi: "Nhịp điệu dồn dập mà trầm ấm, mỗi khổ 5 chữ lặp lại câu kết tạo hiệu ứng ngân vang sâu sắc — nét đặc trưng độc đáo chỉ có ở hát Giặm Nghệ Tĩnh.",
+      en: "Its signature five-line stanza with repeated closing motif amplifies emotional resonance—a hallmark structure unique to Nghe-Tinh Giam singing.",
+    },
+    lyrics: {
+      vi: `Đường lên xứ Nghệ quanh quanh,
+Non xanh nước biếc như tranh họa đồ.
+Ai qua Đèo Ngang Hoành Sơn,
+Ghé thăm Đồng Lộc, Hương Sơn núi ngàn,
+Đường lên xứ Nghệ chứa chan ân tình.
+
+Dù cho gió bụi dặm nghìn,
+Chân quê vẫn giữ nghĩa tình sắt son.
+Ngọt câu ví dặm sớm hôm,
+Nhớ đất Hà Tĩnh, nhớ non Hồng Lĩnh xanh.`,
+      en: `Winding roads lead upward through Nghe-Tinh,
+Green peaks and emerald rivers like a painted scroll.
+Whoever crosses Ngang Pass and Hoanh Son ridge,
+Visits Dong Loc and highland Huong Son forests,
+Finds heartfelt kindness at every turn.
+
+Though distant roads bring wind and dust,
+Country folk guard steadfast loyalty.
+Sweet Vi and Giam echoes morning and night,
+Remember Ha Tinh, remember verdant Hong Linh.`,
+    },
+    performanceContext: {
+      vi: "Hát giặm 5 chữ có câu kết nhắc lại nhấn mạnh ý tại các buổi diễn xướng cộng đồng và giao lưu văn nghệ làng.",
+      en: "Five-syllable narrative Giam featuring repeated closing emphasis in community gatherings.",
+    },
+    region: "Hoành Sơn - Hương Sơn - Hồng Lĩnh, Hà Tĩnh",
+    isCopyrighted: false,
+    youtubeVideoId: "",
+    originalSourceUrl:
+      "https://nhandan.vn/de-vi-giam-ngan-dai-cung-nam-thang-post932262.html",
+    listenSourceName: "Báo Nhân Dân (Để ví, giặm ngân dài cùng năm tháng)",
+    copyrightSource:
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Di sản Ví, Giặm Nghệ Tĩnh",
   },
   {
     slug: "vi-giam-doi-dap-mua-lua",
@@ -862,11 +1266,11 @@ Whose warmth runs deeper than the sea!`,
     genre: "Ví giặm đối đáp",
     origin: {
       vi: "Làn điệu hát giao lưu giữa hai nhóm nam nữ trong mùa gặt hái và hội làng ven sông Ngàn Sâu, Ngàn Phố. Năm 2014, Dân ca Ví, Giặm Nghệ Tĩnh được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại.",
-      en: "An antiphonal folk duet sung by young men and women during harvest seasons and village festivals along the Ngan Sau and Ngan Pho rivers. In 2014, UNESCO inscribed Vi and Giam Folk Songs as Intangible Cultural Heritage of Humanity.",
+      en: "An antiphonal folk duet sung during harvest seasons and village festivals along the Ngan Sau and Ngan Pho rivers. Inscribed by UNESCO in 2014 as Intangible Cultural Heritage of Humanity.",
     },
     artisticMeaning: {
-      vi: "Thể hiện tinh thần gắn kết cộng đồng, sự hòa quyện giữa lối hát Ví tự do bay bổng và lối hát Giặm chặt chẽ, dứt khoát — nét độc đáo hiếm có trong kho tàng dân ca Việt Nam.",
-      en: "Celebrates community harmony by uniting the free-flowing lyricism of Vi with the structured rhythmic drive of Giam—a rare synthesis in Vietnamese folk music.",
+      vi: "Thể hiện tinh thần gắn kết cộng đồng, kết hợp nhuần nhuyễn giữa lối hát Ví ngân dài tự do và lối hát Giặm chặt chẽ, dứt khoát — cấu trúc song hành làm nên giá trị kiệt tác của Dân ca Ví, Giặm.",
+      en: "Unites free-flowing lyricism of Vi with the brisk rhythmic drive of Giam—capturing the signature dual structure recognized worldwide by UNESCO.",
     },
     lyrics: {
       vi: `Ví (Nữ):
@@ -903,7 +1307,7 @@ A heritage of humanity shining forevermore!`,
       "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
     listenSourceName: "UNESCO Intangible Cultural Heritage Archive",
     copyrightSource:
-      "Hồ sơ Di sản Văn hóa Phi vật thể UNESCO 2014 — Bộ Văn hóa, Thể thao và Du lịch",
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Hồ sơ Di sản UNESCO 2014",
   },
   {
     slug: "khuc-hat-song-que-nguoi-di-xay-ho-ke-go",

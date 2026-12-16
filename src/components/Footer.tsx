@@ -34,7 +34,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/vi-giam" className="transition hover:text-[#F5C767]">
-                Không gian Dân ca Ví, Giặm
+                Không gian Dân ca, Ví, Giặm
               </Link>
             </li>
           </ul>

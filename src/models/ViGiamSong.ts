@@ -4,6 +4,9 @@ import type { BilingualText } from "./HeritageItem";
 export type ViGiamGenre =
   | "Ví phường vải"
   | "Ví đò đưa"
+  | "Ví phường cấy"
+  | "Ví phường nón"
+  | "Giặm ru"
   | "Giặm vè"
   | "Giặm kể"
   | "Ví giặm đối đáp"
@@ -54,6 +57,9 @@ const ViGiamSongSchema = new Schema<IViGiamSong>(
       enum: [
         "Ví phường vải",
         "Ví đò đưa",
+        "Ví phường cấy",
+        "Ví phường nón",
+        "Giặm ru",
         "Giặm vè",
         "Giặm kể",
         "Ví giặm đối đáp",

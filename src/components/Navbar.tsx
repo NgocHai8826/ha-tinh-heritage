@@ -21,7 +21,7 @@ import { useAuth } from "@/components/AuthProvider";
 const NAV_ITEMS = [
   { href: "/", label: "Di sản", icon: Compass },
   { href: "/ban-do", label: "Bản đồ GPS", icon: MapPin },
-  { href: "/vi-giam", label: "Dân ca Ví, Giặm", icon: Music },
+  { href: "/vi-giam", label: "Dân ca, Ví, Giặm", icon: Music },
   { href: "/quiz", label: "Quiz AI", icon: Trophy },
   { href: "/tro-ly-ai", label: "Trợ lý Di sản", icon: MessageCircleHeart },
 ];

@@ -142,7 +142,7 @@ export default async function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/55 bg-[#240E09]/75 px-5 py-3 text-sm font-semibold text-[#F8F1E7] backdrop-blur-md transition hover:bg-[#3B170F] hover:text-[#F5C767]"
               >
                 <Music className="h-4 w-4 text-[#F5C767]" />
-                Khám phá Dân ca Ví, Giặm
+                Khám phá Dân ca, Ví, Giặm
               </Link>
               <Link
                 href="/tro-ly-ai"
@@ -189,11 +189,11 @@ export default async function HomePage() {
                 </span>
               </div>
               <h2 className="mt-3 font-serif text-lg font-bold text-[#F5C767]">
-                Không gian Ví, Giặm
+                Không gian Dân ca, Ví, Giặm
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
-                Lời hát song ngữ Việt - Anh, xuất xứ và nguồn trích dẫn bảo tồn
-                UNESCO.
+                Kho bài cổ truyền miễn phí bản quyền kèm lời hát song ngữ Việt -
+                Anh, xuất xứ và tư liệu bảo tồn UNESCO.
               </p>
               <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#F5C767]">
                 Thưởng thức <ArrowRight className="h-3.5 w-3.5" />

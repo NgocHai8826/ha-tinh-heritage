@@ -44,6 +44,9 @@ const GENRE_FILTERS = [
   "Tất cả",
   "Ví phường vải",
   "Ví đò đưa",
+  "Ví phường cấy",
+  "Ví phường nón",
+  "Giặm ru",
   "Giặm vè",
   "Giặm kể",
   "Ví giặm đối đáp",
@@ -82,7 +85,7 @@ function ViGiamSongCard({
               <ShieldCheck className="h-3 w-3" />
               {song.isCopyrighted
                 ? "Tác phẩm có bản quyền (Trích đoạn)"
-                : "Dân gian truyền miệng"}
+                : "Miễn phí bản quyền • Dân gian truyền miệng"}
             </span>
           </div>
 
@@ -201,11 +204,18 @@ export function ViGiamShowcase({
   initialSongs: ViGiamSongItem[];
 }) {
   const [genre, setGenre] = useState("Tất cả");
+  const [onlyFreeFolklore, setOnlyFreeFolklore] = useState(false);
   const [query, setQuery] = useState("");
   const [globalLang, setGlobalLang] = useState<"vi" | "en">("vi");
 
+  const freeCount = useMemo(
+    () => initialSongs.filter((s) => !s.isCopyrighted).length,
+    [initialSongs]
+  );
+
   const filteredSongs = useMemo(() => {
     return initialSongs.filter((song) => {
+      if (onlyFreeFolklore && song.isCopyrighted) return false;
       if (genre !== "Tất cả" && song.genre !== genre) return false;
       if (!query.trim()) return true;
       const q = query.trim().toLowerCase();
@@ -217,7 +227,7 @@ export function ViGiamShowcase({
         song.region.toLowerCase().includes(q)
       );
     });
-  }, [initialSongs, genre, query]);
+  }, [initialSongs, onlyFreeFolklore, genre, query]);
 
   return (
     <div className="space-y-6">
@@ -255,7 +265,20 @@ export function ViGiamShowcase({
             ))}
           </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <button
+              type="button"
+              onClick={() => setOnlyFreeFolklore((prev) => !prev)}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                onlyFreeFolklore
+                  ? "border-emerald-400/70 bg-emerald-950/85 text-emerald-200 shadow-sm"
+                  : "border-emerald-500/35 bg-[#1B0905]/75 text-emerald-200/85 hover:border-emerald-400/60"
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Bản cổ truyền miễn phí ({freeCount})
+            </button>
+
             <div className="relative w-full sm:w-64">
               <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#F5C767]/80" />
               <input
