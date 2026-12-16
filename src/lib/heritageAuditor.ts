@@ -445,13 +445,13 @@ export async function runFullHeritageAudit(
         newGallery[0]?.attribution ?? "Wikimedia Commons (Open License)";
       const curatedSource = resolveOfficialSourceUrl(
         item.slug,
-        viWiki?.url,
+        item.wikiSourceUrl,
         item.title?.vi
       );
       if (curatedSource) {
         item.wikiSourceUrl = curatedSource;
-      } else if (viWiki?.url) {
-        item.wikiSourceUrl = viWiki.url;
+      } else {
+        item.wikiSourceUrl = "";
       }
       item.lastSyncedAt = new Date();
       await item.save();

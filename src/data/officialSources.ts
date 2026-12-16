@@ -5,8 +5,9 @@ export interface OfficialSourceInfo {
 }
 
 /**
- * Verified non-Wikipedia official and press source URLs for all 27 Ha Tinh heritage entries.
- * Every URL has been resolved and verified to return HTTP 200 without Wikimedia 403 robot blocks.
+ * Verified non-Wikipedia official and press introductory article URLs
+ * for curated Ha Tinh heritage, scenic, tourism, and historical entries.
+ * Every URL has been checked to return HTTP 200 with topic-specific content.
  */
 export const OFFICIAL_HERITAGE_SOURCE_MAP: Record<string, OfficialSourceInfo> = {
   "nga-ba-dong-loc": {
@@ -40,14 +41,14 @@ export const OFFICIAL_HERITAGE_SOURCE_MAP: Record<string, OfficialSourceInfo> = 
     title: "Khu di tích Tổng Bí thư Trần Phú - địa chỉ đỏ giáo dục truyền thống cách mạng",
   },
   "van-mieu-ha-tinh": {
-    url: "https://baohatinh.vn/cho-ngay-khai-hoi-van-mieu-o-ha-tinh-post307758.html",
-    publisherName: "Báo Hà Tĩnh",
-    title: "Chờ ngày khai hội Văn Miếu ở Hà Tĩnh",
+    url: "https://hatinh.nssc.gov.vn/van-mieu-ha-tinh/",
+    publisherName: "Sở KH&CN Hà Tĩnh (NSSC)",
+    title: "Văn miếu Hà Tĩnh - Biểu tượng đạo học truyền thống đất Hồng Lam",
   },
   "chua-huong-tich-ha-tinh": {
-    url: "https://baohatinh.vn/can-loc-to-chuc-le-khanh-dan-chua-huong-tich-nam-2025-post284380.html",
-    publisherName: "Báo Hà Tĩnh",
-    title: "Can Lộc tổ chức lễ khánh đản chùa Hương Tích",
+    url: "https://special.nhandan.vn/Chua-Huong-Tich-ngoi-co-tu-an-minh-giua-lung-chung-day-Hong-Linh/index.html",
+    publisherName: "Báo Nhân Dân",
+    title: "Chùa Hương Tích, ngôi cổ tự ẩn mình trên lưng chừng dãy Hồng Lĩnh",
   },
   "phan-dinh-phung-ha-tinh": {
     url: "https://ductho.hatinh.gov.vn/vi/bai-viet/tham-khu-di-tich-nha-tho-dinh-nguyen-tien-sy-phan-dinh-phung-tai-lang-dong-thai",
@@ -100,14 +101,14 @@ export const OFFICIAL_HERITAGE_SOURCE_MAP: Record<string, OfficialSourceInfo> = 
     title: "Mục sở thị ngôi đền gần 600 năm tuổi ở Hà Tĩnh",
   },
   "den-le-khoi-cua-sot": {
-    url: "https://baotanglichsu.vn/vi/Articles/3098/19477/danh-tuong-le-khoi-va-djen-tho-569-nam-tuoi.html",
-    publisherName: "Bảo tàng Lịch sử Quốc gia",
-    title: "Danh tướng Lê Khôi và đền thờ 569 năm tuổi",
+    url: "https://baohatinh.vn/chieu-trung-dai-vuong-linh-thieng-mot-ngoi-den-post61105.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Chiêu Trưng Đại Vương - Linh thiêng một ngôi đền",
   },
   "khu-tuong-niem-ly-tu-trong": {
-    url: "https://baohatinh.vn/tinh-than-anh-ly-tu-trong-khat-vong-cua-thanh-nien-ha-tinh-post222825.html",
+    url: "https://baohatinh.vn/tham-khu-tuong-niem-anh-hung-liet-sy-ly-tu-trong-o-ha-tinh-post208991.html",
     publisherName: "Báo Hà Tĩnh",
-    title: "Tinh thần anh Lý Tự Trọng - khát vọng của thanh niên Hà Tĩnh",
+    title: "Thăm Khu tưởng niệm Anh hùng liệt sỹ Lý Tự Trọng ở Hà Tĩnh",
   },
   "hoang-xuan-han-duc-tho": {
     url: "https://special.nhandan.vn/giao-su-hoang-xuan-han-mot-su-nghiep-mot-nguoi-con-dat-viet/index.html",
@@ -144,15 +145,66 @@ export const OFFICIAL_HERITAGE_SOURCE_MAP: Record<string, OfficialSourceInfo> = 
     publisherName: "Báo Hà Tĩnh",
     title: "Về thăm đền Trầm Lâm nghe sử tích, ngắm báu vật vua ban",
   },
+  "chua-tuong-son": {
+    url: "https://baohatinh.vn/tham-ngoi-chua-thieng-gan-lien-voi-dai-danh-y-le-huu-trac-post236257.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Thăm ngôi chùa thiêng gắn liền với Đại danh y Lê Hữu Trác",
+  },
+  "dang-tat": {
+    url: "https://tungloc.hatinh.gov.vn/vi/bai-viet/di-tich-quoc-gia-den-tho-dang-tat-dang-dung---noi-ngan-vang-bai-tho-cam-hoai",
+    publisherName: "Cổng TTĐT Tùng Lộc - Hà Tĩnh",
+    title: "Di tích quốc gia đền thờ Đặng Tất, Đặng Dung - nơi ngân vang bài thơ Cảm hoài",
+  },
+  "thanh-sen": {
+    url: "https://baohatinh.vn/thanh-co-ha-tinh-dau-tich-va-huyen-thoai-post171460.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Thành cổ Hà Tĩnh - dấu tích và huyền thoại",
+  },
+  "cua-khau": {
+    url: "https://baohatinh.vn/cua-bien-nhung-dau-an-van-hoa-ha-tinh-post302338.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Cửa biển - những dấu ấn văn hóa Hà Tĩnh",
+  },
+  "song-la": {
+    url: "https://baohatinh.vn/lang-dong-dong-la-post175443.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Lắng đọng dòng La",
+  },
+  "song-lam": {
+    url: "https://baohatinh.vn/danh-thuc-tiem-nang-du-lich-ben-dong-lam-post315228.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Đánh thức tiềm năng du lịch bên dòng Lam",
+  },
+  "day-nui-hoanh-son": {
+    url: "https://baohatinh.vn/hoanh-son-noi-bien-nui-giao-hoa-khoi-nguon-khat-vong-post292682.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Hoành Sơn - nơi biển núi giao hòa, khởi nguồn khát vọng",
+  },
+  "song-ngan-pho": {
+    url: "https://vnexpress.net/ngoi-den-500-tuoi-ben-song-ngan-pho-4332177.html",
+    publisherName: "Báo VnExpress",
+    title: "Ngôi đền 500 tuổi bên sông Ngàn Phố",
+  },
+  "song-nghen": {
+    url: "https://baohatinh.vn/dau-an-ben-dong-song-nghen-post261171.html",
+    publisherName: "Báo Hà Tĩnh",
+    title: "Dấu ấn bên dòng sông Nghèn",
+  },
+  "thien-nhan-day-nui": {
+    url: "https://cms.baotangnghean.baotangso.com/vi/place/details/nui-thien-nhan-va-thanh-luc-nien-40",
+    publisherName: "Bảo tàng Nghệ An - Di tích số",
+    title: "Núi Thiên Nhẫn và Thành Lục Niên",
+  },
 };
 
 function detectPublisherName(url: string): string {
   const lower = url.toLowerCase();
   if (lower.includes("baohatinh.vn")) return "Báo Hà Tĩnh";
+  if (lower.includes("nssc.gov.vn")) return "Sở KH&CN Hà Tĩnh";
   if (lower.includes("hatinh.gov.vn")) return "Cổng TTĐT tỉnh Hà Tĩnh";
   if (lower.includes("nhandan.vn")) return "Báo Nhân Dân";
   if (lower.includes("vnanet.vn")) return "Thông tấn xã Việt Nam";
-  if (lower.includes("baotanglichsu.vn")) return "Bảo tàng Lịch sử Quốc gia";
+  if (lower.includes("baotang")) return "Bảo tàng Di tích số";
   if (lower.includes("vnexpress.net")) return "Báo VnExpress";
   return "Tư liệu chính thống";
 }
@@ -167,16 +219,9 @@ export function resolveOfficialSourceInfo(
   const trimmed = String(fallbackUrl || "").trim();
   if (
     !trimmed ||
-    /wikipedia\.org|wikimedia\.org/i.test(trimmed) ||
-    (titleVi && /baohatinh\.vn\/tim-kiem\.html\?q=/i.test(trimmed))
+    /wikipedia\.org|wikimedia\.org|tim-kiem\.html|\/search\b/i.test(trimmed)
   ) {
-    const queryText = (titleVi || slug.replace(/-/g, " ")).trim();
-    if (!queryText) return null;
-    return {
-      url: `https://baohatinh.vn/tim-kiem.html?q=${encodeURIComponent(queryText)}`,
-      publisherName: "Báo Hà Tĩnh",
-      title: `Tra cứu tư liệu ${queryText} trên Báo Hà Tĩnh`,
-    };
+    return null;
   }
   return {
     url: trimmed,

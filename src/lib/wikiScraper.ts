@@ -32,7 +32,6 @@ const WIKI_DISCOVERY_CATEGORIES = [
   "Thể loại:Chùa tại Hà Tĩnh",
   "Thể loại:Đền tại Hà Tĩnh",
   "Thể loại:Núi tại Hà Tĩnh",
-  "Thể loại:Sông tại Hà Tĩnh",
   "Thể loại:Người Hà Tĩnh",
 ];
 
@@ -129,7 +128,7 @@ export function isExcludedTopicTitleOrText(title: string, text: string): boolean
     titleLower === "đức quang" ||
     titleLower === "chùa hương" ||
     titleLower.startsWith("chùa hà") ||
-    /^(du lịch việt nam|khu du lịch quốc gia|thành cổ núi thành)\b/i.test(
+    /^(du lịch việt nam|khu du lịch quốc gia|thành cổ núi thành|khe gát|pu lai leng|pu xai lai leng|dãy núi pu lai leng|khe ba giang|sông rác|sông trí|sông hạ vàng)\b/i.test(
       titleLower
     )
   ) {
@@ -178,6 +177,17 @@ export function isStrictHaTinhHeritageArticle(
   const haTinhSignals =
     /(hà tĩnh|hồng lĩnh|ngàn hống|can lộc|nghi xuân|đức thọ|hương sơn|hương khê|cẩm xuyên|kỳ anh|thạch hà|lộc hà|vũ quang|tiên điền|đồng lộc|thiên cầm|kẻ gỗ|sông la|ngàn phố|ngàn sâu|hoành sơn|đèo ngang)/i;
   if (!haTinhSignals.test(combined)) {
+    return false;
+  }
+
+  // Loại bỏ địa danh thuộc tỉnh khác (Quảng Bình, Nghệ An) chỉ nhắc thoáng qua Hà Tĩnh
+  const lead = extract.slice(0, 260).toLowerCase();
+  if (
+    /(tỉnh quảng bình|thuộc quảng bình|bố trạch|huyện kỳ sơn, tỉnh nghệ an|nóc nhà của nghệ an)/i.test(
+      lead
+    ) &&
+    !/(tỉnh hà tĩnh|thuộc hà tĩnh|hà tĩnh,)/i.test(lead)
+  ) {
     return false;
   }
 
@@ -255,9 +265,14 @@ export function inferCategoryFromText(
   title: string,
   extract: string
 ): HeritageCategory {
+  const titleLower = title.toLowerCase();
   const combined = `${title} ${extract}`.toLowerCase();
+
+  if (/\(dãy núi\)|^(dãy núi|núi|sông|hồ|suối|đèo|hang|động|vườn quốc gia|khu bảo tồn)\b/i.test(titleLower)) {
+    return "landmark";
+  }
   if (
-    /(đại thi hào|đại danh y|chí sĩ|nhà cách mạng|nhà yêu nước|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|nhà thơ|nhà văn|nhà khoa học|nhà toán học|họa sĩ|giáo sư|sĩ phu|sinh năm|mất năm|tướng quân|danh thần|danh nhân)/i.test(
+    /(đại thi hào|đại danh y|chí sĩ|nhà cách mạng|nhà yêu nước|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|nhà thơ|nhà văn|nhà khoa học|nhà toán học|họa sĩ|giáo sư|sĩ phu|sinh năm|mất năm|tướng quân|danh thần|danh nhân|đồng tiến sĩ|tú tài|nhà nho)/i.test(
       combined
     )
   ) {
@@ -1164,8 +1179,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
             coverImage?.attribution ?? "Wikimedia Commons / Wikipedia",
           gallery,
           wikiSourceUrl:
-            resolveOfficialSourceUrl(candidate.slug, viWiki.url, title.vi) ||
-            viWiki.url,
+            resolveOfficialSourceUrl(candidate.slug, viWiki.url, title.vi) || "",
           location: {
             type: "Point",
             coordinates: resolvedCoords,
@@ -1287,13 +1301,13 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
 
       const curatedSource = resolveOfficialSourceUrl(
         item.slug,
-        viWiki?.url,
+        item.wikiSourceUrl,
         item.title?.vi
       );
       if (curatedSource) {
         item.wikiSourceUrl = curatedSource;
-      } else if (viWiki?.url) {
-        item.wikiSourceUrl = viWiki.url;
+      } else {
+        item.wikiSourceUrl = "";
       }
 
       if (

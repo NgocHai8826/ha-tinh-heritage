@@ -130,7 +130,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (CC BY-SA)",
       },
     ],
-    wikiSourceUrl: "https://baohatinh.vn/can-loc-to-chuc-le-khanh-dan-chua-huong-tich-nam-2025-post284380.html",
+    wikiSourceUrl: "https://special.nhandan.vn/Chua-Huong-Tich-ngoi-co-tu-an-minh-giua-lung-chung-day-Hong-Linh/index.html",
     coordinates: [105.7885, 18.5142],
   },
   {
@@ -641,7 +641,7 @@ export const SEED_HERITAGE_ITEMS: SeedHeritageItem[] = [
         attribution: "Wikimedia Commons (Public Domain)",
       },
     ],
-    wikiSourceUrl: "https://baohatinh.vn/cho-ngay-khai-hoi-van-mieu-o-ha-tinh-post307758.html",
+    wikiSourceUrl: "https://hatinh.nssc.gov.vn/van-mieu-ha-tinh/",
     coordinates: [105.9014, 18.3428],
   },
 ];

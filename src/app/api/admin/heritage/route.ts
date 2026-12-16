@@ -177,9 +177,7 @@ export async function POST(req: NextRequest) {
       imageUrl: "",
       imageAttribution: "Chờ tư liệu ảnh mở xác minh bản quyền",
       gallery: [],
-      wikiSourceUrl:
-        wikiSourceUrl ||
-        `https://baohatinh.vn/tim-kiem.html?q=${encodeURIComponent(titleVi)}`,
+      wikiSourceUrl: wikiSourceUrl || "",
       location: { type: "Point", coordinates: [lng, lat] },
       isSeeded: false,
       lastSyncedAt: new Date(),

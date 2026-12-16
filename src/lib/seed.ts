@@ -162,7 +162,7 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Đồng bộ toàn bộ liên kết nguồn tư liệu chính thống (ngoài Wikipedia/Wikimedia) cho 27 điểm di sản
+  // Đồng bộ toàn bộ liên kết bài viết giới thiệu chính thống (loại bỏ trang tìm kiếm/tin rác/link lỗi)
   await HeritageItem.bulkWrite(
     Object.entries(OFFICIAL_HERITAGE_SOURCE_MAP).map(([slug, info]) => ({
       updateOne: {
@@ -176,6 +176,45 @@ async function runSeed(): Promise<void> {
     })),
     { ordered: false }
   ).catch(() => undefined);
+
+  // Dọn các link tìm kiếm chung chung (tim-kiem.html) hoặc link Wikipedia bị 403 trên các bài chưa có nguồn riêng
+  await HeritageItem.updateMany(
+    {
+      wikiSourceUrl: /wikipedia\.org|wikimedia\.org|tim-kiem\.html|\/search\?/i,
+    },
+    {
+      $set: {
+        wikiSourceUrl: "",
+      },
+    }
+  ).catch(() => undefined);
+
+  // Loại bỏ các địa danh ngoài tỉnh Hà Tĩnh hoặc khe suối nhỏ không có giá trị du lịch/di tích
+  await purgeHeritageItemsWithReferences({
+    isSeeded: false,
+    slug: {
+      $in: [
+        "khe-gat",
+        "day-nui-pu-lai-leng",
+        "khe-ba-giang",
+        "song-tri",
+        "song-rac",
+        "song-ha-vang",
+      ],
+    },
+  }).catch(() => undefined);
+
+  // Chuẩn hóa lại phân loại cho dãy núi Thiên Nhẫn và danh nhân Vũ Tuấn
+  await Promise.all([
+    HeritageItem.updateOne(
+      { slug: "thien-nhan-day-nui" },
+      { $set: { category: "landmark" } }
+    ),
+    HeritageItem.updateOne(
+      { slug: "vu-tuan" },
+      { $set: { category: "celebrity" } }
+    ),
+  ]).catch(() => undefined);
 
   // Làm sạch riêng bài Hồ Kẻ Gỗ và Nguyễn Thiếp nếu vẫn còn ảnh sai địa danh/nhân vật cũ
   await HeritageItem.updateOne(
