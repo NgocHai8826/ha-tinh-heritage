@@ -17,6 +17,7 @@ import {
 import { deduplicateExistingHeritageItems } from "@/lib/heritageAuditor";
 import { OFFICIAL_HERITAGE_SOURCE_MAP } from "@/data/officialSources";
 import { HERITAGE_CONTENT_ENRICHMENTS } from "@/data/heritageEnrichments";
+import { EXTRA_FREE_VIGIAM_POOL } from "@/lib/viGiamScanner";
 
 let seedPromise: Promise<void> | null = null;
 let alreadyChecked = false;
@@ -291,7 +292,7 @@ async function runSeed(): Promise<void> {
 
   // 2. Idempotent upsert cho ViGiamSong + đồng bộ metadata bản quyền & 2 liên kết (tư liệu + trang phát nhạc thật)
   await ViGiamSong.bulkWrite(
-    SEED_VIGIAM_SONGS.map((song) => ({
+    [...SEED_VIGIAM_SONGS, ...EXTRA_FREE_VIGIAM_POOL].map((song) => ({
       updateOne: {
         filter: { slug: song.slug },
         update: {

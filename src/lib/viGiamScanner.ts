@@ -26,43 +26,105 @@ const OFFICIAL_BROADCAST_RSS_FEEDS = [
   },
 ];
 
-const EXTRA_FREE_VIGIAM_POOL: SeedViGiamSong[] = [
+export const EXTRA_FREE_VIGIAM_POOL: SeedViGiamSong[] = [
   {
     slug: "vi-phuong-vai-moi-trau-co",
     title: {
-      vi: "Ví phường vải cổ truyền: Mời trầu kết duyên",
-      en: "Ancient Spinning-Guild Vi: Betel-Offering Courtship",
+      vi: "Mời trầu (Dân ca Nghệ Tĩnh) — NSND Trịnh Hồng Lựu & Tốp ca nữ",
+      en: "Betel Offering (Nghe-Tinh Folk Song) — Trinh Hong Luu & Female Ensemble",
     },
     genre: "Ví phường vải",
     origin: {
-      vi: "Làn điệu hát mời trầu cổ truyền mở đầu cho những canh hát phường vải thâu đêm ở Hà Tĩnh và Nghệ An. Lời ca lưu truyền dân gian hoàn toàn không có tác giả cá nhân.",
-      en: "Traditional oral betel-offering opening song performed during overnight spinning-guild gatherings in Ha Tinh and Nghe An.",
+      vi: "Làn điệu hát mời trầu cổ truyền mở đầu cho những canh hát phường vải thâu đêm ở Hà Tĩnh và Nghệ An. Bản thu do NSND Trịnh Hồng Lựu cùng Tốp ca nữ thể hiện trên kho tư liệu Bài Ca Đi Cùng Năm Tháng.",
+      en: "Traditional oral betel-offering opening song performed during overnight spinning-guild gatherings in Ha Tinh and Nghe An, sung here by People's Artist Trinh Hong Luu and female ensemble.",
     },
     artisticMeaning: {
-      vi: "Mượn miếng trầu têm cánh phượng làm nhịp cầu giao cảm, thể hiện nét văn hóa ứng xử lịch thiệp, chân thành và trọng nghĩa tình của người dân Xứ Nghệ.",
-      en: "Uses the traditional betel offering as a graceful social bridge reflecting sincerity, warmth, and folk courtesy.",
+      vi: "Mượn miếng trầu têm thơm quyện vôi thuốc làm nhịp cầu giao cảm, ca ngợi cảnh sắc sơn thủy hữu tình vùng đất địa linh nhân kiệt Xứ Nghệ và tình cảm thủy chung xóm làng.",
+      en: "Uses the traditional betel offering as a graceful social bridge celebrating Nghe Tinh's scenic beauty and warm community bonds.",
     },
     lyrics: {
-      vi: `Miếng trầu têm cánh phượng hoàng,
-Em xin dâng bạn đôi đàng làm duyên.
-Tình trong nghĩa nặng đừng quên,
-Dẫu cau năm bảy miếng, bền lâu suốt đời.`,
-      en: `Betel leaf folded like phoenix wings,
-Humbly offered to seal our friendly bond.
-Never forget heartfelt loyalty within,
-Through simple greetings our bond endures for life.`,
+      vi: `Quanh quanh đường vô xứ Nghệ,
+Ôi sơn thuỷ hữu tình,
+Xứ nhân kiệt địa linh,
+Khách xa gần ở lại, cô bác xa gần ở lại.
+
+Miếng cau dầm trù trại,
+Vôi thuốc quyện thêm nồng,
+Tình xứ Nghệ thủy chung,
+Miếng trầu thơm đượm tình nghĩa xóm làng,
+Mộc mạc quê nhà nhưng đậm đà đằm thắm.
+
+Đượm tình câu ví dặm,
+Lòng Phường Vải kết vui,
+Hồng đôi má lứa đôi,
+Trầu thêm tình thêm nghĩa,
+Mà thêm nặng tình nặng nghĩa.
+
+Trầu em trao tay tri kỉ,
+Trầu em bỏ quỹ tri âm,
+Miếng trầu nụ hoa tiên,
+Chờ văn nhân em đợi người anh hùng,
+Miếng trầu nụ hoa hồng em đợi người quân tử.
+
+Khi trầu trao thuốc mở,
+Khi môi thắm miệng cười,
+Trầu kết nghĩa làm đôi,
+Cho sắc tầm tình hạo,
+Mà thoả sắc tầm tình hạo.
+
+Gió hương đưa khách tới,
+Trăng chỉ lối đưa đường,
+Xin nhận miếng trầu thơm,
+Bén duyên nhau ta xích lại thêm gần,
+Câu ví dặm ân tình đẹp miền quê xứ Nghệ,
+Đẹp tình người xứ Nghệ.`,
+      en: `Winding roads lead into scenic Nghe Tinh,
+Where mountains and waters meet in harmony—
+A sacred land of remarkable heroes;
+Travelers near and far, please linger awhile, neighbors near and far, stay awhile.
+
+A slice of betel soaked warm and fragrant,
+Blended rich with lime and spice,
+Mirrors Nghe Tinh's steadfast loyalty:
+This aromatic betel carries neighborly warmth,
+Humble as village soil yet deeply endearing.
+
+Steeped in gentle Vi and Giam affection,
+Our Weaving Guild rejoices together,
+Rosy cheeks brightening young pairs;
+With betel comes deeper care and devotion,
+Growing heavier with lasting gratitude.
+
+Betel placed into the hand of a kindred soul,
+Betel entrusted to a cherished confidant—
+Folded like a delicate fairy blossom,
+Awaiting scholars and noble-hearted heroes,
+Folded like a rosebud awaiting true gentlemen.
+
+When betel passes and tobacco opens,
+And bright lips blossom into warm smiles,
+The betel binds two hearts as one,
+Bringing pure harmony to loving spirits,
+Fulfilling deep sincerity and grace.
+
+Fragrant breezes guide our guests along,
+Moonlight points the quiet lane;
+Pray accept this sweet betel offering,
+Let destined warmth draw us gently closer—
+How lovely is Vi Giam in the land of Nghe Tinh,
+How radiant the kindness of Nghe Tinh folk.`,
     },
     performanceContext: {
-      vi: "Hát trong chặng đầu canh hát phường vải, đón bạn phương xa vừa đặt chân tới sân đình hoặc hiên nhà dệt vải.",
-      en: "Sung in the opening stage when welcoming visiting singers to the weaving courtyard.",
+      vi: "Bản thu âm thanh dân ca Nghệ Tĩnh (Trình bày: NSND Trịnh Hồng Lựu — Tốp ca nữ) lưu trữ chính thức trên Bài Ca Đi Cùng Năm Tháng.",
+      en: "Official archival recording of Mời trầu sung by People's Artist Trinh Hong Luu and female chorus on Bai Ca Di Cung Nam Thang.",
     },
-    region: "Can Lộc - Nghi Xuân, Hà Tĩnh",
+    region: "Can Lộc - Nghi Xuân (Nghệ Tĩnh)",
     isCopyrighted: false,
     youtubeVideoId: "",
     listenUrl: "https://bcdcnt.net/dan-ca/moi-trau-1276.html",
     originalSourceUrl:
       "https://baohatinh.vn/truong-luu-cai-noi-cua-hat-vi-phuong-vai-post91908.html",
-    listenSourceName: "Bài Ca Đi Cùng Năm Tháng (Dân ca Nghệ Tĩnh — Mời trầu)",
+    listenSourceName: "Bài Ca Đi Cùng Năm Tháng — Mời trầu (Trịnh Hồng Lựu & Tốp nữ)",
     referenceDocName: "Báo Hà Tĩnh — Trường Lưu, cái nôi của hát Ví phường vải",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tư liệu Trường Lưu & BCĐCNT",
@@ -70,33 +132,61 @@ Through simple greetings our bond endures for life.`,
   {
     slug: "vi-do-dua-chuyen-phuong-vai-co",
     title: {
-      vi: "Ví đò đưa chuyển phường vải cổ truyền",
-      en: "Traditional Crossing: River Ferry Vi to Spinning-Guild Vi",
+      vi: "Ví đò đưa chuyển phường Vải — Truyền dạy bởi NSND Hồng Lựu",
+      en: "Crossing Vi Do Dua into Phuong Vai — Taught by Artist Hong Luu",
     },
     genre: "Ví đò đưa",
     origin: {
-      vi: "Lối chuyển làn điệu độc đáo giữa Ví đò đưa sông La – sông Lam sang nhịp hát Ví phường vải chậm rãi, sâu lắng, được các nghệ nhân dân gian Hà Tĩnh – Nghệ An truyền dạy qua nhiều thế hệ.",
-      en: "An authentic modal transition weaving the swaying La River boat song into contemplative spinning-guild cadences, passed down across generations of Nghe-Tinh folk artisans.",
+      vi: "Lối chuyển làn điệu đặc sắc từ Ví đò đưa sông La – sông Lam sang nhịp hát Ví phường vải chậm rãi, sâu lắng, được NSND Hồng Lựu và CLB Chồi xanh trực tiếp thị phạm truyền dạy trên chương trình Dạy hát dân ca (Nghệ An TV).",
+      en: "An authentic modal transition weaving the swaying La-Lam ferry song into contemplative spinning-guild singing, demonstrated by People's Artist Hong Luu and the Choi Xanh Club on Nghe An TV.",
     },
     artisticMeaning: {
-      vi: "Minh họa sự linh hoạt, uyển chuyển của giọng hát Ví cổ truyền: cùng một hơi thở ngân nga có thể chuyển hóa từ không gian sông nước mênh mang về nhịp guồng tơ ấm áp.",
-      en: "Demonstrates the fluid artistry of oral Vi singing, shifting seamlessly from expansive river imagery to intimate village courtyard cadences.",
+      vi: "Thể hiện nét ứng đối hóm hỉnh, duyên dáng ngay từ câu hát mở màn ('Gái đi trồng chanh...' / 'Trai đi trồng mía...') cùng kỹ thuật chuyển hơi mượt mà giữa hai làn điệu ví cổ.",
+      en: "Showcases witty folk banter alongside subtle vocal modulation connecting two cornerstone Nghe-Tinh Vi melodies.",
     },
     lyrics: {
-      vi: `Thuyền ai xuôi bến sông La,
-Nghe câu ví đợi đậm đà tình quê.
-Gió đưa nhành trúc la đà,
-Dừng chèo ghé lại mái nhà phường em.`,
-      en: `Whose wooden boat glides down the La River,
-Hearing waiting Vi songs rich with homeland affection.
-Breezes gently sway the riverside bamboo,
-Rest your oars and visit our village spinning courtyard.`,
+      vi: `[Trích phần hát đối đáp mở đầu trong buổi truyền dạy của NSND Hồng Lựu — Nghệ An TV]
+
+Nam:
+Người ơi...!
+Gái đi trồng chanh thì chanh chua chảnh chọe,
+Trai đi trồng mía thì đường ngọt mía lùi.
+Chanh chua thì eo óc ỉ ôi,
+(Chứ) đường ngon tui dành để cho đôi bạn tình.
+
+Nữ:
+Có chi thì hỏi han nhau tí đã,
+Mới gặp đã gây sự, tình nghĩa kiểu chi đây?
+
+Nam:
+Tại các o chớ.
+Chưa chi đã bêu nhau về sớm với về muộn...
+
+(Xem trọn vẹn phần thị phạm luyến láy và hướng dẫn chuyển điệu của NSND Hồng Lựu tại liên kết Nghệ An TV bên dưới.)`,
+      en: `[Opening call-and-response excerpt taught by People's Artist Hong Luu — Nghe An TV]
+
+Man:
+Oh dear friend...!
+Maidens plant sour limes that grow sharp and tart,
+Young men plant sweet sugarcane with mellow roasted sweetness.
+Sour limes sigh and grumble endlessly,
+While sweet sugar I save tenderly for our loving pair.
+
+Woman:
+Wait a moment—wouldn't it be nicer to greet each other kindly first,
+Why tease and pick a quarrel the instant we meet?
+
+Man:
+Blame the young ladies first, then!
+Already teasing who goes home early and who stays late...
+
+(Watch the complete vocal instruction and transition demonstration by Artist Hong Luu on the official Nghe An TV link below.)`,
     },
     performanceContext: {
-      vi: "Biểu diễn diễn xướng và truyền dạy dân ca cổ truyền không nhạc đệm hoặc đệm nhị, sáo trúc nhẹ nhàng.",
-      en: "Performed in heritage preservation workshops either a cappella or with subtle traditional strings.",
+      vi: "Chương trình Dạy hát dân ca trên Nghệ An TV: NSND Hồng Lựu hướng dẫn luyến láy từ Ví đò đưa chuyển sang Ví phường vải cho CLB Chồi xanh.",
+      en: "Traditional vocal workshop broadcast by Nghe An TV featuring People's Artist Hong Luu teaching modal transition to Choi Xanh Youth Club.",
     },
-    region: "Đức Thọ - Hồng Lĩnh, Hà Tĩnh",
+    region: "Hà Tĩnh - Nghệ Tĩnh (UNESCO 2014)",
     isCopyrighted: false,
     youtubeVideoId: "Jwi8mJcaClM",
     listenUrl: "https://www.youtube.com/watch?v=Jwi8mJcaClM",
@@ -111,31 +201,189 @@ Rest your oars and visit our village spinning courtyard.`,
   {
     slug: "vi-phuong-vai-tap-the-co-truyen",
     title: {
-      vi: "Ví phường vải tập thể: Hợp ca lao động Xứ Nghệ",
-      en: "Ensemble Spinning-Guild Vi: Traditional Nghe-Tinh Folk Chorus",
+      vi: "Ví phường vải — Hợp ca nam nữ Đoàn Dân ca Nghệ Tĩnh",
+      en: "Cotton-Spinning Guild Vi — Nghe-Tinh Folk Ensemble Chorus",
     },
     genre: "Ví phường vải",
     origin: {
-      vi: "Lối hát ví đối đáp tập thể giữa các nhóm thanh niên nam nữ làng quê Hà Tĩnh xưa trong các đêm trăng quay sợi, giữ nguyên âm sắc mộc mạc và lời cổ truyền khẩu.",
-      en: "Traditional communal call-and-response chorus performed by rural youths during moonlit cotton-spinning nights, preserving authentic dialect phrasing.",
+      vi: "Bản thu hợp ca nam nữ kinh điển của Đoàn Dân ca Nghệ Tĩnh lưu trữ trên Bài Ca Đi Cùng Năm Tháng, tái hiện đầy đủ các chặng hát dạo, hỏi Kiều, đố chữ ('Hoàng Tiên - Phụ Mẫu - Đá vàng - Duyên tình') và hát tiễn lúc canh tàn.",
+      en: "A classic mixed-ensemble recording by the Nghe-Tinh Folk Song Troupe archived on Bai Ca Di Cung Nam Thang, preserving full opening, Tale of Kieu inquiry, four-character riddle, and dawn farewell stages.",
     },
     artisticMeaning: {
-      vi: "Tạo không khí đoàn kết cộng đồng ấm áp, xua tan mệt nhọc sau ngày dài đồng áng và nuôi dưỡng tình cảm gắn bó với quê hương.",
-      en: "Fosters community solidarity after long farm work while passing down poetic oral heritage.",
+      vi: "Giữ nguyên toàn bộ lớp lang cổ điển và phương ngữ Xứ Nghệ mộc mạc ('nỏ ưng', 'bởi Lạo Bán tơ', 'ba vạn sáu ngàn ngày nỏ xa') tạo nên chuẩn mực nghệ thuật cho hát Ví phường vải.",
+      en: "Preserves complete classical dialogic architecture and authentic Nghe-Tinh dialect, serving as a benchmark archival rendition of Phuong Vai singing.",
     },
     lyrics: {
-      vi: `Đêm trăng sáng tỏ khắp làng,
-Tiếng guồng quay đều nhịp nhàng bên hiên.
-Trai tài gái đảm kết duyên,
-Câu hò điệu ví lưu truyền ngàn năm.`,
-      en: `Bright moonlight fills the quiet village,
-Spinning wheels hum smoothly beneath the eaves.
-Worthy youths exchange heartfelt verses,
-Passing timeless Vi songs across a thousand years.`,
+      vi: `Nữ:
+Người ơi... tắn tằn róc rách
+Vì chưng kéo (ờ...ơ...ơ) vải...
+Nên sinh ra (ờ...ơ) phường.
+Nguyệt dạ canh (à) trường
+Dăm ba o ngồi (ờ...ơ) lại
+Trước là nghề (ơ) bông (ờ...ơ) vải
+Sau đàn hát (à) vui (ờ..ơ) chơi (ơ)
+Trăng gió mát (à) gởi (à ơ) lời
+Xa quay nên (ơ) cung (ơ) vải
+Khung dệt thành (ơ) tấm (ơ) vải.
+Dừng xa (ơ...ơ) khoan kéo ... (ờ...ơ) phường
+Hình như có khách, viễn phương tới nhà... đó.
+
+Nam:
+Người ơi... chứ đồn đây có gái (ì) hát (ơ...ơ) tài
+Để ta đối (ờ..ơ) địch một vài (ơ) trống canh
+Chứ dẫu thua dẫu được cũng đành
+Bỏ công nghiên (ờ..ơ) bút sách đèn bấy lâu.
+
+Nữ:
+Hỡi là người ơi ơ....ơ...
+Nghe Chàng thông thạo Thúy Kiều
+Gặp đây xin (ờ...ơ..) hỏi mấy điều (mà) phân (ơ) minh.
+Vì sao Viên ngoại lai Kinh,
+Vì sao Kiều (ờ...ờ...ơ) phải bán mình chuộc (ờ...ơ...ơ) Cha (ơ...)?
+
+Nam:
+Này em ơi.., chứ Anh đây Quốc ngữ trự hay
+Thúy Kiều cũng thạo xin giãi bày cùng Đào thơ
+Chứ vu oan bởi Lạo Bán tơ
+Cho nên Viên (ờ...ơ) ngoại bất ngờ lai Kinh
+Vì chưng hiếu nặng hơn tình
+Cho nên Kiều (ờ...ơ) phải bán mình chuộc Cha.
+
+Nữ:
+Hỏi chự chi anh chôn xuống đất
+Hỏi chự chi anh cất lên đầu
+Hỏi chự chi anh mang không nổi
+Hỏi chự gì gió thổi không bay
+Trai nam nhi đối đặng
+Em trao tay lạng (ơ) vàng.
+
+Nam:
+Này em ơi,
+Chự Hoàng Tiên anh chôn xuống đất
+Chự Phụ Mậu anh cất lên đầu
+Chự Đá vàng anh mang không nổi
+Chự Duyên tình gió thổi không bay
+Em trao chi cho anh thỏa dạ
+Chứ trao lạng vàng... anh nỏ ưng.
+
+Nữ:
+Người ơi, xuống dưới Sông Lam bắt con cá (ờ...ơ) lội
+Lên Núi Hồng Lĩnh hái một trái sim.
+
+Nam:
+Có thương nhau anh mới đi tìm
+Bây giờ kháp mặt như Kim kháp (ơ) Kiều.
+
+Nữ:
+Hỡi là người ơi ơ...
+Duyên đôi ta hội ngộ tình cờ
+Ngọn đèn em (ờ...ờ...ơ) vạt câu thơ anh (ờ...ơ ...ơ) đề.
+
+Nam:
+Chứ ra về nhớ lắm em ơi
+Nhớ xa em (ờ...ơ) kéo nhớ lời em than.
+
+Nữ:
+Ờ ... ơ... chưa đi anh đạ vội về
+Đạ đi đừng vội, vội về đừng (ơ) đi.
+
+Nam:
+Người ơi, muối ba năm muối đương còn (ơ) mặn.
+
+Nữ:
+Gừng chín tháng gừng hãy còn cay.
+
+Nam+Nữ:
+Đôi ta tình nặng nghĩa dày
+Dù có xa nhau đi chăng (ơ) nữa
+Thì ba vạn sáu ngàn ngày nỏ (ơ) xa.`,
+      en: `Women:
+Oh dear friend... spinning wheels hum softly,
+Because of spinning cotton thread,
+Our village weaving guild was born.
+Beneath the long moonlit night,
+Several young women gather together,
+First to ply our cotton craft,
+Then to share joyful songs and strings.
+Cool moonlight and gentle breeze carry our words,
+Spinning wheels tune the rhythm of thread,
+And wooden looms weave cloth into fine fabric.
+Pause your wheels a moment, guild sisters—
+It seems a traveler from afar has arrived at our gate...
+
+Men:
+Oh dear sisters... rumor spreads of gifted singers here,
+Allow us to trade verses for a watch or two of the night.
+Whether we win or yield, we are wholly content,
+So our years of ink and lamp-lit study find worthy match.
+
+Women:
+Oh dear stranger...
+Hearing how deeply you know The Tale of Kieu,
+Permit us to ask a few plain questions to make things clear:
+Why was Old Scholar Vien rushed to the capital,
+And why did Lady Kieu have to sell herself to ransom her father?
+
+Men:
+Listen kindly, dear maid—I read both National Script and classical letters,
+And know The Tale of Kieu well enough to explain clearly to you:
+Slandered falsely by the silk merchant Ban To,
+Old Scholar Vien was abruptly summoned to the capital;
+Because filial duty outweighed romantic love,
+Kieu chose to sell herself to ransom her father's life.
+
+Women:
+Tell me which words you bury deep beneath the earth,
+Which words you lift respectfully above your head,
+Which words prove too heavy to carry away,
+And which words no wind can ever blow apart?
+If you, a worthy man, match this riddle cleanly,
+I will place a bar of gold in your hands.
+
+Men:
+Listen well, dear maid:
+Ancestors' name is laid reverently in earth,
+Father and Mother are honored above our heads,
+Steadfast Granite vows are too precious to carry away,
+And Destined Love no wind can ever scatter.
+Give me instead what truly gladdens my heart—
+For mere gold bars... I have no wish at all.
+
+Women:
+Oh dear friend, descend to the Lam River to catch a swimming fish,
+Climb Mount Hong Linh to pick a wild myrtle berry.
+
+Men:
+Only true affection guided my long journey to seek you,
+Now our meeting shines like Kim Trong reuniting with Kieu.
+
+Women:
+Oh dear friend...
+Destiny brings us together by gentle chance,
+While I trim the lampwick beside the poem you brush.
+
+Men:
+Once I depart, how deeply I will miss you, dear—
+Missing the spinning wheel you turned and every tender verse.
+
+Women:
+Ah... before you even stayed awhile, you rush to leave;
+Once you came, linger kindly—if you must part, stay a little longer!
+
+Men:
+Oh dear friend, salt aged three years still keeps its keen savor.
+
+Women:
+And ginger aged nine months still keeps its warm sting.
+
+Both Ensemble Voices:
+Our bond is deep and heavy with devotion;
+Even should distance part our steps awhile,
+Not even thirty-six thousand days could tear our hearts apart.`,
     },
     performanceContext: {
-      vi: "Hát xướng tập thể không nhạc đệm trong sinh hoạt câu lạc bộ và không gian di sản.",
-      en: "A cappella communal singing in heritage clubs and village spaces.",
+      vi: "Hợp ca nam nữ Đoàn Dân ca Nghệ Tĩnh lưu trữ trên kho tư liệu Bài Ca Đi Cùng Năm Tháng.",
+      en: "Archival chorus recording by the Nghe-Tinh Folk Song Ensemble on Bai Ca Di Cung Nam Thang.",
     },
     region: "Hà Tĩnh - Nghệ Tĩnh",
     isCopyrighted: false,
@@ -144,7 +392,7 @@ Passing timeless Vi songs across a thousand years.`,
     originalSourceUrl:
       "https://nhandan.vn/con-ai-hat-vi-phuong-vai-o-truong-luu-post293948.html",
     listenSourceName:
-      "Bài Ca Đi Cùng Năm Tháng (Hợp ca nam nữ — Ví phường vải)",
+      "Bài Ca Đi Cùng Năm Tháng — Ví phường vải (Đoàn Dân ca Nghệ Tĩnh)",
     referenceDocName: "Báo Nhân Dân — Còn ai hát ví phường vải ở Trường Lưu",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Bảo tồn Di sản Xứ Nghệ",
@@ -152,93 +400,108 @@ Passing timeless Vi songs across a thousand years.`,
   {
     slug: "vi-doi-dap-nguu-khuyen-ky-tai",
     title: {
-      vi: "Ví giặm đối đáp dân gian: Ngưu khuyển kỳ tài",
-      en: "Traditional Comic Debate Vi Giam: Buffalo & Dog Parable",
+      vi: "Đối đáp: Ngưu khuyển kỳ tài — Nguyễn Văn Hạnh (CLB Kỳ Giang)",
+      en: "Comic Antiphonal Duet: Nguu Khuyen Ky Tai — Nguyen Van Hanh (Ky Giang Club)",
     },
     genre: "Ví giặm đối đáp",
     origin: {
-      vi: "Tiết mục đối đáp trào lộng dân gian cổ truyền được lưu truyền tại vùng Kỳ Giang, Kỳ Anh (Hà Tĩnh), sử dụng hình tượng trâu cày và chó giữ nhà để ca ngợi lao động và nghĩa tình nông thôn.",
-      en: "A witty traditional antiphonal folk debate preserved in Ky Giang, Ky Anh District (Ha Tinh), praising rural farm life through spirited dialogue.",
+      vi: "Tiết mục đối đáp trào lộng 'Ngưu khuyển kỳ tài' (Tác giả: Nguyễn Văn Hạnh | Biểu diễn: CLB Dân ca Ví, Giặm xã Kỳ Giang, huyện Kỳ Anh, tỉnh Hà Tĩnh) do Đài PT-TH Hà Tĩnh ghi hình phát sóng.",
+      en: "A witty antiphonal stage duet entitled 'Nguu Khuyen Ky Tai' written by Nguyen Van Hanh and performed by the Ky Giang Commune Vi Giam Club (Ky Anh District, Ha Tinh) for Ha Tinh Television.",
     },
     artisticMeaning: {
-      vi: "Thể hiện khiếu hài hước thông minh, hóm hỉnh và khả năng ứng tác ngôn từ sắc sảo của người nông dân Hà Tĩnh trong sinh hoạt văn nghệ làng.",
-      en: "Reflects sharp rural wit, good-natured humor, and inventive storytelling across village gatherings.",
+      vi: "Thể hiện nét dí dỏm, châm biếm nhẹ nhàng và tài ứng biến sân khấu của các câu lạc bộ dân ca cơ sở tại vùng Kỳ Anh, Hà Tĩnh.",
+      en: "Highlights sharp rural humor and lively folk dramatization among grassroots heritage clubs in Ky Anh, Ha Tinh.",
     },
     lyrics: {
-      vi: `Bên hỏi (Khách):
-Ai bảo rằng trâu chậm chạp cày bừa,
-Mà nuôi cả xóm sớm trưa ấm lòng?
+      vi: `[Tư liệu ghi hình Truyền Hình Hà Tĩnh — Tiết mục "Đối đáp: Ngưu khuyển kỳ tài" | Tác giả: Nguyễn Văn Hạnh | Biểu diễn: CLB Dân ca Ví, Giặm xã Kỳ Giang, Kỳ Anh]
 
-Bên đáp (Chủ):
-Trâu cày ruộng sâu tạo hạt ngọc vàng,
-Chó giữ cổng ngõ cho làng bình yên.
-Cả hai đều có công riêng,
-Người quê trọng nghĩa giữ bền thủy chung!`,
-      en: `Challenger asks:
-Who calls the plow buffalo slow and plain,
-When its labor feeds the entire village warm?
+Video nguồn trên kênh Truyền Hình Hà Tĩnh giữ nguyên phần diễn xướng đối đáp sân khấu giữa các nghệ nhân không chuyên xã Kỳ Giang (chưa có văn bản chép lời chính thức đính kèm trong mô tả nguồn).
 
-Responder answers:
-Buffalo turns deep fields to golden grain,
-While faithful watchdogs guard every gate in peace.
-Each carries humble merit of its own,
-And village folk honor loyal work forever!`,
+Quý độc giả vui lòng nhấn "Nghe / Xem tại trang phát nhạc" bên dưới để xem và nghe trực tiếp nguyên bản tiết mục trên YouTube Truyền Hình Hà Tĩnh.`,
+      en: `[Ha Tinh Television Broadcast — "Doi Dap: Nguu Khuyen Ky Tai" | Author: Nguyen Van Hanh | Performed by Ky Giang Folk Club, Ky Anh]
+
+This official Ha Tinh TV broadcast presents the live comic antiphonal performance by the Ky Giang community club (no printed transcript accompanies the original source description).
+
+Please click the verified YouTube link below to watch and hear the full performance directly.`,
     },
     performanceContext: {
-      vi: "Diễn xướng đối đáp sân đình, hội diễn quần chúng của các câu lạc bộ dân ca xã huyện ở Hà Tĩnh.",
-      en: "Performed as lively communal dialogue at Ha Tinh district and village folk festivals.",
+      vi: "Diễn xướng đối đáp sân đình, hội diễn văn nghệ quần chúng của CLB Dân ca Ví, Giặm xã Kỳ Giang (huyện Kỳ Anh, Hà Tĩnh).",
+      en: "Performed as lively folk stage dialogue by the Ky Giang Commune Vi Giam Club on Ha Tinh Television.",
     },
-    region: "Kỳ Anh, Hà Tĩnh",
+    region: "Kỳ Giang, Kỳ Anh, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "OLX_DiRICIo",
     listenUrl: "https://www.youtube.com/watch?v=OLX_DiRICIo",
     originalSourceUrl:
       "https://baohatinh.vn/vi-giam-va-nhung-tho-san-cua-van-hoa-xu-nghe-post274079.html",
     listenSourceName:
-      "Truyền Hình Hà Tĩnh (YouTube — Đối đáp Ngưu khuyển kỳ tài)",
+      "Truyền Hình Hà Tĩnh (YouTube — Đối đáp: Ngưu khuyển kỳ tài)",
     referenceDocName:
       "Báo Hà Tĩnh — Ví, giặm và những thổ sản văn hóa xứ Nghệ",
     copyrightSource:
-      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — CLB Dân ca Ví, Giặm Kỳ Anh",
+      "Truyền Hình Hà Tĩnh — Tiết mục biểu diễn Đối đáp Ngưu khuyển kỳ tài (Tác giả: Nguyễn Văn Hạnh)",
   },
   {
     slug: "vi-phuong-non-doi-dap-truong-luu",
     title: {
-      vi: "Ví giặm đối đáp: Trai phường Nón Tiên Điền — Gái phường Vải Trường Lưu",
-      en: "Historic Guild Duet: Tien Dien Hat-Makers & Truong Luu Weavers",
+      vi: "Trai phường Nón Tiên Điền — Gái phường Vải Trường Lưu (Lời cổ)",
+      en: "Tien Dien Hat-Makers & Truong Luu Weavers — Classic Dialogue",
     },
     genre: "Ví phường nón",
     origin: {
-      vi: "Tái hiện màn hát đối đáp truyền thống kinh điển giữa hai làng nghề văn hiến bậc nhất Hà Tĩnh xưa: trai phường nón Tiên Điền (Nghi Xuân) sang thăm và giao duyên cùng gái phường vải Trường Lưu (Can Lộc).",
-      en: "Reenacts the storied courtship dialogue between two historic Ha Tinh craft villages: hat-makers from Tien Dien (Nghi Xuan) visiting cotton-spinners in Truong Luu (Can Loc).",
+      vi: "Tái hiện truyền thống giao duyên lừng danh giữa trai phường nón Tiên Điền (Nghi Xuân) và gái phường vải Trường Lưu (Can Lộc) — gắn liền với kiệt tác 'Thác lời trai phường nón' của Đại thi hào Nguyễn Du và câu ví đối đáp Trường Lưu.",
+      en: "Reenacts the storied courtship exchange between Tien Dien hat-makers (Nghi Xuan) and Truong Luu cotton-spinners (Can Loc), closely linked to Nguyen Du's famed poem 'On Behalf of the Hat-Guild Youth'.",
     },
     artisticMeaning: {
-      vi: "Khắc họa bức tranh giao lưu văn hóa liên vùng sống động bên dãy Hồng Lĩnh — kết tinh nét tài hoa chữ nghĩa lẫn đức tính cần cù lao động truyền thống.",
-      en: "Illustrates vibrant inter-village cultural exchange beneath the Hong Linh ridges, uniting craftsmanship with lyrical wit.",
+      vi: "Khắc họa chiều sâu bác học lẫn hồn hậu của câu ví Hà Tĩnh bên núi Hồng, bến đò Cài và khung cửi Trường Lưu — minh chứng mối duyên văn hóa gắn bó giữa thi ca cổ điển và dân ca Xứ Nghệ.",
+      en: "Unites classical literary polish with earthy guild craft, honoring the historic link between Nguyen Du's poetry and Nghe-Tinh folk singing.",
     },
     lyrics: {
-      vi: `Trai Tiên Điền:
-Từ Tiên Điền qua bến đò xuôi,
-Đem câu ví nón sang mời Trường Lưu.
+      vi: `[Trích lời cổ "Thác lời trai phường nón" (Nguyễn Du) & câu ví đối đáp Trường Lưu — Tiên Điền]
 
-Gái Trường Lưu:
-Nghe danh trai nón tài hoa,
-Gái phường vải đợi trăng tà đón đưa.
-Dẫu cho nắng sớm chiều mưa,
-Câu ca giao hữu chẳng thưa bao giờ.`,
-      en: `Youth from Tien Dien:
-Crossing downstream from Tien Dien landing,
-We bring hat-makers' songs to greet Truong Luu.
+Tiếc thay duyên Tấn phận Tần,
+Chưa quen đã lạ chưa gần đã xa.
+...
+Hồng Sơn cao ngất mấy trùng,
+Đò Cài mấy trượng thì tình bấy nhiêu.
+Làm chi cắc cớ lắm điều,
+Mới đêm hôm trước lại chiều hôm nay.
 
-Weavers of Truong Luu:
-Hearing fame of your skilled hat artisans,
-Our spinning guild waits softly beneath the late moon.
-Through morning sun and evening rain alike,
-Our friendly verses shall never fade.`,
+Quê nhà nắng sớm mưa mai,
+Đã buồn giở đến lịp tơi càng buồn.
+Thờ ơ bó vọt đống sườn,
+Đã nhàm bẹ móc lại hờn nắm dang...
+
+Đáp tình phường vải:
+Muối ba năm muối đương còn mặn,
+Gừng chín tháng gừng hãy còn cay.
+Đôi ta tình nặng nghĩa dày,
+Dù có xa nhau đi chăng nữa,
+Thì ba vạn sáu ngàn ngày nỏ xa.`,
+      en: `[Classic Excerpt from Nguyen Du's "Thac Loi Trai Phuong Non" & Truong Luu–Tien Dien Dialogue]
+
+What pity for a match like Tan and Tan of old—
+Estranged before acquaintance, parted before drawing near...
+As high as Mount Hong Linh towers ridge upon ridge,
+As deep as Do Cai Ferry measures fathom for fathom, so deep is my affection!
+Why linger teasingly with such coyness,
+Just last night together, yet cold again by evening?
+
+Back home through morning sun and evening rain,
+Lonely hearts grow sadder lifting unfinished palm-leaf frames;
+Hands droop beside bamboo ribs stacked in the corner,
+Weary of leaf sheaves and sighing over rattan bindings...
+
+Weavers' faithful answer:
+Salt aged three years still keeps its savor,
+Ginger aged nine months still keeps its fiery warmth.
+Between us, affection is deep and heavy with devotion;
+Even should miles divide us awhile,
+Thirty-six thousand days could never drift us apart.`,
     },
     performanceContext: {
-      vi: "Diễn xướng phục dựng không gian giao lưu giữa các phường nghề truyền thống trên sân khấu dân ca Hà Tĩnh.",
-      en: "Traditional folk-guild dialogue staged in Ha Tinh heritage showcases.",
+      vi: "Diễn xướng lời cổ phục dựng không gian giao lưu giữa phường nón Tiên Điền và phường vải Trường Lưu do tập thể các nghệ nhân Hà Tĩnh thể hiện trên Truyền Hình Hà Tĩnh.",
+      en: "Classic dialogue performed by Ha Tinh folk artisans recreating the exchange between Tien Dien hat-makers and Truong Luu weavers.",
     },
     region: "Tiên Điền (Nghi Xuân) – Trường Lưu (Can Lộc)",
     isCopyrighted: false,
@@ -428,6 +691,9 @@ export async function verifyRealMusicListenUrl(rawUrl: string): Promise<{
     });
     if (res.status !== 200) return { ok: false };
     const html = await res.text();
+    if (/đang bị mất dữ liệu|chưa có bản thu/i.test(html)) {
+      return { ok: false };
+    }
     const hasAudioMedia =
       /<audio\b/i.test(html) || /\.(mp3|ogg|m4a|wav)\b/i.test(html);
     if (!hasAudioMedia) return { ok: false };
@@ -462,14 +728,14 @@ Dựa trên video công khai chính thống từ kênh "${input.channelName}" c�
 
 YÊU CẦU:
 1. Chỉ chuẩn hóa nếu đây là làn điệu hoặc tiết mục diễn xướng Dân ca Ví, Giặm cổ truyền lưu truyền dân gian (không bản quyền thương mại). Nếu tiêu đề có dấu hiệu ca khúc nhạc nhẹ hiện đại có bản quyền thì trả {"isFreeTraditional": false}.
-2. Không bịa đặt lời bài hát nếu không chắc nguyên văn; hãy trình bày khúc dạo/mở đầu dân gian phổ thông hoặc phần giới thiệu nội dung làn điệu cổ truyền bằng song ngữ Việt - Anh.
+2. TUYỆT ĐỐI KHÔNG tự sáng tác hay bịa đặt lời bài hát không khớp với tiết mục trong video. Nếu không chắc nguyên văn lời cổ được trình diễn trong video, hãy ghi rõ ghi chú tư liệu ghi hình trực tiếp từ kênh nguồn (tên tiết mục, nghệ nhân/CLB nếu có trong tiêu đề) và mời người dùng mở liên kết YouTube để nghe trực tiếp.
 3. Trả về đúng JSON hợp lệ:
 {
   "isFreeTraditional": true,
   "title": { "vi": "Tên chuẩn tiếng Việt", "en": "English title" },
   "origin": { "vi": "Xuất xứ và hoàn cảnh diễn xướng (2-3 câu)", "en": "Origin and folk background in English" },
   "artisticMeaning": { "vi": "Giá trị nghệ thuật (2 câu)", "en": "Artistic significance in English" },
-  "lyrics": { "vi": "Lời dân ca cổ / đoạn mở đầu tiêu biểu", "en": "English poetic translation" },
+  "lyrics": { "vi": "Nguyên văn lời cổ nếu biết chắc chắn, hoặc ghi chú tư liệu nghe/xem trực tiếp tại liên kết nguồn", "en": "Verbatim English translation or direct source watch note" },
   "performanceContext": { "vi": "Không gian diễn xướng truyền thống", "en": "Performance context in English" }
 }`;
 
