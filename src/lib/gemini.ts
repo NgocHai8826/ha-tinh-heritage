@@ -50,10 +50,10 @@ export async function enrichHeritageWithGemini(input: {
 Dựa trên dữ liệu Wikipedia thô sau đây về "${input.nameVi}" (gợi ý: ${input.district}, Hà Tĩnh):
 
 --- NGUỒN TIẾNG VIỆT ---
-${input.rawTextVi.slice(0, 3400)}
+${input.rawTextVi.slice(0, 6000)}
 
 --- NGUỒN TIẾNG ANH ---
-${input.rawTextEn.slice(0, 1800)}
+${input.rawTextEn.slice(0, 3000)}
 
 QUY TẮC KIỂM DUYỆT BẮT BUỘC (CỰC KỲ NGHIÊM NGẶT):
 1. CHỈ chấp nhận ("isRelevantHeritage": true) nếu chủ thể thực sự là MỘT TRONG BỐN LOẠI gắn với tỉnh Hà Tĩnh:
@@ -66,10 +66,16 @@ QUY TẮC KIỂM DUYỆT BẮT BUỘC (CỰC KỲ NGHIÊM NGẶT):
    - Trường học (THPT, THCS, tiểu học, đại học, học viện), bệnh viện, trạm y tế, UBND, cơ quan nhà nước.
    - Báo chí, tạp chí, đài phát thanh/truyền hình, nhà xuất bản, tin tức thời sự ngắn hạn, quảng cáo.
    - Giáo phận, giáo xứ, giáo hạt, nhà thờ công giáo, tổ chức tôn giáo hành chính.
-   - Doanh nghiệp, nhà máy, khu công nghiệp, cầu đường, quốc lộ, cảng công nghiệp, câu lạc bộ bóng đá, hoặc địa danh/nhân vật ở tỉnh khác (ví dụ Hà Nội, Nghệ An thuần túy...).
+   - Doanh nghiệp, nhà máy, khu công nghiệp, đường cao tốc, cầu đường, quốc lộ, cảng công nghiệp, sự cố/thảm họa môi trường, câu lạc bộ bóng đá, hoặc địa danh/nhân vật ở tỉnh khác (ví dụ Hà Nội, Nghệ An thuần túy...).
 3. Nếu chủ thể là "celebrity" (Danh nhân):
-   - Phần "description" (3-4 câu) BẮT BUỘC nêu rõ: (a) Vị trí tọa lạc cụ thể của khu lưu niệm/nhà thờ/khu mộ tại Hà Tĩnh và (b) Khung cảnh thiên nhiên, kiến trúc xung quanh khu di tích (sông, núi, khuôn viên cây xanh...).
+   - Phần "description" BẮT BUỘC nêu rõ: (a) Vị trí tọa lạc cụ thể của khu lưu niệm/nhà thờ/khu mộ tại Hà Tĩnh, (b) Khung cảnh thiên nhiên, kiến trúc xung quanh khu di tích (sông, núi, khuôn viên cây xanh...), và (c) Giá trị tư tưởng/di sản văn hóa gắn với quê hương.
    - Phần "highlights" có ít nhất 1 ý nói về vị trí và khung cảnh quanh khu tưởng niệm danh nhân.
+
+Hãy viết bài BẢO ĐẢM ĐỘ DÀI CHUYÊN SÂU VÀ GIÀU THÔNG TIN (tránh viết ngắn 1-2 câu):
+- "summary": 2-3 câu súc tích (~220-320 ký tự) giới thiệu tổng quan giá trị nổi bật.
+- "description": 2-3 đoạn văn chi tiết tách nhau bởi "\\n\\n" (~900-1.500 ký tự, khoảng 180-280 từ) mô tả sâu vị trí địa lý, kiến trúc, cảnh quan, hệ sinh thái, giá trị văn hóa - du lịch và trải nghiệm tham quan.
+- "history": 2-3 đoạn văn chi tiết tách nhau bởi "\\n\\n" (~800-1.400 ký tự, khoảng 160-260 từ) trình bày lịch sử hình thành, thân thế/sự nghiệp/biến cố tiêu biểu, việc xếp hạng di tích và bảo tồn hiện nay.
+- "highlights": 4-5 điểm nhấn cụ thể, giàu dữ kiện.
 
 Hãy chuẩn hóa văn phong trang trọng, chính xác lịch sử, KHÔNG bịa đặt ngoài nguồn cung cấp, và trả về đúng JSON hợp lệ (không bọc markdown):
 {
@@ -79,12 +85,12 @@ Hãy chuẩn hóa văn phong trang trọng, chính xác lịch sử, KHÔNG bị
   "resolvedEra": "Thời kỳ lịch sử / năm sinh - mất / danh thắng thiên nhiên",
   "resolvedAddress": { "vi": "Địa chỉ cụ thể tại Hà Tĩnh", "en": "Specific address in Ha Tinh, Vietnam" },
   "title": { "vi": "Tên chuẩn tiếng Việt", "en": "Standard English Title" },
-  "summary": { "vi": "Tóm tắt súc tích 1-2 câu tiếng Việt", "en": "Concise 1-2 sentence English summary" },
-  "description": { "vi": "Mô tả chi tiết giá trị văn hóa/kiến trúc/thiên nhiên (và vị trí/cảnh quan khu di tích nếu là danh nhân)", "en": "Detailed English description (3-4 sentences)" },
-  "history": { "vi": "Tóm tắt lịch sử hình thành/sự nghiệp (2-3 câu)", "en": "Historical background in English (2-3 sentences)" },
+  "summary": { "vi": "Tóm tắt 2-3 câu súc tích tiếng Việt", "en": "Concise 2-3 sentence English summary" },
+  "description": { "vi": "2-3 đoạn văn chi tiết tách bởi \\n\\n mô tả sâu giá trị văn hóa/kiến trúc/thiên nhiên (và vị trí/cảnh quan khu di tích nếu là danh nhân)", "en": "2-3 detailed paragraphs separated by \\n\\n in English" },
+  "history": { "vi": "2-3 đoạn văn chi tiết tách bởi \\n\\n về lịch sử hình thành, sự nghiệp và công tác bảo tồn", "en": "2-3 detailed paragraphs separated by \\n\\n on historical background and preservation" },
   "highlights": {
-    "vi": ["Điểm nổi bật 1", "Điểm nổi bật 2", "Điểm nổi bật 3"],
-    "en": ["Highlight 1", "Highlight 2", "Highlight 3"]
+    "vi": ["Điểm nổi bật 1", "Điểm nổi bật 2", "Điểm nổi bật 3", "Điểm nổi bật 4"],
+    "en": ["Highlight 1", "Highlight 2", "Highlight 3", "Highlight 4"]
   },
   "quizQuestions": [
     {

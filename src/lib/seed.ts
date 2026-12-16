@@ -16,6 +16,7 @@ import {
 } from "@/lib/wikiScraper";
 import { deduplicateExistingHeritageItems } from "@/lib/heritageAuditor";
 import { OFFICIAL_HERITAGE_SOURCE_MAP } from "@/data/officialSources";
+import { HERITAGE_CONTENT_ENRICHMENTS } from "@/data/heritageEnrichments";
 
 let seedPromise: Promise<void> | null = null;
 let alreadyChecked = false;
@@ -177,6 +178,30 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
+  // Đồng bộ nội dung chuyên sâu đa đoạn văn cho toàn bộ 41 di sản, danh thắng & danh nhân Hà Tĩnh
+  // (tách biệt hoàn toàn khỏi trường ảnh nên không ghi đè ảnh quản trị viên đã chỉnh sửa)
+  await HeritageItem.bulkWrite(
+    Object.entries(HERITAGE_CONTENT_ENRICHMENTS).map(([slug, rich]) => {
+      const patch: Record<string, unknown> = {
+        summary: rich.summary,
+        description: rich.description,
+        history: rich.history,
+        highlights: rich.highlights,
+      };
+      if (rich.category) patch.category = rich.category;
+      if (rich.era) patch.era = rich.era;
+      if (rich.address) patch.address = rich.address;
+      if (rich.district) patch.district = rich.district;
+      return {
+        updateOne: {
+          filter: { slug },
+          update: { $set: patch },
+        },
+      };
+    }),
+    { ordered: false }
+  ).catch(() => undefined);
+
   // Dọn các link tìm kiếm chung chung (tim-kiem.html) hoặc link Wikipedia bị 403 trên các bài chưa có nguồn riêng
   await HeritageItem.updateMany(
     {
@@ -189,7 +214,7 @@ async function runSeed(): Promise<void> {
     }
   ).catch(() => undefined);
 
-  // Loại bỏ các địa danh ngoài tỉnh Hà Tĩnh hoặc khe suối nhỏ không có giá trị du lịch/di tích
+  // Loại bỏ các địa danh ngoài tỉnh Hà Tĩnh, khe suối nhỏ hoặc bài thời sự/hạ tầng không thuộc di sản
   await purgeHeritageItemsWithReferences({
     isSeeded: false,
     slug: {
@@ -200,6 +225,8 @@ async function runSeed(): Promise<void> {
         "song-tri",
         "song-rac",
         "song-ha-vang",
+        "duong-cao-toc-bac-nam-phia-dong",
+        "ca-chet-hang-loat-o-viet-nam-nam-2016",
       ],
     },
   }).catch(() => undefined);

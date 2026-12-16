@@ -21,6 +21,7 @@ import {
   isImagePubliclyPublishable,
 } from "@/lib/imageLicense";
 import { resolveOfficialSourceUrl } from "@/data/officialSources";
+import { HERITAGE_CONTENT_ENRICHMENTS } from "@/data/heritageEnrichments";
 
 /**
  * Các chuyên mục & truy vấn gốc trên Wikipedia Tiếng Việt dùng để
@@ -68,6 +69,83 @@ const HA_TINH_DISTRICT_COORDS: Array<{
 
 export const stripHtml = stripImageHtml;
 
+function clipAtSentenceBoundary(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  const candidate = clean.slice(0, maxLen);
+  const lastPeriod = Math.max(
+    candidate.lastIndexOf(". "),
+    candidate.lastIndexOf("! "),
+    candidate.lastIndexOf("? "),
+    candidate.endsWith(".") ? candidate.length - 1 : -1
+  );
+  if (lastPeriod >= Math.floor(maxLen * 0.45)) {
+    return candidate.slice(0, lastPeriod + 1).trim();
+  }
+  const lastSpace = candidate.lastIndexOf(" ");
+  return (lastSpace > 40 ? candidate.slice(0, lastSpace) : candidate).trim();
+}
+
+function splitWikiParagraphs(raw: string): string[] {
+  return raw
+    .replace(/={2,}[^=\n]+={2,}/g, "\n\n")
+    .split(/\n{1,}/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter((p) => p.length >= 45);
+}
+
+function buildFallbackLangSection(raw: string): {
+  summary: string;
+  description: string;
+  history: string;
+} {
+  const paragraphs = splitWikiParagraphs(raw);
+  if (paragraphs.length === 0) {
+    const clipped = clipAtSentenceBoundary(raw, 1200);
+    return {
+      summary: clipAtSentenceBoundary(clipped, 300),
+      description: clipped,
+      history: clipped,
+    };
+  }
+  const summary = clipAtSentenceBoundary(paragraphs[0], 300);
+  const descParagraphs: string[] = [];
+  let descLen = 0;
+  for (const p of paragraphs) {
+    if (descParagraphs.length >= 3 || (descLen > 850 && descParagraphs.length >= 2)) {
+      break;
+    }
+    const piece = clipAtSentenceBoundary(p, 750);
+    descParagraphs.push(piece);
+    descLen += piece.length;
+  }
+  const remaining = paragraphs.slice(descParagraphs.length);
+  const histParagraphs: string[] = [];
+  let histLen = 0;
+  for (const p of remaining.length > 0 ? remaining : paragraphs.slice(1)) {
+    if (histParagraphs.length >= 3 || (histLen > 750 && histParagraphs.length >= 2)) {
+      break;
+    }
+    const piece = clipAtSentenceBoundary(p, 700);
+    histParagraphs.push(piece);
+    histLen += piece.length;
+  }
+  const description = descParagraphs.join("\n\n");
+  const history =
+    histParagraphs.length > 0 ? histParagraphs.join("\n\n") : description;
+  return { summary, description, history };
+}
+
+function buildFallbackLongTextBlocks(viExtract: string, enExtract: string) {
+  const vi = buildFallbackLangSection(viExtract);
+  const en = buildFallbackLangSection(enExtract || viExtract);
+  return {
+    summary: { vi: vi.summary, en: en.summary },
+    description: { vi: vi.description, en: en.description },
+    history: { vi: vi.history, en: en.history },
+  };
+}
+
 function toSlug(text: string): string {
   return text
     .normalize("NFD")
@@ -114,7 +192,7 @@ export function isExcludedTopicTitleOrText(title: string, text: string): boolean
   }
 
   if (
-    /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|làng|thôn|trường|báo|tạp chí|đài|giáo phận|giáo xứ|giáo hạt|tổng giáo phận|nhà thờ chính tòa|nhà thờ giáo xứ|bệnh viện|công an|ủy ban|ubnd|câu lạc bộ|bóng đá|danh sách|bản mẫu|thể loại|hệ thống|công ty|tập đoàn|ngân hàng|sân bay|cảng|quốc lộ|tỉnh lộ|đại hội|bầu cử)\b/i.test(
+    /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|làng|thôn|trường|báo|tạp chí|đài|giáo phận|giáo xứ|giáo hạt|tổng giáo phận|nhà thờ chính tòa|nhà thờ giáo xứ|bệnh viện|công an|ủy ban|ubnd|câu lạc bộ|bóng đá|danh sách|bản mẫu|thể loại|hệ thống|công ty|tập đoàn|ngân hàng|sân bay|cảng|quốc lộ|tỉnh lộ|đường cao tốc|cao tốc|cá chết|sự cố|thảm họa|đại hội|bầu cử)\b/i.test(
       titleLower
     )
   ) {
@@ -136,7 +214,7 @@ export function isExcludedTopicTitleOrText(title: string, text: string): boolean
   }
 
   const excludedBodyPattern =
-    /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|là một tỉnh|đơn vị hành chính|xã thuộc huyện|phường thuộc|thị trấn thuộc|huyện thuộc tỉnh|tỉnh lỵ của|là một trường|trường trung học phổ thông|trường trung học cơ sở|trường tiểu học|trường đại học|học viện|bệnh viện đa khoa|cơ quan ngôn luận|là một tờ báo|là tờ báo|tạp chí trực thuộc|đài phát thanh|là một giáo phận|giáo phận công giáo|thuộc tổng giáo phận|giáo xứ trực thuộc|nhà thờ chính tòa|tòa giám mục|câu lạc bộ bóng đá|giải bóng đá|v\.league|kình địch bóng đá|mỹ đức, hà nội|thủ đô hà nội|quảng cáo|khuyến mãi|bản tin thời sự)\b/i;
+    /\b(là một xã|là một phường|là một thị trấn|là một huyện|là một thị xã|là một thành phố|là một tỉnh|đơn vị hành chính|xã thuộc huyện|phường thuộc|thị trấn thuộc|huyện thuộc tỉnh|tỉnh lỵ của|là một trường|trường trung học phổ thông|trường trung học cơ sở|trường tiểu học|trường đại học|học viện|bệnh viện đa khoa|cơ quan ngôn luận|là một tờ báo|là tờ báo|tạp chí trực thuộc|đài phát thanh|là một giáo phận|giáo phận công giáo|thuộc tổng giáo phận|giáo xứ trực thuộc|nhà thờ chính tòa|tòa giám mục|câu lạc bộ bóng đá|giải bóng đá|v\.league|kình địch bóng đá|mỹ đức, hà nội|thủ đô hà nội|quảng cáo|khuyến mãi|bản tin thời sự|đường cao tốc bắc|tuyến đường cao tốc|sự cố formosa|cá chết hàng loạt)\b/i;
 
   if (excludedBodyPattern.test(combinedLower)) {
     return true;
@@ -357,7 +435,7 @@ export async function fetchWikipediaExtract(
     titles: title,
     exintro: "0",
     explaintext: "1",
-    exchars: "3400",
+    exchars: "6500",
     inprop: "url",
     pithumbsize: "960",
     redirects: "1",
@@ -1100,18 +1178,13 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       continue;
     }
 
-    const summary = enriched?.summary ?? {
-      vi: viWiki.extract.slice(0, 260),
-      en: (enWiki?.extract ?? viWiki.extract).slice(0, 260),
-    };
-    const description = enriched?.description ?? {
-      vi: viWiki.extract.slice(0, 650),
-      en: (enWiki?.extract ?? viWiki.extract).slice(0, 650),
-    };
-    const history = enriched?.history ?? {
-      vi: viWiki.extract.slice(0, 500),
-      en: (enWiki?.extract ?? viWiki.extract).slice(0, 500),
-    };
+    const fallbackBlocks = buildFallbackLongTextBlocks(
+      viWiki.extract,
+      enWiki?.extract ?? viWiki.extract
+    );
+    const summary = enriched?.summary ?? fallbackBlocks.summary;
+    const description = enriched?.description ?? fallbackBlocks.description;
+    const history = enriched?.history ?? fallbackBlocks.history;
     const finalDistrict = enriched?.resolvedDistrict || districtGeo.district;
     const finalEra = enriched?.resolvedEra || "Di sản Hà Tĩnh";
     const finalAddress = enriched?.resolvedAddress ?? {
@@ -1310,7 +1383,10 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
         item.wikiSourceUrl = "";
       }
 
+      const isCuratedRich = Boolean(HERITAGE_CONTENT_ENRICHMENTS[item.slug]);
+
       if (
+        !isCuratedRich &&
         Date.now() - startedAt < 16000 &&
         process.env.GEMINI_API_KEY &&
         viWiki?.extract

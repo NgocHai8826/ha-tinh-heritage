@@ -478,18 +478,28 @@ export function HeritageExplorer({
                 <h4 className="text-sm font-bold tracking-wide text-[#F5C767] uppercase">
                   {lang === "vi" ? "Giá trị văn hóa & Cảnh quan" : "Cultural & Scenic Value"}
                 </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#F8F1E7]">
-                  {selected.description[lang]}
-                </p>
+                <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-[#F8F1E7]">
+                  {(selected.description[lang] || "")
+                    .split(/\n{2,}/)
+                    .filter(Boolean)
+                    .map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                </div>
               </div>
 
               <div>
                 <h4 className="text-sm font-bold tracking-wide text-[#F5C767] uppercase">
                   {lang === "vi" ? "Dấu ấn lịch sử" : "Historical Background"}
                 </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#F8F1E7]">
-                  {selected.history[lang]}
-                </p>
+                <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-[#F8F1E7]">
+                  {(selected.history[lang] || "")
+                    .split(/\n{2,}/)
+                    .filter(Boolean)
+                    .map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                </div>
               </div>
 
               {selected.highlights[lang].length > 0 && (
