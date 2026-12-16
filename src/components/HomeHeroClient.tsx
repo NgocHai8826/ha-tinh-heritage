@@ -49,10 +49,10 @@ export function HomeHeroClient({
           />
         </div>
 
-        <TrongDongWatermark className="absolute -top-20 -right-20 h-[440px] w-[440px] text-[#F5C767]/25" />
-        <TrongDongWatermark className="absolute -bottom-32 -left-20 h-[360px] w-[360px] text-[#F5C767]/18" />
+        <TrongDongWatermark className="pointer-events-none absolute -top-20 -right-20 -z-10 h-[440px] w-[440px] text-[#F5C767]/25" />
+        <TrongDongWatermark className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-[360px] w-[360px] text-[#F5C767]/18" />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
+        <div className="relative z-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <HeritageBadgeSeal
               label={
@@ -71,7 +71,7 @@ export function HomeHeroClient({
                   ? "Chuyển toàn bộ website sang Tiếng Anh"
                   : "Switch entire website to Vietnamese"
               }
-              className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/65 bg-[#240E09]/85 px-4 py-2 text-xs font-bold text-[#F5C767] shadow-md backdrop-blur-md transition hover:border-[#F5C767] hover:bg-[#3B170F] sm:text-sm"
+              className="relative z-30 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#F5C767]/65 bg-[#240E09]/85 px-4 py-2 text-xs font-bold text-[#F5C767] shadow-md backdrop-blur-md transition hover:border-[#F5C767] hover:bg-[#3B170F] sm:text-sm"
             >
               <Languages className="h-4 w-4 text-[#F5C767]" />
               <span>

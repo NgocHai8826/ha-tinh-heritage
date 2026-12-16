@@ -62,12 +62,20 @@ export function LanguageProvider({
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title =
+      lang === "en"
+        ? "Ha Tinh Heritage Journey | Hong Mountain, La River & Vi-Giam"
+        : "Hành Trình Di Sản Hà Tĩnh | Non Hồng Sông La & Điệu Ví Giặm";
   }, [lang]);
 
   const setLang = useCallback((next: AppLanguage) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
       document.documentElement.lang = next;
+      document.title =
+        next === "en"
+          ? "Ha Tinh Heritage Journey | Hong Mountain, La River & Vi-Giam"
+          : "Hành Trình Di Sản Hà Tĩnh | Non Hồng Sông La & Điệu Ví Giặm";
       window.dispatchEvent(new Event(LANG_EVENT));
     } catch {
       // ignore storage errors
