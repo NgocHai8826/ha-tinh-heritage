@@ -691,7 +691,8 @@ export async function verifyRealMusicListenUrl(rawUrl: string): Promise<{
     });
     if (res.status !== 200) return { ok: false };
     const html = await res.text();
-    if (/đang bị mất dữ liệu|chưa có bản thu/i.test(html)) {
+    const visibleHtml = html.replace(/<script[\s\S]*?<\/script>/gi, "");
+    if (/đang bị mất dữ liệu|chưa có bản thu/i.test(visibleHtml)) {
       return { ok: false };
     }
     const hasAudioMedia =
