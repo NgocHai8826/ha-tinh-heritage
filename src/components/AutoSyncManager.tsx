@@ -19,11 +19,17 @@ export function AutoSyncManager() {
           ok?: boolean;
           synced?: boolean;
           totalItems?: number;
+          totalSongs?: number;
         };
         if (data.ok && data.synced) {
           window.dispatchEvent(
             new CustomEvent("heritage:updated", {
               detail: { totalItems: data.totalItems },
+            })
+          );
+          window.dispatchEvent(
+            new CustomEvent("vigiam:updated", {
+              detail: { totalSongs: data.totalSongs },
             })
           );
         }

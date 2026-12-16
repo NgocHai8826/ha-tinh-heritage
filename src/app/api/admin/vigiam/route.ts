@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/adminAuth";
 import { ensureDatabaseSeeded } from "@/lib/seed";
+import { extractYouTubeVideoId } from "@/lib/viGiamScanner";
 import ViGiamSong, { type ViGiamGenre } from "@/models/ViGiamSong";
 import QuizQuestion from "@/models/QuizQuestion";
 
@@ -77,8 +78,13 @@ export async function POST(req: NextRequest) {
         "Traditional community folk performance in Nghe Tinh"
     ).trim();
     const region = String(body.region || "Hà Tĩnh - Nghệ Tĩnh").trim();
+    const listenUrl = String(body.listenUrl || "").trim();
     const originalSourceUrl = String(body.originalSourceUrl || "").trim();
     const listenSourceName = String(body.listenSourceName || "").trim();
+    const referenceDocName = String(body.referenceDocName || "").trim();
+    const youtubeVideoId =
+      String(body.youtubeVideoId || "").trim() ||
+      extractYouTubeVideoId(listenUrl || originalSourceUrl);
     const copyrightSource = String(
       body.copyrightSource || "Tư liệu bảo tồn Di sản UNESCO"
     ).trim();
@@ -113,9 +119,11 @@ export async function POST(req: NextRequest) {
       performanceContext: { vi: contextVi, en: contextEn },
       region,
       isCopyrighted: Boolean(body.isCopyrighted ?? true),
-      youtubeVideoId: String(body.youtubeVideoId || "").trim(),
+      youtubeVideoId,
+      listenUrl,
       originalSourceUrl,
       listenSourceName,
+      referenceDocName,
       copyrightSource,
       lastSyncedAt: new Date(),
     });
@@ -174,11 +182,19 @@ export async function PATCH(req: NextRequest) {
       song.performanceContext.vi = String(body.performanceContextVi).trim();
     }
     if (body.region) song.region = String(body.region).trim();
+    if (typeof body.listenUrl === "string") {
+      song.listenUrl = body.listenUrl.trim();
+      const extractedYt = extractYouTubeVideoId(song.listenUrl);
+      if (extractedYt) song.youtubeVideoId = extractedYt;
+    }
     if (typeof body.originalSourceUrl === "string") {
       song.originalSourceUrl = body.originalSourceUrl.trim();
     }
     if (typeof body.listenSourceName === "string") {
       song.listenSourceName = body.listenSourceName.trim();
+    }
+    if (typeof body.referenceDocName === "string") {
+      song.referenceDocName = body.referenceDocName.trim();
     }
     if (typeof body.copyrightSource === "string") {
       song.copyrightSource = body.copyrightSource.trim();

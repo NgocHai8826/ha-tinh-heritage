@@ -7,6 +7,8 @@ import {
   tryClaimFiveMinuteSyncSlot,
 } from "@/lib/autoSyncGuard";
 import HeritageItem from "@/models/HeritageItem";
+import ViGiamSong from "@/models/ViGiamSong";
+import { runViGiamFiveMinuteSync } from "@/lib/viGiamScanner";
 
 export const maxDuration = 60;
 export const dynamic = "force-dynamic";
@@ -25,15 +27,23 @@ export async function POST() {
     }
 
     try {
-      const report = await runSyncBatch(2);
+      const [report, viGiamReport] = await Promise.all([
+        runSyncBatch(2),
+        runViGiamFiveMinuteSync(1),
+      ]);
       await markSyncCompleted();
-      const totalItems = await HeritageItem.countDocuments();
+      const [totalItems, totalSongs] = await Promise.all([
+        HeritageItem.countDocuments(),
+        ViGiamSong.countDocuments(),
+      ]);
 
       return NextResponse.json({
         ok: true,
         synced: true,
         totalItems,
+        totalSongs,
         report,
+        viGiamReport,
         nextSyncInSeconds: 300,
       });
     } catch (innerError) {

@@ -289,7 +289,7 @@ async function runSeed(): Promise<void> {
   // Bổ sung ảnh trực tiếp khớp chủ thể (không lặp) cho các bài hiện chưa có ảnh
   await backfillEmptyHeritageImages(5).catch(() => undefined);
 
-  // 2. Idempotent upsert cho ViGiamSong + đồng bộ metadata bản quyền & liên kết nguồn chính thống
+  // 2. Idempotent upsert cho ViGiamSong + đồng bộ metadata bản quyền & 2 liên kết (tư liệu + trang phát nhạc thật)
   await ViGiamSong.bulkWrite(
     SEED_VIGIAM_SONGS.map((song) => ({
       updateOne: {
@@ -304,13 +304,15 @@ async function runSeed(): Promise<void> {
             performanceContext: song.performanceContext,
             region: song.region,
             isCopyrighted: song.isCopyrighted,
+            youtubeVideoId: song.youtubeVideoId,
+            listenUrl: song.listenUrl,
             originalSourceUrl: song.originalSourceUrl,
             listenSourceName: song.listenSourceName,
+            referenceDocName: song.referenceDocName,
             copyrightSource: song.copyrightSource,
           },
           $setOnInsert: {
             slug: song.slug,
-            youtubeVideoId: song.youtubeVideoId,
             lastSyncedAt: new Date(Date.now() - 1000 * 60 * 60 * 24),
           },
         },
@@ -318,6 +320,20 @@ async function runSeed(): Promise<void> {
       },
     })),
     { ordered: false }
+  ).catch(() => undefined);
+
+  // Làm sạch các đường dẫn chết cũ (dancaxunghe.vn 406 hoặc Wikipedia 403) nếu còn sót trong ViGiamSong
+  await ViGiamSong.updateMany(
+    {
+      originalSourceUrl: /dancaxunghe\.vn|wikipedia\.org/i,
+    },
+    {
+      $set: {
+        originalSourceUrl:
+          "https://baohatinh.vn/vi-giam-hanh-trinh-tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post89299.html",
+        referenceDocName: "Báo Hà Tĩnh — Di sản Dân ca Ví, Giặm Nghệ Tĩnh",
+      },
+    }
   ).catch(() => undefined);
 
   // Backfill an toàn cho các bản ghi ViGiamSong cũ nếu thiếu trường bản quyền mới sau khi deploy

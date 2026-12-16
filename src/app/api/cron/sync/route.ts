@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureDatabaseSeeded } from "@/lib/seed";
 import { runSyncBatch } from "@/lib/wikiScraper";
+import { runViGiamFiveMinuteSync } from "@/lib/viGiamScanner";
 import { markSyncCompleted } from "@/lib/autoSyncGuard";
 
 export const maxDuration = 60;
@@ -45,13 +46,17 @@ async function handleSync(req: NextRequest) {
       ? Math.min(Math.max(limitParam, 1), 2)
       : 2;
 
-    const report = await runSyncBatch(batchLimit);
+    const [report, viGiamReport] = await Promise.all([
+      runSyncBatch(batchLimit),
+      runViGiamFiveMinuteSync(batchLimit),
+    ]);
     await markSyncCompleted();
 
     return NextResponse.json({
       ok: true,
       message: "Đồng bộ theo lô hoàn tất an toàn trong giới hạn Serverless.",
       ...report,
+      viGiamReport,
       timestamp: new Date().toISOString(),
     });
   } catch (error) {

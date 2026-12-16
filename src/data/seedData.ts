@@ -37,8 +37,10 @@ export interface SeedViGiamSong {
   region: string;
   isCopyrighted: boolean;
   youtubeVideoId: string;
+  listenUrl: string;
   originalSourceUrl: string;
   listenSourceName: string;
+  referenceDocName: string;
   copyrightSource: string;
 }
 
@@ -704,10 +706,12 @@ Moonlight rests on the water, our affection deep and true.`,
     },
     region: "Trường Lưu, Can Lộc, Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "ZVjlD6leYwY",
+    listenUrl: "https://www.youtube.com/watch?v=ZVjlD6leYwY",
     originalSourceUrl:
       "https://baohatinh.vn/truong-luu-cai-noi-cua-hat-vi-phuong-vai-post91908.html",
-    listenSourceName: "Báo Hà Tĩnh (Chuyên đề Ví phường vải Trường Lưu)",
+    listenSourceName: "YouTube (Ví phường vải Trường Lưu - Nguyệt dạ tỏ lòng)",
+    referenceDocName: "Báo Hà Tĩnh — Trường Lưu, cái nôi của hát Ví phường vải",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tư liệu Trường Lưu & UNESCO 2014",
   },
@@ -768,10 +772,12 @@ The spinning guild's Vi song lingers in our hearts.`,
     },
     region: "Can Lộc - Nghi Xuân, Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "fp-WeCXOp9A",
+    listenUrl: "https://www.youtube.com/watch?v=fp-WeCXOp9A",
     originalSourceUrl:
       "https://baohatinh.vn/con-ngan-vang-cau-vi-truong-luu-post269220.html",
-    listenSourceName: "Báo Hà Tĩnh (Còn ngân vang câu ví Trường Lưu)",
+    listenSourceName: "YouTube (Hát phường vải - Dân ca Ví, Giặm Nghệ Tĩnh)",
+    referenceDocName: "Báo Hà Tĩnh — Còn ngân vang câu ví Trường Lưu",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Sưu tầm Nghệ nhân Hà Tĩnh",
   },
@@ -826,10 +832,12 @@ Homeland affection never fades away.`,
     },
     region: "Sông La, Đức Thọ, Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "H4tqflgnbI0",
+    listenUrl: "https://www.youtube.com/watch?v=H4tqflgnbI0",
     originalSourceUrl:
       "https://nhandan.vn/muot-ma-dieu-vi-giam-xu-nghe-post853821.html",
-    listenSourceName: "Báo Nhân Dân (Mượt mà điệu ví, giặm xứ Nghệ)",
+    listenSourceName: "Truyền Hình Hà Tĩnh (YouTube — Ví đò đưa Sông La)",
+    referenceDocName: "Báo Nhân Dân — Mượt mà điệu ví, giặm xứ Nghệ",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Hội Văn nghệ Dân gian Việt Nam",
   },
@@ -875,9 +883,11 @@ But Ha Tinh kindness knows no bounds.`,
     region: "Ngã ba Tam Soa, Đức Thọ, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
+    listenUrl: "https://bcdcnt.net/dan-ca/vi-do-dua-2215.html",
     originalSourceUrl:
       "https://baohatinh.vn/lang-dong-dong-la-post175443.html",
-    listenSourceName: "Báo Hà Tĩnh (Lắng đọng dòng La)",
+    listenSourceName: "Bài Ca Đi Cùng Năm Tháng (Bản thu Ví đò đưa dân ca)",
+    referenceDocName: "Báo Hà Tĩnh — Lắng đọng dòng La",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Bảo tồn Di sản Hà Tĩnh",
   },
@@ -934,10 +944,12 @@ Nurturing golden grain for our homeland.`,
     },
     region: "Can Lộc - Thạch Hà - Cẩm Xuyên, Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "K06kgZPMJjI",
+    listenUrl: "https://www.youtube.com/watch?v=K06kgZPMJjI",
     originalSourceUrl:
       "https://nhandan.vn/dan-ca-vi-giam-duoc-cong-nhan-la-di-san-van-hoa-phi-vat-the-dai-dien-cua-nhan-loai-post219241.html",
-    listenSourceName: "Báo Nhân Dân (Di sản Dân ca Ví, Giặm UNESCO)",
+    listenSourceName: "YouTube (Ví giặm phường cấy - Dân ca Nghệ Tĩnh)",
+    referenceDocName: "Báo Nhân Dân — Hồ sơ Di sản Dân ca Ví, Giặm UNESCO",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tuyển tập Dân ca lao động Xứ Nghệ",
   },
@@ -986,10 +998,12 @@ Wearing a Tien Dien hat keeps homeland close.`,
     },
     region: "Tiên Điền, Nghi Xuân, Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "LvKDjSbnvcE",
+    listenUrl: "https://www.youtube.com/watch?v=LvKDjSbnvcE",
     originalSourceUrl:
       "https://hatinh.gov.vn/vi/emagazine/truong-luu---de-mach-nguon-di-san-tiep-noi-giua-dong-chay-thoi-gian",
-    listenSourceName: "Cổng TTĐT Tỉnh Hà Tĩnh (E-magazine Di sản)",
+    listenSourceName: "Truyền Hình Hà Tĩnh (YouTube — Diễn xướng Ví phường nón)",
+    referenceDocName: "Cổng TTĐT Tỉnh Hà Tĩnh — E-magazine Di sản Trường Lưu",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tư liệu Nghi Xuân & Hà Tĩnh",
   },
@@ -1042,10 +1056,11 @@ Keep filial loyalty bright through all your years.`,
     },
     region: "Hà Tĩnh - Nghệ Tĩnh (Cổ truyền)",
     isCopyrighted: false,
-    youtubeVideoId: "",
-    originalSourceUrl:
-      "https://dsvh.gov.vn/dan-ca-vi-giam-nghe-tinh-3029",
-    listenSourceName: "Cục Di sản Văn hóa (Bộ VHTTDL)",
+    youtubeVideoId: "3wPv8UqNemA",
+    listenUrl: "https://www.youtube.com/watch?v=3wPv8UqNemA",
+    originalSourceUrl: "https://dsvh.gov.vn/dan-ca-vi-giam-nghe-tinh-3029",
+    listenSourceName: "Truyền Hình Hà Tĩnh (YouTube — Phụ tử tình thâm)",
+    referenceDocName: "Cục Di sản Văn hóa (Bộ VHTTDL) — Dân ca Ví, Giặm",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Kho tàng Di sản Phi vật thể Quốc gia",
   },
@@ -1092,10 +1107,13 @@ So one day you may serve and build our nation.`,
     },
     region: "Hồng Lĩnh - Đức Thọ, Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "F0ElWiDRoAo",
+    listenUrl: "https://www.youtube.com/watch?v=F0ElWiDRoAo",
     originalSourceUrl:
       "https://baohatinh.vn/vi-giam-va-nhung-tho-san-cua-van-hoa-xu-nghe-post274079.html",
-    listenSourceName: "Báo Hà Tĩnh (Ví, giặm và những thổ sản văn hóa xứ Nghệ)",
+    listenSourceName: "Truyền Hình Hà Tĩnh (YouTube — Giặm vè lời cổ)",
+    referenceDocName:
+      "Báo Hà Tĩnh — Ví, giặm và những thổ sản văn hóa xứ Nghệ",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Trung tâm Bảo tồn Ví, Giặm Nghệ Tĩnh",
   },
@@ -1142,10 +1160,14 @@ And neighborhood respect endures forever.`,
     },
     region: "Thạch Hà - Cẩm Xuyên, Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "ANU1g1upn0M",
+    listenUrl: "https://www.youtube.com/watch?v=ANU1g1upn0M",
     originalSourceUrl:
       "https://nhandan.vn/tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post382935.html",
-    listenSourceName: "Báo Nhân Dân (Từ thổ sản vùng miền đến di sản nhân loại)",
+    listenSourceName:
+      "Truyền Hình Hà Tĩnh (YouTube — Tuyển tập Dân ca Ví, Giặm Nghệ Tĩnh)",
+    referenceDocName:
+      "Báo Nhân Dân — Từ thổ sản vùng miền đến di sản văn hóa nhân loại",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Sưu tầm Văn nghệ Dân gian Hà Tĩnh",
   },
@@ -1200,10 +1222,13 @@ Whose warmth runs deeper than the sea!`,
     },
     region: "Toàn tỉnh Hà Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "tzb1r456q2c",
+    listenUrl: "https://www.youtube.com/watch?v=tzb1r456q2c",
     originalSourceUrl:
       "https://baohatinh.vn/vi-giam-hanh-trinh-tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post89299.html",
-    listenSourceName: "Báo Hà Tĩnh (Hành trình di sản nhân loại)",
+    listenSourceName: "Hà Tĩnh TV (YouTube — Trọn tình Ví, Giặm)",
+    referenceDocName:
+      "Báo Hà Tĩnh — Ví, giặm hành trình từ thổ sản đến di sản nhân loại",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Bảo tàng Tỉnh Hà Tĩnh",
   },
@@ -1251,9 +1276,12 @@ Remember Ha Tinh, remember verdant Hong Linh.`,
     region: "Hoành Sơn - Hương Sơn - Hồng Lĩnh, Hà Tĩnh",
     isCopyrighted: false,
     youtubeVideoId: "",
+    listenUrl: "https://bcdcnt.net/dan-ca/vi-phuong-vai-2179.html",
     originalSourceUrl:
       "https://nhandan.vn/de-vi-giam-ngan-dai-cung-nam-thang-post932262.html",
-    listenSourceName: "Báo Nhân Dân (Để ví, giặm ngân dài cùng năm tháng)",
+    listenSourceName:
+      "Bài Ca Đi Cùng Năm Tháng (Bản thu dân ca cổ — NSND Thanh Huyền)",
+    referenceDocName: "Báo Nhân Dân — Để ví, giặm ngân dài cùng năm tháng",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Di sản Ví, Giặm Nghệ Tĩnh",
   },
@@ -1302,10 +1330,12 @@ A heritage of humanity shining forevermore!`,
     },
     region: "Nghệ An - Hà Tĩnh (UNESCO 2014)",
     isCopyrighted: false,
-    youtubeVideoId: "",
+    youtubeVideoId: "ZPt2STxDU7Q",
+    listenUrl: "https://www.youtube.com/watch?v=ZPt2STxDU7Q",
     originalSourceUrl:
       "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
-    listenSourceName: "UNESCO Intangible Cultural Heritage Archive",
+    listenSourceName: "Truyền Hình Hà Tĩnh (YouTube — Đối đáp giao duyên)",
+    referenceDocName: "UNESCO Intangible Cultural Heritage Archive (ICH 2014)",
     copyrightSource:
       "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Hồ sơ Di sản UNESCO 2014",
   },
@@ -1341,9 +1371,10 @@ Today they bloom into golden rice harvests..."
     region: "Cẩm Xuyên, Hà Tĩnh",
     isCopyrighted: true,
     youtubeVideoId: "",
-    originalSourceUrl:
-      "https://bcdcnt.net/bai-hat/nguoi-di-xay-ho-ke-go-65.html",
-    listenSourceName: "Bài Ca Đi Cùng Năm Tháng (Bản thu chính thống)",
+    listenUrl: "https://bcdcnt.net/bai-hat/nguoi-di-xay-ho-ke-go-65.html",
+    originalSourceUrl: "https://baohatinh.vn/du-ngoan-ho-ke-go-post132530.html",
+    listenSourceName: "Bài Ca Đi Cùng Năm Tháng (Trang nghe bản thu chính thống)",
+    referenceDocName: "Báo Hà Tĩnh — Tư liệu Hồ Kẻ Gỗ",
     copyrightSource:
       "Nhạc sĩ Nguyễn Văn Tý — Tư liệu nghiên cứu âm nhạc dân gian & hiện đại Hà Tĩnh",
   },

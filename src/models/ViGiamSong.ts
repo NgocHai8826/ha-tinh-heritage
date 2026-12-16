@@ -23,8 +23,11 @@ export interface IViGiamSong extends Document {
   region: string;
   isCopyrighted: boolean;
   youtubeVideoId: string;
+  listenUrl: string;
   originalSourceUrl: string;
   listenSourceName: string;
+  referenceDocName: string;
+  licenseStatus: string;
   copyrightSource: string;
   lastSyncedAt: Date;
   createdAt: Date;
@@ -101,6 +104,11 @@ const ViGiamSongSchema = new Schema<IViGiamSong>(
       default: "",
       trim: true,
     },
+    listenUrl: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     originalSourceUrl: {
       type: String,
       default: "",
@@ -108,7 +116,17 @@ const ViGiamSongSchema = new Schema<IViGiamSong>(
     },
     listenSourceName: {
       type: String,
-      default: "Tư liệu Di sản Văn hóa Chính thống",
+      default: "Trang phát nhạc tham khảo",
+      trim: true,
+    },
+    referenceDocName: {
+      type: String,
+      default: "Tư liệu bảo tồn Di sản chính thống",
+      trim: true,
+    },
+    licenseStatus: {
+      type: String,
+      default: "Public Domain Folklore (Miễn phí bản quyền)",
       trim: true,
     },
     copyrightSource: {

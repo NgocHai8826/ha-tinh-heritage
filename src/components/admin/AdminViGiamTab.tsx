@@ -22,8 +22,10 @@ interface AdminSongRecord {
   lyrics: { vi: string; en: string };
   performanceContext: { vi: string; en: string };
   isCopyrighted: boolean;
+  listenUrl?: string;
   originalSourceUrl: string;
   listenSourceName: string;
+  referenceDocName?: string;
   copyrightSource: string;
 }
 
@@ -38,10 +40,12 @@ const EMPTY_SONG_FORM = {
   performanceContextVi: "Diễn xướng cộng đồng truyền thống vùng Nghệ Tĩnh",
   lyricsVi: "",
   lyricsEn: "",
+  listenUrl: "",
   originalSourceUrl: "",
   listenSourceName: "",
+  referenceDocName: "",
   copyrightSource: "Tư liệu bảo tồn Di sản UNESCO",
-  isCopyrighted: true,
+  isCopyrighted: false,
 };
 
 export function AdminViGiamTab() {
@@ -112,8 +116,10 @@ export function AdminViGiamTab() {
       performanceContextVi: s.performanceContext?.vi ?? "",
       lyricsVi: s.lyrics.vi,
       lyricsEn: s.lyrics.en,
+      listenUrl: s.listenUrl || "",
       originalSourceUrl: s.originalSourceUrl || "",
       listenSourceName: s.listenSourceName || "",
+      referenceDocName: s.referenceDocName || "",
       copyrightSource: s.copyrightSource || "",
       isCopyrighted: Boolean(s.isCopyrighted),
     });
@@ -274,7 +280,21 @@ export function AdminViGiamTab() {
             </div>
             <div>
               <label className="mb-1 block text-[11px] font-semibold text-[#F5C767]">
-                URL nghe trực tiếp tại nguồn hợp pháp
+                URL trang phát nhạc / video tham khảo
+              </label>
+              <input
+                type="url"
+                value={form.listenUrl}
+                onChange={(e) =>
+                  setForm({ ...form, listenUrl: e.target.value })
+                }
+                placeholder="https://www.youtube.com/watch?v=... hoặc https://bcdcnt.net/..."
+                className="w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/80 px-3 py-2 text-xs text-[#F8F1E7]"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-[11px] font-semibold text-[#F5C767]">
+                URL tư liệu tham khảo chính thống
               </label>
               <input
                 type="url"
@@ -282,20 +302,20 @@ export function AdminViGiamTab() {
                 onChange={(e) =>
                   setForm({ ...form, originalSourceUrl: e.target.value })
                 }
-                placeholder="https://..."
+                placeholder="https://baohatinh.vn/... hoặc https://ich.unesco.org/..."
                 className="w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/80 px-3 py-2 text-xs text-[#F8F1E7]"
               />
             </div>
             <div>
               <label className="mb-1 block text-[11px] font-semibold text-[#F5C767]">
-                Tên nguồn phát &amp; Ghi chú bản quyền
+                Tên nguồn phát nhạc &amp; Tên nguồn tư liệu
               </label>
               <input
                 value={form.listenSourceName}
                 onChange={(e) =>
                   setForm({ ...form, listenSourceName: e.target.value })
                 }
-                placeholder="VOV / Cổng di sản UNESCO..."
+                placeholder="Truyền Hình Hà Tĩnh / BCĐCNT..."
                 className="w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/80 px-3 py-2 text-xs text-[#F8F1E7]"
               />
             </div>

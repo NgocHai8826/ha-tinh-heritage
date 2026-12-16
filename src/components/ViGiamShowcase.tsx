@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Music,
   Search,
@@ -11,6 +11,7 @@ import {
   MapPin,
   ExternalLink,
   ShieldCheck,
+  Headphones,
 } from "lucide-react";
 
 export interface ViGiamSongItem {
@@ -25,8 +26,11 @@ export interface ViGiamSongItem {
   region: string;
   isCopyrighted: boolean;
   youtubeVideoId: string;
+  listenUrl?: string;
   originalSourceUrl: string;
   listenSourceName?: string;
+  referenceDocName?: string;
+  licenseStatus?: string;
   copyrightSource: string;
 }
 
@@ -159,25 +163,57 @@ function ViGiamSongCard({
             {song.lyrics[lang]}
           </pre>
 
-          {isSafeExternalHttpUrl(song.originalSourceUrl) && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F5C767]/25 pt-3">
-              <span className="text-xs text-[#E5D7C6]">
-                {lang === "vi" ? "Nguồn nghe tham chiếu: " : "Reference source: "}
-                <strong className="text-[#F5C767]">
-                  {song.listenSourceName || "Tư liệu chính thống"}
-                </strong>
-              </span>
-              <a
-                href={song.originalSourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-3.5 py-2 text-xs font-semibold text-[#F8F1E7] shadow-sm transition hover:brightness-110"
-              >
-                {song.isCopyrighted
-                  ? "Mở nghe tại nguồn chính thống"
-                  : "Mở nghe & xem tư liệu tại nguồn ngoài"}
-                <ExternalLink className="h-3.5 w-3.5 text-[#F5C767]" />
-              </a>
+          {(isSafeExternalHttpUrl(song.listenUrl) ||
+            isSafeExternalHttpUrl(song.originalSourceUrl)) && (
+            <div className="mt-4 space-y-2.5 border-t border-[#F5C767]/25 pt-3.5">
+              {isSafeExternalHttpUrl(song.listenUrl) && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-[#E5D7C6]">
+                    {lang === "vi"
+                      ? "Trang phát nhạc tham khảo: "
+                      : "Playable audio/video source: "}
+                    <strong className="text-[#F5C767]">
+                      {song.listenSourceName || "Nguồn phát nhạc chính thống"}
+                    </strong>
+                  </span>
+                  <a
+                    href={song.listenUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-3.5 py-2 text-xs font-semibold text-[#F8F1E7] shadow-sm transition hover:brightness-110"
+                  >
+                    <Headphones className="h-3.5 w-3.5 text-[#F5C767]" />
+                    {lang === "vi"
+                      ? "Nghe / Xem tại trang phát nhạc"
+                      : "Open Audio / Video Source"}
+                    <ExternalLink className="h-3.5 w-3.5 text-[#F5C767]" />
+                  </a>
+                </div>
+              )}
+
+              {isSafeExternalHttpUrl(song.originalSourceUrl) && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-[#E5D7C6]">
+                    {lang === "vi"
+                      ? "Tư liệu tham khảo di sản: "
+                      : "Heritage documentation source: "}
+                    <strong className="text-[#E5D7C6]">
+                      {song.referenceDocName || "Nguồn bảo tồn chính thống"}
+                    </strong>
+                  </span>
+                  <a
+                    href={song.originalSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/40 bg-[#1B0905]/85 px-3.5 py-2 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170E]"
+                  >
+                    {lang === "vi"
+                      ? "Đọc tư liệu tham khảo"
+                      : "Read Cultural Source"}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -203,18 +239,40 @@ export function ViGiamShowcase({
 }: {
   initialSongs: ViGiamSongItem[];
 }) {
+  const [liveSongs, setLiveSongs] = useState<ViGiamSongItem[] | null>(null);
+  const songs = liveSongs ?? initialSongs;
   const [genre, setGenre] = useState("Tất cả");
   const [onlyFreeFolklore, setOnlyFreeFolklore] = useState(false);
   const [query, setQuery] = useState("");
   const [globalLang, setGlobalLang] = useState<"vi" | "en">("vi");
 
+  useEffect(() => {
+    const handleUpdated = async () => {
+      try {
+        const res = await fetch("/api/vi-giam", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          ok?: boolean;
+          songs?: ViGiamSongItem[];
+        };
+        if (data.ok && Array.isArray(data.songs)) {
+          setLiveSongs(data.songs);
+        }
+      } catch {
+        // ignore transient refresh failure
+      }
+    };
+    window.addEventListener("vigiam:updated", handleUpdated);
+    return () => window.removeEventListener("vigiam:updated", handleUpdated);
+  }, []);
+
   const freeCount = useMemo(
-    () => initialSongs.filter((s) => !s.isCopyrighted).length,
-    [initialSongs]
+    () => songs.filter((s) => !s.isCopyrighted).length,
+    [songs]
   );
 
   const filteredSongs = useMemo(() => {
-    return initialSongs.filter((song) => {
+    return songs.filter((song) => {
       if (onlyFreeFolklore && song.isCopyrighted) return false;
       if (genre !== "Tất cả" && song.genre !== genre) return false;
       if (!query.trim()) return true;
@@ -227,7 +285,7 @@ export function ViGiamShowcase({
         song.region.toLowerCase().includes(q)
       );
     });
-  }, [initialSongs, onlyFreeFolklore, genre, query]);
+  }, [songs, onlyFreeFolklore, genre, query]);
 
   return (
     <div className="space-y-6">
@@ -236,12 +294,13 @@ export function ViGiamShowcase({
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#F5C767]" />
         <div>
           <strong className="text-[#F5C767]">
-            Cơ chế tham chiếu tôn trọng bản quyền &amp; quyền liên quan:
+            Cơ chế tham chiếu tôn trọng bản quyền &amp; tự động quét 5 phút:
           </strong>{" "}
           Nhằm bảo vệ quyền tác giả và quyền nghệ sĩ biểu diễn Dân ca Ví, Giặm,
-          hệ thống không lưu trữ hay tự ý phát trực tiếp file âm thanh thương mại.
-          Mỗi làn điệu đều kèm ngữ cảnh diễn xướng, lời ca nghiên cứu và liên kết
-          trỏ thẳng tới trang nguồn chính thống để bạn mở nghe hợp pháp.
+          hệ thống không lưu trữ hay phát lậu file âm thanh thương mại. Mỗi 5
+          phút hệ thống tự động rà soát liên kết thực tế và chọn lọc bổ sung các
+          làn điệu cổ truyền Hà Tĩnh miễn phí bản quyền kèm 2 đường dẫn thật: trang
+          phát nhạc/video hợp pháp và tư liệu di sản chính thống.
         </div>
       </div>
 
