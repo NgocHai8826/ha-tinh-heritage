@@ -1358,23 +1358,23 @@ A heritage of humanity shining forevermore!`,
       vi: `[Trích đoạn ngắn phục vụ nghiên cứu phi thương mại]
 "Bởi chúng mình thương bao nhiêu mảnh đất cằn,
 Mà đời nay đã nên mùa lúa chín..."
-(Quý độc giả vui lòng thưởng thức trọn vẹn tác phẩm qua liên kết nguồn chính thống bên dưới.)`,
+(Quý độc giả vui lòng xem thêm tư liệu di sản qua liên kết tham khảo chính thống bên dưới.)`,
       en: `[Short excerpt for non-commercial cultural research]
 "Because we cherish every parched hillside field,
 Today they bloom into golden rice harvests..."
-(Please listen to the complete licensed recording via the official source link below.)`,
+(Please read more about the Ke Go Lake heritage site via the official reference link below.)`,
     },
     performanceContext: {
-      vi: "Tác phẩm thanh nhạc hiện đại mang âm hưởng Ví, Giặm — người dùng mở nghe bản thu đầy đủ trực tiếp tại trang nguồn bên ngoài.",
-      en: "Modern Vi-Giam-inspired vocal work — listen to the full authorized recording directly via the external source link.",
+      vi: "Tác phẩm thanh nhạc hiện đại mang âm hưởng Ví, Giặm — đính kèm liên kết trang tư liệu tham khảo chính thống về Hồ Kẻ Gỗ.",
+      en: "Modern Vi-Giam-inspired vocal work — accompanied by an official heritage documentation reference link for Ke Go Lake.",
     },
     region: "Cẩm Xuyên, Hà Tĩnh",
     isCopyrighted: true,
     youtubeVideoId: "",
-    listenUrl: "https://bcdcnt.net/bai-hat/nguoi-di-xay-ho-ke-go-65.html",
+    listenUrl: "",
     originalSourceUrl: "https://baohatinh.vn/du-ngoan-ho-ke-go-post132530.html",
-    listenSourceName: "Bài Ca Đi Cùng Năm Tháng (Trang nghe bản thu chính thống)",
-    referenceDocName: "Báo Hà Tĩnh — Tư liệu Hồ Kẻ Gỗ",
+    listenSourceName: "",
+    referenceDocName: "Báo Hà Tĩnh — Du ngoạn hồ Kẻ Gỗ",
     copyrightSource:
       "Nhạc sĩ Nguyễn Văn Tý — Tư liệu nghiên cứu âm nhạc dân gian & hiện đại Hà Tĩnh",
   },

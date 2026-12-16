@@ -322,7 +322,7 @@ async function runSeed(): Promise<void> {
     { ordered: false }
   ).catch(() => undefined);
 
-  // Làm sạch các đường dẫn chết cũ (dancaxunghe.vn 406 hoặc Wikipedia 403) nếu còn sót trong ViGiamSong
+  // Làm sạch các đường dẫn chết cũ (dancaxunghe.vn 406 hoặc Wikipedia 403) và bỏ link phát nhạc lỗi trên bài Hồ Kẻ Gỗ
   await ViGiamSong.updateMany(
     {
       originalSourceUrl: /dancaxunghe\.vn|wikipedia\.org/i,
@@ -332,6 +332,19 @@ async function runSeed(): Promise<void> {
         originalSourceUrl:
           "https://baohatinh.vn/vi-giam-hanh-trinh-tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post89299.html",
         referenceDocName: "Báo Hà Tĩnh — Di sản Dân ca Ví, Giặm Nghệ Tĩnh",
+      },
+    }
+  ).catch(() => undefined);
+
+  await ViGiamSong.updateOne(
+    { slug: "khuc-hat-song-que-nguoi-di-xay-ho-ke-go" },
+    {
+      $set: {
+        listenUrl: "",
+        listenSourceName: "",
+        youtubeVideoId: "",
+        originalSourceUrl: "https://baohatinh.vn/du-ngoan-ho-ke-go-post132530.html",
+        referenceDocName: "Báo Hà Tĩnh — Du ngoạn hồ Kẻ Gỗ",
       },
     }
   ).catch(() => undefined);
