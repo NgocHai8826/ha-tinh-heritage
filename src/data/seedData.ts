@@ -1152,132 +1152,390 @@ A... a... a... oi...`,
   {
     slug: "giam-ve-khuyen-hoc",
     title: {
-      vi: "Giặm vè lời cổ — Anh Hào (CLB Dân ca Ví, Giặm Cánh Diều)",
-      en: "Ancient Giam Ve Ballad — Anh Hao (Canh Dieu Folk Club)",
+      vi: "Ngày xuân nhớ Bác (Ví & Giặm vè — NSND Văn Sang)",
+      en: "Remembering Uncle Ho in Spring (Vi & Giam Ve — People's Artist Van Sang)",
     },
     genre: "Giặm vè",
     origin: {
-      vi: "Tiết mục 'Giặm vè lời cổ' do nghệ sĩ/thành viên Anh Hào (CLB Dân ca, Ví Giặm Cánh Diều) trình diễn trên sóng Truyền Hình Hà Tĩnh, giới thiệu lối hát Giặm vè nhịp phách dứt khoát theo lời cổ dân gian.",
-      en: "Performance of traditional oral Giam Ve verses by Anh Hao (Canh Dieu Vi Giam Folk Club) broadcast on Ha Tinh Television, showcasing crisp percussive five-syllable delivery.",
+      vi: "Làn điệu Dân ca Nghệ Tĩnh kết hợp hát Ví mở đầu và thể Giặm 5 chữ dồn dập (Soạn lời: Phan Ngọc Cảnh), do NSND Văn Sang thể hiện và lưu giữ đầy đủ bản thu cùng lời ca trên kho tư liệu Bài Ca Đi Cùng Năm Tháng.",
+      en: "A classic Nghe-Tinh folk composition combining lyric Vi opening with brisk five-syllable Giam ballad cadence (lyrics by Phan Ngoc Canh), performed by People's Artist Van Sang and archived on Bai Ca Di Cung Nam Thang.",
     },
     artisticMeaning: {
-      vi: "Thể Giặm vè có nhịp phách rõ chữ, tiết tấu khỏe khoắn theo thể thơ 5 chữ dân gian, giúp lưu truyền sinh động các câu chuyện răn đời và nếp sống quê hương.",
-      en: "Employs distinct rhythmic clappers and brisk five-syllable diction characteristic of oral Giam Ve storytelling.",
+      vi: "Vận dụng nhuần nhuyễn âm hưởng Núi Hồng – Sông Lam trong điệu Ví cùng nhịp Giặm chắc khỏe, dứt khoát để ngợi ca quê hương cách mạng và lòng kính yêu Bác Hồ.",
+      en: "Pairs iconic Hong Linh and Lam River imagery with driving five-syllable Giam rhythm to express devotion to homeland heritage and Uncle Ho.",
     },
     lyrics: {
-      vi: `[Tư liệu diễn xướng trực tiếp — Tiết mục "Giặm vè lời cổ" | Thể hiện: Anh Hào (CLB Dân ca, Ví Giặm Cánh Diều)]
+      vi: `Ví:
+Người ơi... Gửi về quê mẹ làng Sen
+Đôi câu ví giặm từ miền xa xôi
+Dẫu đi khắp bốn phương trời
+Lòng con nhớ Bác khôn nguôi một ngày...
 
-Video trên Truyền Hình Hà Tĩnh lưu giữ nguyên bản tiết mục hát Giặm vè lời cổ theo lối nhịp phách truyền thống (chưa có văn bản chép lời chính thức đi kèm trong phần mô tả nguồn).
+Núi Hồng Lĩnh càng thêm xanh tươi
+Nước sông Lam muôn đời không cạn
+Trên quê hương anh hùng cách mạng
+Thấy tương lai rạng rỡ huy hoàng
+Trời rạng rỡ ánh hào quang
+Trời thêm rạng ánh hào quang
+Đường tương lai thênh thang rộng mở
+Dòng sông Lam dạt dào thương nhớ
+Giọng đò đưa chan chứa bao tình
 
-Để nghe đúng giọng hát, nhịp gõ phách và toàn bộ lời ca mộc mạc của nghệ sĩ Anh Hào, quý độc giả vui lòng mở liên kết "Nghe / Xem tại trang phát nhạc" bên dưới để thưởng thức trực tiếp bản ghi gốc trên YouTube.`,
-      en: `[Live Stage Archive — "Giam Ve Loi Co" | Performed by Anh Hao (Canh Dieu Vi Giam Club)]
+Giặm:
+Mùa xuân về phơi phới
+Cây nảy lộc đâm chồi
+Đào mai nở đẹp trời
+Chào mùa xuân thắng lợi
+Xuân đón chào thắng lợi
 
-This Ha Tinh Television broadcast preserves the oral Giam Ve performance with traditional percussive accompaniment (no official written transcript was published alongside the source video).
+Nhờ tư duy đổi mới
+Nghị quyết Đảng ra đời
+Như ánh đuốc sáng ngời
+Soi rạng khắp muôn nơi
+Cho đời ta sáng mãi
+Cho cuộc đời sáng mãi
 
-To hear the authentic vocal cadence, clapper rhythm, and full lyrics sung by Anh Hao, please open the verified YouTube link below directly.`,
+Công ơn Người vĩ đại
+Như biển rộng sông dài
+Xây hạnh phúc tương lai
+Cho toàn dân no ấm
+Cho mọi nhà no ấm
+Như câu hò ví dặm
+Như ánh sáng trăng rằm
+Đang soi tỏ ngàn năm
+Cho tình yêu thắm mãi
+Để nghĩa tình thắm mãi
+
+Ơ... ơi... Dòng sông Lam bên bồi bên lở
+Đỉnh non Hồng trăm nhớ ngàn thương
+Nghĩa tình sâu nặng quê hương
+Bác đi để lại tấm gương cho đời...`,
+      en: `Vi:
+Oh dear friend... Sending back to Mother's Village Sen
+A pair of Vi-Giam verses from afar;
+Though wandering across the four corners of the earth,
+Our hearts never forget Uncle Ho for a single day...
+
+Mount Hong Linh grows greener still,
+The Lam River flows endlessly through the ages;
+Across this heroic homeland of ours,
+We behold a radiant future shining bright.
+Skies gleam with golden dawn,
+Opening wide the road ahead,
+While the Lam River brims with longing
+And the ferryman's song swells with affection.
+
+Giam:
+Spring arrives radiant and joyful,
+Trees burst into fresh buds and blossoms,
+Peach and apricot blooms brighten the sky
+To welcome a triumphant spring.
+
+Through renewal and guiding light,
+Truth shines like a bright torch
+Illuminating every village and path
+So life stays luminous forever.
+
+His immense legacy stands
+As wide as oceans and long as rivers,
+Building a prosperous tomorrow
+Like eternal Vi-Giam melodies,
+Like full-moon radiance shining across a thousand years
+To keep love and gratitude forever green.
+
+Oh... beside the ever-changing Lam River banks,
+And towering Hong Mountain full of memories,
+Homeland bonds remain deep and true,
+Leaving a shining example for generations to come...`,
     },
     performanceContext: {
-      vi: "Hát giặm vè lời cổ có gõ phách giữ nhịp tại chương trình Dân ca Ví, Giặm Nghệ Tĩnh trên Truyền Hình Hà Tĩnh.",
-      en: "Traditional rhythmic Giam Ve performance with percussive clappers broadcast by Ha Tinh Television.",
+      vi: "Bản thu âm thanh Dân ca Nghệ Tĩnh (Trình bày: NSND Văn Sang — Soạn lời: Phan Ngọc Cảnh) lưu trữ trên Bài Ca Đi Cùng Năm Tháng.",
+      en: "Archival Nghe-Tinh folk recording performed by People's Artist Van Sang on Bai Ca Di Cung Nam Thang.",
     },
-    region: "Hà Tĩnh (CLB Cánh Diều)",
+    region: "Nghệ Tĩnh (Hồng Lĩnh – Sông Lam)",
     isCopyrighted: false,
-    youtubeVideoId: "F0ElWiDRoAo",
-    listenUrl: "https://www.youtube.com/watch?v=F0ElWiDRoAo",
+    youtubeVideoId: "",
+    listenUrl: "https://bcdcnt.net/dan-ca/ngay-xuan-nho-bac-1954.html",
     originalSourceUrl:
       "https://baohatinh.vn/vi-giam-va-nhung-tho-san-cua-van-hoa-xu-nghe-post274079.html",
-    listenSourceName: "Truyền Hình Hà Tĩnh (YouTube — Giặm vè lời cổ, Anh Hào)",
+    listenSourceName:
+      "Bài Ca Đi Cùng Năm Tháng — Ngày xuân nhớ Bác (NSND Văn Sang)",
     referenceDocName:
       "Báo Hà Tĩnh — Ví, giặm và những thổ sản văn hóa xứ Nghệ",
     copyrightSource:
-      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Truyền Hình Hà Tĩnh",
+      "Dân ca Nghệ Tĩnh (Soạn lời: Phan Ngọc Cảnh) — Bản thu & lời lưu trữ trên BCĐCNT",
   },
   {
     slug: "giam-ve-guong-chieu-dat-nghe",
     title: {
-      vi: "Tuyển tập Diễn xướng Dân ca Ví, Giặm Nghệ Tĩnh tiêu biểu",
-      en: "Selected Traditional Nghe-Tinh Vi & Giam Folk Performances",
+      vi: "Niềm vui bên bếp lửa hồng (Giặm vè & Ví giặm — Lệ Thanh & Bảo Hòa)",
+      en: "Joy by the Warm Hearth (Giam Ve & Vi Giam Duet — Le Thanh & Bao Hoa)",
     },
     genre: "Giặm vè",
     origin: {
-      vi: "Tuyển tập tổng hợp nhiều tiết mục hát Ví, hát Giặm đặc sắc từ không gian lao động và sinh hoạt cộng đồng Nghệ An – Hà Tĩnh, phản ánh sự phong phú giữa lối Ví ngân nga tự do và lối Giặm kể, Giặm vè.",
-      en: "A curated showcase bringing together standout traditional Vi and Giam pieces rooted in Nghe An and Ha Tinh daily life, illustrating both free-flowing Vi lyrics and rhythmic Giam narratives.",
+      vi: "Tác phẩm dân ca Nghệ Tĩnh giàu sức sống (Soạn lời: Nguyễn Viết Hoài), phối hợp liên hoàn các làn điệu Ví đò đưa, Ví phường vải, Giặm vè, Giận thương và Giặm kể qua giọng hát Lệ Thanh – Bảo Hòa.",
+      en: "Vivid Nghe-Tinh folk suite arranged by Nguyen Viet Hoai, weaving together Ferryman's Vi, Cotton-Guild Vi, Giam Ve, Gian Thuong, and Narrative Giam as sung by Le Thanh and Bao Hoa.",
     },
     artisticMeaning: {
-      vi: "Giúp người nghe bao quát trực quan sắc thái đa dạng của Di sản UNESCO Dân ca Ví, Giặm qua nhiều làn điệu cổ truyền nối tiếp nhau.",
-      en: "Offers a rich panorama of UNESCO-listed Nghe-Tinh folk singing across multiple complementary traditional styles.",
+      vi: "Minh họa rõ sự chuyển hóa nhịp nhàng giữa nhịp Giặm vè dồn dập giàu khí thế lao động – hậu phương và điệu Ví ngọt ngào sâu lắng của người Xứ Nghệ.",
+      en: "Demonstrates seamless rhythmic interplay between driving Giam Ve stanzas and tender lyrical Vi phrases.",
     },
     lyrics: {
-      vi: `[Tuyển tập nhiều tiết mục — "Dân ca Ví, Giặm Nghệ Tĩnh: Tuyển tập những tiết mục hay nhất"]
+      vi: `Ví đò đưa:
+Ơ... Dưới ánh trăng vàng em trông
+Trời phương Đông ráng hồng chưa nhuộm đỏ
+Dòng suối nước mơ màng soi sáng tỏ ánh trăng
+Văng vẳng xa xa khắp xóm làng gà đã gáy sang canh
+Chúng em vui cùng nhau thức dậy để khơi nhanh ngọn lửa hồng.
 
-Đường dẫn bên dưới là video tuyển tập tổng hợp gồm nhiều làn điệu Ví và Giặm liên tiếp nhau (không phải một bài vè đơn lẻ nên hệ thống không gán lời một bài riêng lẻ thay thế cho cả tuyển tập).
+Ví phường vải:
+Bếp lửa hồng em nhen ngời tỏ
+Soi tấm lòng sáng cả niềm tin
+Bếp lửa yêu thương nặng nghĩa nặng tình
+Cùng các anh khuya sớm
+Luyện giỏi rèn nhanh trên thao trường.
 
-Mời quý độc giả mở liên kết YouTube bên dưới để xem và nghe trọn vẹn từng tiết mục trong tuyển tập.`,
-      en: `[Multi-Piece Folk Anthology — "Best Selected Nghe-Tinh Vi & Giam Performances"]
+Giặm vè:
+Gà đã gáy sang canh
+Dưới trời khuya giá lạnh
+Chúng em vui thức dậy
+Nhen sáng ngọn lửa hồng
+Nhìn bếp lửa đêm đông
+Bên ánh lửa bập bùng
+Lòng em vui phấn khởi
+Em thấy lòng phấn khởi.
+Đây nồi cơm chín đợi
+Kia bát nước thơm chờ
+Dù sớm nắng chiều mưa
+Dù vất vả sớm trưa
+Khi sao tỏ, sao mờ…
+Chúng em đâu có ngại
+Chúng em nào có ngại.
 
-The linked recording below is a compilation featuring multiple successive Vi and Giam folk pieces rather than a single standalone song; therefore no fabricated standalone lyric text is substituted here.
+Ví đò đưa:
+Đêm đông gió thoảng cửa ngoài
+Bếp hồng ngọn lửa thương ai... bập bùng?
 
-Please open the verified YouTube link below to watch and listen to the complete selection.`,
+Giận thương:
+Nhìn ngọn lửa lòng em bâng khuâng
+Nhớ thương anh trên thao trường luyện tập
+Súng chắc tay trong mưa dồn gió dập
+Đổ mồ hôi vẫn vượt suối băng đèo
+Từ ngọn lửa em nhìn theo
+Từ bếp lửa em nhìn theo
+Trời càng khuya sương càng rơi ướt lạnh
+Súng thép đây luôn bên mình giữ chặt
+Nghĩ thương anh nên lửa cũng thêm hồng.
+
+Ví phường vải:
+Thương anh hôm sớm luyện rèn
+Cơm ngon canh ngọt ngày đêm em sẵn sàng
+
+Giặm kể:
+Em hái ngọn rau xanh
+Nấu nồi canh thơm ngọt
+Gạo chiêm mùa trắng hạt
+Hương thơm tỏa thơm lừng
+Nhớ anh giữa thao trường
+Có cơm em chín đợi
+Cơm em còn chờ đợi…
+Vầng trăng khuya vời vợi
+Ngọn lửa bếp lên hồng
+Như ngóng đợi chờ trông
+Thầm nhắc nhủ chờ mong
+Lòng lại dặn với lòng
+Gắng thi đua tập luyện
+Vui sớm chiều tập luyện.
+
+Ví đò đưa:
+Trăng khuya soi tỏ chiến hào
+Lửa hồng thắm đượm biết bao nghĩa tình!`,
+      en: `Ferryman's Vi:
+Oh... Beneath golden moonlight I gaze outward,
+Before dawn paints the eastern horizon rose;
+Moonlit streams gleam clear and serene,
+As distant roosters crow the changing watch,
+Joyfully we wake together to kindle a bright warm hearth.
+
+Cotton-Guild Vi:
+This glowing hearth we kindle bright
+Reflects hearts full of steadfast trust;
+Warm embers carry deep care and devotion
+Beside those training tirelessly morning and night.
+
+Giam Ve:
+Roosters crow across the watch,
+Beneath the crisp chill of night;
+Gladly we rise together
+To brighten the glowing hearth.
+Beside dancing winter flames,
+Our spirits lift with joy;
+Here waits warm steamed rice,
+There waits a fragrant cup of tea—
+Through scorching sun and sudden rain,
+Beneath bright stars or fading dawn,
+Hardship can never hold us back.
+
+Ferryman's Vi:
+Winter breezes whisper outside the door—
+For whom does this warm hearth dance so brightly?
+
+Gian Thuong:
+Gazing into the flames stirs tender thoughts
+Of you training bravely on distant fields;
+Through driving rain and mountain passes,
+Watching the glowing embers deepens our resolve.
+
+Cotton-Guild Vi:
+Feeling for your tireless dedication,
+Warm meals and sweet broth stay ready day and night.
+
+Narrative Giam Ke:
+Gathering fresh green leaves
+To simmer sweet savory soup,
+Fragrant white rice steaming gently,
+Thinking of you beneath the distant moon;
+Glow softly, hearth fire,
+Keep hope and diligence shining morning and evening.
+
+Ferryman's Vi:
+Late moonlight illuminates the peaceful post—
+Warm embers carry boundless gratitude and love!`,
     },
     performanceContext: {
-      vi: "Chương trình tuyển tập diễn xướng sân khấu kết hợp nhiều làn điệu Ví, Giặm truyền thống Xứ Nghệ.",
-      en: "Curated multi-piece traditional folk stage showcase.",
+      vi: "Bản thu âm thanh Dân ca Nghệ Tĩnh (Trình bày: Lệ Thanh & Bảo Hòa — Soạn lời: Nguyễn Viết Hoài) lưu trữ trên Bài Ca Đi Cùng Năm Tháng.",
+      en: "Archival folk recording performed by Le Thanh and Bao Hoa on Bai Ca Di Cung Nam Thang.",
     },
-    region: "Hà Tĩnh - Nghệ Tĩnh (UNESCO 2014)",
+    region: "Hà Tĩnh - Nghệ Tĩnh",
     isCopyrighted: false,
-    youtubeVideoId: "ANU1g1upn0M",
-    listenUrl: "https://www.youtube.com/watch?v=ANU1g1upn0M",
+    youtubeVideoId: "",
+    listenUrl: "https://bcdcnt.net/dan-ca/niem-vui-ben-bep-lua-hong-1732.html",
     originalSourceUrl:
       "https://nhandan.vn/tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post382935.html",
     listenSourceName:
-      "YouTube — Tuyển tập những tiết mục Dân ca Ví, Giặm hay nhất",
+      "Bài Ca Đi Cùng Năm Tháng — Niềm vui bên bếp lửa hồng (Lệ Thanh & Bảo Hòa)",
     referenceDocName:
       "Báo Nhân Dân — Từ thổ sản vùng miền đến di sản văn hóa nhân loại",
     copyrightSource:
-      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tư liệu Di sản UNESCO",
+      "Dân ca Nghệ Tĩnh (Soạn lời: Nguyễn Viết Hoài) — Bản thu & lời lưu trữ trên BCĐCNT",
   },
   {
     slug: "giam-ke-que-huong-ha-tinh",
     title: {
-      vi: "Trọn tình Ví, Giặm — NNƯT Trần Văn Hoàng (CLB Yên Hồ)",
-      en: "Heartfelt Vi Giam — Meritorious Artisan Tran Van Hoang (Yen Ho Club)",
+      vi: "Màu xanh trên quê mới (Giặm kể & Giặm vè — Minh Huệ)",
+      en: "Verdant New Homeland (Narrative Giam Ke & Giam Ve — Minh Hue)",
     },
     genre: "Giặm kể",
     origin: {
-      vi: "Tiết mục 'Trọn tình Ví, Giặm' (Soạn lời: Nghệ nhân Ưu tú Trần Văn Hoàng | Biểu diễn: CLB Dân ca Ví, Giặm Yên Hồ - Xã Đức Quang, Đức Thọ) được phát sóng trong tuyển tập dân ca xứ Nghệ trên kênh Hà Tĩnh TV.",
-      en: "Performed by the Yen Ho Vi Giam Folk Club (Duc Quang, Duc Tho) with lyrics composed by Meritorious Artisan Tran Van Hoang, broadcast on Ha Tinh TV.",
+      vi: "Tác phẩm Dân ca Nghệ Tĩnh kết hợp hát Cải biên, Giặm vè, Giặm kể 5 chữ và Ví đò đưa (Soạn lời: Nguyễn Viết Hoài), qua giọng hát sâu lắng của nghệ sĩ Minh Huệ trên kho tư liệu Bài Ca Đi Cùng Năm Tháng.",
+      en: "Nghe-Tinh folk song arranged by Nguyen Viet Hoai blending adapted Vi singing, five-syllable Giam Ve, Narrative Giam Ke, and Ferryman's Vi, sung by artist Minh Hue on Bai Ca Di Cung Nam Thang.",
     },
     artisticMeaning: {
-      vi: "Kết tinh tâm huyết giữ lửa di sản của các nghệ nhân ưu tú Hà Tĩnh ngay tại cơ sở, gửi gắm tình yêu sâu nặng với quê hương Đức Thọ – Sông La.",
-      en: "Reflects grassroots dedication by Ha Tinh folk artisans preserving living heritage across Duc Tho and the La River basin.",
+      vi: "Khắc họa rõ nét phong cách tự sự của điệu Giặm kể khi miêu tả từng mảnh đồi, vồng khoai sắn, nương dâu tằm, vườn cam bưởi trên quê hương xứ Nghệ.",
+      en: "Highlights the vivid descriptive storytelling of Narrative Giam Ke as it celebrates terraced orchards, tea hills, mulberries, and rural renewal.",
     },
     lyrics: {
-      vi: `[Tư liệu phát sóng Hà Tĩnh TV — Tiết mục "Trọn tình Ví, Giặm" | Soạn lời: NNƯT Trần Văn Hoàng | Biểu diễn: CLB Dân ca Ví, Giặm Yên Hồ - Xã Đức Quang]
+      vi: `Hát cải biên:
+Rộn ràng tiếng hát lời ca
+Tưng bừng thôn xóm đi tới tương lai huy hoàng
+Đất này đất bạc đất vang
+Ước mơ bao ngày ngóng đợi
+Làm giàu quê hương
+Kìa vùng cao đang gọi, kìa làng mới chờ ta
+Rộn tiếng hát chan hòa đoàn ta vui mở hội
+Cùng lên đường dựng xây…
+- Này đây một dải non sông
+Đang kêu gọi con Lạc, cháu Hồng cùng gìn giữ
+Kìa trông đất trời đang tỏa hương sen
+Ai về Nghệ Tĩnh mà xem
+Màu xanh quê mới tay em bón trồng…
 
-Bản ghi trực tiếp trên kênh YouTube Hà Tĩnh TV gồm phần biểu diễn sân khấu của CLB Yên Hồ (văn bản lời soạn đầy đủ không được công bố kèm mô tả nguồn).
+Hát giặm vè:
+Đồi núi rộng mênh mông
+Xưa một vùng hoang dã
+Nơi cằn khô sỏi đá
+Cây cối mọc âm thầm
+Đất ngủ suốt ngàn năm
+Chìm sâu trong yên lặng
+Chịu bao đời yên lặng…
 
-Quý độc giả vui lòng mở liên kết "Nghe / Xem tại trang phát nhạc" bên dưới để thưởng thức chính xác giọng hát và phần dàn dựng của NNƯT Trần Văn Hoàng cùng CLB Yên Hồ.`,
-      en: `[Ha Tinh TV Broadcast — "Tron Tinh Vi, Giam" | Lyrics: Meritorious Artisan Tran Van Hoang | Performed by Yen Ho Folk Club, Duc Quang]
+Giặm kể:
+Nay nghe lời của Đảng
+Cuộc sống mới sinh sôi
+Bắt đất trả công người
+Em phá núi san đồi
+Trồng ngô lúa xanh tươi
+Cạnh đồi cây dược liệu
+Em cấy vườn dược liệu…
+Đây hoài sơn, ích mẫu
+Đó khoai, sắn tươi vồng
+Đứng đọ lá, khoe bông
+Trong nắng sớm mai hồng
+Màu xanh trải mênh mông
+Sườn dâu tơ kín bãi
+Mượt dâu tằm kín bãi…
+Cam đang mùa kết trái
+Bưởi chớm nụ đơm hoa
+Ong mật lượn lại qua
+Mây gác núi hiền hòa
+Đẹp biết bao quê mới
+Cảnh hữu tình làng mới…
 
-This YouTube broadcast captures the live festival staging by the Yen Ho Club (no complete printed script accompanies the source video).
+Ví đò đưa:
+Ơ… Rừng miền Tây ngọt ngào câu hát
+Núi điệp trùng bát ngát màu xanh
+Đường về quê mới thênh thênh
+Lòng vui nhắn chị, nhắn anh cùng về.`,
+      en: `Adapted Folk Opening:
+Voices ring out in joyful harmony,
+As villages step brightly toward a radiant tomorrow;
+This soil turned golden and fertile,
+Fulfilling cherished dreams of building homeland prosperity.
+Look across the fragrant lotus-scented land—
+Whoever visits Nghe Tinh today, come behold
+The vibrant green our hands have planted...
 
-Please open the official Ha Tinh TV link below to watch and listen directly to the original performance.`,
+Giam Ve:
+Vast rolling hills and ridges
+Once lay barren and wild,
+Stony dry earth where quiet trees stood alone,
+Slumbering silently across a thousand years...
+
+Narrative Giam Ke:
+Today new life blooms everywhere,
+Making the soil reward honest human toil;
+Clearing hillsides and leveling slopes,
+Planting lush corn, paddy rice, and medicinal herbs;
+Fresh yams and cassava thrive in green ridges,
+Leaves glistening beneath rosy morning sunlight.
+Silkworm mulberries blanket the river flats,
+Oranges hang heavy with ripening fruit,
+Pomelo blossoms open sweet nectar,
+Honeybees weave through gentle mountain mist—
+How serene and radiant our renewed village shines!
+
+Ferryman's Vi Closing:
+Oh... Western forests echo with sweet melodies,
+Layered peaks stretch endless in emerald green;
+Wide roads lead joyfully back to our homeland,
+Inviting every brother and sister home together.`,
     },
     performanceContext: {
-      vi: "Tiết mục diễn xướng liên hoan của CLB Dân ca Ví, Giặm Yên Hồ (Xã Đức Quang, huyện Đức Thọ) trên Truyền Hình Hà Tĩnh.",
-      en: "Festival stage performance by Yen Ho Vi Giam Club (Duc Tho District) broadcast on Ha Tinh TV.",
+      vi: "Bản thu âm thanh Dân ca Nghệ Tĩnh (Trình bày: Minh Huệ — Soạn lời: Nguyễn Viết Hoài) lưu trữ chính thức trên Bài Ca Đi Cùng Năm Tháng.",
+      en: "Official archival Nghe-Tinh folk recording performed by Minh Hue on Bai Ca Di Cung Nam Thang.",
     },
-    region: "Đức Quang, Đức Thọ, Hà Tĩnh",
+    region: "Nghệ Tĩnh (Hương Sơn – Miền Tây)",
     isCopyrighted: false,
-    youtubeVideoId: "tzb1r456q2c",
-    listenUrl: "https://www.youtube.com/watch?v=tzb1r456q2c",
+    youtubeVideoId: "",
+    listenUrl: "https://bcdcnt.net/dan-ca/mau-xanh-tren-que-moi-1730.html",
     originalSourceUrl:
       "https://baohatinh.vn/vi-giam-hanh-trinh-tu-tho-san-vung-mien-den-di-san-van-hoa-nhan-loai-post89299.html",
-    listenSourceName: "Hà Tĩnh TV (YouTube — Trọn tình Ví, Giặm, CLB Yên Hồ)",
+    listenSourceName:
+      "Bài Ca Đi Cùng Năm Tháng — Màu xanh trên quê mới (Minh Huệ)",
     referenceDocName:
       "Báo Hà Tĩnh — Ví, giặm hành trình từ thổ sản đến di sản nhân loại",
     copyrightSource:
-      "Di sản Dân ca Nghệ Tĩnh — Tiết mục Trọn tình Ví, Giặm (NNƯT Trần Văn Hoàng, Hà Tĩnh TV)",
+      "Dân ca Nghệ Tĩnh (Soạn lời: Nguyễn Viết Hoài) — Bản thu & lời lưu trữ trên BCĐCNT",
   },
   {
     slug: "giam-ke-duong-len-xu-nghe",
@@ -1355,44 +1613,81 @@ And the Lam River runs dry, shall our devotion ever end!`,
   {
     slug: "vi-giam-doi-dap-mua-lua",
     title: {
-      vi: "Đối đáp giao duyên — Nghệ nhân Quang Tứ (CLB THPT Cẩm Bình)",
-      en: "Antiphonal Courtship Vi Giam — Artisan Quang Tu (Cam Binh High School Club)",
+      vi: "Bên nam bên nữ hỏi hay đáp tài (Hát đối đáp cổ truyền — Lệ Thanh & Ngọc Sở)",
+      en: "Men & Women Asking and Answering Witty Riddles (Folk Duet — Le Thanh & Ngoc So)",
     },
     genre: "Ví giặm đối đáp",
     origin: {
-      vi: "Tiết mục 'Đối đáp giao duyên' (Biên tập & Soạn lời: Nghệ nhân Quang Tứ | Biểu diễn: CLB Dân ca Ví, Giặm trường THPT Cẩm Bình, Hà Tĩnh) trình diễn tại Liên hoan Dân ca Ví, Giặm Nghệ Tĩnh 2016.",
-      en: "Antiphonal folk stage work arranged by Artisan Quang Tu and performed by the Cam Binh High School Vi Giam Club (Ha Tinh) at the 2016 Nghe-Tinh Folk Song Festival.",
+      vi: "Làn điệu Dân ca Nghệ Tĩnh đối đáp giao duyên cổ truyền nổi tiếng, qua giọng hát mộc mạc, dí dỏm của hai nghệ sĩ Lệ Thanh (Đoàn QK4) và Ngọc Sở lưu giữ trọn vẹn âm thanh và nguyên văn lời ca trên Bài Ca Đi Cùng Năm Tháng.",
+      en: "Classic Nghe-Tinh call-and-response folk duet celebrating rustic wit and agricultural labor, performed by Le Thanh and Ngoc So and preserved with complete audio and text on Bai Ca Di Cung Nam Thang.",
     },
     artisticMeaning: {
-      vi: "Minh chứng sống động cho công tác truyền dạy và tiếp nối Di sản UNESCO Dân ca Ví, Giặm trong thế hệ trẻ học đường Hà Tĩnh.",
-      en: "Highlights active preservation and youth engagement with UNESCO-listed Vi Giam heritage inside Ha Tinh schools.",
+      vi: "Thể hiện trí tuệ thông minh, khả năng ứng đối dí dỏm với các câu đố dân gian quen thuộc ('một trăm gánh lúa mấy tay mấy gồi', 'cá kình mấy xương', 'đầu trời ở mô') của người dân Xứ Nghệ.",
+      en: "Highlights sharp oral wit and playful folk riddles grounded in daily rural labor and nature imagery.",
     },
     lyrics: {
-      vi: `[Tư liệu Liên hoan Dân ca Ví, Giặm 2016 — Tiết mục "Đối đáp giao duyên" | Biên tập & Soạn lời: Nghệ nhân Quang Tứ | Biểu diễn: CLB Dân ca Ví, Giặm trường THPT Cẩm Bình (Hà Tĩnh)]
+      vi: `Nữ (Hát hỏi):
+Này là bạn tình ơi... ơ...
+Bây giờ hỏi thật thợ tài, một trăm gánh lúa thì được mấy tay, mấy gồi?
 
-Đây là bản ghi hình trực tiếp phần thi liên hoan trên kênh Truyền Hình Hà Tĩnh (kịch bản đối đáp sân khấu không có bản chép lời chính thức đi kèm trong mô tả nguồn).
+Nam (Hát đáp):
+Này là bạn tình ơi... ơ...
+Hai tay gộp lại một bàn, một trăm gánh lúa được sáu ngàn tư tay.
 
-Mời quý độc giả mở liên kết YouTube bên dưới để theo dõi trực tiếp màn hát đối đáp duyên dáng của các học sinh CLB THPT Cẩm Bình.`,
-      en: `[2016 Vi Giam Festival Recording — "Doi Dap Giao Duyen" | Arranged by Artisan Quang Tu | Performed by Cam Binh High School Folk Club, Ha Tinh]
+Nữ (Đố tiếp):
+Ơ... ơ... chứ em muốn hỏi anh một lời:
+Mặt trời... ơ... đó, đầu trời mà ở mô?
 
-This Ha Tinh Television clip captures the live youth festival performance (no official printed transcript is attached to the source broadcast).
+Nam (Đáp tài):
+Ơ... ơ... Chứ em về van đất, nếu đất ơi!
+Thì ra đây anh sẽ... chỉ mà đầu trời cho em.
 
-Please open the YouTube link below directly to watch and hear the full performance by Cam Binh High School students.`,
+Nam (Đố lại):
+Ơ... ơ... chớ nghe tin em buôn bán tài tình
+Hỏi em con cá rô mấy vảy, mà con cá kình mấy xương?
+
+Nữ (Đối đáp):
+Ơ... ơ... chứ anh về đếm mạ cửa nương, đếm người giữa chợ
+Thì em mới đếm được xương con cá kình.`,
+      en: `Woman (Asking):
+Oh dear friend... o...
+Let me ask a truly skilled worker: in a hundred sheaves of rice, how many handfuls and bundles are tied?
+
+Man (Answering):
+Oh dear friend... o...
+Two hands joined make one grip; a hundred sheaves of rice come to six thousand four hundred handfuls.
+
+Woman (Next riddle):
+Oh... let me ask you just one thing more:
+There shines the sun—tell me, where does the very edge of heaven lie?
+
+Man (Answering cleanly):
+Oh... go ask Mother Earth gently first,
+And step out here so I can point out heaven's edge for you!
+
+Man (Turning the riddle):
+Oh... hearing how clever you are at market trade,
+Tell me how many scales coat a climbing perch, and how many bones fill a whale?
+
+Woman (Witty reply):
+Oh... go count every rice seedling by the hillside field, and every face in the crowded market—
+And then I shall count every bone inside the whale for you!`,
     },
     performanceContext: {
-      vi: "Tiết mục tham gia Liên hoan Dân ca Ví, Giặm Nghệ Tĩnh năm 2016 do CLB học sinh trường THPT Cẩm Bình (Cẩm Xuyên, Hà Tĩnh) thể hiện.",
-      en: "Festival entry performed by students of Cam Binh High School (Cam Xuyen, Ha Tinh) at the 2016 Nghe-Tinh Folk Festival.",
+      vi: "Bản thu âm thanh Dân ca Nghệ Tĩnh (Trình bày: Lệ Thanh & Ngọc Sở) lưu trữ trên kho tư liệu Bài Ca Đi Cùng Năm Tháng.",
+      en: "Archival antiphonal folk recording by Le Thanh and Ngoc So preserved on Bai Ca Di Cung Nam Thang.",
     },
-    region: "Cẩm Bình, Cẩm Xuyên, Hà Tĩnh",
+    region: "Nghệ An - Hà Tĩnh (UNESCO 2014)",
     isCopyrighted: false,
-    youtubeVideoId: "ZPt2STxDU7Q",
-    listenUrl: "https://www.youtube.com/watch?v=ZPt2STxDU7Q",
+    youtubeVideoId: "",
+    listenUrl: "https://bcdcnt.net/dan-ca/ben-nam-ben-nu-hoi-hay-dap-tai-483.html",
     originalSourceUrl:
       "https://ich.unesco.org/en/RL/vi-and-giam-folk-songs-of-nghe-tinh-01008",
-    listenSourceName: "Truyền Hình Hà Tĩnh (YouTube — Đối đáp giao duyên, CLB THPT Cẩm Bình)",
+    listenSourceName:
+      "Bài Ca Đi Cùng Năm Tháng — Bên nam bên nữ hỏi hay đáp tài (Lệ Thanh & Ngọc Sở)",
     referenceDocName: "UNESCO Intangible Cultural Heritage Archive (ICH 2014)",
     copyrightSource:
-      "Di sản Dân ca Nghệ Tĩnh — Tiết mục Đối đáp giao duyên (Liên hoan 2016, Truyền Hình Hà Tĩnh)",
+      "Di sản Dân ca cổ truyền lưu truyền dân gian (Không bản quyền thương mại) — Tư liệu BCĐCNT & UNESCO 2014",
   },
   {
     slug: "khuc-hat-song-que-nguoi-di-xay-ho-ke-go",

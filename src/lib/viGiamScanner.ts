@@ -400,46 +400,72 @@ Not even thirty-six thousand days could tear our hearts apart.`,
   {
     slug: "vi-doi-dap-nguu-khuyen-ky-tai",
     title: {
-      vi: "Đối đáp: Ngưu khuyển kỳ tài — Nguyễn Văn Hạnh (CLB Kỳ Giang)",
-      en: "Comic Antiphonal Duet: Nguu Khuyen Ky Tai — Nguyen Van Hanh (Ky Giang Club)",
+      vi: "Phong thư sông Lam (Điệu Ví Giận Thương — NSND Thanh Huyền)",
+      en: "Letter from the Lam River (Vi Gian Thuong — People's Artist Thanh Huyen)",
     },
     genre: "Ví giặm đối đáp",
     origin: {
-      vi: "Tiết mục đối đáp trào lộng 'Ngưu khuyển kỳ tài' (Tác giả: Nguyễn Văn Hạnh | Biểu diễn: CLB Dân ca Ví, Giặm xã Kỳ Giang, huyện Kỳ Anh, tỉnh Hà Tĩnh) do Đài PT-TH Hà Tĩnh ghi hình phát sóng.",
-      en: "A witty antiphonal stage duet entitled 'Nguu Khuyen Ky Tai' written by Nguyen Van Hanh and performed by the Ky Giang Commune Vi Giam Club (Ky Anh District, Ha Tinh) for Ha Tinh Television.",
+      vi: "Tác phẩm Dân ca Nghệ Tĩnh nổi tiếng theo điệu Ví Giận Thương (Sáng tác lời: Nguyễn Trung Phong | Cải biên: Dân Huyền | Thể hiện: NSND Thanh Huyền), khắc họa lời nhắn gửi sắt son giữa hậu phương Núi Hồng – Sông Lam và tiền tuyến.",
+      en: "Celebrated Nghe-Tinh folk song set to the Vi Gian Thuong cadence (Lyrics: Nguyen Trung Phong; Arrangement: Dan Huyen; Sung by People's Artist Thanh Huyen), conveying devoted correspondence across Mount Hong Linh and the Lam River.",
     },
     artisticMeaning: {
-      vi: "Thể hiện nét dí dỏm, châm biếm nhẹ nhàng và tài ứng biến sân khấu của các câu lạc bộ dân ca cơ sở tại vùng Kỳ Anh, Hà Tĩnh.",
-      en: "Highlights sharp rural humor and lively folk dramatization among grassroots heritage clubs in Ky Anh, Ha Tinh.",
+      vi: "Kết tinh chiều sâu trữ tình và lòng thủy chung son sắt qua hình ảnh Núi Hồng Lĩnh xanh xanh, dòng Lam hiền hòa và những câu hát giao cảm giữa hai miền thương nhớ.",
+      en: "Embodies deep lyrical tenderness and unwavering devotion framed by Mount Hong Linh and the emerald Lam River.",
     },
     lyrics: {
-      vi: `[Tư liệu ghi hình Truyền Hình Hà Tĩnh — Tiết mục "Đối đáp: Ngưu khuyển kỳ tài" | Tác giả: Nguyễn Văn Hạnh | Biểu diễn: CLB Dân ca Ví, Giặm xã Kỳ Giang, Kỳ Anh]
+      vi: `Phong thư em gửi tin lành
+Em xin kể lại để anh thêm tỏ tường
+Nơi xóm nhỏ hậu phương thân thương
+Luôn kiên cường và rất dũng cảm
+Mấy năm qua bao nhọc nhằn chẳng quản
+Đồng quê ta lên năm tấn được mùa
+Bận thì bận mà vui càng vui
+Bận thì bận mà vui càng vui
+Vui tưng bừng quê hương mở hội
+Anh yêu ơi muôn lời em nhắn gửi
+Súng chắc tay gìn giữ đất trời.
 
-Video nguồn trên kênh Truyền Hình Hà Tĩnh giữ nguyên phần diễn xướng đối đáp sân khấu giữa các nghệ nhân không chuyên xã Kỳ Giang (chưa có văn bản chép lời chính thức đính kèm trong mô tả nguồn).
+Phong thư em gửi tin lành
+Em xin kể lại để anh thêm tỏ tường
+Núi Hồng Lĩnh dòng Lam xanh xanh
+Nơi quê mình lừng danh gái đảm
+Mấy năm qua vẫn vững vàng chung thủy
+Việc công tư em lo liệu vẹn tròn
+Một lời dặn mà thương càng thương
+Mỗi lần dặn mà thương càng thương
+Thương anh nhiều nên em chờ đợi
+Anh yêu ơi em mong tin thắng lợi
+Lời thề xưa trọn nghĩa vẹn tình.`,
+      en: `This letter brings joyful news from home,
+Let me recount everything clearly so you feel close;
+Here in our beloved home village,
+Spirits stay resilient and brave through every hardship,
+Fields yield rich five-ton harvests in festive pride—
+However busy our days, our hearts grow brighter still,
+Sending ten thousand heartfelt wishes to keep the sky and earth secure.
 
-Quý độc giả vui lòng nhấn "Nghe / Xem tại trang phát nhạc" bên dưới để xem và nghe trực tiếp nguyên bản tiết mục trên YouTube Truyền Hình Hà Tĩnh.`,
-      en: `[Ha Tinh Television Broadcast — "Doi Dap: Nguu Khuyen Ky Tai" | Author: Nguyen Van Hanh | Performed by Ky Giang Folk Club, Ky Anh]
-
-This official Ha Tinh TV broadcast presents the live comic antiphonal performance by the Ky Giang community club (no printed transcript accompanies the original source description).
-
-Please click the verified YouTube link below to watch and hear the full performance directly.`,
+This letter brings joyful news from home,
+Beneath Mount Hong Linh and the emerald Lam River;
+Steadfast and faithful through every season,
+Every word of longing deepens my affection—
+Awaiting news of victory while guarding our timeless vow.`,
     },
     performanceContext: {
-      vi: "Diễn xướng đối đáp sân đình, hội diễn văn nghệ quần chúng của CLB Dân ca Ví, Giặm xã Kỳ Giang (huyện Kỳ Anh, Hà Tĩnh).",
-      en: "Performed as lively folk stage dialogue by the Ky Giang Commune Vi Giam Club on Ha Tinh Television.",
+      vi: "Bản thu âm thanh Dân ca Nghệ Tĩnh (Điệu Ví Giận Thương — Trình bày: NSND Thanh Huyền) lưu trữ trên kho tư liệu Bài Ca Đi Cùng Năm Tháng.",
+      en: "Archival Vi Gian Thuong folk recording performed by People's Artist Thanh Huyen on Bai Ca Di Cung Nam Thang.",
     },
-    region: "Kỳ Giang, Kỳ Anh, Hà Tĩnh",
+    region: "Hồng Lĩnh – Sông Lam (Nghệ Tĩnh)",
     isCopyrighted: false,
-    youtubeVideoId: "OLX_DiRICIo",
-    listenUrl: "https://www.youtube.com/watch?v=OLX_DiRICIo",
+    youtubeVideoId: "",
+    listenUrl: "https://bcdcnt.net/dan-ca/phong-thu-song-lam-39.html",
     originalSourceUrl:
       "https://baohatinh.vn/vi-giam-va-nhung-tho-san-cua-van-hoa-xu-nghe-post274079.html",
     listenSourceName:
-      "Truyền Hình Hà Tĩnh (YouTube — Đối đáp: Ngưu khuyển kỳ tài)",
+      "Bài Ca Đi Cùng Năm Tháng — Phong thư sông Lam (NSND Thanh Huyền)",
     referenceDocName:
       "Báo Hà Tĩnh — Ví, giặm và những thổ sản văn hóa xứ Nghệ",
     copyrightSource:
-      "Truyền Hình Hà Tĩnh — Tiết mục biểu diễn Đối đáp Ngưu khuyển kỳ tài (Tác giả: Nguyễn Văn Hạnh)",
+      "Dân ca Nghệ Tĩnh (Nguyễn Trung Phong — Cải biên: Dân Huyền) — Lưu trữ tư liệu trên BCĐCNT",
   },
   {
     slug: "vi-phuong-non-doi-dap-truong-luu",
