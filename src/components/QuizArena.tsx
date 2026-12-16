@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   XCircle,
   Clock,
-  Languages,
   ArrowRight,
   RotateCcw,
   Loader2,
@@ -16,6 +15,7 @@ import {
   Medal,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface QuizClientQuestion {
   id: string;
@@ -54,10 +54,10 @@ interface MyHistoryRow {
 
 export function QuizArena() {
   const { user, loading: authLoading, refreshUser } = useAuth();
+  const { lang } = useLanguage();
 
   const [questionCount, setQuestionCount] = useState(10);
   const [topic, setTopic] = useState<"all" | "heritage" | "vigiam">("all");
-  const [lang, setLang] = useState<"vi" | "en">("vi");
 
   const [quizToken, setQuizToken] = useState<string | null>(null);
   const [questions, setQuestions] = useState<QuizClientQuestion[]>([]);
@@ -291,30 +291,34 @@ export function QuizArena() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
-                  Sẵn sàng chinh phục thử thách Di sản?
+                  {lang === "vi"
+                    ? "Sẵn sàng chinh phục thử thách Di sản?"
+                    : "Ready to Conquer the Heritage Challenge?"}
                 </h2>
                 <p className="mt-1 text-sm text-[#E5D7C6]">
                   {bankLoaded ? (
-                    <>
-                      Ngân hàng đề hiện có{" "}
-                      <strong className="text-[#F5C767]">{bankCount}</strong> câu
-                      hỏi song ngữ. Mỗi lượt chơi xáo trộn ngẫu nhiên thứ tự câu
-                      và các phương án A, B, C, D.
-                    </>
-                  ) : (
+                    lang === "vi" ? (
+                      <>
+                        Ngân hàng đề hiện có{" "}
+                        <strong className="text-[#F5C767]">{bankCount}</strong>{" "}
+                        câu hỏi song ngữ. Mỗi lượt chơi xáo trộn ngẫu nhiên thứ
+                        tự câu và các phương án A, B, C, D.
+                      </>
+                    ) : (
+                      <>
+                        Our question bank currently features{" "}
+                        <strong className="text-[#F5C767]">{bankCount}</strong>{" "}
+                        bilingual questions. Every attempt shuffles both
+                        question order and options A, B, C, D.
+                      </>
+                    )
+                  ) : lang === "vi" ? (
                     "Đang tải ngân hàng câu hỏi Di sản..."
+                  ) : (
+                    "Loading heritage question bank..."
                   )}
                 </p>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-3.5 py-2 text-xs font-bold text-[#F5C767] transition hover:bg-[#3B170E]"
-              >
-                <Languages className="h-4 w-4" />
-                {lang === "vi" ? "Tiếng Việt" : "English"}
-              </button>
             </div>
 
             {authLoading ? (
@@ -325,25 +329,27 @@ export function QuizArena() {
                   <Lock className="mt-0.5 h-6 w-6 shrink-0 text-[#F5C767]" />
                   <div>
                     <h3 className="font-serif text-lg font-bold text-[#F5C767]">
-                      Đăng nhập để thi đấu &amp; ghi danh Sứ giả Di sản
+                      {lang === "vi"
+                        ? "Đăng nhập để thi đấu & ghi danh Sứ giả Di sản"
+                        : "Sign in to Play & Join the Heritage Hall of Fame"}
                     </h3>
                     <p className="mt-1 text-sm text-[#E5D7C6]">
-                      Hệ thống tạo bộ câu hỏi ngẫu nhiên riêng cho tài khoản của
-                      bạn, chống trùng lặp và lưu thành tích vào Bảng vinh danh
-                      tuần / tháng.
+                      {lang === "vi"
+                        ? "Hệ thống tạo bộ câu hỏi ngẫu nhiên riêng cho tài khoản của bạn, chống trùng lặp và lưu thành tích vào Bảng vinh danh tuần / tháng."
+                        : "Each signed-in player receives randomized unique question sets with anti-repeat tracking and Weekly/Monthly Hall of Fame scores."}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-3">
                       <Link
                         href="/dang-nhap"
                         className="rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-5 py-2.5 text-sm font-semibold text-[#F8F1E7] shadow-sm transition hover:brightness-110"
                       >
-                        Đăng nhập ngay
+                        {lang === "vi" ? "Đăng nhập ngay" : "Sign In Now"}
                       </Link>
                       <Link
                         href="/dang-ky"
                         className="rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-5 py-2.5 text-sm font-semibold text-[#F5C767] transition hover:bg-[#3B170E]"
                       >
-                        Tạo tài khoản mới
+                        {lang === "vi" ? "Tạo tài khoản mới" : "Create Account"}
                       </Link>
                     </div>
                   </div>
@@ -354,7 +360,9 @@ export function QuizArena() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-                      Số lượng câu hỏi mỗi lượt
+                      {lang === "vi"
+                        ? "Số lượng câu hỏi mỗi lượt"
+                        : "Questions per Attempt"}
                     </label>
                     <div className="mt-2 flex gap-2">
                       {[10, 12, 15].map((n) => (
@@ -368,7 +376,7 @@ export function QuizArena() {
                               : "border border-[#F5C767]/25 bg-[#1B0905]/70 text-[#E5D7C6] hover:border-[#F5C767]/55"
                           }`}
                         >
-                          {n} câu
+                          {n} {lang === "vi" ? "câu" : "qs"}
                         </button>
                       ))}
                     </div>
@@ -376,13 +384,22 @@ export function QuizArena() {
 
                   <div>
                     <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-                      Chủ đề câu hỏi
+                      {lang === "vi" ? "Chủ đề câu hỏi" : "Quiz Topic"}
                     </label>
                     <div className="mt-2 flex gap-2">
                       {[
-                        { id: "all", label: "Tổng hợp" },
-                        { id: "heritage", label: "Di tích & Danh nhân" },
-                        { id: "vigiam", label: "Ví Giặm" },
+                        {
+                          id: "all",
+                          label: { vi: "Tổng hợp", en: "All Topics" },
+                        },
+                        {
+                          id: "heritage",
+                          label: { vi: "Di tích & Danh nhân", en: "Sites & Figures" },
+                        },
+                        {
+                          id: "vigiam",
+                          label: { vi: "Ví Giặm", en: "Vi & Giam" },
+                        },
                       ].map((t) => (
                         <button
                           key={t.id}
@@ -396,7 +413,7 @@ export function QuizArena() {
                               : "border border-[#F5C767]/25 bg-[#1B0905]/70 text-[#E5D7C6] hover:border-[#F5C767]/55"
                           }`}
                         >
-                          {t.label}
+                          {t.label[lang]}
                         </button>
                       ))}
                     </div>
@@ -421,12 +438,16 @@ export function QuizArena() {
                     ) : (
                       <Play className="h-4 w-4 text-[#F5C767]" />
                     )}
-                    Bắt đầu lượt chơi mới
+                    {lang === "vi"
+                      ? "Bắt đầu lượt chơi mới"
+                      : "Start New Quiz Attempt"}
                   </button>
 
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5C767]/25 bg-[#1B0905]/65 px-3 py-1.5 text-xs text-[#E5D7C6]/85">
                     <Clock className="h-3.5 w-3.5 text-[#F5C767]" />
-                    Ngân hàng đề tự động cập nhật mỗi 5 phút
+                    {lang === "vi"
+                      ? "Ngân hàng đề tự động cập nhật mỗi 5 phút"
+                      : "Question bank auto-syncs every 5 minutes"}
                   </span>
                 </div>
               </div>
@@ -439,7 +460,8 @@ export function QuizArena() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F5C767]/25 pb-4">
               <div className="flex items-center gap-3">
                 <span className="rounded-xl border border-[#F5C767]/50 bg-[#9E2A1C] px-3 py-1 text-xs font-bold text-[#F8F1E7]">
-                  Câu {currentIdx + 1} / {questions.length}
+                  {lang === "vi" ? "Câu" : "Question"} {currentIdx + 1} /{" "}
+                  {questions.length}
                 </span>
                 <span className="text-xs font-semibold text-[#F5C767]">
                   {currentQuestion.relatedTitle}
@@ -451,13 +473,6 @@ export function QuizArena() {
                   <Clock className="h-3.5 w-3.5 text-[#F5C767]" />
                   {elapsedSeconds}s
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-                  className="rounded-lg border border-[#F5C767]/50 bg-[#1B0905]/70 px-2.5 py-1 text-xs font-bold text-[#F5C767]"
-                >
-                  {lang === "vi" ? "VI" : "EN"}
-                </button>
               </div>
             </div>
 
@@ -540,8 +555,12 @@ export function QuizArena() {
               >
                 <p className="font-bold text-[#F5C767]">
                   {currentFeedback.isCorrect
-                    ? "Chính xác! Kiến thức bổ sung:"
-                    : "Chưa chính xác. Giải thích kiến thức:"}
+                    ? lang === "vi"
+                      ? "Chính xác! Kiến thức bổ sung:"
+                      : "Correct! Cultural Insight:"
+                    : lang === "vi"
+                    ? "Chưa chính xác. Giải thích kiến thức:"
+                    : "Not quite right. Explanation:"}
                 </p>
                 <p className="mt-1">{currentFeedback.explanation[lang]}</p>
               </div>
@@ -549,7 +568,8 @@ export function QuizArena() {
 
             <div className="mt-6 flex items-center justify-between border-t border-[#F5C767]/25 pt-4">
               <span className="text-xs text-[#E5D7C6]">
-                Đã trả lời: {answeredCount} / {questions.length}
+                {lang === "vi" ? "Đã trả lời:" : "Answered:"} {answeredCount} /{" "}
+                {questions.length}
               </span>
 
               {currentIdx < questions.length - 1 ? (
@@ -559,7 +579,7 @@ export function QuizArena() {
                   onClick={() => setCurrentIdx((prev) => prev + 1)}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-5 py-2.5 text-sm font-semibold text-[#F8F1E7] transition hover:brightness-110 disabled:opacity-40"
                 >
-                  Câu tiếp theo
+                  {lang === "vi" ? "Câu tiếp theo" : "Next Question"}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               ) : (
@@ -574,7 +594,9 @@ export function QuizArena() {
                   ) : (
                     <Trophy className="h-4 w-4 text-[#F5C767]" />
                   )}
-                  Nộp bài &amp; Xem điểm
+                  {lang === "vi"
+                    ? "Nộp bài & Xem điểm"
+                    : "Submit & View Score"}
                 </button>
               )}
             </div>
@@ -587,27 +609,32 @@ export function QuizArena() {
               <Trophy className="h-9 w-9" />
             </div>
             <h2 className="mt-4 font-serif text-3xl font-bold text-[#F5C767]">
-              Hoàn thành hành trình thử thách!
+              {lang === "vi"
+                ? "Hoàn thành hành trình thử thách!"
+                : "Challenge Completed!"}
             </h2>
             <p className="mt-2 text-sm text-[#E5D7C6]">
-              Kết quả đã được ghi nhận vào hồ sơ Sứ giả Di sản Hà Tĩnh.
+              {lang === "vi"
+                ? "Kết quả đã được ghi nhận vào hồ sơ Sứ giả Di sản Hà Tĩnh."
+                : "Your score has been recorded in the Ha Tinh Heritage Ambassador leaderboard."}
             </p>
 
             <div className="mt-6 grid grid-cols-3 gap-4 rounded-2xl border border-[#F5C767]/30 bg-[#1B0905]/75 p-5">
               <div>
                 <div className="text-xs font-semibold text-[#E5D7C6]/80 uppercase">
-                  Tổng điểm
+                  {lang === "vi" ? "Tổng điểm" : "Total Score"}
                 </div>
                 <div className="mt-1 font-serif text-3xl font-extrabold text-[#F5C767]">
                   {finalResult.score}
                 </div>
                 <div className="text-[11px] text-[#E5D7C6]">
-                  (+{finalResult.speedBonus} thưởng tốc độ)
+                  (+{finalResult.speedBonus}{" "}
+                  {lang === "vi" ? "thưởng tốc độ" : "speed bonus"})
                 </div>
               </div>
               <div>
                 <div className="text-xs font-semibold text-[#E5D7C6]/80 uppercase">
-                  Số câu đúng
+                  {lang === "vi" ? "Số câu đúng" : "Correct"}
                 </div>
                 <div className="mt-1 font-serif text-3xl font-extrabold text-emerald-300">
                   {finalResult.correctCount}/{finalResult.totalQuestions}
@@ -615,7 +642,7 @@ export function QuizArena() {
               </div>
               <div>
                 <div className="text-xs font-semibold text-[#E5D7C6]/80 uppercase">
-                  Thời gian
+                  {lang === "vi" ? "Thời gian" : "Time"}
                 </div>
                 <div className="mt-1 font-serif text-3xl font-extrabold text-[#F8F1E7]">
                   {finalResult.durationSeconds}s
@@ -630,7 +657,9 @@ export function QuizArena() {
                 className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-6 py-3 text-sm font-semibold text-[#F8F1E7] shadow-md transition hover:brightness-110"
               >
                 <RotateCcw className="h-4 w-4" />
-                Chơi lượt mới (Đề ngẫu nhiên)
+                {lang === "vi"
+                  ? "Chơi lượt mới (Đề ngẫu nhiên)"
+                  : "Play Again (New Randomized Set)"}
               </button>
             </div>
           </div>
@@ -643,16 +672,18 @@ export function QuizArena() {
           <div className="flex items-center gap-2 border-b border-[#F5C767]/25 pb-3">
             <Medal className="h-5 w-5 text-[#F5C767]" />
             <h3 className="font-serif text-lg font-bold text-[#F5C767]">
-              Bảng vinh danh Sứ giả Di sản
+              {lang === "vi"
+                ? "Bảng vinh danh Sứ giả Di sản"
+                : "Heritage Ambassador Leaderboard"}
             </h3>
           </div>
 
           <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-xl border border-[#F5C767]/20 bg-[#1B0905]/70 p-1">
             {(
               [
-                { id: "week", label: "Tuần này" },
-                { id: "month", label: "Tháng này" },
-                { id: "all", label: "Tất cả" },
+                { id: "week", label: { vi: "Tuần này", en: "This Week" } },
+                { id: "month", label: { vi: "Tháng này", en: "This Month" } },
+                { id: "all", label: { vi: "Tất cả", en: "All Time" } },
               ] as const
             ).map((tab) => (
               <button
@@ -665,18 +696,24 @@ export function QuizArena() {
                     : "text-[#E5D7C6] hover:text-[#F5C767]"
                 }`}
               >
-                {tab.label}
+                {tab.label[lang]}
               </button>
             ))}
           </div>
 
           {leaderboard.length === 0 ? (
             <p className="mt-4 text-xs text-[#E5D7C6]">
-              {leaderboardPeriod === "week"
-                ? "Tuần này chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
+              {lang === "vi"
+                ? leaderboardPeriod === "week"
+                  ? "Tuần này chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
+                  : leaderboardPeriod === "month"
+                  ? "Tháng này chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
+                  : "Chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
+                : leaderboardPeriod === "week"
+                ? "No attempts recorded this week yet. Be the first on the board!"
                 : leaderboardPeriod === "month"
-                ? "Tháng này chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"
-                : "Chưa có lượt thi nào được ghi nhận. Hãy là người đầu tiên ghi danh!"}
+                ? "No attempts recorded this month yet. Be the first on the board!"
+                : "No attempts recorded yet. Be the first to compete!"}
             </p>
           ) : (
             <div className="mt-3 space-y-2.5">
@@ -704,13 +741,14 @@ export function QuizArena() {
                         {row.userName}
                       </p>
                       <p className="text-[11px] text-[#E5D7C6]/80">
-                        {row.attempts} lượt • Nhanh nhất {row.bestTime}s
+                        {row.attempts} {lang === "vi" ? "lượt" : "runs"} •{" "}
+                        {lang === "vi" ? "Nhanh nhất" : "Best"} {row.bestTime}s
                       </p>
                     </div>
                   </div>
                   <div className="text-right">
                     <span className="font-serif text-base font-extrabold text-[#F5C767]">
-                      {row.bestScore} đ
+                      {row.bestScore} {lang === "vi" ? "đ" : "pts"}
                     </span>
                   </div>
                 </div>
@@ -722,7 +760,9 @@ export function QuizArena() {
         {user && myHistory.length > 0 && (
           <div className="giay-do-surface rounded-2xl p-5">
             <h3 className="border-b border-[#F5C767]/25 pb-3 font-serif text-base font-bold text-[#F5C767]">
-              Lịch sử thi của {user.name}
+              {lang === "vi"
+                ? `Lịch sử thi của ${user.name}`
+                : `${user.name}'s Quiz History`}
             </h3>
             <div className="mt-3 space-y-2">
               {myHistory.map((item) => (
@@ -731,11 +771,11 @@ export function QuizArena() {
                   className="flex items-center justify-between rounded-lg border border-[#F5C767]/20 bg-[#1B0905]/65 px-3 py-2 text-xs"
                 >
                   <span className="text-[#E5D7C6]">
-                    Đúng {item.correctCount}/{item.totalQuestions} •{" "}
-                    {item.durationSeconds}s
+                    {lang === "vi" ? "Đúng" : "Correct"} {item.correctCount}/
+                    {item.totalQuestions} • {item.durationSeconds}s
                   </span>
                   <span className="font-bold text-[#F5C767]">
-                    {item.score} điểm
+                    {item.score} {lang === "vi" ? "điểm" : "pts"}
                   </span>
                 </div>
               ))}

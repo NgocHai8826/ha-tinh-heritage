@@ -37,11 +37,13 @@ export interface MapHeritageNode {
   distanceKm?: number;
 }
 
+import type { AppLanguage } from "@/components/LanguageProvider";
+
 export interface MapRouteInfo {
   coordinates: [number, number][]; // [lat, lng] for Leaflet Polyline
   distanceKm: number;
   durationMinutes: number;
-  targetName: string;
+  targetName: { vi: string; en: string };
 }
 
 type TileLayerMode = "osm-de" | "esri-street" | "esri-topo" | "esri-satellite";
@@ -49,29 +51,29 @@ type TileLayerMode = "osm-de" | "esri-street" | "esri-topo" | "esri-satellite";
 const TILE_CONFIGS: Record<
   TileLayerMode,
   {
-    label: string;
+    label: { vi: string; en: string };
     url: string;
     attribution: string;
   }
 > = {
   "osm-de": {
-    label: "Đường phố (OSM)",
+    label: { vi: "Đường phố (OSM)", en: "Street (OSM)" },
     url: "https://tile.openstreetmap.de/{z}/{x}/{y}.png",
     attribution:
       '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   },
   "esri-street": {
-    label: "Bản đồ Chi tiết",
+    label: { vi: "Bản đồ Chi tiết", en: "Detailed Map" },
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
     attribution: "Tiles &copy; Esri &mdash; OpenStreetMap contributors",
   },
   "esri-topo": {
-    label: "Địa hình (Topo)",
+    label: { vi: "Địa hình (Topo)", en: "Topographic" },
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
     attribution: "Tiles &copy; Esri &mdash; World Topo Map",
   },
   "esri-satellite": {
-    label: "Ảnh Vệ tinh",
+    label: { vi: "Ảnh Vệ tinh", en: "Satellite" },
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
   },
@@ -153,6 +155,7 @@ export default function HeritageMapClient({
   userLocation,
   selectedId,
   routeInfo,
+  lang,
   onSelectSite,
   onDrawRoute,
   onPickLocation,
@@ -161,6 +164,7 @@ export default function HeritageMapClient({
   userLocation: { lat: number; lng: number; label: string };
   selectedId: string | null;
   routeInfo: MapRouteInfo | null;
+  lang: AppLanguage;
   onSelectSite: (item: MapHeritageNode) => void;
   onDrawRoute: (item: MapHeritageNode) => void;
   onPickLocation?: (lat: number, lng: number) => void;
@@ -180,10 +184,12 @@ export default function HeritageMapClient({
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[#F5C767]/35 bg-[#240E09]/80 shadow-xl backdrop-blur-md">
-      {/* Thanh chuyển kiểu bản đồ */}
+      {/* Map Tile Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F5C767]/25 bg-[#1B0905]/85 px-3 py-2 text-xs">
         <span className="font-medium text-[#E5D7C6]">
-          Chạm vào bản đồ để đặt vị trí xuất phát tùy chọn
+          {lang === "vi"
+            ? "Chạm vào bản đồ để đặt vị trí xuất phát tùy chọn"
+            : "Click anywhere on the map to set a custom starting point"}
         </span>
         <div className="flex flex-wrap gap-1.5">
           {(Object.keys(TILE_CONFIGS) as TileLayerMode[]).map((modeKey) => (
@@ -197,7 +203,7 @@ export default function HeritageMapClient({
                   : "border border-[#F5C767]/30 bg-[#240E09]/85 text-[#E5D7C6] hover:border-[#F5C767]/60 hover:text-[#F5C767]"
               }`}
             >
-              {TILE_CONFIGS[modeKey].label}
+              {TILE_CONFIGS[modeKey].label[lang]}
             </button>
           ))}
         </div>
@@ -261,12 +267,14 @@ export default function HeritageMapClient({
                     {item.district}
                   </span>
                   <h4 className="font-serif text-sm font-bold text-[#6E2215]">
-                    {item.title.vi}
+                    {item.title[lang]}
                   </h4>
-                  <p className="text-[#4A3B32]">{item.address.vi}</p>
+                  <p className="text-[#4A3B32]">{item.address[lang]}</p>
                   {typeof item.distanceKm === "number" && (
                     <p className="font-semibold text-[#2B5B5E]">
-                      Cách bạn: {item.distanceKm} km (đường chim bay)
+                      {lang === "vi"
+                        ? `Cách bạn: ${item.distanceKm} km (đường chim bay)`
+                        : `Distance: ${item.distanceKm} km (straight line)`}
                     </p>
                   )}
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -275,7 +283,7 @@ export default function HeritageMapClient({
                       onClick={() => onDrawRoute(item)}
                       className="rounded-lg bg-[#8B2E1E] px-2.5 py-1.5 font-semibold text-white hover:bg-[#6E2215]"
                     >
-                      Vẽ đường đi
+                      {lang === "vi" ? "Vẽ đường đi" : "Draw Route"}
                     </button>
                     <a
                       href={`https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${lat},${lng}&travelmode=driving`}

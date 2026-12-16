@@ -2,7 +2,7 @@ import React from "react";
 import { ensureDatabaseSeeded } from "@/lib/seed";
 import HeritageItem from "@/models/HeritageItem";
 import { serializePublicHeritageImages } from "@/lib/imageLicense";
-import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
+import { BilingualPageHeader } from "@/components/BilingualPageHeader";
 import {
   CopyrightRegistryClient,
   type MissingImageArticleEntry,
@@ -57,18 +57,20 @@ export default async function ImageCopyrightPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mb-8 max-w-3xl">
-        <HeritageBadgeSeal label="Minh bạch học thuật • Bảo hộ quyền tác giả" />
-        <h1 className="mt-3 font-serif text-3xl font-bold text-[#F5C767] drop-shadow-sm sm:text-4xl">
-          Nguồn tư liệu và bản quyền hình ảnh
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#E5D7C6]">
-          Danh mục công khai toàn bộ hình ảnh đã được kiểm chứng nguồn gốc, tác
-          giả và điều khoản cấp phép (CC0, Public Domain, CC BY, CC BY-SA, giấy
-          phép phi thương mại hoặc đồng ý của chủ sở hữu) đang hiển thị trên
-          nền tảng Hà Tĩnh Heritage.
-        </p>
-      </div>
+      <BilingualPageHeader
+        badge={{
+          vi: "Minh bạch học thuật • Bảo hộ quyền tác giả",
+          en: "Academic Transparency • Image Copyright Governance",
+        }}
+        title={{
+          vi: "Nguồn tư liệu và bản quyền hình ảnh",
+          en: "Image Sources & Copyright Registry",
+        }}
+        subtitle={{
+          vi: "Danh mục công khai toàn bộ hình ảnh đã được kiểm chứng nguồn gốc, tác giả và điều khoản cấp phép (CC0, Public Domain, CC BY, CC BY-SA, giấy phép phi thương mại hoặc đồng ý của chủ sở hữu) đang hiển thị trên nền tảng Hà Tĩnh Heritage.",
+          en: "Public registry of all verified photographs displayed across Ha Tinh Heritage with documented authors, repositories, and open/educational licenses (CC0, Public Domain, CC BY, CC BY-SA, non-commercial, or owner-approved).",
+        }}
+      />
 
       <CopyrightRegistryClient
         entries={entries}

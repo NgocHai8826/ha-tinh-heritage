@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogIn, Loader2 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 import { OtpVerifyPanel } from "@/components/auth/OtpVerifyPanel";
 import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
 
 export default function DangNhapPage() {
   const router = useRouter();
   const { refreshUser } = useAuth();
+  const { lang } = useLanguage();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -59,16 +61,30 @@ export default function DangNhapPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
       <div className="giay-do-surface rounded-2xl p-6 sm:p-8">
-        <HeritageBadgeSeal label="Di sản Văn hóa Miền Trung • Non Hồng Sông La" />
+        <HeritageBadgeSeal
+          label={
+            lang === "vi"
+              ? "Di sản Văn hóa Miền Trung • Non Hồng Sông La"
+              : "Central Vietnam Heritage • Hong Mountain & La River"
+          }
+        />
         <h1 className="mt-4 font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
           {needsVerify
-            ? "Hoàn tất xác thực Gmail OTP"
-            : "Đăng nhập Hành Trình Di Sản"}
+            ? lang === "vi"
+              ? "Hoàn tất xác thực Gmail OTP"
+              : "Complete Gmail OTP Verification"
+            : lang === "vi"
+            ? "Đăng nhập Hành Trình Di Sản"
+            : "Sign In to Ha Tinh Heritage"}
         </h1>
         <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
           {needsVerify
-            ? "Tài khoản của bạn cần xác thực mã OTP 6 chữ số trước khi đăng nhập."
-            : "Đăng nhập để thi Quiz AI độc bản và theo dõi điểm vinh danh."}
+            ? lang === "vi"
+              ? "Tài khoản của bạn cần xác thực mã OTP 6 chữ số trước khi đăng nhập."
+              : "Your account requires 6-digit OTP verification before signing in."
+            : lang === "vi"
+            ? "Đăng nhập để thi Quiz AI độc bản và theo dõi điểm vinh danh."
+            : "Sign in to join AI Heritage Quizzes and track your leaderboard points."}
         </p>
 
         <div className="mt-6">
@@ -97,13 +113,13 @@ export default function DangNhapPage() {
               <div>
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-                    Mật khẩu
+                    {lang === "vi" ? "Mật khẩu" : "Password"}
                   </label>
                   <Link
                     href="/quen-mat-khau"
                     className="text-xs font-semibold text-[#F5C767] hover:underline"
                   >
-                    Quên mật khẩu?
+                    {lang === "vi" ? "Quên mật khẩu?" : "Forgot password?"}
                   </Link>
                 </div>
                 <input
@@ -126,7 +142,7 @@ export default function DangNhapPage() {
                 ) : (
                   <LogIn className="h-4 w-4 text-[#F5C767]" />
                 )}
-                Đăng nhập
+                {lang === "vi" ? "Đăng nhập" : "Sign In"}
               </button>
             </form>
           ) : (
@@ -143,12 +159,12 @@ export default function DangNhapPage() {
         </div>
 
         <div className="mt-6 border-t border-[#F5C767]/25 pt-4 text-center text-xs text-[#E5D7C6]">
-          Chưa có tài khoản?{" "}
+          {lang === "vi" ? "Chưa có tài khoản?" : "Don't have an account?"}{" "}
           <Link
             href="/dang-ky"
             className="font-bold text-[#F5C767] hover:underline"
           >
-            Đăng ký ngay
+            {lang === "vi" ? "Đăng ký ngay" : "Sign up now"}
           </Link>
         </div>
       </div>

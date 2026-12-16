@@ -17,18 +17,20 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Di sản", icon: Compass },
-  { href: "/ban-do", label: "Bản đồ GPS", icon: MapPin },
-  { href: "/vi-giam", label: "Dân ca, Ví, Giặm", icon: Music },
-  { href: "/quiz", label: "Quiz AI", icon: Trophy },
-  { href: "/tro-ly-ai", label: "Trợ lý Di sản", icon: MessageCircleHeart },
+  { href: "/", label: { vi: "Di sản", en: "Heritage" }, icon: Compass },
+  { href: "/ban-do", label: { vi: "Bản đồ GPS", en: "GPS Map" }, icon: MapPin },
+  { href: "/vi-giam", label: { vi: "Dân ca, Ví, Giặm", en: "Vi & Giam" }, icon: Music },
+  { href: "/quiz", label: { vi: "Quiz AI", en: "AI Quiz" }, icon: Trophy },
+  { href: "/tro-ly-ai", label: { vi: "Trợ lý Di sản", en: "AI Guide" }, icon: MessageCircleHeart },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const { user, loading, logout } = useAuth();
+  const { lang } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -45,10 +47,10 @@ export function Navbar() {
           </div>
           <div>
             <span className="block font-serif text-base font-bold leading-tight text-[#F5C767] sm:text-lg">
-              Di Sản Hà Tĩnh
+              {lang === "vi" ? "Di Sản Hà Tĩnh" : "Ha Tinh Heritage"}
             </span>
             <span className="block text-[11px] font-medium tracking-wider text-[#E5D7C6] uppercase">
-              Non Hồng • Sông La
+              {lang === "vi" ? "Non Hồng • Sông La" : "Hong Mountain • La River"}
             </span>
           </div>
         </Link>
@@ -72,7 +74,7 @@ export function Navbar() {
                 }`}
               >
                 <Icon className="h-4 w-4" />
-                {item.label}
+                {item.label[lang]}
               </Link>
             );
           })}
@@ -87,7 +89,7 @@ export function Navbar() {
               }`}
             >
               <ShieldCheck className="h-4 w-4" />
-              Quản trị
+              {lang === "vi" ? "Quản trị" : "Admin"}
             </Link>
           )}
         </nav>
@@ -102,7 +104,7 @@ export function Navbar() {
                 <UserCheck className="h-4 w-4 text-[#F5C767]" />
                 <span className="max-w-[120px] truncate">{user.name}</span>
                 <span className="rounded bg-[#9E2A1C] px-1.5 py-0.5 text-[10px] text-[#F5C767]">
-                  {user.totalPoints} đ
+                  {user.totalPoints} {lang === "vi" ? "đ" : "pts"}
                 </span>
               </div>
               <button
@@ -111,7 +113,7 @@ export function Navbar() {
                 className="flex items-center gap-1 rounded-lg border border-[#F5C767]/35 bg-[#240E09]/75 px-3 py-1.5 text-xs font-medium text-[#E5D7C6] transition hover:border-[#F5C767] hover:text-[#F5C767]"
               >
                 <LogOut className="h-3.5 w-3.5" />
-                Thoát
+                {lang === "vi" ? "Thoát" : "Sign Out"}
               </button>
             </div>
           ) : (
@@ -121,13 +123,13 @@ export function Navbar() {
                 className="flex items-center gap-1.5 rounded-lg border border-[#F5C767]/45 bg-[#240E09]/70 px-3.5 py-2 text-sm font-medium text-[#F8F1E7] transition hover:bg-[#3B170F] hover:text-[#F5C767]"
               >
                 <LogIn className="h-4 w-4 text-[#F5C767]" />
-                Đăng nhập
+                {lang === "vi" ? "Đăng nhập" : "Sign In"}
               </Link>
               <Link
                 href="/dang-ky"
                 className="rounded-lg border border-[#F5C767]/45 bg-[#9E2A1C] px-4 py-2 text-sm font-semibold text-[#F8F1E7] shadow-sm transition hover:bg-[#B33323]"
               >
-                Đăng ký
+                {lang === "vi" ? "Đăng ký" : "Sign Up"}
               </Link>
             </div>
           )}
@@ -138,7 +140,7 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           className="rounded-lg border border-[#F5C767]/40 bg-[#240E09]/75 p-2 text-[#F5C767] lg:hidden"
-          aria-label="Mở menu điều hướng"
+          aria-label={lang === "vi" ? "Mở menu điều hướng" : "Toggle navigation menu"}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -166,7 +168,7 @@ export function Navbar() {
                   }`}
                 >
                   <Icon className="h-4 w-4" />
-                  {item.label}
+                  {item.label[lang]}
                 </Link>
               );
             })}
@@ -182,7 +184,7 @@ export function Navbar() {
                 }`}
               >
                 <ShieldCheck className="h-4 w-4" />
-                Quản trị Admin
+                {lang === "vi" ? "Quản trị Admin" : "Admin Portal"}
               </Link>
             )}
           </div>
@@ -190,7 +192,7 @@ export function Navbar() {
             {user ? (
               <div className="flex items-center justify-between">
                 <div className="text-sm font-semibold text-[#F5C767]">
-                  {user.name} ({user.totalPoints} điểm)
+                  {user.name} ({user.totalPoints} {lang === "vi" ? "điểm" : "pts"})
                 </div>
                 <button
                   type="button"
@@ -200,7 +202,7 @@ export function Navbar() {
                   }}
                   className="rounded-lg border border-[#F5C767]/40 px-3 py-1.5 text-xs font-medium text-[#F8F1E7]"
                 >
-                  Đăng xuất
+                  {lang === "vi" ? "Đăng xuất" : "Sign Out"}
                 </button>
               </div>
             ) : (
@@ -210,14 +212,14 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="rounded-lg border border-[#F5C767]/45 bg-[#240E09] py-2 text-center text-sm font-medium text-[#F8F1E7]"
                 >
-                  Đăng nhập
+                  {lang === "vi" ? "Đăng nhập" : "Sign In"}
                 </Link>
                 <Link
                   href="/dang-ky"
                   onClick={() => setMobileOpen(false)}
                   className="rounded-lg border border-[#F5C767]/45 bg-[#9E2A1C] py-2 text-center text-sm font-semibold text-[#F8F1E7]"
                 >
-                  Đăng ký
+                  {lang === "vi" ? "Đăng ký" : "Sign Up"}
                 </Link>
               </div>
             )}

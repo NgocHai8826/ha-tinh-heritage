@@ -16,6 +16,7 @@ import type {
   MapHeritageNode,
   MapRouteInfo,
 } from "@/components/map/HeritageMapClient";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const DynamicHeritageMap = dynamic(
   () => import("@/components/map/HeritageMapClient"),
@@ -24,7 +25,7 @@ const DynamicHeritageMap = dynamic(
     loading: () => (
       <div className="flex h-[520px] w-full items-center justify-center rounded-2xl border border-[#E2D3B8] bg-[#F4ECE0] text-sm text-[#6E2215] lg:h-[620px]">
         <Loader2 className="mr-2 h-5 w-5 animate-spin text-[#8B2E1E]" />
-        Đang tải Bản đồ Di sản Hà Tĩnh (OpenStreetMap)...
+        Loading Ha Tinh Heritage Map...
       </div>
     ),
   }
@@ -33,10 +34,14 @@ const DynamicHeritageMap = dynamic(
 const DEFAULT_HA_TINH_CITY = {
   lat: 18.3428,
   lng: 105.9014,
-  label: "Trung tâm TP. Hà Tĩnh (Vị trí mẫu)",
+  label: {
+    vi: "Trung tâm TP. Hà Tĩnh (Vị trí mẫu)",
+    en: "Ha Tinh City Center (Sample Position)",
+  },
 };
 
 export function HeritageMapWrapper() {
+  const { lang } = useLanguage();
   const searchParams = useSearchParams();
   const focusSlug = searchParams.get("focus");
 
@@ -46,9 +51,10 @@ export function HeritageMapWrapper() {
   const [routeInfo, setRouteInfo] = useState<MapRouteInfo | null>(null);
   const [loadingNearby, setLoadingNearby] = useState(true);
   const [routingLoading, setRoutingLoading] = useState(false);
-  const [gpsStatus, setGpsStatus] = useState<string>(
-    "Đang dùng vị trí trung tâm TP. Hà Tĩnh. Bạn có thể bật GPS thực tế."
-  );
+  const [gpsStatus, setGpsStatus] = useState<{ vi: string; en: string }>({
+    vi: "Đang dùng vị trí trung tâm TP. Hà Tĩnh. Bạn có thể bật GPS thực tế.",
+    en: "Using Ha Tinh City Center as default. You can enable live GPS or click the map.",
+  });
 
   useEffect(() => {
     let active = true;
@@ -78,31 +84,40 @@ export function HeritageMapWrapper() {
 
   function handleDetectGps() {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
-      setGpsStatus(
-        "Trình duyệt không hỗ trợ Geolocation. Đang dùng vị trí mẫu TP. Hà Tĩnh."
-      );
+      setGpsStatus({
+        vi: "Trình duyệt không hỗ trợ Geolocation. Đang dùng vị trí mẫu TP. Hà Tĩnh.",
+        en: "Geolocation unsupported in this browser. Using Ha Tinh City sample position.",
+      });
       return;
     }
 
-    setGpsStatus("Đang lấy tọa độ GPS thực tế của bạn...");
+    setGpsStatus({
+      vi: "Đang lấy tọa độ GPS thực tế của bạn...",
+      en: "Fetching your live GPS coordinates...",
+    });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const nextLoc = {
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
-          label: "Vị trí GPS thực tế của bạn",
+          label: {
+            vi: "Vị trí GPS thực tế của bạn",
+            en: "Your Live GPS Position",
+          },
         };
         setUserLocation(nextLoc);
         setRouteInfo(null);
-        setGpsStatus(
-          `Đã định vị GPS thành công (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}).`
-        );
+        setGpsStatus({
+          vi: `Đã định vị GPS thành công (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}).`,
+          en: `GPS locked (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}).`,
+        });
       },
       () => {
         setUserLocation(DEFAULT_HA_TINH_CITY);
-        setGpsStatus(
-          "Không thể truy cập GPS (hoặc bạn đã từ chối). Đang dùng vị trí mẫu tại TP. Hà Tĩnh."
-        );
+        setGpsStatus({
+          vi: "Không thể truy cập GPS (hoặc bạn đã từ chối). Đang dùng vị trí mẫu tại TP. Hà Tĩnh.",
+          en: "Could not access GPS (or permission denied). Using Ha Tinh City Center.",
+        });
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
@@ -111,19 +126,26 @@ export function HeritageMapWrapper() {
   function handleUseMockHaTinh() {
     setUserLocation(DEFAULT_HA_TINH_CITY);
     setRouteInfo(null);
-    setGpsStatus("Đã chuyển về vị trí giả lập tại TP. Hà Tĩnh (18.3428, 105.9014).");
+    setGpsStatus({
+      vi: "Đã chuyển về vị trí giả lập tại TP. Hà Tĩnh (18.3428, 105.9014).",
+      en: "Reset to Ha Tinh City sample coordinates (18.3428, 105.9014).",
+    });
   }
 
   function handlePickLocationOnMap(lat: number, lng: number) {
     setUserLocation({
       lat,
       lng,
-      label: "Vị trí bạn đã chọn trên bản đồ",
+      label: {
+        vi: "Vị trí bạn đã chọn trên bản đồ",
+        en: "Custom Map Starting Point",
+      },
     });
     setRouteInfo(null);
-    setGpsStatus(
-      `Đã đặt vị trí xuất phát tại (${lat.toFixed(4)}, ${lng.toFixed(4)}) và tính lại khoảng cách.`
-    );
+    setGpsStatus({
+      vi: `Đã đặt vị trí xuất phát tại (${lat.toFixed(4)}, ${lng.toFixed(4)}) và tính lại khoảng cách.`,
+      en: `Starting point set to (${lat.toFixed(4)}, ${lng.toFixed(4)}) and distances recalculated.`,
+    });
   }
 
   async function handleDrawOsrmRoute(target: MapHeritageNode) {
@@ -146,7 +168,6 @@ export function HeritageMapWrapper() {
 
       const route = data.routes?.[0];
       if (route?.geometry?.coordinates?.length) {
-        // OSRM trả về [lng, lat] -> Leaflet Polyline cần [lat, lng]
         const latLngs: [number, number][] = route.geometry.coordinates.map(
           ([lng, lat]) => [lat, lng]
         );
@@ -154,11 +175,10 @@ export function HeritageMapWrapper() {
           coordinates: latLngs,
           distanceKm: Math.round((route.distance / 1000) * 10) / 10,
           durationMinutes: Math.max(1, Math.round(route.duration / 60)),
-          targetName: target.title.vi,
+          targetName: target.title,
         });
       }
     } catch {
-      // Fallback đường thẳng nếu OSRM tạm thời gián đoạn
       setRouteInfo({
         coordinates: [
           [userLocation.lat, userLocation.lng],
@@ -166,7 +186,7 @@ export function HeritageMapWrapper() {
         ],
         distanceKm: target.distanceKm ?? 0,
         durationMinutes: Math.max(5, Math.round((target.distanceKm ?? 10) * 1.4)),
-        targetName: target.title.vi,
+        targetName: target.title,
       });
     } finally {
       setRoutingLoading(false);
@@ -182,9 +202,9 @@ export function HeritageMapWrapper() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#F5C767]">
             <Compass className="h-4 w-4 text-[#F5C767]" />
-            <span>{userLocation.label}</span>
+            <span>{userLocation.label[lang]}</span>
           </div>
-          <p className="text-xs text-[#E5D7C6]">{gpsStatus}</p>
+          <p className="text-xs text-[#E5D7C6]">{gpsStatus[lang]}</p>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
@@ -194,7 +214,7 @@ export function HeritageMapWrapper() {
             className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/60 bg-[#9E2A1C] px-4 py-2.5 text-xs font-semibold text-[#F8F1E7] shadow-sm transition hover:brightness-110"
           >
             <LocateFixed className="h-4 w-4 text-[#F5C767]" />
-            Định vị GPS của tôi
+            {lang === "vi" ? "Định vị GPS của tôi" : "Detect My GPS"}
           </button>
           <button
             type="button"
@@ -202,7 +222,9 @@ export function HeritageMapWrapper() {
             className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-4 py-2.5 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170E]"
           >
             <MapPin className="h-4 w-4 text-[#F5C767]" />
-            Vị trí mẫu TP. Hà Tĩnh
+            {lang === "vi"
+              ? "Vị trí mẫu TP. Hà Tĩnh"
+              : "Ha Tinh City Sample"}
           </button>
         </div>
       </div>
@@ -214,11 +236,14 @@ export function HeritageMapWrapper() {
             <Route className="h-6 w-6 shrink-0 text-[#F5C767]" />
             <div>
               <p className="text-xs font-semibold tracking-wider text-[#F5C767] uppercase">
-                Lộ trình di chuyển đề xuất
+                {lang === "vi"
+                  ? "Lộ trình di chuyển đề xuất"
+                  : "Recommended Route"}
               </p>
               <p className="text-sm font-bold">
-                Đến {routeInfo.targetName}: {routeInfo.distanceKm} km (~
-                {routeInfo.durationMinutes} phút di chuyển)
+                {lang === "vi"
+                  ? `Đến ${routeInfo.targetName.vi}: ${routeInfo.distanceKm} km (~${routeInfo.durationMinutes} phút di chuyển)`
+                  : `To ${routeInfo.targetName.en}: ${routeInfo.distanceKm} km (~${routeInfo.durationMinutes} min drive)`}
               </p>
             </div>
           </div>
@@ -229,7 +254,9 @@ export function HeritageMapWrapper() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 self-start rounded-xl border border-[#F5C767]/60 bg-[#F5C767] px-4 py-2 text-xs font-bold text-[#2A0E08] transition hover:brightness-105 sm:self-auto"
             >
-              Mở Google Maps chỉ đường
+              {lang === "vi"
+                ? "Mở Google Maps chỉ đường"
+                : "Open Google Maps Directions"}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           )}
@@ -241,9 +268,14 @@ export function HeritageMapWrapper() {
         <div className="lg:col-span-8">
           <DynamicHeritageMap
             items={items}
-            userLocation={userLocation}
+            userLocation={{
+              lat: userLocation.lat,
+              lng: userLocation.lng,
+              label: userLocation.label[lang],
+            }}
             selectedId={selectedId}
             routeInfo={routeInfo}
+            lang={lang}
             onSelectSite={(site) => setSelectedId(site._id)}
             onDrawRoute={(site) => void handleDrawOsrmRoute(site)}
             onPickLocation={handlePickLocationOnMap}
@@ -255,12 +287,18 @@ export function HeritageMapWrapper() {
           <div className="flex items-center justify-between border-b border-[#F5C767]/25 pb-3">
             <div>
               <h3 className="font-serif text-lg font-bold text-[#F5C767]">
-                Gợi ý di sản gần bạn
+                {lang === "vi"
+                  ? "Gợi ý di sản gần bạn"
+                  : "Nearby Heritage Sites"}
               </h3>
               <p className="text-xs text-[#E5D7C6]">
                 {items.length > 0
-                  ? `Sắp xếp theo khoảng cách GPS (${items.length} điểm di sản)`
-                  : "Đang tải danh sách điểm di sản gần bạn..."}
+                  ? lang === "vi"
+                    ? `Sắp xếp theo khoảng cách GPS (${items.length} điểm di sản)`
+                    : `Sorted by GPS proximity (${items.length} landmarks)`
+                  : lang === "vi"
+                  ? "Đang tải danh sách điểm di sản gần bạn..."
+                  : "Loading nearby heritage sites..."}
               </p>
             </div>
             {loadingNearby && (
@@ -288,7 +326,7 @@ export function HeritageMapWrapper() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <h4 className="font-serif text-sm font-bold text-[#F5C767]">
-                        {item.title.vi}
+                        {item.title[lang]}
                       </h4>
                       <p className="mt-0.5 text-xs text-[#E5D7C6]">
                         {item.district}
@@ -312,7 +350,13 @@ export function HeritageMapWrapper() {
                       className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/50 bg-[#9E2A1C] px-3 py-1.5 text-xs font-semibold text-[#F8F1E7] transition hover:brightness-110 disabled:opacity-50"
                     >
                       <Navigation className="h-3.5 w-3.5 text-[#F5C767]" />
-                      {routingLoading && active ? "Đang tìm..." : "Vẽ đường đi"}
+                      {routingLoading && active
+                        ? lang === "vi"
+                          ? "Đang tìm..."
+                          : "Routing..."
+                        : lang === "vi"
+                        ? "Vẽ đường đi"
+                        : "Draw Route"}
                     </button>
                     <a
                       href={`https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${lat},${lng}&travelmode=driving`}

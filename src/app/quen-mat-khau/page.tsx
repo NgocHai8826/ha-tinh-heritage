@@ -6,9 +6,11 @@ import { useRouter } from "next/navigation";
 import { MailCheck, Loader2 } from "lucide-react";
 import { OtpVerifyPanel } from "@/components/auth/OtpVerifyPanel";
 import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function QuenMatKhauPage() {
   const router = useRouter();
+  const { lang } = useLanguage();
 
   const [email, setEmail] = useState("");
   const [step, setStep] = useState<"request" | "reset">("request");
@@ -44,14 +46,24 @@ export default function QuenMatKhauPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
       <div className="giay-do-surface rounded-2xl p-6 sm:p-8">
-        <HeritageBadgeSeal label="Di sản Văn hóa Miền Trung • Non Hồng Sông La" />
+        <HeritageBadgeSeal
+          label={
+            lang === "vi"
+              ? "Di sản Văn hóa Miền Trung • Non Hồng Sông La"
+              : "Central Vietnam Heritage • Hong Mountain & La River"
+          }
+        />
         <h1 className="mt-4 font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
-          Quên mật khẩu
+          {lang === "vi" ? "Quên mật khẩu" : "Forgot Password"}
         </h1>
         <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
           {step === "request"
-            ? "Nhập email tài khoản đã kích hoạt để nhận mã OTP 6 chữ số qua Gmail."
-            : "Nhập mã OTP từ Gmail cùng mật khẩu mới của bạn."}
+            ? lang === "vi"
+              ? "Nhập email tài khoản đã kích hoạt để nhận mã OTP 6 chữ số qua Gmail."
+              : "Enter your verified email to receive a 6-digit password reset OTP."
+            : lang === "vi"
+            ? "Nhập mã OTP từ Gmail cùng mật khẩu mới của bạn."
+            : "Enter the Gmail OTP code together with your new password."}
         </p>
 
         <div className="mt-6">
@@ -65,7 +77,7 @@ export default function QuenMatKhauPage() {
 
               <div>
                 <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-                  Email đã đăng ký
+                  {lang === "vi" ? "Email đã đăng ký" : "Registered Email"}
                 </label>
                 <input
                   type="email"
@@ -87,7 +99,9 @@ export default function QuenMatKhauPage() {
                 ) : (
                   <MailCheck className="h-4 w-4 text-[#F5C767]" />
                 )}
-                Gửi mã OTP khôi phục
+                {lang === "vi"
+                  ? "Gửi mã OTP khôi phục"
+                  : "Send Reset OTP"}
               </button>
             </form>
           ) : (
@@ -102,12 +116,12 @@ export default function QuenMatKhauPage() {
         </div>
 
         <div className="mt-6 border-t border-[#F5C767]/25 pt-4 text-center text-xs text-[#E5D7C6]">
-          Nhớ lại mật khẩu?{" "}
+          {lang === "vi" ? "Nhớ lại mật khẩu?" : "Remembered your password?"}{" "}
           <Link
             href="/dang-nhap"
             className="font-bold text-[#F5C767] hover:underline"
           >
-            Quay lại đăng nhập
+            {lang === "vi" ? "Quay lại đăng nhập" : "Back to Sign In"}
           </Link>
         </div>
       </div>

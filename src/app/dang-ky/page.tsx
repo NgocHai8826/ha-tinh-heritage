@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { UserPlus, Loader2 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLanguage } from "@/components/LanguageProvider";
 import { OtpVerifyPanel } from "@/components/auth/OtpVerifyPanel";
 import { HeritageBadgeSeal } from "@/components/CulturalMotifs";
 
 export default function DangKyPage() {
   const router = useRouter();
   const { refreshUser } = useAuth();
+  const { lang } = useLanguage();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -49,16 +51,30 @@ export default function DangKyPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:px-6">
       <div className="giay-do-surface rounded-2xl p-6 sm:p-8">
-        <HeritageBadgeSeal label="Di sản Văn hóa Miền Trung • Non Hồng Sông La" />
+        <HeritageBadgeSeal
+          label={
+            lang === "vi"
+              ? "Di sản Văn hóa Miền Trung • Non Hồng Sông La"
+              : "Central Vietnam Heritage • Hong Mountain & La River"
+          }
+        />
         <h1 className="mt-4 font-serif text-2xl font-bold text-[#F5C767] drop-shadow-sm">
           {step === "form"
-            ? "Đăng ký Sứ giả Di sản"
-            : "Xác thực Email qua Gmail OTP"}
+            ? lang === "vi"
+              ? "Đăng ký Sứ giả Di sản"
+              : "Register as Heritage Ambassador"
+            : lang === "vi"
+            ? "Xác thực Email qua Gmail OTP"
+            : "Verify Email via Gmail OTP"}
         </h1>
         <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
           {step === "form"
-            ? "Tạo tài khoản để tham gia Quiz AI độc bản và ghi danh Bảng vinh danh Di sản Hà Tĩnh."
-            : "Nhập mã 6 chữ số đã gửi về hộp thư Gmail của bạn để kích hoạt tài khoản."}
+            ? lang === "vi"
+              ? "Tạo tài khoản để tham gia Quiz AI độc bản và ghi danh Bảng vinh danh Di sản Hà Tĩnh."
+              : "Create an account to join AI Heritage Quizzes and enter the Hall of Fame."
+            : lang === "vi"
+            ? "Nhập mã 6 chữ số đã gửi về hộp thư Gmail của bạn để kích hoạt tài khoản."
+            : "Enter the 6-digit OTP sent to your Gmail inbox to activate your account."}
         </p>
 
         <div className="mt-6">
@@ -72,7 +88,7 @@ export default function DangKyPage() {
 
               <div>
                 <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-                  Họ và tên
+                  {lang === "vi" ? "Họ và tên" : "Full Name"}
                 </label>
                 <input
                   type="text"
@@ -87,7 +103,7 @@ export default function DangKyPage() {
 
               <div>
                 <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-                  Địa chỉ Gmail / Email
+                  {lang === "vi" ? "Địa chỉ Gmail / Email" : "Gmail / Email Address"}
                 </label>
                 <input
                   type="email"
@@ -101,7 +117,9 @@ export default function DangKyPage() {
 
               <div>
                 <label className="block text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-                  Mật khẩu (tối thiểu 6 ký tự)
+                  {lang === "vi"
+                    ? "Mật khẩu (tối thiểu 6 ký tự)"
+                    : "Password (at least 6 characters)"}
                 </label>
                 <input
                   type="password"
@@ -124,7 +142,9 @@ export default function DangKyPage() {
                 ) : (
                   <UserPlus className="h-4 w-4 text-[#F5C767]" />
                 )}
-                Đăng ký &amp; Nhận mã OTP
+                {lang === "vi"
+                  ? "Đăng ký & Nhận mã OTP"
+                  : "Sign Up & Send OTP"}
               </button>
             </form>
           ) : (
@@ -141,12 +161,12 @@ export default function DangKyPage() {
         </div>
 
         <div className="mt-6 border-t border-[#F5C767]/25 pt-4 text-center text-xs text-[#E5D7C6]">
-          Đã có tài khoản?{" "}
+          {lang === "vi" ? "Đã có tài khoản?" : "Already have an account?"}{" "}
           <Link
             href="/dang-nhap"
             className="font-bold text-[#F5C767] hover:underline"
           >
-            Đăng nhập ngay
+            {lang === "vi" ? "Đăng nhập ngay" : "Sign in now"}
           </Link>
         </div>
       </div>

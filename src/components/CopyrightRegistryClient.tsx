@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   User,
 } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export interface PublicCopyrightImageEntry {
   id: string;
@@ -35,10 +36,19 @@ export interface MissingImageArticleEntry {
   district: string;
 }
 
-const PERMISSION_LABELS: Record<string, string> = {
-  approved: "Được phép sử dụng công khai",
-  "non-commercial-only": "Học tập / Phi thương mại (NC)",
-  "no-derivatives": "Nguyên bản, không chỉnh sửa (ND)",
+const PERMISSION_LABELS: Record<string, { vi: string; en: string }> = {
+  approved: {
+    vi: "Được phép sử dụng công khai",
+    en: "Publicly Approved",
+  },
+  "non-commercial-only": {
+    vi: "Học tập / Phi thương mại (NC)",
+    en: "Educational / Non-Commercial (NC)",
+  },
+  "no-derivatives": {
+    vi: "Nguyên bản, không chỉnh sửa (ND)",
+    en: "No Derivatives (ND)",
+  },
 };
 
 function RegistryThumb({ url, alt }: { url: string; alt: string }) {
@@ -73,6 +83,7 @@ export function CopyrightRegistryClient({
   entries: PublicCopyrightImageEntry[];
   missingArticles: MissingImageArticleEntry[];
 }) {
+  const { lang } = useLanguage();
   const [query, setQuery] = useState("");
   const [licenseFilter, setLicenseFilter] = useState("all");
 
@@ -105,7 +116,9 @@ export function CopyrightRegistryClient({
         <div className="giay-do-surface rounded-2xl p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-              Ảnh đã xác minh công khai
+              {lang === "vi"
+                ? "Ảnh đã xác minh công khai"
+                : "Verified Public Photos"}
             </span>
             <ShieldCheck className="h-5 w-5 text-[#F5C767]" />
           </div>
@@ -113,14 +126,18 @@ export function CopyrightRegistryClient({
             {entries.length}
           </p>
           <p className="mt-1 text-xs text-[#E5D7C6]">
-            Đều kèm tác giả, nguồn gốc và giấy phép sử dụng hợp lệ.
+            {lang === "vi"
+              ? "Đều kèm tác giả, nguồn gốc và giấy phép sử dụng hợp lệ."
+              : "All include verified author attribution, source links, and valid licenses."}
           </p>
         </div>
 
         <div className="giay-do-surface rounded-2xl p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-              Địa danh đang hiển thị placeholder
+              {lang === "vi"
+                ? "Địa danh đang hiển thị placeholder"
+                : "Placeholder Sites"}
             </span>
             <Landmark className="h-5 w-5 text-[#F5C767]" />
           </div>
@@ -128,19 +145,23 @@ export function CopyrightRegistryClient({
             {missingArticles.length}
           </p>
           <p className="mt-1 text-xs text-[#E5D7C6]">
-            Chưa có ảnh mở đúng địa danh — giữ nguyên biểu trưng trung tính để không giả mạo tư liệu.
+            {lang === "vi"
+              ? "Chưa có ảnh mở đúng địa danh — giữ nguyên biểu trưng trung tính để không giả mạo tư liệu."
+              : "Pending verified open-license photos—neutral emblems are displayed instead of unverified images."}
           </p>
         </div>
 
         <div className="giay-do-surface rounded-2xl p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold tracking-wider text-[#F5C767] uppercase">
-              Nguyên tắc kiểm soát
+              {lang === "vi" ? "Nguyên tắc kiểm soát" : "Governance Policy"}
             </span>
             <FileCheck2 className="h-5 w-5 text-[#F5C767]" />
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[#E5D7C6]">
-            Website phục vụ đồ án nghiên cứu phi thương mại. Ảnh báo chí, ảnh không rõ tác giả hoặc chưa xác minh tuyệt đối không tự động công khai.
+            {lang === "vi"
+              ? "Website phục vụ đồ án nghiên cứu phi thương mại. Ảnh báo chí, ảnh không rõ tác giả hoặc chưa xác minh tuyệt đối không tự động công khai."
+              : "This platform serves non-commercial academic research. Press photos or unverified media are never published without explicit licensing."}
           </p>
         </div>
       </div>
@@ -160,7 +181,9 @@ export function CopyrightRegistryClient({
                   : "border border-[#F5C767]/25 bg-[#1B0905]/70 text-[#E5D7C6] hover:border-[#F5C767]/50 hover:text-[#F5C767]"
               }`}
             >
-              {lic === "all" ? `Tất cả (${entries.length})` : lic}
+              {lic === "all"
+                ? `${lang === "vi" ? "Tất cả" : "All"} (${entries.length})`
+                : lic}
             </button>
           ))}
         </div>
@@ -171,7 +194,11 @@ export function CopyrightRegistryClient({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm địa điểm, tác giả, nguồn ảnh..."
+            placeholder={
+              lang === "vi"
+                ? "Tìm địa điểm, tác giả, nguồn ảnh..."
+                : "Search site, author, source..."
+            }
             className="w-full rounded-xl border border-[#F5C767]/30 bg-[#1B0905]/75 py-2 pr-4 pl-10 text-sm text-[#F8F1E7] placeholder:text-[#E5D7C6]/55 focus:border-[#F5C767] focus:outline-none"
           />
         </div>
@@ -180,7 +207,9 @@ export function CopyrightRegistryClient({
       {/* Image Copyright Grid */}
       {filtered.length === 0 ? (
         <div className="giay-do-surface rounded-2xl p-10 text-center text-sm text-[#E5D7C6]">
-          Không tìm thấy tư liệu hình ảnh nào khớp với bộ lọc hiện tại.
+          {lang === "vi"
+            ? "Không tìm thấy tư liệu hình ảnh nào khớp với bộ lọc hiện tại."
+            : "No image records matched your current filter."}
         </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2">
@@ -200,7 +229,8 @@ export function CopyrightRegistryClient({
                       {item.license}
                     </span>
                     <span className="rounded-full border border-emerald-400/35 bg-emerald-950/60 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200">
-                      {PERMISSION_LABELS[item.permission] || "Đã xác minh"}
+                      {PERMISSION_LABELS[item.permission]?.[lang] ||
+                        (lang === "vi" ? "Đã xác minh" : "Verified")}
                     </span>
                   </div>
 
@@ -215,12 +245,16 @@ export function CopyrightRegistryClient({
                     <div className="flex items-center gap-1.5">
                       <User className="h-3.5 w-3.5 shrink-0 text-[#F5C767]" />
                       <span className="truncate">
-                        <strong className="text-[#F8F1E7]">Tác giả:</strong>{" "}
+                        <strong className="text-[#F8F1E7]">
+                          {lang === "vi" ? "Tác giả:" : "Author:"}
+                        </strong>{" "}
                         {item.author}
                       </span>
                     </div>
                     <div className="truncate">
-                      <strong className="text-[#F8F1E7]">Nguồn ảnh:</strong>{" "}
+                      <strong className="text-[#F8F1E7]">
+                        {lang === "vi" ? "Nguồn ảnh:" : "Source:"}
+                      </strong>{" "}
                       {item.source}
                     </div>
                   </dl>
@@ -231,7 +265,9 @@ export function CopyrightRegistryClient({
                     href={`/dan-chung-anh?slug=${encodeURIComponent(item.slug)}&url=${encodeURIComponent(item.url)}`}
                     className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
                   >
-                    Ảnh gốc &amp; dẫn chứng
+                    {lang === "vi"
+                      ? "Ảnh gốc & dẫn chứng"
+                      : "Original & evidence"}
                     <ExternalLink className="h-3 w-3" />
                   </Link>
                   {item.licenseUrl && (
@@ -241,7 +277,7 @@ export function CopyrightRegistryClient({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold text-[#F8F1E7] hover:text-[#F5C767] hover:underline"
                     >
-                      Nội dung giấy phép
+                      {lang === "vi" ? "Nội dung giấy phép" : "License details"}
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
@@ -262,10 +298,14 @@ export function CopyrightRegistryClient({
       {missingArticles.length > 0 && (
         <div className="giay-do-surface rounded-2xl p-6">
           <h3 className="font-serif text-lg font-bold text-[#F5C767]">
-            Địa danh đang chờ bổ sung tư liệu ảnh hợp pháp ({missingArticles.length})
+            {lang === "vi"
+              ? `Địa danh đang chờ bổ sung tư liệu ảnh hợp pháp (${missingArticles.length})`
+              : `Sites Pending Verified Open-License Photos (${missingArticles.length})`}
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-[#E5D7C6]">
-            Các địa danh dưới đây hiện chưa có ảnh có giấy phép mở phù hợp trên kho công khai. Hệ thống hiển thị biểu trưng trung tính để bảo đảm tính xác thực lịch sử và tôn trọng bản quyền:
+            {lang === "vi"
+              ? "Các địa danh dưới đây hiện chưa có ảnh có giấy phép mở phù hợp trên kho công khai. Hệ thống hiển thị biểu trưng trung tính để bảo đảm tính xác thực lịch sử và tôn trọng bản quyền:"
+              : "The sites below currently await suitable open-license photography and display a neutral heritage emblem to guarantee historical accuracy and copyright compliance:"}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {missingArticles.map((m) => (

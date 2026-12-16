@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ExternalLink, Landmark } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function toWikimediaThumbFallback(src: string): string {
   const m = src.match(
@@ -21,6 +22,7 @@ export function EvidenceImageClient({
   alt: string;
   district: string;
 }) {
+  const { lang } = useLanguage();
   const [currentSrc, setCurrentSrc] = useState(src);
   const [failed, setFailed] = useState(false);
 
@@ -30,8 +32,9 @@ export function EvidenceImageClient({
         <Landmark className="h-12 w-12 opacity-80" />
         <p className="mt-3 font-serif text-base font-semibold">{district}</p>
         <p className="mt-1 text-xs text-[#E5D7C6]">
-          Không thể tải bản xem trước trực tiếp từ máy chủ ảnh ngoài. Bạn có thể
-          mở trực tiếp tệp ảnh hoặc xem trang bài viết dẫn chứng bên dưới.
+          {lang === "vi"
+            ? "Không thể tải bản xem trước trực tiếp từ máy chủ ảnh ngoài. Bạn có thể mở trực tiếp tệp ảnh hoặc xem trang bài viết dẫn chứng bên dưới."
+            : "Cannot load live preview from external host. You can open the image file directly or read the reference article below."}
         </p>
       </div>
     );
@@ -59,7 +62,7 @@ export function EvidenceImageClient({
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#E5D7C6]">
         <span className="truncate font-mono text-[11px] text-[#E5D7C6]/80">
-          URL tệp ảnh: {currentSrc}
+          {lang === "vi" ? "URL tệp ảnh:" : "Image URL:"} {currentSrc}
         </span>
         <a
           href={currentSrc}
@@ -67,7 +70,7 @@ export function EvidenceImageClient({
           rel="noopener noreferrer"
           className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#F5C767]/45 bg-[#240E09] px-3 py-1.5 font-semibold text-[#F5C767] hover:bg-[#3B170E]"
         >
-          Mở tệp ảnh trực tiếp
+          {lang === "vi" ? "Mở tệp ảnh trực tiếp" : "Open Image File"}
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingGuideWidget } from "@/components/FloatingGuideWidget";
@@ -63,13 +64,15 @@ export default function RootLayout({
           <TrongDongWatermark className="absolute -bottom-28 -left-24 h-[400px] w-[400px] text-[#F3C65F]/15" />
         </div>
 
-        <AuthProvider>
-          <AutoSyncManager />
-          <Navbar />
-          <main className="relative z-10 flex-1">{children}</main>
-          <Footer />
-          <FloatingGuideWidget />
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <AutoSyncManager />
+            <Navbar />
+            <main className="relative z-10 flex-1">{children}</main>
+            <Footer />
+            <FloatingGuideWidget />
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
 interface ChatRequestBody {
   question?: string;
   history?: Array<{ role: "user" | "assistant"; content: string }>;
+  lang?: "vi" | "en";
 }
 
 function extractKeywords(text: string): string[] {
@@ -197,13 +198,16 @@ export async function POST(req: NextRequest) {
         (h) =>
           `[DI SẢN: ${h.title.vi} (${h.title.en})]
 - Loại: ${h.category} | Huyện/TX: ${h.district} | Thời kỳ: ${h.era}
-- Địa chỉ: ${h.address.vi} | Tọa độ [lng, lat]: ${h.location.coordinates.join(", ")}
+- Địa chỉ: ${h.address.vi} | Address (EN): ${h.address.en} | Tọa độ [lng, lat]: ${h.location.coordinates.join(", ")}
 - Tóm tắt (VI): ${h.summary.vi}
 - Mô tả (VI): ${h.description.vi}
 - Lịch sử (VI): ${h.history.vi}
-- Điểm nổi bật: ${h.highlights.vi.join("; ")}
-- Nguồn tham khảo: ${resolveOfficialSourceUrl(h.slug, h.wikiSourceUrl, h.title?.vi) || "Cổng tư liệu Di sản Hà Tĩnh"}
-- English Summary: ${h.summary.en}`
+- Điểm nổi bật (VI): ${h.highlights.vi.join("; ")}
+- Summary (EN): ${h.summary.en}
+- Description (EN): ${h.description.en}
+- History (EN): ${h.history.en}
+- Highlights (EN): ${h.highlights.en.join("; ")}
+- Nguồn tham khảo: ${resolveOfficialSourceUrl(h.slug, h.wikiSourceUrl, h.title?.vi) || "Cổng tư liệu Di sản Hà Tĩnh"}`
       )
       .join("\n\n");
 
@@ -212,25 +216,32 @@ export async function POST(req: NextRequest) {
         (s) =>
           `[DÂN CA VÍ GIẶM: ${s.title.vi} (${s.title.en})]
 - Thể loại: ${s.genre} | Vùng: ${s.region}
-- Xuất xứ: ${s.origin.vi}
-- Ngữ cảnh diễn xướng: ${s.performanceContext?.vi ?? ""}
-- Ý nghĩa nghệ thuật: ${s.artisticMeaning.vi}
-- Trích lời: ${s.lyrics.vi}
+- Xuất xứ (VI): ${s.origin.vi} | Origin (EN): ${s.origin.en}
+- Ngữ cảnh (VI): ${s.performanceContext?.vi ?? ""} | Context (EN): ${s.performanceContext?.en ?? ""}
+- Ý nghĩa (VI): ${s.artisticMeaning.vi} | Significance (EN): ${s.artisticMeaning.en}
+- Lời (VI): ${s.lyrics.vi}
+- Lyrics (EN): ${s.lyrics.en}
 - Liên kết nghe nguồn chính thống (${s.listenSourceName || "Nguồn ngoài"}): ${s.originalSourceUrl || ""}
 - Nguồn tư liệu: ${s.copyrightSource}`
       )
       .join("\n\n");
 
     const systemContext = `${heritageContext}\n\n${songContext}`.trim();
+    const preferredLang = body.lang === "en" ? "en" : "vi";
     const sources = [
-      ...matchedHeritages.map((h) => h.title.vi),
-      ...matchedSongs.map((s) => s.title.vi),
+      ...matchedHeritages.map((h) =>
+        preferredLang === "en" ? h.title.en : h.title.vi
+      ),
+      ...matchedSongs.map((s) =>
+        preferredLang === "en" ? s.title.en : s.title.vi
+      ),
     ];
 
     const geminiStream = await streamHeritageGuideChat({
       question,
       history: body.history ?? [],
       systemContext,
+      lang: preferredLang,
     });
 
     const encoder = new TextEncoder();

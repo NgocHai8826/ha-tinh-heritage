@@ -11,7 +11,6 @@ import {
   Clock,
   ExternalLink,
   X,
-  Languages,
   Compass,
   Images,
   ChevronLeft,
@@ -19,6 +18,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { resolveOfficialSourceInfo } from "@/data/officialSources";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export interface HeritageGalleryPhoto {
   id?: string;
@@ -61,19 +61,19 @@ export interface HeritageCardItem {
 }
 
 const CATEGORY_TABS = [
-  { id: "all", label: "Tất cả" },
-  { id: "landmark", label: "Danh thắng" },
-  { id: "relic", label: "Địa điểm lịch sử" },
-  { id: "celebrity", label: "Danh nhân" },
-  { id: "tourism", label: "Địa điểm du lịch" },
+  { id: "all", label: { vi: "Tất cả", en: "All" } },
+  { id: "landmark", label: { vi: "Danh thắng", en: "Scenic Landmarks" } },
+  { id: "relic", label: { vi: "Địa điểm lịch sử", en: "Historical Sites" } },
+  { id: "celebrity", label: { vi: "Danh nhân", en: "Historical Figures" } },
+  { id: "tourism", label: { vi: "Địa điểm du lịch", en: "Tourist Attractions" } },
 ];
 
-const CATEGORY_LABELS: Record<string, string> = {
-  landmark: "Danh thắng",
-  relic: "Địa điểm lịch sử",
-  celebrity: "Danh nhân",
-  tourism: "Địa điểm du lịch",
-  festival: "Lễ hội",
+const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
+  landmark: { vi: "Danh thắng", en: "Scenic Landmark" },
+  relic: { vi: "Địa điểm lịch sử", en: "Historical Site" },
+  celebrity: { vi: "Danh nhân", en: "Historical Figure" },
+  tourism: { vi: "Địa điểm du lịch", en: "Tourist Attraction" },
+  festival: { vi: "Lễ hội", en: "Festival" },
 };
 
 function toWikimediaThumbFallback(src: string): string {
@@ -90,11 +90,13 @@ function HeritageThumb({
   alt,
   district,
   category,
+  lang,
 }: {
   src: string;
   alt: string;
   district: string;
   category?: string;
+  lang: "vi" | "en";
 }) {
   const [attemptSrc, setAttemptSrc] = useState(src);
   const [failed, setFailed] = useState(false);
@@ -105,7 +107,9 @@ function HeritageThumb({
         <Landmark className="h-10 w-10 opacity-85" />
         <span className="mt-2 font-serif text-sm font-semibold">{district}</span>
         <span className="mt-0.5 text-[11px] text-[#E5D7C6]/85">
-          Di sản Hà Tĩnh • Chờ ảnh xác minh
+          {lang === "vi"
+            ? "Di sản Hà Tĩnh • Chờ ảnh xác minh"
+            : "Ha Tinh Heritage • Photo verification pending"}
         </span>
       </div>
     );
@@ -143,7 +147,7 @@ export function HeritageExplorer({
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<HeritageCardItem | null>(null);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
-  const [lang, setLang] = useState<"vi" | "en">("vi");
+  const { lang } = useLanguage();
 
   function handleOpenDetail(item: HeritageCardItem) {
     setSelected(item);
@@ -213,7 +217,8 @@ export function HeritageExplorer({
         item.title.vi.toLowerCase().includes(q) ||
         item.title.en.toLowerCase().includes(q) ||
         item.district.toLowerCase().includes(q) ||
-        item.summary.vi.toLowerCase().includes(q)
+        item.summary.vi.toLowerCase().includes(q) ||
+        item.summary.en.toLowerCase().includes(q)
       );
     });
   }, [items, category, query]);
@@ -223,27 +228,33 @@ export function HeritageExplorer({
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="text-xs font-bold tracking-widest text-[#F5C767]/90 uppercase">
-            Kho tàng Di sản Văn hóa song ngữ Việt - Anh
+            {lang === "vi"
+              ? "Kho tàng Di sản Văn hóa song ngữ Việt - Anh"
+              : "Bilingual Cultural Heritage Treasury"}
           </span>
           <h2 className="heritage-heading-gold mt-1 font-serif text-3xl font-bold sm:text-4xl">
-            Danh thắng, Địa điểm lịch sử, Du lịch &amp; Danh nhân Hà Tĩnh
+            {lang === "vi"
+              ? "Danh thắng, Địa điểm lịch sử, Du lịch & Danh nhân Hà Tĩnh"
+              : "Scenic Landmarks, Historical Sites, Attractions & Notable Figures"}
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#E5D7C6]">
-            Khám phá{" "}
-            <strong className="text-[#F5C767]">{items.length}</strong> di tích
-            lịch sử, danh thắng thiên nhiên, điểm du lịch và danh nhân tiêu biểu
-            của vùng đất Hà Tĩnh.
+            {lang === "vi" ? (
+              <>
+                Khám phá{" "}
+                <strong className="text-[#F5C767]">{items.length}</strong> di
+                tích lịch sử, danh thắng thiên nhiên, điểm du lịch và danh nhân
+                tiêu biểu của vùng đất Hà Tĩnh.
+              </>
+            ) : (
+              <>
+                Discover{" "}
+                <strong className="text-[#F5C767]">{items.length}</strong>{" "}
+                historical monuments, natural scenic wonders, tourist sites, and
+                renowned figures of Ha Tinh Province.
+              </>
+            )}
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-[#F5C767]/45 bg-[#240E09]/75 px-4 py-2 text-xs font-semibold text-[#F8F1E7] backdrop-blur-md transition hover:bg-[#3B170F] hover:text-[#F5C767]"
-        >
-          <Languages className="h-4 w-4 text-[#F5C767]" />
-          Ngôn ngữ hiển thị: {lang === "vi" ? "Tiếng Việt" : "English"}
-        </button>
       </div>
 
       {/* Filter & Search Bar */}
@@ -260,7 +271,7 @@ export function HeritageExplorer({
                   : "border border-[#F5C767]/25 bg-[#1E0B07]/70 text-[#E5D7C6] hover:border-[#F5C767]/50 hover:text-[#F5C767]"
               }`}
             >
-              {tab.label}
+              {tab.label[lang]}
             </button>
           ))}
         </div>
@@ -271,7 +282,11 @@ export function HeritageExplorer({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm địa danh, danh nhân, huyện..."
+            placeholder={
+              lang === "vi"
+                ? "Tìm địa danh, danh nhân, huyện..."
+                : "Search landmarks, figures, districts..."
+            }
             className="w-full rounded-xl border border-[#F5C767]/35 bg-[#1E0B07]/80 py-2.5 pr-4 pl-10 text-sm text-[#F8F1E7] placeholder:text-[#CBB8A6] focus:border-[#F5C767] focus:outline-none"
           />
         </div>
@@ -280,7 +295,9 @@ export function HeritageExplorer({
       {/* Cards Grid */}
       {filteredItems.length === 0 ? (
         <div className="giay-do-surface mt-10 rounded-2xl p-10 text-center text-sm text-[#E5D7C6]">
-          Không tìm thấy di sản phù hợp với từ khóa &ldquo;{query}&rdquo;.
+          {lang === "vi"
+            ? `Không tìm thấy di sản phù hợp với từ khóa "${query}".`
+            : `No heritage entries matched "${query}".`}
         </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -295,16 +312,17 @@ export function HeritageExplorer({
                   alt={item.title[lang]}
                   district={item.district}
                   category={item.category}
+                  lang={lang}
                 />
                 <div className="absolute top-3 left-3 flex items-center gap-2">
                   <span className="rounded-full border border-[#F5C767]/40 bg-[#240E09]/85 px-3 py-1 text-xs font-semibold text-[#F5C767] backdrop-blur-sm">
-                    {CATEGORY_LABELS[item.category] ?? item.category}
+                    {CATEGORY_LABELS[item.category]?.[lang] ?? item.category}
                   </span>
                 </div>
                 {item.gallery && item.gallery.length > 1 && (
                   <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-[#F5C767]/30 bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-[#F8F1E7] backdrop-blur-sm">
                     <Images className="h-3 w-3 text-[#F5C767]" />
-                    {item.gallery.length} ảnh
+                    {item.gallery.length} {lang === "vi" ? "ảnh" : "photos"}
                   </div>
                 )}
                 <div className="absolute right-3 bottom-3 rounded-lg bg-black/65 px-2.5 py-1 text-[11px] font-medium text-[#F8F1E7] backdrop-blur-sm">
@@ -330,14 +348,14 @@ export function HeritageExplorer({
                     onClick={() => handleOpenDetail(item)}
                     className="text-sm font-semibold text-[#F5C767] transition hover:text-[#FBE094]"
                   >
-                    Đọc chi tiết →
+                    {lang === "vi" ? "Đọc chi tiết →" : "Read details →"}
                   </button>
                   <Link
                     href={`/ban-do?focus=${item.slug}`}
                     className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/40 bg-[#1E0B07]/75 px-3 py-1.5 text-xs font-semibold text-[#F8F1E7] transition hover:border-[#F5C767] hover:text-[#F5C767]"
                   >
                     <MapPin className="h-3.5 w-3.5 text-[#F5C767]" />
-                    Xem bản đồ
+                    {lang === "vi" ? "Xem bản đồ" : "View map"}
                   </Link>
                 </div>
               </div>
@@ -371,12 +389,13 @@ export function HeritageExplorer({
                 }
                 district={selected.district}
                 category={selected.category}
+                lang={lang}
               />
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 className="absolute top-4 right-4 z-10 rounded-full bg-black/65 p-2 text-white transition hover:bg-black"
-                aria-label="Đóng chi tiết"
+                aria-label={lang === "vi" ? "Đóng chi tiết" : "Close details"}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -391,7 +410,7 @@ export function HeritageExplorer({
                       )
                     }
                     className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
-                    aria-label="Ảnh trước"
+                    aria-label={lang === "vi" ? "Ảnh trước" : "Previous photo"}
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -403,19 +422,20 @@ export function HeritageExplorer({
                       )
                     }
                     className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
-                    aria-label="Ảnh tiếp theo"
+                    aria-label={lang === "vi" ? "Ảnh tiếp theo" : "Next photo"}
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
                   <div className="absolute top-4 left-4 z-10 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-[#F3DC99]">
-                    Ảnh {activePhotoIdx + 1} / {selectedPhotos.length}
+                    {lang === "vi" ? "Ảnh" : "Photo"} {activePhotoIdx + 1} /{" "}
+                    {selectedPhotos.length}
                   </div>
                 </>
               )}
 
               <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 text-white">
                 <span className="rounded-full bg-[#C59B27] px-3 py-0.5 text-xs font-bold text-[#231A16]">
-                  {CATEGORY_LABELS[selected.category] ?? selected.category} •{" "}
+                  {CATEGORY_LABELS[selected.category]?.[lang] ?? selected.category} •{" "}
                   {selected.district}
                 </span>
                 <h3 className="mt-2 font-serif text-2xl font-bold">
@@ -462,16 +482,6 @@ export function HeritageExplorer({
                   <Compass className="h-4 w-4 text-[#F5C767]" />
                   <span>{selected.address[lang]}</span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLang((prev) => (prev === "vi" ? "en" : "vi"))
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5C767]/45 bg-[#1E0B07] px-3 py-1.5 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170F]"
-                >
-                  <Languages className="h-3.5 w-3.5" />
-                  {lang === "vi" ? "Switch to English" : "Chuyển Tiếng Việt"}
-                </button>
               </div>
 
               <div>
@@ -526,7 +536,7 @@ export function HeritageExplorer({
                       <div className="flex flex-wrap items-center gap-2">
                         <ShieldCheck className="h-3.5 w-3.5 text-[#F5C767]" />
                         <span>
-                          Tác giả ảnh:{" "}
+                          {lang === "vi" ? "Tác giả ảnh: " : "Photo credit: "}
                           <strong className="text-[#F8F1E7]">
                             {selectedPhotos[activePhotoIdx]?.author ||
                               selectedPhotos[activePhotoIdx]?.attribution ||
@@ -541,9 +551,9 @@ export function HeritageExplorer({
                       </div>
                       <div className="flex flex-wrap items-center gap-3 text-[11px]">
                         <span>
-                          Kho ảnh:{" "}
+                          {lang === "vi" ? "Kho ảnh: " : "Repository: "}
                           {selectedPhotos[activePhotoIdx]?.source ||
-                            "Tư liệu mở"}
+                            (lang === "vi" ? "Tư liệu mở" : "Open archive")}
                         </span>
                         <Link
                           href={`/dan-chung-anh?slug=${encodeURIComponent(
@@ -551,7 +561,10 @@ export function HeritageExplorer({
                           )}&idx=${activePhotoIdx}`}
                           className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
                         >
-                          Xem ảnh gốc &amp; dẫn chứng <ExternalLink className="h-3 w-3" />
+                          {lang === "vi"
+                            ? "Xem ảnh gốc & dẫn chứng"
+                            : "View source & proof"}{" "}
+                          <ExternalLink className="h-3 w-3" />
                         </Link>
                         {selectedPhotos[activePhotoIdx]?.licenseUrl && (
                           <a
@@ -560,14 +573,17 @@ export function HeritageExplorer({
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-[#E5D7C6] hover:text-[#F5C767] hover:underline"
                           >
-                            Giấy phép <ExternalLink className="h-3 w-3" />
+                            {lang === "vi" ? "Giấy phép" : "License"}{" "}
+                            <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
                       </div>
                     </>
                   ) : (
                     <span>
-                      Chưa có ảnh mở xác minh bản quyền — hiển thị biểu trưng trung tính Di sản Hà Tĩnh
+                      {lang === "vi"
+                        ? "Chưa có ảnh mở xác minh bản quyền — hiển thị biểu trưng trung tính Di sản Hà Tĩnh"
+                        : "Pending verified open-license photo — displaying neutral Ha Tinh Heritage emblem"}
                     </span>
                   )}
                 </div>
@@ -584,10 +600,13 @@ export function HeritageExplorer({
                         href={sourceInfo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        title={`Bài viết tư liệu địa danh (${sourceInfo.publisherName}): ${sourceInfo.title}`}
+                        title={sourceInfo.title}
                         className="inline-flex items-center gap-1 font-semibold text-[#F5C767] hover:underline"
                       >
-                        Bài viết tham khảo ({sourceInfo.publisherName}) <ExternalLink className="h-3.5 w-3.5" />
+                        {lang === "vi"
+                          ? `Bài viết tham khảo (${sourceInfo.publisherName})`
+                          : `Reference article (${sourceInfo.publisherName})`}{" "}
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     );
                   })()}
@@ -596,7 +615,9 @@ export function HeritageExplorer({
                     className="inline-flex items-center gap-1 rounded-lg border border-[#F5C767]/45 bg-[#9E2A1C] px-3.5 py-2 font-semibold text-[#F8F1E7] transition hover:bg-[#B33323]"
                   >
                     <MapPin className="h-3.5 w-3.5 text-[#F5C767]" />
-                    Chỉ đường trên bản đồ
+                    {lang === "vi"
+                      ? "Chỉ đường trên bản đồ"
+                      : "Directions on map"}
                   </Link>
                 </div>
               </div>
