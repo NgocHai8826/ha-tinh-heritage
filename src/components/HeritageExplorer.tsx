@@ -173,13 +173,18 @@ export function HeritageExplorer({
 
   useEffect(() => {
     if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setSelected(null);
       }
     }
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [selected]);
 
   useEffect(() => {
@@ -224,7 +229,7 @@ export function HeritageExplorer({
   }, [items, category, query]);
 
   return (
-    <section id="kham-pha" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section id="kham-pha" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="text-xs font-bold tracking-widest text-[#F5C767]/90 uppercase">
@@ -367,16 +372,26 @@ export function HeritageExplorer({
       {/* Detail Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 px-4 pt-20 pb-6 backdrop-blur-sm sm:py-8"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#F5C767]/45 bg-[#240E09]/95 text-[#F8F1E7] shadow-2xl backdrop-blur-md"
+            className="relative flex max-h-[calc(100dvh-6.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#F5C767]/45 bg-[#240E09]/95 text-[#F8F1E7] shadow-2xl backdrop-blur-md sm:max-h-[calc(100dvh-4rem)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-72 w-full bg-[#3B140C] sm:h-80">
+            <button
+              type="button"
+              onClick={() => setSelected(null)}
+              className="absolute top-3.5 right-3.5 z-30 rounded-full border border-white/25 bg-black/75 p-2 text-white shadow-lg transition hover:bg-black"
+              aria-label={lang === "vi" ? "Đóng chi tiết" : "Close details"}
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="flex-1 overflow-y-auto">
+            <div className="relative h-64 w-full bg-[#3B140C] sm:h-80">
               <HeritageThumb
                 key={selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl}
                 src={
@@ -391,14 +406,6 @@ export function HeritageExplorer({
                 category={selected.category}
                 lang={lang}
               />
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="absolute top-4 right-4 z-10 rounded-full bg-black/65 p-2 text-white transition hover:bg-black"
-                aria-label={lang === "vi" ? "Đóng chi tiết" : "Close details"}
-              >
-                <X className="h-5 w-5" />
-              </button>
 
               {selectedPhotos.length > 1 && (
                 <>
@@ -621,6 +628,7 @@ export function HeritageExplorer({
                   </Link>
                 </div>
               </div>
+            </div>
             </div>
           </div>
         </div>

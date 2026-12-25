@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import { useLanguage } from "@/components/LanguageProvider";
+import { PwaInstallButton } from "@/components/PwaInstallButton";
 
 const NAV_ITEMS = [
   { href: "/", label: { vi: "Di sản", en: "Heritage" }, icon: Compass },
@@ -94,8 +95,9 @@ export function Navbar() {
           )}
         </nav>
 
-        {/* Auth Actions */}
+        {/* Auth & App Install Actions */}
         <div className="hidden items-center gap-2 lg:flex">
+          <PwaInstallButton />
           {loading ? (
             <div className="h-9 w-28 animate-pulse rounded-lg bg-[#F5C767]/15" />
           ) : user ? (
@@ -135,15 +137,18 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="rounded-lg border border-[#F5C767]/40 bg-[#240E09]/75 p-2 text-[#F5C767] lg:hidden"
-          aria-label={lang === "vi" ? "Mở menu điều hướng" : "Toggle navigation menu"}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Install + Menu Button */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <PwaInstallButton compact />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="rounded-lg border border-[#F5C767]/40 bg-[#240E09]/75 p-2 text-[#F5C767]"
+            aria-label={lang === "vi" ? "Mở menu điều hướng" : "Toggle navigation menu"}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

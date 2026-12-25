@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { SongLaWaveDivider } from "@/components/CulturalMotifs";
 import { useLanguage } from "@/components/LanguageProvider";
-import { PwaInstallButton } from "@/components/PwaInstallButton";
 
 export function Footer() {
   const { lang } = useLanguage();
@@ -24,9 +23,6 @@ export function Footer() {
               ? "Nền tảng số bảo tồn, quảng bá danh lam thắng cảnh, danh nhân văn hóa và Dân ca Ví, Giặm Nghệ Tĩnh trên mảnh đất Núi Hồng - Sông La."
               : "A digital cultural platform preserving and showcasing scenic landmarks, historical figures, and Nghe-Tinh Vi & Giam folk songs across the land of Mount Hong Linh and the La River."}
           </p>
-          <div className="mt-4">
-            <PwaInstallButton />
-          </div>
         </div>
 
         <div>
