@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -369,29 +370,31 @@ export function HeritageExplorer({
         </div>
       )}
 
-      {/* Detail Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 px-4 pt-20 pb-6 backdrop-blur-sm sm:py-8"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelected(null)}
-        >
+      {/* Detail Modal (Portaled to document.body so it sits above Header z-40 and Floating Guide z-30) */}
+      {selected &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="relative flex max-h-[calc(100dvh-6.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#F5C767]/45 bg-[#240E09]/95 text-[#F8F1E7] shadow-2xl backdrop-blur-md sm:max-h-[calc(100dvh-4rem)]"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setSelected(null)}
           >
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              className="absolute top-3.5 right-3.5 z-30 rounded-full border border-white/25 bg-black/75 p-2 text-white shadow-lg transition hover:bg-black"
-              aria-label={lang === "vi" ? "Đóng chi tiết" : "Close details"}
+            <div
+              className="relative flex max-h-[calc(100dvh-3rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#F5C767]/45 bg-[#240E09]/95 text-[#F8F1E7] shadow-2xl backdrop-blur-md"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="h-5 w-5" />
-            </button>
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                className="absolute top-3.5 right-3.5 z-30 rounded-full border border-white/25 bg-black/75 p-2 text-white shadow-lg transition hover:bg-black"
+                aria-label={lang === "vi" ? "Đóng chi tiết" : "Close details"}
+              >
+                <X className="h-5 w-5" />
+              </button>
 
-            <div className="flex-1 overflow-y-auto">
-            <div className="relative h-64 w-full bg-[#3B140C] sm:h-80">
+              <div className="flex-1 overflow-y-auto">
+              <div className="relative h-64 w-full bg-[#3B140C] sm:h-80">
               <HeritageThumb
                 key={selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl}
                 src={
@@ -631,8 +634,9 @@ export function HeritageExplorer({
             </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }

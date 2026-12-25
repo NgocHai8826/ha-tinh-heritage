@@ -46,11 +46,11 @@ export function Navbar() {
               <circle cx="16" cy="16" r="2.2" fill="currentColor" />
             </svg>
           </div>
-          <div>
-            <span className="block font-serif text-base font-bold leading-tight text-[#F5C767] sm:text-lg">
+          <div className="shrink-0">
+            <span className="block whitespace-nowrap font-serif text-base font-bold leading-tight text-[#F5C767] sm:text-lg">
               {lang === "vi" ? "Di Sản Hà Tĩnh" : "Ha Tinh Heritage"}
             </span>
-            <span className="block text-[11px] font-medium tracking-wider text-[#E5D7C6] uppercase">
+            <span className="block whitespace-nowrap text-[11px] font-medium tracking-wider text-[#E5D7C6] uppercase">
               {lang === "vi" ? "Non Hồng • Sông La" : "Hong Mountain • La River"}
             </span>
           </div>
@@ -68,7 +68,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors xl:text-sm ${
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors xl:px-3 xl:text-sm ${
                   active
                     ? "border border-[#F5C767]/45 bg-[#9E2A1C] text-[#F8F1E7] shadow-sm"
                     : "text-[#E5D7C6] hover:bg-[#3B170F]/80 hover:text-[#F5C767]"
@@ -122,14 +122,14 @@ export function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 href="/dang-nhap"
-                className="flex items-center gap-1.5 rounded-lg border border-[#F5C767]/45 bg-[#240E09]/70 px-3.5 py-2 text-sm font-medium text-[#F8F1E7] transition hover:bg-[#3B170F] hover:text-[#F5C767]"
+                className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#F5C767]/45 bg-[#240E09]/70 px-3 py-2 text-xs font-medium text-[#F8F1E7] transition hover:bg-[#3B170F] hover:text-[#F5C767] xl:px-3.5 xl:text-sm"
               >
                 <LogIn className="h-4 w-4 text-[#F5C767]" />
                 {lang === "vi" ? "Đăng nhập" : "Sign In"}
               </Link>
               <Link
                 href="/dang-ky"
-                className="rounded-lg border border-[#F5C767]/45 bg-[#9E2A1C] px-4 py-2 text-sm font-semibold text-[#F8F1E7] shadow-sm transition hover:bg-[#B33323]"
+                className="shrink-0 whitespace-nowrap rounded-lg border border-[#F5C767]/45 bg-[#9E2A1C] px-3.5 py-2 text-xs font-semibold text-[#F8F1E7] shadow-sm transition hover:bg-[#B33323] xl:px-4 xl:text-sm"
               >
                 {lang === "vi" ? "Đăng ký" : "Sign Up"}
               </Link>
