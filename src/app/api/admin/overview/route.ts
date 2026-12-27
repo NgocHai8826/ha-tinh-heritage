@@ -36,7 +36,6 @@ export async function GET() {
       landmark: 0,
       relic: 0,
       celebrity: 0,
-      tourism: 0,
       festival: 0,
     };
     let verifiedImageCount = 0;

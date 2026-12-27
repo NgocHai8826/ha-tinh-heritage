@@ -382,7 +382,7 @@ export function inferCategoryFromText(
       combined
     )
   ) {
-    return "tourism";
+    return "landmark";
   }
   if (
     /(di tích|đền |chùa |miếu |lăng |mộ |từ đường|thành cổ|tượng đài|khu lưu niệm|khu tưởng niệm|căn cứ|mộc bản|hoành sơn quan)/i.test(
@@ -1247,8 +1247,6 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
             ? "Danh nhân"
             : finalCategory === "relic"
             ? "Địa điểm lịch sử"
-            : finalCategory === "tourism"
-            ? "Địa điểm du lịch"
             : "Danh thắng"
         } tiêu biểu của Hà Tĩnh`,
       ],

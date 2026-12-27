@@ -16,7 +16,7 @@ interface AdminHeritageRecord {
   _id: string;
   slug: string;
   title: { vi: string; en: string };
-  category: "landmark" | "celebrity" | "relic" | "tourism" | "festival";
+  category: "landmark" | "celebrity" | "relic" | "festival";
   summary: { vi: string; en: string };
   description: { vi: string; en: string };
   history: { vi: string; en: string };
@@ -224,7 +224,6 @@ export function AdminHeritageTab() {
           <option value="relic">Di tích / Lịch sử</option>
           <option value="landmark">Danh thắng</option>
           <option value="celebrity">Danh nhân</option>
-          <option value="tourism">Địa điểm du lịch</option>
           <option value="festival">Lễ hội</option>
         </select>
         <button
@@ -306,7 +305,6 @@ export function AdminHeritageTab() {
                 <option value="relic">Di tích / Lịch sử</option>
                 <option value="landmark">Danh thắng</option>
                 <option value="celebrity">Danh nhân</option>
-                <option value="tourism">Địa điểm du lịch</option>
                 <option value="festival">Lễ hội</option>
               </select>
             </div>

@@ -43,7 +43,7 @@ export interface HeritageCardItem {
   _id: string;
   slug: string;
   title: { vi: string; en: string };
-  category: "landmark" | "celebrity" | "relic" | "tourism" | "festival";
+  category: "landmark" | "celebrity" | "relic" | "festival";
   summary: { vi: string; en: string };
   description: { vi: string; en: string };
   history: { vi: string; en: string };
@@ -66,14 +66,12 @@ const CATEGORY_TABS = [
   { id: "landmark", label: { vi: "Danh thắng", en: "Scenic Landmarks" } },
   { id: "relic", label: { vi: "Địa điểm lịch sử", en: "Historical Sites" } },
   { id: "celebrity", label: { vi: "Danh nhân", en: "Historical Figures" } },
-  { id: "tourism", label: { vi: "Địa điểm du lịch", en: "Tourist Attractions" } },
 ];
 
 const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
   landmark: { vi: "Danh thắng", en: "Scenic Landmark" },
   relic: { vi: "Địa điểm lịch sử", en: "Historical Site" },
   celebrity: { vi: "Danh nhân", en: "Historical Figure" },
-  tourism: { vi: "Địa điểm du lịch", en: "Tourist Attraction" },
   festival: { vi: "Lễ hội", en: "Festival" },
 };
 

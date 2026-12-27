@@ -26,6 +26,12 @@ let alreadyChecked = false;
 async function runSeed(): Promise<void> {
   await connectDB();
 
+  // Đã bỏ nhóm "Địa điểm du lịch" khỏi schema: chuyển bài cũ (vd: Biển Thiên Cầm) sang Danh thắng
+  // trước mọi bước lưu khác để không lỗi validate enum. updateMany mặc định không chạy validator.
+  await HeritageItem.collection
+    .updateMany({ category: "tourism" }, { $set: { category: "landmark" } })
+    .catch(() => undefined);
+
   // Đồng bộ index an toàn qua các lần deploy (đặc biệt là 2dsphere & unique slug)
   await Promise.all([
     HeritageItem.syncIndexes().catch(() => undefined),

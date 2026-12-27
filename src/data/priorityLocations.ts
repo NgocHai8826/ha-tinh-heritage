@@ -5,7 +5,7 @@ export interface PriorityLocationProfile {
   keywords: string[];
   mustContainAny: string[];
   forbiddenTerms: string[];
-  categoryHint: "landmark" | "celebrity" | "relic" | "tourism";
+  categoryHint: "landmark" | "celebrity" | "relic";
   district: string;
   officialReferenceUrls: string[];
 }

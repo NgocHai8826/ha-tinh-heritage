@@ -319,7 +319,7 @@ export async function runFullHeritageAudit(
   );
 
   // =========================================================================
-  // GIAI ĐOẠN 3: Phân loại lại danh mục chuẩn (bao gồm "tourism": Địa điểm du lịch)
+  // GIAI ĐOẠN 3: Phân loại lại danh mục chuẩn
   // & Kiểm tra kỹ bài nào đã có ảnh / chưa có ảnh để bổ sung khớp nội dung từng bài
   // =========================================================================
   let updatedImageCount = 0;

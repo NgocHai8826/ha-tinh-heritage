@@ -14,7 +14,7 @@ function getGeminiClient(): GoogleGenAI {
 
 export interface EnrichedHeritageResult {
   isRelevantHeritage: boolean;
-  resolvedCategory: "landmark" | "relic" | "celebrity" | "tourism" | "excluded";
+  resolvedCategory: "landmark" | "relic" | "celebrity" | "excluded";
   resolvedDistrict: string;
   resolvedEra: string;
   resolvedAddress: { vi: string; en: string };
@@ -56,11 +56,10 @@ ${input.rawTextVi.slice(0, 6000)}
 ${input.rawTextEn.slice(0, 3000)}
 
 QUY TẮC KIỂM DUYỆT BẮT BUỘC (CỰC KỲ NGHIÊM NGẶT):
-1. CHỈ chấp nhận ("isRelevantHeritage": true) nếu chủ thể thực sự là MỘT TRONG BỐN LOẠI gắn với tỉnh Hà Tĩnh:
-   - "landmark": Danh thắng tự nhiên (núi, sông, hồ, suối, thác, hang động, vườn quốc gia, cảnh quan thiên nhiên Hà Tĩnh).
+1. CHỈ chấp nhận ("isRelevantHeritage": true) nếu chủ thể thực sự là MỘT TRONG BA LOẠI gắn với tỉnh Hà Tĩnh:
+   - "landmark": Danh lam thắng cảnh tự nhiên (núi, sông, hồ, suối, thác, hang động, bãi biển, vườn quốc gia, cảnh quan thiên nhiên Hà Tĩnh).
    - "relic": Địa điểm lịch sử - di tích văn hóa (đền, chùa cổ, miếu, thành cổ, căn cứ cách mạng, khu tưởng niệm lịch sử tại Hà Tĩnh).
    - "celebrity": Danh nhân lịch sử, danh nhân văn hóa, thi hào, danh y, anh hùng, nhà cách mạng, học giả nổi tiếng quê hoặc gắn bó với Hà Tĩnh.
-   - "tourism": Địa điểm du lịch nổi tiếng tại Hà Tĩnh (bãi biển du lịch, khu du lịch sinh thái, khu nghỉ dưỡng suối khoáng nóng, làng nghề/làng du lịch văn hóa Hà Tĩnh).
 2. BẮT BUỘC LOẠI BỎ ("isRelevantHeritage": false, "resolvedCategory": "excluded") nếu bài viết nói về:
    - Đơn vị hành chính (xã, phường, thị trấn, huyện, thị xã, thành phố, tỉnh, làng/thôn thuần hành chính).
    - Trường học (THPT, THCS, tiểu học, đại học, học viện), bệnh viện, trạm y tế, UBND, cơ quan nhà nước.
@@ -120,6 +119,10 @@ Lưu ý: Nếu isRelevantHeritage là true, tạo đúng 3 câu hỏi quizQuesti
     const text = response.text;
     if (!text) return null;
     const parsed = JSON.parse(text) as EnrichedHeritageResult;
+    // Không còn nhóm "Địa điểm du lịch": nếu AI vẫn trả "tourism" thì gộp vào Danh thắng
+    if ((parsed?.resolvedCategory as string) === "tourism") {
+      parsed.resolvedCategory = "landmark";
+    }
     if (
       parsed?.isRelevantHeritage === false ||
       parsed?.resolvedCategory === "excluded"

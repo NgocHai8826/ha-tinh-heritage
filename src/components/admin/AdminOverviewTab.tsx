@@ -50,7 +50,6 @@ const CATEGORY_LABELS: Record<string, string> = {
   landmark: "Danh thắng",
   relic: "Di tích / Lịch sử",
   celebrity: "Danh nhân",
-  tourism: "Địa điểm du lịch",
   festival: "Lễ hội",
 };
 

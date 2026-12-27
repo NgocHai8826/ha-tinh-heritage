@@ -12,7 +12,6 @@ const ALLOWED_CATEGORIES = new Set<HeritageCategory>([
   "landmark",
   "celebrity",
   "relic",
-  "tourism",
   "festival",
 ]);
 

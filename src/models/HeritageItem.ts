@@ -46,7 +46,6 @@ export type HeritageCategory =
   | "landmark"
   | "celebrity"
   | "relic"
-  | "tourism"
   | "festival";
 
 export interface IHeritageItem extends Document {
@@ -135,7 +134,7 @@ const HeritageItemSchema = new Schema<IHeritageItem>(
     },
     category: {
       type: String,
-      enum: ["landmark", "celebrity", "relic", "tourism", "festival"],
+      enum: ["landmark", "celebrity", "relic", "festival"],
       default: "landmark",
       index: true,
     },
