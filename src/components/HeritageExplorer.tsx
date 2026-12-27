@@ -90,12 +90,14 @@ function HeritageThumb({
   district,
   category,
   lang,
+  fit = "cover",
 }: {
   src: string;
   alt: string;
   district: string;
   category?: string;
   lang: "vi" | "en";
+  fit?: "cover" | "contain";
 }) {
   const [attemptSrc, setAttemptSrc] = useState(src);
   const [failed, setFailed] = useState(false);
@@ -129,9 +131,13 @@ function HeritageThumb({
           setFailed(true);
         }
       }}
-      className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
-        category === "celebrity" ? "object-top" : "object-center"
-      }`}
+      className={
+        fit === "contain"
+          ? "object-contain p-1"
+          : `object-cover transition-transform duration-500 group-hover:scale-105 ${
+              category === "celebrity" ? "object-[50%_20%]" : "object-center"
+            }`
+      }
     />
   );
 }
@@ -392,7 +398,7 @@ export function HeritageExplorer({
               </button>
 
               <div className="flex-1 overflow-y-auto">
-              <div className="relative h-64 w-full bg-[#3B140C] sm:h-80">
+              <div className="relative h-72 w-full bg-[#140704] sm:h-[380px]">
               <HeritageThumb
                 key={selectedPhotos[activePhotoIdx]?.url ?? selected.imageUrl}
                 src={
@@ -406,6 +412,7 @@ export function HeritageExplorer({
                 district={selected.district}
                 category={selected.category}
                 lang={lang}
+                fit="contain"
               />
 
               {selectedPhotos.length > 1 && (
@@ -417,7 +424,7 @@ export function HeritageExplorer({
                         prev === 0 ? selectedPhotos.length - 1 : prev - 1
                       )
                     }
-                    className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
+                    className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full bg-black/65 p-2 text-white transition hover:bg-black"
                     aria-label={lang === "vi" ? "Ảnh trước" : "Previous photo"}
                   >
                     <ChevronLeft className="h-5 w-5" />
@@ -429,32 +436,32 @@ export function HeritageExplorer({
                         prev === selectedPhotos.length - 1 ? 0 : prev + 1
                       )
                     }
-                    className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white transition hover:bg-black"
+                    className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full bg-black/65 p-2 text-white transition hover:bg-black"
                     aria-label={lang === "vi" ? "Ảnh tiếp theo" : "Next photo"}
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
-                  <div className="absolute top-4 left-4 z-10 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-[#F3DC99]">
+                  <div className="absolute top-4 left-4 z-10 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-[#F3DC99]">
                     {lang === "vi" ? "Ảnh" : "Photo"} {activePhotoIdx + 1} /{" "}
                     {selectedPhotos.length}
                   </div>
                 </>
               )}
+            </div>
 
-              <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 text-white">
-                <span className="rounded-full bg-[#C59B27] px-3 py-0.5 text-xs font-bold text-[#231A16]">
-                  {CATEGORY_LABELS[selected.category]?.[lang] ?? selected.category} •{" "}
-                  {selected.district}
-                </span>
-                <h3 className="mt-2 font-serif text-2xl font-bold">
-                  {selected.title[lang]}
-                </h3>
-                {selectedPhotos[activePhotoIdx]?.caption && (
-                  <p className="mt-1 text-xs text-white/85">
-                    {selectedPhotos[activePhotoIdx].caption}
-                  </p>
-                )}
-              </div>
+            <div className="border-b border-[#F5C767]/25 bg-[#1B0905]/95 px-6 py-4 text-white">
+              <span className="rounded-full bg-[#C59B27] px-3 py-0.5 text-xs font-bold text-[#231A16]">
+                {CATEGORY_LABELS[selected.category]?.[lang] ?? selected.category} •{" "}
+                {selected.district}
+              </span>
+              <h3 className="mt-2 font-serif text-2xl font-bold text-[#F8F1E7]">
+                {selected.title[lang]}
+              </h3>
+              {selectedPhotos[activePhotoIdx]?.caption && (
+                <p className="mt-1 text-xs text-[#E5D7C6]">
+                  {selectedPhotos[activePhotoIdx].caption}
+                </p>
+              )}
             </div>
 
             {selectedPhotos.length > 1 && (
