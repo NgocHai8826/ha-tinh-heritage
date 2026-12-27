@@ -244,23 +244,23 @@ export function HeritageExplorer({
           </span>
           <h2 className="heritage-heading-gold mt-1 font-serif text-3xl font-bold sm:text-4xl">
             {lang === "vi"
-              ? "Danh thắng, Địa điểm lịch sử, Du lịch & Danh nhân Hà Tĩnh"
-              : "Scenic Landmarks, Historical Sites, Attractions & Notable Figures"}
+              ? "Danh thắng, Địa điểm lịch sử & Danh nhân Hà Tĩnh"
+              : "Scenic Landmarks, Historical Sites & Notable Figures"}
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#E5D7C6]">
             {lang === "vi" ? (
               <>
                 Khám phá{" "}
-                <strong className="text-[#F5C767]">{items.length}</strong> di
-                tích lịch sử, danh thắng thiên nhiên, điểm du lịch và danh nhân
-                tiêu biểu của vùng đất Hà Tĩnh.
+                <strong className="text-[#F5C767]">{items.length}</strong> danh
+                thắng thiên nhiên, di tích lịch sử và danh nhân tiêu biểu của
+                vùng đất Hà Tĩnh.
               </>
             ) : (
               <>
                 Discover{" "}
                 <strong className="text-[#F5C767]">{items.length}</strong>{" "}
-                historical monuments, natural scenic wonders, tourist sites, and
-                renowned figures of Ha Tinh Province.
+                natural scenic wonders, historical monuments, and renowned
+                figures of Ha Tinh Province.
               </>
             )}
           </p>
