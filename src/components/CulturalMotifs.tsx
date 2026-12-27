@@ -1,6 +1,10 @@
 import React from "react";
 
-export function TrongDongWatermark({ className = "" }: { className?: string }) {
+export function NonHongSongLaWatermark({
+  className = "",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 400 400"
@@ -8,68 +12,45 @@ export function TrongDongWatermark({ className = "" }: { className?: string }) {
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}
     >
-      <circle cx="200" cy="200" r="190" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
-      <circle cx="200" cy="200" r="165" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="200" cy="200" r="138" stroke="currentColor" strokeWidth="2" strokeDasharray="3 7" />
-      <circle cx="200" cy="200" r="108" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="200" cy="200" r="78" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="200" cy="200" r="48" stroke="currentColor" strokeWidth="1.2" />
-      {/* 12-point Đông Sơn sun star */}
-      {Array.from({ length: 12 }).map((_, idx) => {
-        const angle = (idx * 30 * Math.PI) / 180;
-        const x1 = 200 + Math.cos(angle) * 18;
-        const y1 = 200 + Math.sin(angle) * 18;
-        const x2 = 200 + Math.cos(angle) * 46;
-        const y2 = 200 + Math.sin(angle) * 46;
-        const leftAngle = ((idx * 30 - 10) * Math.PI) / 180;
-        const rightAngle = ((idx * 30 + 10) * Math.PI) / 180;
-        const lx = 200 + Math.cos(leftAngle) * 18;
-        const ly = 200 + Math.sin(leftAngle) * 18;
-        const rx = 200 + Math.cos(rightAngle) * 18;
-        const ry = 200 + Math.sin(rightAngle) * 18;
-        return (
-          <g key={idx}>
-            <polygon
-              points={`${lx.toFixed(1)},${ly.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${rx.toFixed(1)},${ry.toFixed(1)}`}
-              stroke="currentColor"
-              strokeWidth="1"
-              fill="currentColor"
-              fillOpacity="0.12"
-            />
-            <line
-              x1={x1.toFixed(1)}
-              y1={y1.toFixed(1)}
-              x2={(200 + Math.cos(angle) * 165).toFixed(1)}
-              y2={(200 + Math.sin(angle) * 165).toFixed(1)}
-              stroke="currentColor"
-              strokeWidth="0.6"
-              strokeOpacity="0.35"
-            />
-          </g>
-        );
-      })}
-      {/* Outer ring Lac bird / geometric ticks */}
-      {Array.from({ length: 36 }).map((_, idx) => {
-        const angle = (idx * 10 * Math.PI) / 180;
-        const x1 = 200 + Math.cos(angle) * 145;
-        const y1 = 200 + Math.sin(angle) * 145;
-        const x2 = 200 + Math.cos(angle) * 160;
-        const y2 = 200 + Math.sin(angle) * 160;
-        return (
-          <line
-            key={idx}
-            x1={x1.toFixed(1)}
-            y1={y1.toFixed(1)}
-            x2={x2.toFixed(1)}
-            y2={y2.toFixed(1)}
-            stroke="currentColor"
-            strokeWidth="1.2"
-          />
-        );
-      })}
+      {/* Vòng tròn thanh thoát biểu trưng vùng đất Non Hồng - Sông La */}
+      <circle cx="200" cy="200" r="186" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.65" />
+      <circle cx="200" cy="200" r="172" stroke="currentColor" strokeWidth="0.9" strokeOpacity="0.45" />
+      {/* Đường nét núi Hồng Lĩnh */}
+      <path
+        d="M52 232 L120 148 L166 196 L208 128 L256 194 L296 154 L348 232"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeOpacity="0.55"
+      />
+      {/* Đường sóng nước Sông La & nhịp điệu Ví Giặm */}
+      <path
+        d="M44 258 C108 232 162 284 224 256 C278 232 320 264 356 250"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeOpacity="0.65"
+      />
+      <path
+        d="M62 288 C126 264 176 310 236 284 C284 264 316 288 340 278"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeOpacity="0.45"
+      />
+      <path
+        d="M92 316 C148 296 196 332 252 310 C282 298 302 308 316 304"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeOpacity="0.35"
+      />
     </svg>
   );
 }
+
+export const TrongDongWatermark = NonHongSongLaWatermark;
 
 export function SongLaWaveDivider({ className = "" }: { className?: string }) {
   return (

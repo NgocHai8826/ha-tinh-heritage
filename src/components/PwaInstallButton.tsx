@@ -365,22 +365,17 @@ export function PwaInstallButton({
       <button
         type="button"
         onClick={() => void handleInstallClick()}
+        title={lang === "vi" ? "Tải app / Cài đặt" : "Install App"}
         aria-label={lang === "vi" ? "Tải app / Cài đặt" : "Install App"}
         className={
           compact
             ? "inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#F5C767]/45 bg-[#240E09]/75 px-2.5 py-2 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170F]"
-            : "inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#F5C767]/45 bg-[#240E09]/70 px-3 py-2 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170F] hover:text-[#F8F1E7] xl:text-sm"
+            : "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#F5C767]/45 bg-[#240E09]/70 px-2.5 py-2 text-xs font-semibold text-[#F5C767] transition hover:bg-[#3B170F] hover:text-[#FAF4EC] xl:px-3 xl:text-sm"
         }
       >
         <Download className="h-4 w-4 shrink-0 text-[#F5C767]" />
         <span className={compact ? "hidden min-[360px]:inline" : ""}>
-          {compact
-            ? lang === "vi"
-              ? "Tải app"
-              : "Install"
-            : lang === "vi"
-            ? "Tải app / Cài đặt"
-            : "Install App"}
+          {lang === "vi" ? "Tải app" : "Install"}
         </span>
       </button>
 

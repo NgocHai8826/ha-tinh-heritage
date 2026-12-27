@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -39,12 +40,15 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="group flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F5C767]/50 bg-gradient-to-br from-[#9E2A1C] to-[#5E1910] text-[#F5C767] shadow-sm transition-transform group-hover:scale-105">
-            <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none">
-              <circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2" />
-              <circle cx="16" cy="16" r="7" stroke="currentColor" strokeWidth="1.2" />
-              <circle cx="16" cy="16" r="2.2" fill="currentColor" />
-            </svg>
+          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#F5C767]/60 bg-[#3B100A] shadow-md transition-transform group-hover:scale-105">
+            <Image
+              src="/icons/icon-192x192.png"
+              alt="Logo Di Sản Hà Tĩnh"
+              fill
+              sizes="40px"
+              priority
+              className="object-cover"
+            />
           </div>
           <div className="shrink-0">
             <span className="block whitespace-nowrap font-serif text-base font-bold leading-tight text-[#F5C767] sm:text-lg">

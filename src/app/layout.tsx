@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingGuideWidget } from "@/components/FloatingGuideWidget";
 import { AutoSyncManager } from "@/components/AutoSyncManager";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
-import { TrongDongWatermark } from "@/components/CulturalMotifs";
+import { NonHongSongLaWatermark } from "@/components/CulturalMotifs";
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -89,8 +89,8 @@ export default function RootLayout({
                 "radial-gradient(circle at 82% 24%, rgba(243, 198, 95, 0.24) 0%, transparent 50%), radial-gradient(circle at 12% 88%, rgba(158, 42, 28, 0.22) 0%, transparent 48%)",
             }}
           />
-          <TrongDongWatermark className="absolute -top-24 -right-24 h-[480px] w-[480px] text-[#F3C65F]/20" />
-          <TrongDongWatermark className="absolute -bottom-28 -left-24 h-[400px] w-[400px] text-[#F3C65F]/15" />
+          <NonHongSongLaWatermark className="absolute -top-24 -right-24 h-[460px] w-[460px] text-[#F3C65F]/20" />
+          <NonHongSongLaWatermark className="absolute -bottom-28 -left-24 h-[380px] w-[380px] text-[#F3C65F]/14" />
         </div>
 
         <LanguageProvider>

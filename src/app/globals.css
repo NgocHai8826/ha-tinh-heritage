@@ -27,12 +27,12 @@
   html {
     scroll-behavior: smooth;
     background-color: #2A0E08;
-    color: #F8F1E7;
+    color: #FAF4EC;
   }
 
   body {
     background-color: #2A0E08;
-    color: #F8F1E7;
+    color: #FAF4EC;
     background-image:
       radial-gradient(circle at 18% 12%, rgba(245, 199, 103, 0.14) 0%, transparent 45%),
       radial-gradient(circle at 82% 88%, rgba(158, 42, 28, 0.22) 0%, transparent 50%);
@@ -40,18 +40,18 @@
   }
 }
 
-/* Warm Dark Glassmorphism Heritage Card */
+/* Warm Dark Glassmorphism Heritage Card (high contrast for projectors) */
 .giay-do-surface {
-  background-color: rgba(36, 14, 9, 0.72);
+  background-color: rgba(28, 10, 6, 0.84);
   background-image: linear-gradient(
     145deg,
-    rgba(48, 19, 12, 0.78),
-    rgba(28, 10, 7, 0.72)
+    rgba(44, 17, 10, 0.88),
+    rgba(22, 8, 5, 0.84)
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 199, 103, 0.35);
-  box-shadow: 0 12px 32px -12px rgba(10, 4, 2, 0.65);
+  border: 1px solid rgba(245, 199, 103, 0.42);
+  box-shadow: 0 12px 32px -12px rgba(10, 4, 2, 0.72);
 }
 
 .heritage-heading-gold {
