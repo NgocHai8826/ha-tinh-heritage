@@ -11,6 +11,7 @@ import {
 } from "@/data/seedData";
 import {
   backfillEmptyHeritageImages,
+  EXCLUDED_HERITAGE_SLUGS,
   purgeHeritageItemsWithReferences,
   sanitizeStoredHeritageGalleries,
 } from "@/lib/wikiScraper";
@@ -228,9 +229,7 @@ async function runSeed(): Promise<void> {
         "song-ha-vang",
         "duong-cao-toc-bac-nam-phia-dong",
         "ca-chet-hang-loat-o-viet-nam-nam-2016",
-        "a-pao",
-        "louis-nguyen-anh-tuan",
-        "hoang-trung-dung",
+        ...EXCLUDED_HERITAGE_SLUGS,
       ],
     },
   }).catch(() => undefined);

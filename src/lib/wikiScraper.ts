@@ -339,6 +339,27 @@ export function extractCanonicalHeritageKey(rawTitle: string): string {
   return norm.trim();
 }
 
+/**
+ * Danh thắng = danh lam thắng cảnh. Chỉ nhận khi tiêu đề là cảnh quan (núi, sông, hồ, biển...)
+ * hoặc câu mở đầu mô tả rõ đó là cảnh quan. Người, thành phố, khái niệm văn hóa bị loại.
+ */
+const NATURAL_LANDMARK_TERMS =
+  "dãy núi|núi|đỉnh|sông|hồ|suối|thác|đèo|hang|động|biển|bãi|cửa biển|cửa|vịnh|đầm|phá|đảo|kênh|rừng|vườn quốc gia|khu bảo tồn|danh thắng|thắng cảnh";
+
+export function looksLikeNaturalLandmark(title: string, extract: string): boolean {
+  const titleLower = title.toLowerCase().trim();
+  if (
+    new RegExp(`^(${NATURAL_LANDMARK_TERMS})(\\s|$)|\\((${NATURAL_LANDMARK_TERMS})\\)`, "i").test(titleLower)
+  ) {
+    return true;
+  }
+  const opening = extract.toLowerCase().slice(0, 220);
+  return new RegExp(
+    `là (một |một trong những |các )?(ngọn |dòng |con |khu |bãi |hệ thống )?(${NATURAL_LANDMARK_TERMS})(\\s|,|$)`,
+    "i"
+  ).test(opening);
+}
+
 export function inferCategoryFromText(
   title: string,
   extract: string
@@ -499,6 +520,21 @@ export async function fetchWikipediaExtract(
  * Xóa an toàn một bài HeritageItem kèm toàn bộ QuizQuestion tham chiếu tới bài đó
  * để không bao giờ còn dữ liệu mồ côi gây lỗi trên frontend.
  */
+/**
+ * Slug bị loại vĩnh viễn: người bị xếp nhầm vào Danh thắng, địa danh ngoài tỉnh,
+ * khái niệm văn hóa không phải địa điểm, hoặc bài trùng lặp.
+ */
+export const EXCLUDED_HERITAGE_SLUGS = [
+  "a-pao",
+  "louis-nguyen-anh-tuan",
+  "hoang-trung-dung",
+  "vinh",
+  "xu-nghe",
+  "dan-ca-vi-giam-nghe-tinh",
+  "van-hoa-dong-son",
+  "phan-dinh-phung",
+];
+
 export async function purgeHeritageItemsWithReferences(
   filter: Record<string, unknown>
 ): Promise<number> {
@@ -1070,6 +1106,7 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
   await purgeHeritageItemsWithReferences({
     isSeeded: false,
     $or: [
+      { slug: { $in: EXCLUDED_HERITAGE_SLUGS } },
       {
         "title.vi":
           /^(xã|phường|thị trấn|huyện|thị xã|thành phố|tỉnh|trường|báo|tạp chí|đài|giáo phận|giáo xứ|nhà thờ chính tòa|bệnh viện|công an|ubnd|câu lạc bộ|kình địch)\b/i,
@@ -1085,7 +1122,10 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
     {},
     { slug: 1, "title.vi": 1, wikiSourceUrl: 1 }
   ).lean();
-  const existingSlugs = new Set(existingDocs.map((d) => d.slug));
+  const existingSlugs = new Set([
+    ...existingDocs.map((d) => d.slug),
+    ...EXCLUDED_HERITAGE_SLUGS,
+  ]);
   const existingTitlesLower = new Set(
     existingDocs.map((d) => d.title.vi.toLowerCase())
   );
@@ -1157,6 +1197,14 @@ export async function runSyncBatch(maxItems = 1): Promise<SyncBatchReport> {
       enriched && enriched.resolvedCategory !== "excluded"
         ? enriched.resolvedCategory
         : inferredCategory;
+
+    // Chốt chặn Danh thắng: không phải cảnh quan thực sự thì bỏ qua, không tự rơi vào "landmark"
+    if (
+      finalCategory === "landmark" &&
+      !looksLikeNaturalLandmark(viWiki.title, viWiki.extract)
+    ) {
+      continue;
+    }
 
     const title = enriched?.title ?? {
       vi: viWiki.title,
