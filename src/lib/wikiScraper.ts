@@ -350,7 +350,7 @@ export function inferCategoryFromText(
     return "landmark";
   }
   if (
-    /(đại thi hào|đại danh y|chí sĩ|nhà cách mạng|nhà yêu nước|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|nhà thơ|nhà văn|nhà khoa học|nhà toán học|họa sĩ|giáo sư|sĩ phu|sinh năm|mất năm|tướng quân|danh thần|danh nhân|đồng tiến sĩ|tú tài|nhà nho)/i.test(
+    /(đại thi hào|đại danh y|chí sĩ|nhà cách mạng|nhà yêu nước|anh hùng|liệt sĩ|tổng bí thư|nhà sử học|nhà thơ|nhà văn|nhà khoa học|nhà toán học|họa sĩ|giáo sư|sĩ phu|sinh năm|sinh ngày|mất năm|tướng quân|danh thần|danh nhân|đồng tiến sĩ|tú tài|nhà nho|ca sĩ|nhạc sĩ|nghệ sĩ|giám mục|linh mục|chính trị gia|bí thư|chủ tịch|bộ trưởng|diễn viên|đạo diễn|cầu thủ|vận động viên|\bsinh\s+\d{4}\b)/i.test(
       combined
     )
   ) {
