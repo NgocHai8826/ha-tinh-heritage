@@ -20,7 +20,12 @@ export default function TroLyAiPage() {
           vi: "Trò chuyện trực tiếp cùng hướng dẫn viên văn hóa thông minh, tra cứu trực tiếp từ kho dữ liệu Di sản và Dân ca Ví, Giặm để đảm bảo độ chính xác lịch sử và trích dẫn rõ ràng.",
           en: "Converse with an intelligent cultural guide grounded directly in our verified Ha Tinh heritage and Vi-Giam folk song archives.",
         }}
-        goldGradientHeading
+        accent="ai"
+        highlights={[
+          { vi: "Tra cứu kho dữ liệu Di sản thật", en: "Grounded in Verified Archives" },
+          { vi: "Trích dẫn nguồn minh bạch", en: "Transparent Source Citations" },
+          { vi: "Hỏi đáp song ngữ 24/7", en: "24/7 Bilingual Q&A" },
+        ]}
       />
 
       <RagChatStudio />

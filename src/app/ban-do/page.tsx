@@ -20,6 +20,12 @@ export default function BanDoPage() {
           vi: "Xác định vị trí GPS của bạn (hoặc chọn vị trí mẫu tại TP. Hà Tĩnh), khám phá các di tích lịch sử - danh thắng gần nhất và vẽ tuyến đường di chuyển trực tiếp qua bản đồ tương tác thông minh.",
           en: "Detect your GPS coordinates (or pick a sample location in Ha Tinh City), discover nearby landmarks and historic sites, and trace live driving routes on our interactive map.",
         }}
+        accent="map"
+        highlights={[
+          { vi: "Định vị GPS thực tế", en: "Live GPS Detection" },
+          { vi: "4 lớp bản đồ trực quan", en: "4 Interactive Map Layers" },
+          { vi: "Chỉ đường OSRM & Google Maps", en: "OSRM & Google Maps Routing" },
+        ]}
       />
 
       <Suspense

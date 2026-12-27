@@ -20,6 +20,12 @@ export default function QuizPage() {
           vi: "Kiểm tra hiểu biết của bạn về danh thắng, danh nhân Hà Tĩnh và Dân ca Ví, Giặm. Mỗi lượt chơi xáo trộn ngẫu nhiên cả thứ tự câu hỏi lẫn 4 đáp án A, B, C, D theo từng người dùng.",
           en: "Test your knowledge of Ha Tinh landmarks, historical figures, and Vi & Giam folk singing. Every run shuffles both questions and A, B, C, D choices per participant.",
         }}
+        accent="quiz"
+        highlights={[
+          { vi: "Xáo trộn đề theo từng lượt", en: "Per-Run Shuffled Questions" },
+          { vi: "Giải thích kiến thức tức thì", en: "Instant Explanations" },
+          { vi: "Bảng xếp hạng Tuần & Tháng", en: "Weekly & Monthly Leaderboard" },
+        ]}
       />
 
       <QuizArena />

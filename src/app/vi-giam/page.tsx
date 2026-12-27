@@ -55,6 +55,12 @@ export default async function ViGiamPage() {
           vi: "Khám phá kho tàng các làn điệu dân ca cổ truyền miễn phí bản quyền (Ví phường vải, Ví đò đưa, Ví phường cấy, Ví phường nón, Giặm ru, Giặm vè, Giặm kể...) với lời ca song ngữ Việt - Anh và nguồn tư liệu bảo tồn UNESCO chính thống.",
           en: "Explore our treasury of copyright-free traditional melodies (Cotton-Guild Vi, Ferryman's Vi, Rice-Planters' Vi, Conical-Hat Vi, Giam Lullabies, Ballads & Narratives) with English/Vietnamese lyrics and UNESCO heritage references.",
         }}
+        accent="music"
+        highlights={[
+          { vi: "Di sản UNESCO 2014", en: "UNESCO Heritage 2014" },
+          { vi: "Lời ca song ngữ Việt - Anh", en: "Bilingual Lyrics" },
+          { vi: "Liên kết nghe nguồn chính thống", en: "Official Listening Links" },
+        ]}
       />
 
       <ViGiamShowcase initialSongs={songs} />
