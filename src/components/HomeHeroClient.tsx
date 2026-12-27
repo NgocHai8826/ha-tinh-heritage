@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 import {
   HeritageBadgeSeal,
-  TrongDongWatermark,
+  NonHongSongLaWatermark,
+  SongLaWaveDivider,
 } from "@/components/CulturalMotifs";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -28,29 +29,47 @@ export function HomeHeroClient({
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-[#F5C767]/25">
-        {/* Non Hồng - Sông La Sunset Heritage Backdrop */}
+      <section className="relative overflow-hidden">
+        {/* Ảnh nền Tượng đài Ngã ba Đồng Lộc chỉ cho khu vực Hero, đồng bộ tông sơn mài & tan mượt xuống nền sen-mây bên dưới */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#2A0E08]"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          style={{
+            maskImage:
+              "linear-gradient(to bottom, black 0%, black 56%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, black 0%, black 56%, transparent 100%)",
+          }}
         >
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-85 brightness-[0.86] contrast-105 saturate-115 sepia-[0.26]"
+            className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: "url('/images/hero-non-hong-song-la.jpg')",
+              backgroundImage: "url('/images/hero-tuong-dai-dong-loc.jpg')",
+              backgroundPosition: "center 38%",
+              filter: "sepia(35%) saturate(85%) brightness(0.55) contrast(1.05)",
             }}
           />
+          {/* Phủ đỏ son - vàng đồng (multiply) triệt tiêu màu trời quá sáng, ăn khớp tông sơn mài */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(95deg, rgba(42, 14, 8, 0.96) 0%, rgba(48, 16, 9, 0.86) 38%, rgba(62, 24, 11, 0.48) 68%, rgba(65, 28, 14, 0.24) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.95) 0%, rgba(42, 14, 8, 0.50) 34%, transparent 68%), radial-gradient(circle at 78% 22%, rgba(243, 184, 78, 0.28) 0%, transparent 55%)",
+                "linear-gradient(120deg, rgba(158, 42, 28, 0.65) 0%, rgba(197, 155, 39, 0.35) 55%, rgba(72, 20, 12, 0.65) 100%)",
+              mixBlendMode: "multiply",
+              opacity: 0.45,
+            }}
+          />
+          {/* Scrim dịu bảo vệ độ sắc nét chữ & chuyển sắc mềm ở phần chân */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(95deg, rgba(36, 11, 6, 0.78) 0%, rgba(42, 14, 8, 0.42) 48%, rgba(42, 14, 8, 0.18) 100%), linear-gradient(to bottom, rgba(36, 11, 6, 0.32) 0%, transparent 28%, rgba(36, 11, 6, 0.52) 78%, rgba(36, 11, 6, 0.92) 100%)",
             }}
           />
         </div>
 
-        <TrongDongWatermark className="pointer-events-none absolute -top-20 -right-20 -z-10 h-[440px] w-[440px] text-[#F5C767]/25" />
-        <TrongDongWatermark className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-[360px] w-[360px] text-[#F5C767]/18" />
+        <NonHongSongLaWatermark className="pointer-events-none absolute -top-20 -right-20 z-0 h-[440px] w-[440px] text-[#F5C767]/16" />
 
         <div className="relative z-20 mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -224,6 +243,7 @@ export function HomeHeroClient({
             </Link>
           </div>
         </div>
+        <SongLaWaveDivider className="relative z-10 text-[#F5C767]/45" />
       </section>
 
       {dbError && (

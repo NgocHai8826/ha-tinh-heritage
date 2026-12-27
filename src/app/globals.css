@@ -24,6 +24,12 @@
 }
 
 @layer base {
+  :root {
+    --heritage-gold: #F5C767;
+    --heritage-opacity: 0.095;
+    --heritage-lantern-opacity: 0.55;
+  }
+
   html {
     scroll-behavior: smooth;
     background-color: #2A0E08;
@@ -37,6 +43,57 @@
       radial-gradient(circle at 18% 12%, rgba(245, 199, 103, 0.14) 0%, transparent 45%),
       radial-gradient(circle at 82% 88%, rgba(158, 42, 28, 0.22) 0%, transparent 50%);
     min-height: 100vh;
+  }
+
+  /* Lớp 1: Hoa văn Sen & Mây cuốn đình chùa Xứ Nghệ (chuyển mờ mượt từ trên xuống dưới) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--heritage-opacity);
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.85) 32%,
+      black 58%,
+      black 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.85) 32%,
+      black 58%,
+      black 100%
+    );
+    background-repeat: repeat;
+    background-size: 240px 240px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none'%3E%3Cg stroke='%23F5C767' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M120 74 C112 88 112 104 120 116 C128 104 128 88 120 74 Z'/%3E%3Cpath d='M120 116 C106 108 98 95 102 82 C110 88 116 99 120 116 Z'/%3E%3Cpath d='M120 116 C134 108 142 95 138 82 C130 88 124 99 120 116 Z'/%3E%3Cpath d='M120 116 C100 116 88 108 86 96 C98 98 109 106 120 116 Z'/%3E%3Cpath d='M120 116 C140 116 152 108 154 96 C142 98 131 106 120 116 Z'/%3E%3Cpath d='M92 124 C106 130 134 130 148 124' stroke-opacity='0.8'/%3E%3Ccircle cx='120' cy='135' r='2' fill='%23F5C767' stroke='none'/%3E%3Cpath d='M22 44 C32 34 46 34 52 42 C58 34 70 36 74 44 C78 52 68 58 60 54 C54 60 40 60 34 52 C26 56 16 50 22 44 Z' stroke-opacity='0.75'/%3E%3Cpath d='M166 194 C176 184 190 184 196 192 C202 184 214 186 218 194 C222 202 212 208 204 204 C198 210 184 210 178 202 C170 206 160 200 166 194 Z' stroke-opacity='0.75'/%3E%3Cpath d='M188 38 C196 32 206 34 210 40 C216 36 224 40 222 47 C219 52 210 52 206 48' stroke-opacity='0.55'/%3E%3Cpath d='M18 198 C26 192 36 194 40 200 C46 196 54 200 52 207 C49 212 40 212 36 208' stroke-opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Lớp 2: Bụi vàng sơn mài & Đèn hoa đăng mờ dọc hai bên lề (giữ vùng giữa sạch) */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--heritage-lantern-opacity);
+    background-image:
+      radial-gradient(circle at 4% 22%, rgba(252, 224, 152, 0.36) 0, rgba(245, 199, 103, 0.12) 18px, transparent 58px),
+      radial-gradient(circle at 95% 28%, rgba(252, 224, 152, 0.34) 0, rgba(245, 199, 103, 0.11) 20px, transparent 64px),
+      radial-gradient(circle at 7% 54%, rgba(245, 199, 103, 0.28) 0, rgba(229, 154, 56, 0.09) 14px, transparent 48px),
+      radial-gradient(circle at 93% 62%, rgba(245, 199, 103, 0.3) 0, rgba(229, 154, 56, 0.1) 16px, transparent 54px),
+      radial-gradient(circle at 5% 84%, rgba(252, 224, 152, 0.32) 0, rgba(245, 199, 103, 0.1) 18px, transparent 56px),
+      radial-gradient(circle at 96% 86%, rgba(252, 224, 152, 0.3) 0, rgba(245, 199, 103, 0.1) 16px, transparent 52px),
+      radial-gradient(circle at 34% 42%, rgba(245, 199, 103, 0.14) 0, transparent 22px),
+      radial-gradient(circle at 66% 72%, rgba(245, 199, 103, 0.14) 0, transparent 22px),
+      radial-gradient(circle at 2.5% 38%, rgba(255, 240, 195, 0.55) 0, transparent 3px),
+      radial-gradient(circle at 97.5% 44%, rgba(255, 240, 195, 0.55) 0, transparent 3px),
+      radial-gradient(circle at 8.5% 70%, rgba(255, 240, 195, 0.45) 0, transparent 2.5px),
+      radial-gradient(circle at 91.5% 18%, rgba(255, 240, 195, 0.45) 0, transparent 2.5px);
+    animation: heritageLanternPulse 14s ease-in-out infinite;
   }
 }
 
@@ -131,7 +188,18 @@
     );
 }
 
+@keyframes heritageLanternPulse {
+  0%,
+  100% {
+    opacity: var(--heritage-lantern-opacity);
+  }
+  50% {
+    opacity: calc(var(--heritage-lantern-opacity) * 0.72);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  body::after,
   .heritage-orb-slow,
   .heritage-orb-reverse {
     animation: none;
