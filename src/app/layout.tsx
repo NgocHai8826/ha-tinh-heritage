@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingGuideWidget } from "@/components/FloatingGuideWidget";
 import { AutoSyncManager } from "@/components/AutoSyncManager";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
-import { NonHongSongLaWatermark } from "@/components/CulturalMotifs";
+import { GlobalBackdrop } from "@/components/GlobalBackdrop";
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
@@ -63,35 +63,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={`${beVietnam.variable} ${playfair.variable}`}>
-      <body className="relative flex min-h-screen flex-col font-sans antialiased text-[#F8F1E7]">
-        {/* Global Fixed Background: Di sản Hoàng hôn Non Hồng - Sông La */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#2A0E08]"
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-70 brightness-[0.82] contrast-105 saturate-115 sepia-[0.28]"
-            style={{
-              backgroundImage: "url('/images/hero-non-hong-song-la.jpg')",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(100deg, rgba(42, 14, 8, 0.95) 0%, rgba(52, 18, 10, 0.84) 40%, rgba(65, 28, 14, 0.56) 72%, rgba(65, 28, 14, 0.42) 100%), linear-gradient(to top, rgba(42, 14, 8, 0.92) 0%, rgba(42, 14, 8, 0.42) 40%, rgba(42, 14, 8, 0.16) 80%)",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 82% 24%, rgba(243, 198, 95, 0.24) 0%, transparent 50%), radial-gradient(circle at 12% 88%, rgba(158, 42, 28, 0.22) 0%, transparent 48%)",
-            }}
-          />
-          <NonHongSongLaWatermark className="absolute -top-24 -right-24 h-[460px] w-[460px] text-[#F3C65F]/20" />
-          <NonHongSongLaWatermark className="absolute -bottom-28 -left-24 h-[380px] w-[380px] text-[#F3C65F]/14" />
-        </div>
+      <body className="relative flex min-h-screen flex-col font-sans antialiased text-[#FAF4EC]">
+        <GlobalBackdrop />
 
         <LanguageProvider>
           <AuthProvider>
