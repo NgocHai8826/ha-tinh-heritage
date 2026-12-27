@@ -108,7 +108,7 @@ export function HeritageMapWrapper() {
         };
         setUserLocation(nextLoc);
         setRouteInfo(null);
-        setCameraMode("site");
+        setCameraMode("user");
         setGpsStatus({
           vi: `Đã định vị GPS thành công (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}). Đang hiển thị đủ di sản Hà Tĩnh kèm khoảng cách thực tế.`,
           en: `GPS locked (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}). Showing Ha Tinh landmarks with live distances.`,
