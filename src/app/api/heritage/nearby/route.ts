@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
     }
 
     try {
-      const geoResults = await HeritageItem.aggregate<
+      let geoResults = await HeritageItem.aggregate<
         IHeritageItem & { distanceMeters: number }
       >([
         {
@@ -61,6 +61,22 @@ export async function GET(req: NextRequest) {
         },
         { $limit: 100 },
       ]);
+
+      // Nếu người dùng ở ngoài bán kính (vd: Nha Trang, Hà Nội, TP.HCM), vẫn trả toàn bộ di sản sắp theo khoảng cách
+      if (geoResults.length === 0) {
+        geoResults = await HeritageItem.aggregate<
+          IHeritageItem & { distanceMeters: number }
+        >([
+          {
+            $geoNear: {
+              near: { type: "Point", coordinates: [lngParam, latParam] },
+              distanceField: "distanceMeters",
+              spherical: true,
+            },
+          },
+          { $limit: 100 },
+        ]);
+      }
 
       return NextResponse.json({
         ok: true,

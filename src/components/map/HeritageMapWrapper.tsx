@@ -48,6 +48,7 @@ export function HeritageMapWrapper() {
   const [userLocation, setUserLocation] = useState(DEFAULT_HA_TINH_CITY);
   const [items, setItems] = useState<MapHeritageNode[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [cameraMode, setCameraMode] = useState<"site" | "user">("site");
   const [routeInfo, setRouteInfo] = useState<MapRouteInfo | null>(null);
   const [loadingNearby, setLoadingNearby] = useState(true);
   const [routingLoading, setRoutingLoading] = useState(false);
@@ -59,7 +60,7 @@ export function HeritageMapWrapper() {
   useEffect(() => {
     let active = true;
     fetch(
-      `/api/heritage/nearby?lat=${userLocation.lat}&lng=${userLocation.lng}&maxKm=300`,
+      `/api/heritage/nearby?lat=${userLocation.lat}&lng=${userLocation.lng}&maxKm=2500`,
       { cache: "no-store" }
     )
       .then((res) => (res.ok ? res.json() : null))
@@ -107,9 +108,10 @@ export function HeritageMapWrapper() {
         };
         setUserLocation(nextLoc);
         setRouteInfo(null);
+        setCameraMode("site");
         setGpsStatus({
-          vi: `Đã định vị GPS thành công (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}).`,
-          en: `GPS locked (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}).`,
+          vi: `Đã định vị GPS thành công (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}). Đang hiển thị đủ di sản Hà Tĩnh kèm khoảng cách thực tế.`,
+          en: `GPS locked (${nextLoc.lat.toFixed(4)}, ${nextLoc.lng.toFixed(4)}). Showing Ha Tinh landmarks with live distances.`,
         });
       },
       () => {
@@ -126,6 +128,7 @@ export function HeritageMapWrapper() {
   function handleUseMockHaTinh() {
     setUserLocation(DEFAULT_HA_TINH_CITY);
     setRouteInfo(null);
+    setCameraMode("site");
     setGpsStatus({
       vi: "Đã chuyển về vị trí giả lập tại TP. Hà Tĩnh (18.3428, 105.9014).",
       en: "Reset to Ha Tinh City sample coordinates (18.3428, 105.9014).",
@@ -142,6 +145,7 @@ export function HeritageMapWrapper() {
       },
     });
     setRouteInfo(null);
+    setCameraMode("site");
     setGpsStatus({
       vi: `Đã đặt vị trí xuất phát tại (${lat.toFixed(4)}, ${lng.toFixed(4)}) và tính lại khoảng cách.`,
       en: `Starting point set to (${lat.toFixed(4)}, ${lng.toFixed(4)}) and distances recalculated.`,
@@ -194,6 +198,8 @@ export function HeritageMapWrapper() {
   }
 
   const selectedSite = items.find((i) => i._id === selectedId) ?? items[0] ?? null;
+  const nearestKm = items[0]?.distanceKm;
+  const isOutsideHaTinh = typeof nearestKm === "number" && nearestKm > 150;
 
   return (
     <div className="space-y-6">
@@ -226,8 +232,51 @@ export function HeritageMapWrapper() {
               ? "Vị trí mẫu TP. Hà Tĩnh"
               : "Ha Tinh City Sample"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setRouteInfo(null);
+              setCameraMode((prev) => (prev === "user" ? "site" : "user"));
+            }}
+            className="inline-flex items-center gap-2 rounded-xl border border-[#F5C767]/50 bg-[#1B0905]/75 px-4 py-2.5 text-xs font-semibold text-[#E5D7C6] transition hover:border-[#F5C767]/80 hover:text-[#F5C767]"
+          >
+            <Compass className="h-4 w-4 text-[#F5C767]" />
+            {cameraMode === "user"
+              ? lang === "vi"
+                ? "Xem cụm di sản Hà Tĩnh"
+                : "Focus Ha Tinh Sites"
+              : lang === "vi"
+                ? "Xem vị trí của tôi"
+                : "Focus My Location"}
+          </button>
         </div>
       </div>
+
+      {isOutsideHaTinh && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5C767]/35 bg-[#240E09]/80 px-4 py-2.5 text-xs text-[#E5D7C6]">
+          <span>
+            {lang === "vi"
+              ? `Vị trí hiện tại của bạn đang cách cụm di sản Hà Tĩnh khoảng ${nearestKm} km. Hệ thống vẫn giữ nguyên điểm xuất phát của bạn và hiển thị đủ các địa danh Hà Tĩnh.`
+              : `Your current position is ~${nearestKm} km from Ha Tinh. Your origin is preserved and all Ha Tinh landmarks remain listed.`}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setRouteInfo(null);
+              setCameraMode(cameraMode === "user" ? "site" : "user");
+            }}
+            className="font-semibold text-[#F5C767] underline underline-offset-4 hover:brightness-110"
+          >
+            {cameraMode === "user"
+              ? lang === "vi"
+                ? "Chuyển về di sản Hà Tĩnh"
+                : "Jump to Ha Tinh"
+              : lang === "vi"
+                ? "Xem lại vị trí của tôi"
+                : "View my location"}
+          </button>
+        </div>
+      )}
 
       {/* Route Banner */}
       {routeInfo && (
@@ -274,10 +323,17 @@ export function HeritageMapWrapper() {
               label: userLocation.label[lang],
             }}
             selectedId={selectedId}
+            cameraMode={cameraMode}
             routeInfo={routeInfo}
             lang={lang}
-            onSelectSite={(site) => setSelectedId(site._id)}
-            onDrawRoute={(site) => void handleDrawOsrmRoute(site)}
+            onSelectSite={(site) => {
+              setCameraMode("site");
+              setSelectedId(site._id);
+            }}
+            onDrawRoute={(site) => {
+              setCameraMode("site");
+              void handleDrawOsrmRoute(site);
+            }}
             onPickLocation={handlePickLocationOnMap}
           />
         </div>
@@ -313,7 +369,10 @@ export function HeritageMapWrapper() {
               return (
                 <div
                   key={item._id}
-                  onClick={() => setSelectedId(item._id)}
+                  onClick={() => {
+                    setCameraMode("site");
+                    setSelectedId(item._id);
+                  }}
                   className={`cursor-pointer rounded-xl border p-3.5 transition ${
                     active
                       ? "border-[#F5C767]/75 bg-[#3B170E]/85 shadow-sm"

@@ -109,9 +109,11 @@ function createUserPin(): L.DivIcon {
 
 function MapViewportController({
   center,
+  zoom,
   routeCoords,
 }: {
   center: [number, number];
+  zoom: number;
   routeCoords: [number, number][];
 }) {
   const map = useMap();
@@ -128,9 +130,9 @@ function MapViewportController({
       const bounds = L.latLngBounds(routeCoords);
       map.fitBounds(bounds, { padding: [50, 50] });
     } else {
-      map.setView(center, 10, { animate: true });
+      map.setView(center, zoom, { animate: true });
     }
-  }, [center, routeCoords, map]);
+  }, [center, zoom, routeCoords, map]);
 
   return null;
 }
@@ -154,6 +156,7 @@ export default function HeritageMapClient({
   items,
   userLocation,
   selectedId,
+  cameraMode = "site",
   routeInfo,
   lang,
   onSelectSite,
@@ -163,6 +166,7 @@ export default function HeritageMapClient({
   items: MapHeritageNode[];
   userLocation: { lat: number; lng: number; label: string };
   selectedId: string | null;
+  cameraMode?: "site" | "user";
   routeInfo: MapRouteInfo | null;
   lang: AppLanguage;
   onSelectSite: (item: MapHeritageNode) => void;
@@ -172,12 +176,15 @@ export default function HeritageMapClient({
   const [tileMode, setTileMode] = useState<TileLayerMode>("osm-de");
 
   const center: [number, number] = useMemo(() => {
+    if (cameraMode === "user") {
+      return [userLocation.lat, userLocation.lng];
+    }
     const selected = items.find((i) => i._id === selectedId);
     if (selected) {
       return [selected.location.coordinates[1], selected.location.coordinates[0]];
     }
     return [userLocation.lat, userLocation.lng];
-  }, [items, selectedId, userLocation]);
+  }, [cameraMode, items, selectedId, userLocation]);
 
   const userIcon = useMemo(() => createUserPin(), []);
   const tileConfig = TILE_CONFIGS[tileMode];
@@ -229,6 +236,7 @@ export default function HeritageMapClient({
 
         <MapViewportController
           center={center}
+          zoom={cameraMode === "user" ? 12 : 10}
           routeCoords={routeInfo?.coordinates ?? []}
         />
         <MapClickPicker onPickLocation={onPickLocation} />
